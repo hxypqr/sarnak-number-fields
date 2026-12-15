@@ -58,7 +58,7 @@ theorem edge_bound (ν : X → ℝ) (u : X → ℂ) (hν : ∀ x, 0 ≤ ν x)
   apply mul_le_mul_of_nonneg_left _ (Finset.sum_nonneg fun i _ => hν i)
   have hs : (∑ a, ∑ b, ‖weighted v ν (a,b)‖) =
       ∑ e ∈ active v, ‖weighted v ν e‖ := by
-    rw [← Fintype.sum_prod_type' (fun a b => ‖weighted v ν (a,b)‖)]
+    rw [← Fintype.sum_prod_type (fun e : α × α => ‖weighted v ν e‖)]
     symm
     refine Finset.sum_subset (Finset.subset_univ _) fun e _ he => ?_
     suffices weighted v ν e = 0 by rw [this, norm_zero]
@@ -86,9 +86,10 @@ theorem edge_bound (ν : X → ℝ) (u : X → ℂ) (hν : ∀ x, 0 ≤ ν x)
   · simp only [eq, ne_eq, not_true_eq_false, false_and, ↓reduceIte]
     linarith only [h,hτ]
   by_cases hb : τ ≤ ‖plain v e‖
-  · rw [if_neg eq, if_pos (And.intro eq hb)]
+  · rw [ite_eq_right eq, ite_eq_left (And.intro eq hb)]
     linarith only [h,hτ,hM e (Finset.mem_filter.mpr ⟨he,eq,hb⟩)]
-  · rw [if_neg eq, if_neg (fun ht' => hb ht'.2)]
+  · have hn' : ¬ (lab e.1 ≠ lab e.2 ∧ τ ≤ ‖plain v e‖) := fun h' => hb h'.2
+    rw [ite_eq_right eq, ite_eq_right hn']
     linarith only [h,not_le.mp hb]
 
 variable {K : Type} [Field K] [NumberField K]

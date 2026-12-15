@@ -34,7 +34,7 @@ theorem pull_indicator {a : 𝓞 K} (ha : a ≠ 0) (T : Finset (𝓞 K))
   rw [← pull_harmonic ha T f, Finset.sum_mul]
   refine Finset.sum_congr rfl fun n _ => ?_
   by_cases h : a ∣ n
-  · rw [swapIndicator, divisor, if_pos h, if_pos h]
+  · rw [swapIndicator, divisor, ite_eq_left h, ite_eq_left h]
     ring
   · simp [swapIndicator, divisor, h]
 
@@ -66,6 +66,7 @@ theorem swap_test_away (I E : Finset K) (hzero : 0 ∉ I)
     exact hzero (he ▸ hi)
   exact hag _ (swap_avoids I E hq hp (Ne.symm hne) hbig hi hi0)
 
+omit [NumberField K] in
 /-- A finite residue observation remains finite after dividing out the
 first mark. The new period is the product of the mark and the original
 period, even if the mark divides that period. -/

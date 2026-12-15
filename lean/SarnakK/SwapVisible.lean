@@ -26,6 +26,11 @@ variable {X B : Type} {m : MeasurableSpace X} [mX : MeasurableSpace X] [Measurab
 def cylinder {J : Finset K} (f : B × (↥J → ℝ) → ℝ) (t : B) (u : K → ℝ) : ℝ :=
   f (t, fun j => u j.val)
 
+private theorem measurable_tuple {Y : Type} (mY : MeasurableSpace Y) {J : Type}
+    (g : Y → J → ℝ) (hg : ∀ j, Measurable[mY] fun y => g y j) : Measurable[mY] g := by
+  let _ : MeasurableSpace Y := mY
+  exact measurable_pi_iff.mpr hg
+
 theorem measurable_predictor {I : Type} [Fintype I] (S : Slices K X B I)
     {J : Finset K} (E : Finset K)
     (f : B × (↥J → ℝ) → ℝ) (hf : Measurable f) (hJ : 0 ∉ J)
@@ -37,7 +42,7 @@ theorem measurable_predictor {I : Type} [Fintype I] (S : Slices K X B I)
   have hw (i : I) : Measurable[m] (S.word (cylinder f) i) := by
     have hread : Measurable[m] (fun x => fun j : ↥J =>
         S.signs x ((S.p i : K) / S.q i * j.val)) := by
-      apply measurable_pi_iff.mpr
+      refine measurable_tuple m _ ?_
       intro j
       exact hs _ (swap_avoids J E (S.primeQ i) (S.primeP i) (S.distinct i)
         (hbig i) j.property (fun he => hJ (he ▸ j.property)))

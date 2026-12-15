@@ -64,9 +64,9 @@ theorem separate_centres (e : Coordinates K) (A : Finset (𝓞 K)) {m : ℕ} (hm
         rw [Finset.sum_comm]
         have hone (x : 𝓞 K) : (∑ u : Z, if f x = u then (1 : ℕ) else 0) = 1 := by
           rw [Finset.sum_eq_single (f x)]
-          · exact if_pos rfl
+          · exact ite_eq_left rfl
           · intro y _ hne
-            exact if_neg (Ne.symm hne)
+            exact ite_eq_right (Ne.symm hne)
           · exact fun h => (h (Finset.mem_univ _)).elim
         simp only [hone, Finset.sum_const, smul_eq_mul, mul_one]
       _ ≤ ∑ _u : Z, (B z).card := Finset.sum_le_sum hz

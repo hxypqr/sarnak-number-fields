@@ -67,6 +67,7 @@ private theorem denominator_bound {P : Ideal (𝓞 K)}
     exact hb
   exact Nat.le_of_dvd hpos (Ideal.absNorm_dvd_absNorm_of_le hle)
 
+omit [NumberField K] in
 private theorem cutoff_ge (f : K → ℕ) {I E : Finset K} {i e : K} (hi : i ∈ I) (he : e ∈ E) :
     f (e / i) ≤ pairCutoff I E f :=
   (Finset.le_sup (f := fun t => f (t / i)) he).trans

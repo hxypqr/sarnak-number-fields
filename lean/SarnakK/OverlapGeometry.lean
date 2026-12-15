@@ -75,8 +75,10 @@ theorem overlap_no_loop (hne : p ≠ q)
   refine archimedean_overlap_no_loop (u := fun φ => φ (z : K))
     (v := fun φ => φ (w : K)) hne hlarge ?_ ?_
   · intro φ
-    rw [← map_mul, ← map_mul]
-    exact hclose φ
+    have ht := hclose φ
+    change ‖φ ((p : K) * z) - φ ((q : K) * w)‖ ≤ _ at ht
+    rw [map_mul φ, map_mul φ] at ht
+    exact ht
   · exact congrArg (fun x : 𝓞 K => fun φ : K →+* ℂ => φ (x : K)) he
 
 end SarnakK
