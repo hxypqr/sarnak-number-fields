@@ -22,10 +22,11 @@ private theorem sparse_scale (s : ℕ) {M X R P U V : ℝ}
     (hU : 0 ≤ U) (hPV : P ≤ U ^ (2^s : ℕ) * V ^ (s+1))
     (h : |X / M| ^ (2^s : ℕ) ≤ (R / M) ^ (2^s - (s+1)) * (P / M ^ (s+1))) :
     |X| ≤ U * V := by
-  have hnat : s+1 ≤ 2^s := by
-    induction s with
+  have hnat (t : ℕ) : t+1 ≤ 2^t := by
+    induction t with
     | zero => norm_num
-    | succ s ih => rw [pow_succ]; omega
+    | succ t ih => rw [pow_succ]; omega
+  specialize hnat s
   have hV := hR.trans hRV
   rw [abs_div, abs_of_pos hM, div_pow, div_pow, div_mul_div_comm,
     ← pow_add, Nat.sub_add_cancel hnat, div_le_div_iff_of_pos_right (by positivity)] at h

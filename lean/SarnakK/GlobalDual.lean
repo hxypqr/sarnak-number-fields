@@ -45,7 +45,8 @@ theorem dualCube_origin (hB : PreservesDiff B ρ) (s : ℕ) (f : G → ℝ) :
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun h _ => ?_
       change g t * D t h = ∏ ω : Finset (Fin s), g (t + ∑ i ∈ ω, h i)
-      rw [D, ← Finset.mul_prod_erase _ _ (Finset.mem_univ (∅ : Finset (Fin s))),
+      unfold D
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (∅ : Finset (Fin s))),
         Finset.sum_empty, add_zero]
 
 variable {K : Type} [Field K] [NumberField K]

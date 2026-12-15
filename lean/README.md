@@ -6,6 +6,13 @@ The arithmetic proof from the Hecke hypothesis remains open in this code.
 The project extends the block argument of
 [Norm90732 with Codex](https://github.com/Norm90732/sarnak-lean).
 
+Two useful entry points for the number-field work are
+[`FixedSide.joint`](SarnakK/JointLengths.lean), which handles simultaneous
+growth of the two scales, and [`RecordFit.dyadic_observation`](SarnakK/OrdinaryObservation.lean),
+which bounds the common prediction error on actual ideal divisibility rows.
+The remaining inputs to the two main statements are visible in
+[`both_of_fixed_and_cylinders`](SarnakK/AllLengths.lean).
+
 ## What the kernel checks
 
 The entry point is [Field.lean](SarnakK/Field.lean). The following names live
@@ -119,8 +126,51 @@ $h\to\infty$, $X\to\infty$, $\log h/\log X\to0$.
 ordinary even Liouville correlations to iterated local uniformity. The
 nonnegative cube sum allows enlargement to the Jordan box constructed
 in [OuterBox](SarnakK/OuterBox.lean). At fixed $h$ there are finitely many
-correlations, then the proof sends $h$ to infinity. This does not give the
-joint short-box estimate.
+correlations, then the proof sends $h$ to infinity. The separate localization
+argument below upgrades this conclusion to joint decay.
+
+### Changing the length without a rate
+
+The [mathematical proof](Localization.md) follows the Lean declarations,
+including the support factor and the two ranges of lengths.
+
+For a fixed coordinate system and order $s\ge 2$, let $U(h,X,L)$
+denote the local average on the archimedean annulus, normalized by $X^D$.
+The following three conditions are equivalent, with each condition required
+for every $L>1$.
+
+1. For each $\varepsilon>0$ there is **one** integer $h>0$ with
+   $U(h,X,L)<\varepsilon$ for every sufficiently large real $X$.
+2. The iterated local limit is zero.
+3. $U(H,X,L)$ tends to zero as $H,X\to\infty$ independently.
+
+The implication from 1 to 3 is [`FixedSide.joint`](SarnakK/JointLengths.lean).
+The short-box statement restricted to subpower sequences fits between
+3 and 2 by [Diagonal](SarnakK/Diagonal.lean). This leaves the first
+condition as a sufficient analytic estimate. It still has to be proved
+for the Liouville weight under the Hecke hypothesis.
+
+The main deterministic estimate is [`localize_cube`](SarnakK/Localization.lean).
+There is a constant $C$ such that, for each fixed $h$ and tolerance $\eta>0$,
+all sufficiently large $H$ and all real one-bounded $f$ satisfy
+
+$$
+\|f\|_{U^s(Q_H)}^{2^s}
+\le C\,\mathbb E_{t\in Q_H}\|f(t+\cdot)\|_{U^s(Q_h)}+\eta.
+$$
+
+The proof keeps the increments of the large cube in the ring modulo
+$2H$. It slides the origin over the small box and groups the other
+vertices by a direction each contains. In [SparseVN](SarnakK/SparseVN.lean)
+the Cauchy–Schwarz bound gains a factor
+$(|D_0|/|G|)^{2^s-s-1}$, where $D_0$ contains the differences of support
+points of the distinguished function on $G$. This cancels the excess
+powers of the large modulus in [LocalDual](SarnakK/LocalDual.lean).
+For $H\le X$ the translated starts fit in a bounded region at scale $X$.
+For $H\ge X$ the same argument at scale $H$ works separately for every
+start in the annulus. See [MovingCover](SarnakK/MovingCover.lean).
+The implication from ordinary Chowla to unrestricted joint decay
+is [`joint_of_ordinary`](SarnakK/JointLengths.lean).
 
 [ShortTransfer](SarnakK/ShortTransfer.lean) and [Net](SarnakK/Net.lean)
 reduce the analytic problem to inverse detection and maximal cancellation
@@ -217,10 +267,21 @@ weight and the normalized small-prime model. Under the explicit
 mixed-moment formula `PrimeMixedInput`, it proves `primeModel_iterated_limit`
 by expanding the product over cube vertices. Establishing the mixed-moment
 formula for the actual prime boxes still requires the linear forms theorem
-and the lattice count. [PrimeClasses](SarnakK/PrimeClasses.lean) reduces
+and a lattice count. [PrimeClasses](SarnakK/PrimeClasses.lean) reduces
 that input to counts of products of von Mangoldt weights in fixed residue
 classes. [ProductAverage](SarnakK/ProductAverage.lean) separates the local
 averages over the small primes.
+
+[ClassCRT](SarnakK/ClassCRT.lean) lifts the simultaneous residues to
+integral base and increment coordinates. It reindexes the sum on the
+corresponding affine lattice and factors the Euler product, including
+the primes dividing the modulus. On growing translated integral cubes
+[EmptyClass](SarnakK/EmptyClass.lean) proves the unweighted lattice count.
+[PairClass](SarnakK/PairClass.lean) obtains the one-vertex count from
+the product domain of two independent copies by positivity. Thus
+`PrimeClasses.prime_translated_cubes_of_twoForms` requires counts involving
+at least two forms, including that product domain. The asymptotic for
+these weighted counts remains an input.
 
 ### From independent marks to a common observation
 
@@ -246,7 +307,61 @@ $$
 Here $C$ bounds the weighted mass of one row, $Mb$ bounds the mass
 of each distinct pair, and $F_1,F_2$ are the two fitted-row errors.
 
+### Applying the observation estimate over the ring of integers
+
+* [IdealLaw](SarnakK/IdealLaw.lean) proves the conditional CRT identity.
+  [WindowLaw](SarnakK/WindowLaw.lean) transfers it to ordinary windows
+  for fixed moduli. [Transversal](SarnakK/Transversal.lean) proves that
+  the half-open coordinate cube represents every residue modulo its side
+  once. [MarkCorrelation](SarnakK/MarkCorrelation.lean) treats arbitrary
+  nonzero ideals, including overlapping prime factors and shifted marks.
+* [IdealRows](SarnakK/IdealRows.lean) gives the row count
+  $1+cR^D/\mathrm N\mathfrak p$ for any translated residue class.
+  [IdealPair](SarnakK/IdealPair.lean) bounds a pair of rows by one hit
+  when the product norm exceeds the norm of every site difference.
+  [ProductRows](SarnakK/ProductRows.lean) also treats products sharing
+  factors. These proofs do not require distinct residue characteristics.
+* [CellLaw](SarnakK/CellLaw.lean) normalizes the two marked labels in a
+  cell and proves the conditional symmetry. [SlotScale](SarnakK/SlotScale.lean)
+  bounds the variance of the mark product in every public residue fiber,
+  with the two slot sizes of the manuscript. It assumes the prime cells,
+  their norm ranges, total masses and small-cell bounds are available.
+* [WordEnvelope](SarnakK/WordEnvelope.lean) maximizes the signed error
+  difference over every record and every real upper word at a fixed
+  residue vector. This permits arbitrary dependence of the word on
+  the marks. For $N$ sites, $M$ top prime ideals of norms in $[P,2P]$
+  and weight cap $B$, [OrdinaryObservation](SarnakK/OrdinaryObservation.lean)
+  gives $C=2(1+c)B$ and $b=4BP^2/(NM)$ under the stated separation and
+  size conditions. [PublicObservation](SarnakK/PublicObservation.lean)
+  allows the hypothetical rows to depend on finer public information.
+  [RecordCost](SarnakK/RecordCost.lean) derives vanishing error from
+  explicit growth conditions on $B,P,N,M$ and the record count.
+* [IdealEraseTime](SarnakK/IdealEraseTime.lean) proves the mark-deletion
+  estimate for a time-dependent measurable dictionary of complex arrays,
+  under the uniform conditional residue law and the stated size bounds.
+* [FractionalSign](SarnakK/FractionalSign.lean) extends the principal-ideal
+  sign to all of $K$, proves the shift and dilation identities, and counts
+  the exceptional starts for the zero convention on a finite cylinder.
+  [HarmonicDilation](SarnakK/HarmonicDilation.lean) gives the exact
+  change of variables on arbitrary finite harmonic windows and the
+  prime prediction inequality for an equivariant target.
+
 ## Open obligations
+
+The shortest description of this version is
+[`both_of_fixed_and_cylinders`](SarnakK/AllLengths.lean). Its inputs are
+
+1. Under the Hecke hypothesis, prove `FixedSide e s` at every order $s\ge 2$.
+2. Prove [`CylinderRecovery K`](SarnakK/CylinderRecovery.lean). This is
+   cancellation on the compact harmonic slices, for one finite-order
+   additive character and $2\le k\le s+1$ distinct integral shifts
+   including zero, from local uniformity at order $s$.
+
+For the second input the approximate exterior predictions and dictionary
+construction, the weighted change of length and the analytic prime
+estimates still have to be established and connected. The observation
+bound controls the cost of combining fitted rows. It does not construct
+accurate fitted rows.
 
 `recovery_iff_multi_shift` reduces fixed-order recovery to periodic
 Liouville shifts with $2\le k\le r+1$. The entry point
@@ -299,11 +414,13 @@ must still be read to see their mathematical hypotheses.
 * [Rogerhu12/hecke-seven-eighths at c77efa92](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/Challenge/HeckeSevenEighthsChallenge.lean),
   Apache-2.0. The challenge statement is adapted as a proposition for
   a single field.
-* [Vlado-V/ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla)
-  and its [proof guide](https://github.com/Vlado-V/ordinary-chowla/blob/HEAD/PROOF.md)
-  inform the decomposition into ordinary recovery, dictionary estimates,
-  and progression detection. The number-field reductions here follow
-  the manuscript in this repository. No integer theorem is invoked over
-  a general ring of integers.
+* [Vlado-V/ordinary-chowla at eb022d3b](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla.lean)
+  proves `Chowla.shift_chowla` and `Chowla.all_lengths` on the integers
+  under `DirichletGRH`. See the [proof guide](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/PROOF.md).
+  Its ordinary-law and dictionary arguments inform the organization here.
+  In this project the sign counts prime ideals with multiplicity. The
+  interval lengths become integral cubes, and separate prime ideals
+  over one rational prime can occur in the same CRT calculation.
+  The integer declarations are not imported as number-field results.
 * This Lean extension was developed with Codex. The [Apache-2.0 license](LICENSE)
   in this directory covers the code here.

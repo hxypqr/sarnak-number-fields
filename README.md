@@ -1,6 +1,8 @@
 # Sarnak’s conjecture over number fields
 
-[**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [Main statements](#main-statements) · [Sources and contributions](#sources-and-contributions)
+[**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [TeX source](Sarnak_Number_Fields_AMS.tex) · [**Lean 4 code**](./lean) · [Formalization status](#lean-4-formalization) · [Main statements](#main-statements) · [Credits](#sources-and-contributions)
+
+**Status.** The manuscript presents a candidate proof under $(H_K)$. Lean verifies the reduction from ordinary Chowla correlations to uniform Sarnak disjointness over every number field. The arithmetic proof from $(H_K)$ remains incomplete in Lean.
 
 Can a dynamical system of zero entropy correlate with the Möbius function on the Gaussian integers?
 
@@ -26,10 +28,46 @@ The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Numbe
 
 **Analytic input.** For every unitary Hecke character $\chi$ of $K$, including those of infinite order, $L(s,\chi)$ has no zeros in $\operatorname{Re}(s)>7/8$. The manuscript retains this as hypothesis $(H_K)$, citing [Boyang Hu, Theorem 1.2](https://hexagonmath.org/2610.00216v2). The [Lean formalization of this input](https://github.com/Rogerhu12/hecke-seven-eighths) is a separate project.
 
+## Lean 4 formalization
+
+The [Lean project](./lean) is in the `lean/` directory. The [proof guide and build instructions](./lean/README.md) describe each step and its hypotheses.
+
+### What Lean verifies
+
+Fix a number field $K$ and use an integral basis to identify $\mathcal O_K$ with $\mathbb Z^{[K:\mathbb Q]}$. On each bounded Jordan measurable region $\Omega$, the full mixed affine cancellation in Theorem 1.2 is equivalent to the following condition on the Liouville function alone. For every nonempty finite set $S \subset \mathcal O_K$ of even cardinality,
+
+$$
+\lim_{R\to\infty} \frac{1}{R^{[K:\mathbb Q]}}
+\sum_{n\in R\Omega\cap\mathcal O_K}
+\prod_{h\in S}\lambda_K(n+h)=0.
+$$
+
+Here $\lambda_K(n)$ is the Liouville function of the principal ideal $(n)$, extended by zero at the origin. This criterion uses only unweighted, distinct shifts. The proof uses correlations of order $2k$ to remove a periodic weight from a product of $k$ shifts.
+
+| Verified result | Lean declaration |
+| --- | --- |
+| Equivalence on one region | [`affine_iff_even_liouville`](./lean/SarnakK/Core.lean) |
+| Theorem 1.2 implies Theorem 1.1 | [`theorem11_of_theorem12`](./lean/SarnakK/Field.lean) |
+| Ordinary correlations imply iterated local Gowers uniformity | [`localUniformity_of_ordinaryChowla`](./lean/SarnakK/Converse.lean) |
+| Quantitative prime replacement bound on lattice boxes | [`box_prime_model_bound`](./lean/SarnakK/BoxReplacement.lean) |
+| One good fixed side at each tolerance gives joint decay for all growing lengths | [`FixedSide.joint`](./lean/SarnakK/JointLengths.lean) |
+| Exact CRT and common prediction bound on prime ideal rows | [`dyadic_observation`](./lean/SarnakK/OrdinaryObservation.lean) |
+| Removal of prime marks for time-dependent complex tests | [`ideal_erase_time`](./lean/SarnakK/IdealEraseTime.lean) |
+| Recovery for one signed affine form with extra squarefree conditions | [`single_affine_of_local`](./lean/SarnakK/SingleRecovery.lean) |
+
+### What remains open in Lean
+
+The [reduction to fixed sides and cylinders](./lean/SarnakK/AllLengths.lean) has two explicit hypotheses.
+
+1. Deduce `FixedSide` from $(H_K)$. At each order, annulus and tolerance, find one fixed positive integer side with small average local Gowers norm at all sufficiently large real cutoffs. The formal length argument then gives joint decay with no growth restriction on the side.
+2. Prove [`CylinderRecovery`](./lean/SarnakK/CylinderRecovery.lean). From the iterated local estimate at order $r\ge2$, obtain cancellation on harmonic slices for a finite additive character and $2$ to $r+1$ distinct Liouville shifts including zero. The proof must still construct the predictions and establish the analytic estimates used in prime replacement.
+
+[GitHub Actions](https://github.com/hxypqr/sarnak-number-fields/actions/workflows/lean.yml) builds the Lean 4.35.0 library and runs [the dependency audit](./lean/Audit.lean). The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The hypotheses in each theorem statement must also be checked.
+
 ## Sources and contributions
 
 [Wenbo Sun](https://arxiv.org/abs/1902.09712v2) formulated a broader question for multiplicative functions over number fields. This project focuses on Möbius and Liouville weights and adapts [Vlado Vojdanovski’s work on ordinary Chowla correlations](https://github.com/Vlado-V/ordinary-chowla). For the classical integer case, see [Norm90732’s Sarnak project](https://github.com/Norm90732/sarnak-lean).
 
 Xiyu Hu proposed the number-field problem and suggested connections with short integer relations, arithmetic tensor geometry and Kakeya sets. ChatGPT developed the proposed extension of Vojdanovski’s argument, carried out the derivations and drafted the manuscript.
 
-**Review status.** The number-field argument is a candidate proof. It has not undergone independent human review or formal verification.
+Codex developed the Lean formalization in this repository. The full number-field argument still awaits independent human review.
