@@ -570,8 +570,36 @@ features contribute at most $1/4$ in total squared norm since
 $t/(1+t)^2\le 1/4$ for $t\ge 0$ and the vertex mass is at most one.
 Thus `paths_of_tail` has the explicit four-step lower bound
 $\max(0,h\kappa\sigma^4/200-\delta/2)^2$.
-Constructing that decomposition for the actual graph, obtaining the
-scalar mass bounds and iterating along paths remain open.
+[WeightedSpectrum](SarnakK/WeightedSpectrum.lean) diagonalizes the real
+symmetric matrix $mT$, with $m$ the mass of each vertex. Dividing the
+orthonormal columns by $\sqrt m$ gives the expansion relative to this
+measure. [SpectralTruncation](SarnakK/SpectralTruncation.lean) proves the
+Bessel bound, keeps $|\lambda|=a$ in the main term, and derives the
+lower bound $m|V|d^2-a^2$ for the double integral of the retained square
+from the row lower bound $d$.
+
+[SpectralAbsorption](SarnakK/SpectralAbsorption.lean) and
+[SpectralTrace](SarnakK/SpectralTrace.lean) control the retained trace.
+Suppose $0\le T\le C+E$, row integrals are at most one and
+$|\langle f,Ef\rangle|\le\epsilon\|f\|_2^2$ for all real $f$.
+For $a>0$, $2\epsilon\le a^2$ and $4C\epsilon\le a^4$,
+`retained_trace_bound` gives $\sum_{|\lambda_i|\ge a}\lambda_i^2\le 2C$.
+The proof tests the error on products of eigenfunctions. It does not
+apply an operator bound to the pointwise absolute value of the error.
+
+For a nonempty symmetric graph of total mass at most one,
+`paths_of_majorant` now gives the four-step estimate with $\delta=a^2$
+provided $a^2\le m|V|d^2$ and
+$(1+2C)^2(4\kappa+h)\le(m|V|d^2-a^2)^2$.
+The estimate is useful when the expression inside the maximum is positive.
+[PrunedPaths](SarnakK/PrunedPaths.lean) bounds the loss on deleting
+edges of mass $e$ by $4e$ for a four-step pairing, with the same
+measure before and after deletion.
+
+The prime-labelled graph still needs the concrete majorant and error
+estimate, the parameter choices and the construction of the successive
+pruned sets with the required edge losses. These finite estimates
+alone do not prove short-box cancellation.
 
 ### The two-prime exchange
 

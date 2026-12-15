@@ -175,3 +175,6 @@ public import SarnakK.RobustGram
 public import SarnakK.SpectralTail
 public import SarnakK.WeightedSpectrum
 public import SarnakK.SpectralTruncation
+public import SarnakK.SpectralAbsorption
+public import SarnakK.SpectralTrace
+public import SarnakK.PrunedPaths

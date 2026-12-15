@@ -74,7 +74,8 @@ theorem square_mass {m d : ℝ} (hm : 0 ≤ m) (hd : 0 ≤ d) (T : V → V → �
   let f : V → ℝ := fun _ => 1
   have hone (x : V) : step m T f x = m * ∑ y, T x y := by simp [step, f]
   have htwo (w : V) : (m * ∑ x, squareKernel m T x w) = step m T (step m T f) w := by
-    simpa [two, ind, f] using sum_squareKernel m T Finset.univ w
+    have hi : ind (Finset.univ : Finset V) = f := by funext z; simp [ind, f]
+    simpa only [two, hi] using sum_squareKernel m T Finset.univ w
   have had : (∑ w, step m T (step m T f) w) = ∑ w, (step m T f w) ^ 2 := by
     simpa only [f, one_mul, sq] using adjoint m hsym f (step m T f)
   simp only [htwo]
@@ -104,8 +105,10 @@ theorem spectral_row {m t : ℝ} (hm : 0 ≤ m) (T : V → V → ℝ)
       (fun y => mul_nonneg hm (hT x y))
     simp only [mul_assoc, ← Finset.mul_sum] at hcs
     rw [← he i x, step]
-    exact hcs.trans (mul_le_of_le_one_left
-      (mul_nonneg hm (Finset.sum_nonneg fun y _ => mul_nonneg (hT x y) (sq_nonneg _))) (hr x))
+    have hp : 0 ≤ m * ∑ y, T x y * u i y ^ 2 :=
+      mul_nonneg hm (Finset.sum_nonneg fun y _ => mul_nonneg (hT x y) (sq_nonneg _))
+    refine hcs.trans ?_
+    simpa only [mul_assoc] using mul_le_of_le_one_left hp (hr x)
   calc
     _ ≤ ∑ i, |l i| * (m * ∑ y, T x y * u i y ^ 2) := by
       rw [Finset.mul_sum]
@@ -144,10 +147,11 @@ theorem gram_mass_lower {J : Type} [Fintype J] {m d δ : ℝ}
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] at h
   linarith only [h, square_mass hm hd T hs hr, mul_le_mul_of_nonneg_left hcap hδ]
 
+omit [Fintype I] in
 theorem restrict_orthogonality {m : ℝ} (u : I → V → ℝ)
     (ho : ∀ i j, (m * ∑ x, u i x * u j x) = if i = j then (1 : ℝ) else 0)
     (S : Finset I) (i j : ↥S) :
-    (m * ∑ x, u i.val x * u j.val x) = if i = j then (1 : ℝ) else 0 := by
+    (m * ∑ x, u i.val x * u j.val x) = @ite ℝ (i = j) (Classical.propDecidable (i = j)) 1 0 := by
   rw [ho]
   by_cases hij : i = j
   · simp [hij]
