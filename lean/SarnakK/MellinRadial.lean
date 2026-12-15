@@ -1,6 +1,6 @@
 module
 
-public import SarnakK.HeckeSmoothed
+public import Mathlib
 
 /-!
 # Mellin integration by parts on a compact annulus
@@ -15,6 +15,26 @@ noncomputable section
 namespace SarnakK.Hecke
 open Complex MeasureTheory Set Filter Topology Function
 open scoped ContDiff
+
+open Asymptotics
+
+theorem mellin_positive_support {r R : ℝ} (hr : 0 < r) {f : ℝ → ℂ} (hf : Continuous f)
+    (hs : ∀ x, f x ≠ 0 → x ∈ Icc r R) (s : ℂ) :
+    MellinConvergent f s ∧ DifferentiableAt ℂ (mellin f) s := by
+  have hi : LocallyIntegrableOn f (Ioi 0) := hf.continuousOn.locallyIntegrableOn measurableSet_Ioi
+  have ht : f =O[atTop] (fun x : ℝ => x ^ (-(s.re+1))) := by
+    refine IsBigO.of_bound 0 ?_
+    filter_upwards [eventually_gt_atTop R] with x hx
+    have hz : f x = 0 := Classical.byContradiction fun hn => hx.not_ge (hs x hn).2
+    simp [hz]
+  have hb : f =O[𝓝[>] 0] (fun x : ℝ => x ^ (-(s.re-1))) := by
+    refine IsBigO.of_bound 0 ?_
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hr)] with x hx
+    have hz : f x = 0 :=
+      Classical.byContradiction fun hn => (show x < r from hx).not_ge (hs x hn).1
+    simp [hz]
+  exact ⟨mellinConvergent_of_isBigO_rpow hi ht (by linarith) hb (by linarith),
+    mellin_differentiableAt_of_isBigO_rpow hi ht (by linarith) hb (by linarith)⟩
 
 def radial (f : ℝ → ℂ) (x : ℝ) := x • deriv f x
 

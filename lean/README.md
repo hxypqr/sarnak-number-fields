@@ -469,7 +469,20 @@ This gives an error $O_{K,θ}(M(RX)^θ)$ for any fixed $θ>1/2$,
 where $M$ bounds the weight and $R$ bounds its support from above.
 [SmoothedPrimeIdeals](SarnakK/SmoothedPrimeIdeals.lean) combines these
 steps into a conditional prime ideal estimate at the exponent
-$7/8+1/100$. The local partial fraction bounds remain hypotheses.
+$7/8+1/100$. It takes an explicit bound for the logarithmic
+derivative on the strip. One sufficient input is the pair of local
+partial fraction estimates above. [HeckeDisk](SarnakK/HeckeDisk.lean)
+and [HeckeGrowth](SarnakK/HeckeGrowth.lean) give another sufficient
+input via a holomorphic primitive, Borel–Carathéodory on a disk of
+radius $9/8$ and a derivative estimate on a smaller disk. This route
+uses a uniform lower bound at real part two and a polynomial upper
+bound for the pole-cleared function. [HeckeDistant](SarnakK/HeckeDistant.lean)
+compares coefficients with the trivial character and bounds the
+logarithmic derivative on the right of real part two.
+[HeckeCenter](SarnakK/HeckeCenter.lean) propagates the lower bound
+from a distant vertical line back to real part two by bounding the
+derivative of the real logarithm of the squared norm. Thus the disk
+route still requires the upper growth estimate.
 
 [NormPowerTest](SarnakK/NormPowerTest.lean) tests a putative norm power
 on $1+bn$. [ResidueRays](SarnakK/ResidueRays.lean) rounds in the
@@ -478,9 +491,31 @@ mixed archimedean space using the integral lattice of the field.
 a norm power on all nonzero integral elements prime to the modulus
 forces the frequency to vanish and both the angular and finite
 characters to be trivial. These arguments address the principal-ideal
-test. The Hecke extension, the pole classification, the completed
-function estimates, the class average and the unit lattice expansion
-needed for the sum over elements remain open.
+test.
+
+[PoleClassification](SarnakK/PoleClassification.lean) separates the
+external norm-character alternative from the zero-free statement.
+For a unitary Hecke character, either the coefficient at every nonzero
+integral ideal is a single norm power $N(J)^{it}$ or the series has
+an entire continuation. The first case follows by specializing
+[heckeIdealCoefficient_normTwist](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/HeckeGeneral/Analysis/HeckeSeries.lean)
+to the trivial character, using
+[primeCoefficient_trivial](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/HeckeGeneral/Analysis/HeckeNormPole.lean)
+and the ideal coefficient product. In the other case use
+[differentiable_heckeContinuation_of_nonNorm and heckeContinuation_eq_series](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/HeckeGeneral/Analysis/HeckeContinuation.lean).
+The translation to the coefficients used here is the same as for
+the zero-free input. These results are cited as an explicit hypothesis.
+The Lean proof applies the identity theorem to the normalized
+continuation, then checks the restriction on principal ideals.
+
+[CircleExtension](SarnakK/CircleExtension.lean) proves the algebraic
+extension step for an injective homomorphism of commutative groups.
+It constructs all integral roots in the circle and uses the extension
+property of divisible abelian groups. The passage from that algebraic
+extension to an idèle class character with the specified coefficients,
+the growth
+estimate in the conductor aspect, the class average and the unit
+lattice expansion needed for the sum over elements remain open.
 
 ### Conditions that still need checking on concrete data
 

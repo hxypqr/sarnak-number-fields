@@ -31,6 +31,7 @@ private theorem side_split (w L : ℂ → ℂ) (p : ℂ)
       ((hd.continuous.comp hf).intervalIntegrable _ _) (hc.intervalIntegrable _ _)]
   apply intervalIntegral.integral_congr
   intro x _
+  change L (f x) = dslope w p (f x) + w p * (f x - p)⁻¹
   rw [hL _ (hn x), dslope_of_ne w (hn x), slope, vsub_eq_sub, smul_eq_mul]
   ring
 
@@ -63,7 +64,7 @@ theorem weighted_pole_rectangle {p : ℂ} {a b c d : ℝ}
     refine side_split w L p hw hL (fun y => (t : ℂ) + y * I) (by fun_prop) ?_ c d
     intro y h
     exact ht (by simpa using congrArg Complex.re h)
-  rw [hh _ hc.ne, hh _ hd.ne', hv _ hb.ne', hv _ ha.ne', ← pole_rectangle ha hb hc hd]
+  rw [hh _ hc.ne, hh _ hd.ne', hv _ hb.ne', hv _ ha.ne, ← pole_rectangle ha hb hc hd]
   linear_combination hzero
 
 end SarnakK.Hecke

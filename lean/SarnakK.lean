@@ -285,3 +285,8 @@ public import SarnakK.HeckeHigher
 public import SarnakK.HeckeRemovePowers
 public import SarnakK.SmoothedPrimeIdeals
 public import SarnakK.HeckeDisk
+public import SarnakK.PoleClassification
+public import SarnakK.HeckeGrowth
+public import SarnakK.HeckeDistant
+public import SarnakK.HeckeCenter
+public import SarnakK.CircleExtension

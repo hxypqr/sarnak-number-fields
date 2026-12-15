@@ -22,7 +22,8 @@ theorem integrable_vertical {g : ℂ → ℂ} {a C : ℝ}
   have hc' : Continuous (vertical g a) := by
     refine continuous_iff_continuousAt.mpr fun y => ?_
     have hj : Continuous (fun t : ℝ => (a : ℂ) + t * I) := by fun_prop
-    exact (hc ((a : ℂ) + y * I) (by simp)).comp y hj.continuousAt
+    change ContinuousAt (g ∘ (fun t : ℝ => (a : ℂ) + t * I)) y
+    exact ContinuousAt.comp (hc _ (by simp)) hj.continuousAt
   have hi := integrable_inv_one_add_sq.const_mul C
   refine ⟨hi.mono' hc'.aestronglyMeasurable (Eventually.of_forall h),?_⟩
   refine (norm_integral_le_of_norm_le hi (Eventually.of_forall h)).trans_eq ?_

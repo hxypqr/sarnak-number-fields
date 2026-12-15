@@ -1,6 +1,6 @@
 module
 
-public import SarnakK.HeckeSmoothed
+public import SarnakK.HeckePrimeIntegral
 
 /-! # A uniform majorant for the higher Hecke prime powers -/
 

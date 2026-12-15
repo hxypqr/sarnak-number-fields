@@ -2,6 +2,7 @@ module
 
 public import SarnakK.HeckeRemovePowers
 public import SarnakK.MellinDecay
+public import SarnakK.HeckeSmoothed
 
 /-!
 # Smooth Hecke sums over prime ideals
@@ -32,7 +33,7 @@ theorem primeTest_eq (χ : HeckeCharacter K) (f : ℝ → ℂ) (X : ℝ)
 theorem smooth_prime_ideals (H : Hypothesis K) {θ : ℝ} (hθ : 1 / 2 < θ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ χ : HeckeCharacter K, ∃ D : Regularized χ,
       ∀ {B T C X M r R : ℝ}, 1 ≤ B → 1 ≤ T → 0 ≤ C → 1 ≤ X → 0 ≤ M → 0 < r → 0 < R →
-      LocalFractions D B T C → ∀ f : ℝ → ℂ, ContDiff ℝ ∞ f →
+      StripControl D B T C → ∀ f : ℝ → ℂ, ContDiff ℝ ∞ f →
       (∀ x, f x ≠ 0 → x ∈ Icc r R) → (∀ x, 0 < x → ‖f x‖ ≤ M) →
       Summable (primeTest χ f X) ∧
       ‖(∑' p, primeTest χ f X p) - poleMain D.pole (scaleWeight X (mellin f))‖ ≤

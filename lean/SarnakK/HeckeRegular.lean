@@ -17,9 +17,15 @@ namespace SarnakK.Hecke
 open Filter Topology NumberField
 open scoped Classical
 
+abbrev sigma₀ : ℝ := 7 / 8 + 1 / 100
+
 def polar : Option ℂ → ℂ → ℂ
   | none, _ => 0
   | some p, s => (s - p)⁻¹
+
+def poleFactor : Option ℂ → ℂ → ℂ
+  | none, _ => 1
+  | some p, s => s - p
 
 structure Regularized {K : Type} [Field K] [NumberField K] (χ : HeckeCharacter K) where
   f : ℂ → ℂ
@@ -29,6 +35,8 @@ structure Regularized {K : Type} [Field K] [NumberField K] (χ : HeckeCharacter 
   series : ∀ s : ℂ, 1 < s.re →
     HasSum (fun I : Ideal (𝓞 K) => coeff χ I * (Ideal.absNorm I : ℂ) ^ (-s)) (f s)
   nonzero : ∀ s : ℂ, 1 < s.re → f s ≠ 0
+  diff : ∀ s : ℂ, 1 < s.re → DifferentiableAt ℂ f s
+  normalized : ∀ s : ℂ, 1 < s.re → F s = f s * poleFactor pole s
   entire : Differentiable ℂ F
   free : ∀ s : ℂ, 7 / 8 < s.re → F s ≠ 0
   split : ∀ s : ℂ, 7 / 8 < s.re → pole ≠ some s →
@@ -43,9 +51,12 @@ theorem regularize (h : Hypothesis K) (χ : HeckeCharacter K) :
     hf.differentiableAt (hP.finite.isClosed.isOpen_compl.mem_nhds hs)
   have hn (s : ℂ) (hs : 1 < s.re) : f s ≠ 0 :=
     hfree s (by linarith) (fun ht => hs.ne (hpole s ht).1.symm)
+  have hdiff (s : ℂ) (hs : 1 < s.re) : DifferentiableAt ℂ f s :=
+    hd s (fun ht => hs.ne (hpole s ht).1.symm)
   rcases P.eq_empty_or_nonempty with he | ⟨p,hp⟩
   · subst P
-    exact ⟨⟨f,none,f,by simp,hseries,hn,fun s => hd s (by simp),
+    exact ⟨⟨f,none,f,by simp,hseries,hn,hdiff,by simp [poleFactor],
+      fun s => hd s (by simp),
       fun s hs => hfree s hs (by simp),fun s _ _ => by simp [polar]⟩⟩
   obtain ⟨hp₁,g,hg,hg₀,he⟩ := hpole p hp
   let L : ℂ → ℂ := fun z => z - p
@@ -56,7 +67,10 @@ theorem regularize (h : Hypothesis K) (χ : HeckeCharacter K) :
     filter_upwards [hn] with z hz
     change (if z = p then g p else f z * L z) = f z * L z
     exact ite_eq_right hz
-  refine ⟨⟨f,some p,F,?_,hseries,hn,?_,?_,?_⟩⟩
+  have hnorm (s : ℂ) (hs : 1 < s.re) : F s = f s * poleFactor (some p) s := by
+    have hsp : s ≠ p := by intro he'; subst s; linarith
+    exact (heq s hsp).eq_of_nhds
+  refine ⟨⟨f,some p,F,?_,hseries,hn,hdiff,hnorm,?_,?_,?_⟩⟩
   · intro q hq
     cases hq
     exact hp₁

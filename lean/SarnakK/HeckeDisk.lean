@@ -40,7 +40,8 @@ theorem Regularized.log_primitive (D : Regularized χ) {c : ℂ} (hc : c.re = 2)
         D.F (c+u) * (Complex.exp (-g u) * -logDeriv D.F (c+u)) = 0 := by
       rw [logDeriv_apply]
       have hn := D.free _ (hu u h)
-      field_simp <;> ring
+      field_simp
+      ring
     rw [← he]
     exact hf.mul (hg u h).neg.cexp
   refine ⟨g,hg0,?_⟩
@@ -98,7 +99,11 @@ theorem Regularized.disk_log (D : Regularized χ) {z : ℂ}
   have hd : DifferentiableOn ℂ g (ball 0 (9/8)) :=
     fun u hu => (hg' u hu).1.differentiableAt.differentiableWithinAt
   have he := (hg' w (mem_ball_zero_iff.mpr (by linarith))).1.deriv
-  have hcw : c+w = z := by ext <;> simp [c,w] <;> ring
+  have hcw : c+w = z := by
+    apply Complex.ext
+    · simp [c,w]
+      <;> ring
+    · simp [c,w]
   rw [hcw] at he
   rw [← he]
   exact bc_inner hM hg hd (fun u hu => (hg' u hu).2.trans_le (h u (mem_ball_zero_iff.mp hu))) hw

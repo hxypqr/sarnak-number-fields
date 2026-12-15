@@ -12,6 +12,9 @@ open scoped Classical
 
 variable {K : Type} [Field K] [NumberField K] {χ : HeckeCharacter K}
 
+def smoothTerm (χ : HeckeCharacter K) (f : ℝ → ℂ) (X : ℝ) (q : PrimeIndex K) : ℂ :=
+  (powerLog q : ℂ) * coeff χ (powerIdeal q) * f ((Ideal.absNorm (powerIdeal q) : ℝ) / X)
+
 theorem coeff_prime (χ : HeckeCharacter K) (p : HeightOneSpectrum (𝓞 K)) :
     coeff χ p.asIdeal = primeValue χ p := by
   rw [coeff, ite_eq_right p.ne_bot, normalizedFactors_irreducible p.irreducible,
@@ -32,19 +35,19 @@ theorem powerNorm_pos (q : PrimeIndex K) : 0 < Ideal.absNorm (powerIdeal q) :=
 
 private theorem countable_places (K : Type) [Field K] [NumberField K] :
     Countable (HeightOneSpectrum (𝓞 K)) := by
-  letI : Ring.HasFiniteQuotients (𝓞 K) := .of_module_finite ℤ _
+  let : Ring.HasFiniteQuotients (𝓞 K) := .of_module_finite ℤ _
   apply Set.countable_univ_iff.mp
   refine (Set.countable_iUnion (fun n : ℕ =>
     (Ring.HasFiniteQuotients.finite_absNorm_heightOneSpectrum_le (S := 𝓞 K) n).countable)).mono ?_
   intro p _
-  exact Set.mem_iUnion.mpr ⟨Ideal.absNorm p.asIdeal,le_rfl⟩
+  exact Set.mem_iUnion.mpr ⟨Ideal.absNorm p.asIdeal,le_refl (Ideal.absNorm p.asIdeal)⟩
 
 theorem Regularized.integral_prime_series (D : Regularized χ) (s : ℝ → ℂ)
     (hs : Continuous s) (h0 : 1 < (s 0).re) (hline : ∀ y, (s y).re = (s 0).re)
     (w : ℝ → ℂ) (hw : Integrable w) :
     HasSum (fun q => ∫ y, w y * powerTerm χ (s y) q)
       (∫ y, w y * (-logDeriv D.f (s y))) := by
-  letI : Countable (HeightOneSpectrum (𝓞 K)) := countable_places K
+  let : Countable (HeightOneSpectrum (𝓞 K)) := countable_places K
   have hsum := (D.prime_power_series (s 0) h0).summable.norm
   refine hasSum_integral_of_dominated_convergence
     (F := fun q y => w y * powerTerm χ (s y) q)

@@ -1,6 +1,7 @@
 module
 
 public import SarnakK.MellinRadial
+public import SarnakK.HeckeRegular
 
 /-!
 # Fourth-order decay with an explicit constant on the whole strip

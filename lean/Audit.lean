@@ -1150,3 +1150,15 @@ import SarnakK
 #print axioms SarnakK.Hecke.Regularized.log_primitive
 #print axioms SarnakK.Hecke.bc_inner
 #print axioms SarnakK.Hecke.Regularized.disk_log
+#print axioms SarnakK.Hecke.Regularized.norm_lower
+#print axioms SarnakK.Hecke.Regularized.coeff_of_pole
+#print axioms SarnakK.Hecke.Regularized.pole_test
+#print axioms SarnakK.Hecke.DiskGrowth.control
+#print axioms SarnakK.Hecke.coeff_top
+#print axioms SarnakK.Hecke.coeff_le_trivial
+#print axioms SarnakK.Hecke.distant_line
+#print axioms SarnakK.Hecke.far_log_bound
+#print axioms SarnakK.Hecke.center_log_lower
+#print axioms SarnakK.Hecke.strip_of_disk_growth
+#print axioms SarnakK.Hecke.extend_unitary
+#print axioms SarnakK.Hecke.LocalFractions.control

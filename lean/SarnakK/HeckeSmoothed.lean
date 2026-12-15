@@ -2,6 +2,7 @@ module
 
 public import SarnakK.HeckeMellin
 public import SarnakK.PoleBound
+public import SarnakK.MellinRadial
 
 /-!
 # A smoothed prime ideal power estimate with the pole main term
@@ -16,29 +17,11 @@ noncomputable section
 namespace SarnakK.Hecke
 open MeasureTheory Filter Set Topology Asymptotics
 
-theorem mellin_positive_support {r R : ℝ} (hr : 0 < r) {f : ℝ → ℂ} (hf : Continuous f)
-    (hs : ∀ x, f x ≠ 0 → x ∈ Icc r R) (s : ℂ) :
-    MellinConvergent f s ∧ DifferentiableAt ℂ (mellin f) s := by
-  have hi : LocallyIntegrableOn f (Ioi 0) := hf.continuousOn.locallyIntegrableOn measurableSet_Ioi
-  have ht : f =O[atTop] (fun x : ℝ => x ^ (-(s.re+1))) := by
-    refine IsBigO.of_bound 0 ?_
-    filter_upwards [eventually_gt_atTop R] with x hx
-    have hz : f x = 0 := Classical.byContradiction fun hn => hx.not_ge (hs x hn).2
-    simp [hz]
-  have hb : f =O[𝓝[>] 0] (fun x : ℝ => x ^ (-(s.re-1))) := by
-    refine IsBigO.of_bound 0 ?_
-    filter_upwards [mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hr)] with x hx
-    have hz : f x = 0 :=
-      Classical.byContradiction fun hn => (show x < r from hx).not_ge (hs x hn).1
-    simp [hz]
-  exact ⟨mellinConvergent_of_isBigO_rpow hi ht (by linarith) hb (by linarith),
-    mellin_differentiableAt_of_isBigO_rpow hi ht (by linarith) hb (by linarith)⟩
-
 def poleMain : Option ℂ → (ℂ → ℂ) → ℂ
   | none, _ => 0
   | some p, v => v p
 
-def shiftCost (B T C : ℝ) : ℝ := 501 * C * (3 + 2 * Real.log (B * T) ^ 2)
+def shiftCost (B T C : ℝ) : ℝ := C * (3 + 2 * Real.log (B * T) ^ 2)
 
 private theorem polar_error {P : Option ℂ} (hp : ∀ p, P = some p → p.re = 1)
     {X W : ℝ} (hX : 1 ≤ X) (hW : 0 ≤ W) {w : ℂ → ℂ}
@@ -60,7 +43,7 @@ variable {K : Type} [Field K] [NumberField K] {χ : HeckeCharacter K}
 
 theorem Regularized.integral_error (D : Regularized χ)
     {B T C W X : ℝ} (hB : 1 ≤ B) (hT : 1 ≤ T) (hC : 0 ≤ C)
-    (hW : 0 ≤ W) (hX : 1 ≤ X) (hf : LocalFractions D B T C)
+    (hW : 0 ≤ W) (hX : 1 ≤ X) (hf : StripControl D B T C)
     {w : ℂ → ℂ} (hw : Differentiable ℂ w)
     (hw' : ∀ z : ℂ, z.re ∈ Icc sigma₀ 2 → ‖w z‖ * (1 + z.im ^ 2) ^ 2 ≤ W) :
     let v := scaleWeight X w
@@ -87,12 +70,9 @@ theorem Regularized.integral_error (D : Regularized χ)
     (show Integrable (vertical k 2) from hk), add_sub_right_comm]
   exact (norm_add_le _ _).trans ((add_le_add hg' hk').trans_eq (by unfold shiftCost; ring))
 
-def smoothTerm (χ : HeckeCharacter K) (f : ℝ → ℂ) (X : ℝ) (q : PrimeIndex K) : ℂ :=
-  (powerLog q : ℂ) * coeff χ (powerIdeal q) * f ((Ideal.absNorm (powerIdeal q) : ℝ) / X)
-
 theorem Regularized.smoothed (D : Regularized χ)
     {B T C W X : ℝ} (hB : 1 ≤ B) (hT : 1 ≤ T) (hC : 0 ≤ C)
-    (hW : 0 ≤ W) (hX : 1 ≤ X) (hf : LocalFractions D B T C)
+    (hW : 0 ≤ W) (hX : 1 ≤ X) (hf : StripControl D B T C)
     {r R : ℝ} (hr : 0 < r) {f : ℝ → ℂ} (hc : Continuous f)
     (hs : ∀ x, f x ≠ 0 → x ∈ Icc r R)
     (hw : ∀ z : ℂ, z.re ∈ Icc sigma₀ 2 → ‖mellin f z‖ * (1 + z.im ^ 2) ^ 2 ≤ W) :
