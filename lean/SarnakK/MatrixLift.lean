@@ -37,7 +37,7 @@ variable {A : ∀ j, 𝓞 K → Matrix (I j) (I j) ℤ} {M N : 𝓞 K}
 theorem level_zero (A : ∀ j, 𝓞 K → Matrix (I j) (I j) ℤ) (M : 𝓞 K) :
     AtLevel A M 0 := by
   intro j
-  exact ⟨0, (Matrix.mulVec_zero _).symm⟩
+  exact ⟨0, by simp⟩
 
 theorem level_add (hF : AtLevel A M F) (hG : AtLevel A M G) : AtLevel A M (F + G) := by
   intro j

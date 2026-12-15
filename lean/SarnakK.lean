@@ -217,3 +217,10 @@ public import SarnakK.LatticeRays
 public import SarnakK.UnscaledApproximation
 public import SarnakK.CommonGrid
 public import SarnakK.MarkForms
+public import SarnakK.FrequencyKernel
+public import SarnakK.FrequencyComparison
+public import SarnakK.CharacterComparison
+public import SarnakK.PrimeFrequencies
+public import SarnakK.BundleFourier
+public import SarnakK.EdgeComparison
+public import SarnakK.FrequencyRegion

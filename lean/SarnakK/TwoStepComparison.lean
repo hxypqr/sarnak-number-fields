@@ -87,10 +87,12 @@ theorem level_product (hB : ∀ u ∈ Z, ∀ v ∈ Z, (fun _ : X => B u v) ∈ D
   simp only [mul, hf, he]
   exact D.add_mem (D.add_mem hd' hd) (hB v hv u hu)
 
+omit [NormedSpace ℝ V] in
 theorem level_inverse (h₁ : Level Z D R) : Level Z D (fun t => inverse (R t)) := by
   obtain ⟨⟨u,hu,he⟩,hd⟩ := h₁
   exact ⟨⟨-u,Z.neg_mem hu,fun t => by simp [inverse, he]⟩,D.neg_mem hd⟩
 
+omit [NormedSpace ℝ V] in
 theorem level_substitute {D' : AddSubgroup (Y → ℝ)} (h₁ : Level Z D R)
     (f : Y → X) (hf : ∀ P ∈ D, P ∘ f ∈ D') : Level Z D' (R ∘ f) := by
   obtain ⟨⟨u,hu,he⟩,hd⟩ := h₁
@@ -147,6 +149,7 @@ def Small (S : Set X) (H : ℝ) (E : X → V × ℝ) : Prop :=
 
 variable {S : Set X} {H C : ℝ}
 
+omit [NormedSpace ℝ V] in
 theorem small_inverse (he : Small S H E) : Small S H (fun t => inverse (E t)) := by
   intro t ht
   simpa only [inverse, norm_neg, abs_neg] using he t ht
@@ -200,6 +203,7 @@ theorem unmarked_form_zero (halt : ∀ v, B v v = 0)
     (D.sub_mem (hint c₂ hz₂ c₁ hz₁) (D.sub_mem hd₁ hd₂))
   intro t ht
   have hh := (small_product hH hC hB hf (small_inverse he) t ht).2
+  dsimp only at hh
   rw [comparison_difference halt h₁ h₂ t] at hh
   change |form B (c₁ - c₂) (g t).1 - (B c₂ c₁ - (P₁ t - P₂ t))| ≤ 2 * H + C * H ^ 2
   rw [show form B (c₁ - c₂) (g t).1 - (B c₂ c₁ - (P₁ t - P₂ t)) =
@@ -220,6 +224,7 @@ theorem centre_difference_bound (halt : ∀ v, B v v = 0)
   have hb : B c₂ c₁ = 0 := by linarith only [hskew]
   intro t ht
   have hh := (small_product hH hC hB hf (small_inverse he) t ht).2
+  dsimp only at hh
   rw [comparison_difference halt h₁ h₂ t, hzero, hb] at hh
   simpa using hh
 
@@ -231,8 +236,10 @@ theorem eval_at_integers (P : MvPolynomial σ ℤ) (z : σ → ℤ) :
     eval₂Hom (Int.castRingHom ℝ) (fun i => (z i : ℝ)) P = (eval z P : ℝ) := by
   induction P using MvPolynomial.induction_on with
   | C a => simp
-  | add p q hp hq => simp [hp, hq]
-  | mul_X p i hp => simp [hp]
+  | add p q hp hq => rw [map_add, hp, hq, map_add, Int.cast_add]
+  | mul_X p i hp =>
+    rw [map_mul, hp, map_mul, Int.cast_mul]
+    simp
 
 /-- Concrete interpolation step. The ball must contain an integral
 grid with the required cardinalities and congruence spacing, and the

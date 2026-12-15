@@ -128,8 +128,8 @@ theorem prime_colourCap {K : Type} [Field K] [NumberField K] {d : ℕ}
   refine le_trans (Finset.card_le_card ?_) ((colourCap_marked hc (Overlap.markedLabels P {c})).trans
     (Nat.mul_le_mul_right d hm))
   intro a ha
-  obtain ⟨ha, he⟩ := Finset.mem_filter.mp ha
-  exact Finset.mem_filter.mpr ⟨ha, Finset.mem_filter.mpr ⟨hp a ha, Finset.mem_singleton.mpr he⟩⟩
+  simp only [Finset.mem_filter] at ha
+  exact Finset.mem_filter.mpr ⟨ha.1, Finset.mem_filter.mpr ⟨hp a ha.1, Finset.mem_singleton.mpr ha.2⟩⟩
 
 variable [Fintype α]
 
@@ -143,7 +143,7 @@ theorem cluster_subset_regular {z : V → α} {R : ℕ → α → α → Prop} {
     {i J : ℕ} {r : ℝ} {S : Finset α}
     (hS : cluster z R x i S) (hi : i ≤ J) (hr : r ≤ (S.card : ℝ)) :
     S ⊆ regularUnion z R J r x :=
-  fun a ha => Finset.mem_filter.mpr ⟨Finset.mem_univ _,i,hi,S,hS,hr,ha⟩
+  fun _ ha => Finset.mem_filter.mpr ⟨Finset.mem_univ _,i,hi,S,hS,hr,ha⟩
 
 theorem stored_member {z : V → α} {R : ℕ → α → α → Prop} {x : V}
     {n J d : ℕ} {u r : ℝ}

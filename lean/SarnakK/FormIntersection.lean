@@ -25,7 +25,6 @@ theorem scalar_pullback (hf : Homogeneous d f) {r : ℕ} (ha : a ∣ (r : R))
   obtain ⟨s,hs⟩ := ha
   refine level_congr (level_substitute s h) ?_
   intro x
-  try dsimp only
   rw [← mul_assoc, ← hs, hf r x]
 
 theorem integer_bezout {r s : ℕ} (h : Nat.Coprime r s) (i : ℕ) :
@@ -45,7 +44,6 @@ theorem form_intersection (hf : Homogeneous d f) {r s : ℕ}
     refine level_congr (level_plus (level_scale u (scalar_pullback hf ha h₁))
       (level_scale v (scalar_pullback hf hb h₂))) ?_
     intro x
-    try dsimp only
     rw [← mul_assoc, ← mul_assoc, ← add_mul, he, one_mul]
   · exact fun h => ⟨level_substitute a h,level_substitute b h⟩
 

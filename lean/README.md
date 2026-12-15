@@ -622,10 +622,40 @@ $t\mu(R)\le 4e$. The resulting four-step loss is at most
 $4(e+2\mu(R))$. Under the explicit error condition in
 `pruned_path_floor`, a bound of $3\beta/4$ survives as $\beta/2$.
 
-The prime-labelled graph still needs the concrete majorant and error
-estimate, verification of the scale restrictions and the construction of
-the successive pruned sets satisfying those local degree conditions.
-These finite estimates alone do not prove short-box cancellation.
+### Passing from the marked sums to paths
+
+[LabelMultiplicity](SarnakK/LabelMultiplicity.lean) counts ordered label
+pairs before projecting to centres. Separation makes the labelling
+injective on each row. [LabelKernel](SarnakK/LabelKernel.lean) divides
+the degrees by $N^2$ and [KernelCompression](SarnakK/KernelCompression.lean)
+restricts the quadratic error to the pruned set by zero extension.
+The change of vertex mass from $1/Y$ to $1/L$ multiplies the bounded part
+by $L/Y$ and leaves the operator error unchanged. Here $Y$ is the
+volume denoted by $Y^D$ in the manuscript.
+
+[PrimeRegion](SarnakK/PrimeRegion.lean) combines the mark-removal
+budget and the comparison on the original centres. The output includes
+the pruned set, the two vertex classes and four nested layers.
+[LiftRegion](SarnakK/LiftRegion.lean) uses separate thresholds
+$t_0=d\kappa/100$ and $t_1=\min(t_0,\beta/1000)$. The fourth layer
+retains a path floor $3\beta/4$. [LabelledWalks](SarnakK/LabelledWalks.lean)
+converts this into an integer count with denominator $LN^8$.
+[PrimeWalk](SarnakK/PrimeWalk.lean) recovers the labels and simultaneous
+displacement bounds at each step.
+
+[PeelingProcess](SarnakK/PeelingProcess.lean) constructs a terminating
+sequence of single-vertex removals. For a fixed external deletion the
+intersection of all admissible removal sets is itself admissible.
+This gives nested sets through successive rounds. In
+[LiftRounds](SarnakK/LiftRounds.lean), a per-round mass loss at most
+$\delta$ gives $t_1\mu(R_k)\le 4k\delta$ at every prefix. The initial
+two degree thresholds and the path floor are halved just once.
+[WalkExceptions](SarnakK/WalkExceptions.lean) then bounds the mass
+missed after four strong steps and six weak ones. Its first weak
+step uses polarization with the arithmetic mean of the two masses.
+
+The analytic estimates on the actual prime family and the scale
+restrictions remain obligations in the deduction of short-box cancellation.
 
 ### The two-prime exchange
 

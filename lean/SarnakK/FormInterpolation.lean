@@ -26,10 +26,11 @@ theorem line_polynomial (hf : Integral d f) (z x : R) :
   | const c => exact ⟨C (c : ℝ), by simp, by simp, fun n => by simp⟩
   | linear u =>
     refine ⟨C (u x : ℝ) * X + C (u z : ℝ), natDegree_linear_le, ?_, ?_⟩
-    · simp
+    · rw [coeff_add, coeff_C]
+      simp
     · intro n
-      simp only [eval_add, eval_mul, eval_C, eval_X, map_add, map_nsmul, nsmul_eq_mul,
-        Int.cast_add, Int.cast_mul, Int.cast_natCast]
+      simp only [eval_add, eval_mul, eval_C, eval_X, map_add, map_nsmul]
+      simp only [nsmul_eq_mul, Int.cast_add, Int.cast_mul, Int.cast_natCast]
       ring
   | plus _ _ ih ig =>
     obtain ⟨P,hP,he,hf⟩ := ih
