@@ -724,9 +724,7 @@ under a strict contraction bound. [TorusMatrix](SarnakK/TorusMatrix.lean)
 passes to the torus and propagates the minimal denominator on the
 component of a vertex of maximal order after deleting noninvertible
 colours. [OrbitOrders](SarnakK/OrbitOrders.lean) constructs quotient
-labels given a compatible action. The construction of monomial
-coordinates, uniform matrix and contraction estimates, and the
-application of expansion to the actual quotient still require proof.
+labels given a compatible action.
 
 [ScalarOrbit](SarnakK/ScalarOrbit.lean) compares the orbit with the
 image of the $d$-th power map on scalar units. For odd prime powers
@@ -738,6 +736,48 @@ losses outside primes below $(4d)^2$. Together they give
 [OrbitSize](SarnakK/OrbitSize.lean), with
 $b\le ((4d)^2)^{(4d)^2}|G/H_1|^2$ for an action with the prescribed
 scalar restriction.
+
+[MatrixHeight](SarnakK/MatrixHeight.lean) bounds the determinant and
+each adjugate row from entry bounds. [ArchScaling](SarnakK/ArchScaling.lean)
+uses a fixed injective archimedean coordinate map to control products
+and inverse costs. [TerminalColumns](SarnakK/TerminalColumns.lean)
+chooses the paths vertex by vertex, bounds all clearing denominators
+and shows that the original integer witnesses work on every edge.
+The required monomial coordinates and scale inequalities are explicit
+inputs to these steps.
+
+### From residue units to a common denominator
+
+[PolynomialEntries](SarnakK/PolynomialEntries.lean) proves congruence
+for integral polynomial matrix entries in additive coordinates.
+[TorsionAction](SarnakK/TorsionAction.lean) constructs the action
+of $(\mathcal O_K/b\mathcal O_K)^\times$ on the $b$-torsion of the
+coefficient torus. [ResidueUnits](SarnakK/ResidueUnits.lean) proves
+finiteness and invertibility of the unmarked labels. The action is
+only needed on this torsion group.
+
+[ComponentDegree](SarnakK/ComponentDegree.lean) bounds the cost of
+removing both columns of colours dividing $b$ by
+$2D\omega(b)|P|$ per row. [ResidueOrbit](SarnakK/ResidueOrbit.lean)
+and [ComponentOrbit](SarnakK/ComponentOrbit.lean) construct the
+stabilizer quotient, bound its size and prove the quotient relation
+on the very same induced graph that retains the minimum degree.
+
+[QuotientTwist](SarnakK/QuotientTwist.lean) uses inverse labels in
+the prime sum to retain the equation $q\xi_x=p\xi_y$.
+[QuotientExpansion](SarnakK/QuotientExpansion.lean) sums over all
+characters. Only the main term is divided by the order of the quotient.
+[TerminalExpansion](SarnakK/TerminalExpansion.lean) gives the bound
+on $b(t/4)^2$ from the untwisted smoothing and the bounds on individual
+twists. [CommonDenominator](SarnakK/CommonDenominator.lean) restores
+the original graph once all orders are below every label colour, and
+takes the product of the orders at **one** root across all degrees.
+
+The application still needs the actual smooth weights, the estimates
+for the twisted prime sums under the Hecke hypothesis, the substitution
+matrices for the polynomial trajectories and the simultaneous choice
+of admissible scales. In particular the finite group argument on its
+own gives no estimate for a Hecke prime sum.
 
 ### The two-prime exchange
 

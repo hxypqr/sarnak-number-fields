@@ -75,11 +75,11 @@ theorem arch_scaling (L : (ι → ℝ) →L[ℝ] (κ → ℂ)) (hi : Function.In
       ‖y‖ ≤ (c : ℝ) * ‖L y‖ := hb y
       _ ≤ (c : ℝ) * (b * (‖L‖ * ‖x‖)) := mul_le_mul_of_nonneg_left
         (hU.trans (mul_le_mul_of_nonneg_left (L.le_opNorm x) hb')) (by positivity)
-      _ = _ := change _ = (c : ℝ) * ‖L‖ * b * ‖x‖; ring
+      _ = _ := by unfold b; ring
   · calc
       ‖x‖ ≤ (c : ℝ) * ‖L x‖ := hb x
       _ ≤ (c : ℝ) * ((‖L‖ * ‖y‖) / a) := mul_le_mul_of_nonneg_left
         (hD.trans (div_le_div_of_nonneg_right (L.le_opNorm y) ha.le)) (by positivity)
-      _ = _ := change _ = ((c : ℝ) * ‖L‖ / a) * ‖y‖; ring
+      _ = _ := by unfold y a; ring
 
 end SarnakK.ColourMatrix

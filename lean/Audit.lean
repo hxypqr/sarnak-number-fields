@@ -1067,3 +1067,14 @@ import SarnakK
 #print axioms SarnakK.Frequency.twist_pairWeight
 #print axioms SarnakK.Frequency.twisted_cover
 #print axioms SarnakK.Frequency.twist_estimate
+#print axioms SarnakK.ColourMatrix.torus_inverts
+#print axioms SarnakK.ColourMatrix.restored_order
+#print axioms SarnakK.ColourMatrix.remove_central
+#print axioms SarnakK.ColourMatrix.corrected_integral
+#print axioms SarnakK.ColourMatrix.common_denominator
+#print axioms SarnakK.Overlap.prime_row_edge
+#print axioms SarnakK.Overlap.component_outgoing
+#print axioms SarnakK.Overlap.component_orbit
+#print axioms SarnakK.Frequency.quotient_expansion
+#print axioms SarnakK.Frequency.order_of_expansion
+#print axioms SarnakK.Frequency.terminal_expansion

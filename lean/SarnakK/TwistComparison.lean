@@ -26,14 +26,17 @@ abbrev DualLabels (G : Type) [CommGroup G] := AddChar (Additive G) ℂ
 def principalPart (v : Ω → ℝ) (ψ : DualLabels G) : Ω → ℝ :=
   if ψ = 0 then v else 0
 
-structure TwistData (D : EdgeData μ I E Y N C W e) (a : ↥A → G) (g : I → G) : Prop where
-  matchEdge : ∀ x y p q, ((x,q),(y,p)) ∈ E → g (D.embed q) * a x = g (D.embed p) * a y
+structure TwistInput (D : EdgeData μ I E Y N C W e) (a : ↥A → G) (g : I → G) : Prop where
   prime : ∀ (ψ : DualLabels G) ξ,
     ‖∑ p, twist D.χ (fun i => (g i)⁻¹) ψ ξ p‖ ≤ principalPart D.main ψ ξ + e
   pairInt : ∀ x y p q ψ, Integrable (fun ξ => D.w ξ *
     pairPhase (twist D.z a ψ) (twist D.χ (fun i => (g i)⁻¹) ψ) x y p q ξ) μ
   densityInt : ∀ ψ, Integrable (primeDensity D.w (twist D.χ (fun i => (g i)⁻¹) ψ)) μ
   separated : ∀ ψ x y, x ≠ y → kernel μ (phase (twist D.z a ψ)) D.b x y = 0
+
+structure TwistData (D : EdgeData μ I E Y N C W e) (a : ↥A → G) (g : I → G) : Prop
+    extends TwistInput D a g where
+  matchEdge : ∀ x y p q, ((x,q),(y,p)) ∈ E → g (D.embed q) * a x = g (D.embed p) * a y
 
 variable (D : EdgeData μ I E Y N C W e) (a : ↥A → G) (g : I → G)
     (T : TwistData D a g)
@@ -58,7 +61,7 @@ theorem twisted_cover (x y : ↥A) :
     · exact le_rfl
   have he (p q : J) (hxy : ((x,q),(y,p)) ∈ E) :
       (Fintype.card G : ℝ) * (Y / N ^ 2) ≤ F (D.embed p) (D.embed q) := by
-    rw [h, if_pos (T.matchEdge x y p q hxy)]
+    rw [h, ite_eq_left (T.matchEdge x y p q hxy)]
     exact mul_le_mul_of_nonneg_left (D.cover x y p q hxy) (Nat.cast_nonneg _)
   rw [← mul_assoc]
   apply (Overlap.edge_double_sum_injective E x y D.embed D.embed.injective F hpos he).trans_eq

@@ -253,3 +253,7 @@ public import SarnakK.TerminalColumns
 public import SarnakK.MeanKernels
 public import SarnakK.QuotientTwist
 public import SarnakK.TwistComparison
+public import SarnakK.CommonDenominator
+public import SarnakK.ComponentOrbit
+public import SarnakK.QuotientExpansion
+public import SarnakK.TerminalExpansion

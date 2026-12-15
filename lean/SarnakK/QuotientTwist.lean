@@ -55,8 +55,8 @@ theorem twist_pairPhase (z : Ω → V → ℂ) (χ : Ω → I → ℂ) (a : V �
       pairPhase (twist z a ψ) (twist χ (fun i => (g i)⁻¹) ψ) x y p q ξ) =
       if g q * a x = g p * a y then
         (Fintype.card G : ℝ) * pairPhase z χ x y p q ξ else 0 := by
-  let u := Additive.ofMul (a x) + Additive.ofMul (g p)⁻¹
-  let v := Additive.ofMul (a y) + Additive.ofMul (g q)⁻¹
+  let u := Additive.ofMul (a x) + Additive.ofMul ((g p)⁻¹)
+  let v := Additive.ofMul (a y) + Additive.ofMul ((g q)⁻¹)
   have he : u - v = 0 ↔ g q * a x = g p * a y := by
     rw [sub_eq_zero]
     change a x * (g p)⁻¹ = a y * (g q)⁻¹ ↔ _
@@ -81,9 +81,10 @@ theorem twist_pairPhase (z : Ω → V → ℂ) (χ : Ω → I → ℂ) (a : V �
   simp_rw [hp]
   rw [← Complex.re_sum, ← Finset.mul_sum, AddChar.sum_apply_eq_ite, hc]
   by_cases h : g q * a x = g p * a y
-  · rw [if_pos (he.mpr h), if_pos h]
-    simp [Complex.mul_re, pairPhase, mul_comm]
-  · rw [if_neg (mt he.mp h), if_neg h, mul_zero, Complex.zero_re]
+  · rw [ite_eq_left (he.mpr h), ite_eq_left h,
+      mul_comm _ (Fintype.card G : ℂ), Complex.mul_re]
+    simp [pairPhase]
+  · rw [ite_eq_right (mt he.mp h), ite_eq_right h, mul_zero, Complex.zero_re]
 
 variable [MeasurableSpace Ω] {μ : Measure Ω} {A : Finset V}
 
@@ -101,7 +102,7 @@ theorem twist_pairWeight (z : Ω → ↥A → ℂ) (χ : Ω → I → ℂ) (a : 
   by_cases h : g q * a x = g p * a y
   · have hmul (ξ : Ω) : w ξ * ((Fintype.card G : ℝ) * pairPhase z χ x y p q ξ) =
         (Fintype.card G : ℝ) * (w ξ * pairPhase z χ x y p q ξ) := mul_left_comm _ _ _
-    simp only [if_pos h, hmul, integral_const_mul]
+    simp only [ite_eq_left h, hmul, integral_const_mul]
   · simp [h]
 
 end SarnakK.Frequency

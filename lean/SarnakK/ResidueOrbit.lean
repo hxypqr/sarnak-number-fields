@@ -40,6 +40,7 @@ theorem scalar_label (a : (ZMod b)ˣ) :
   have h : IsUnit (reduceLabel K b (a.val.val : 𝓞 K)) := scalar_residue_unit K a
   rw [labelUnit, dite_eq_left h, h.unit_spec, map_natCast]
 
+omit [NumberField K] [Fintype ι] [DecidableEq ι] in
 theorem torsion_columns (E : V → V → 𝓞 K → 𝓞 K → Prop)
     (o : V) (u : V → ι → ℝ)
     (hcomp : ∀ x, Relation.ReflTransGen (avoidsOrder E b) o x →
@@ -76,7 +77,7 @@ theorem residue_orbit (hA : ColourMatrix A d) (hd : 0 < d) (hb : 0 < b)
         QuotientGroup.mk' H (labelUnit b q) * ξ x = QuotientGroup.mk' H (labelUnit b p) * ξ y := by
   let : Finite (labelRing K b)ˣ := residue_units_finite K hb
   have hc : EntryCongruent A b := polynomial_entries_congruent hpoly b
-  letI := torsionAction b hA hc
+  let instAct := torsionAction b hA hc
   obtain ⟨v,hv,hval⟩ := torsion_columns E o u hcomp
   let f := fun a : (ZMod b)ˣ => labelUnit b (a.val.val : 𝓞 K)
   have hf (a : (ZMod b)ˣ) : f a • v o = (a.val.val ^ d) • v o :=

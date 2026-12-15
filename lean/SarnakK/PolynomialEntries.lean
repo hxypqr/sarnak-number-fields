@@ -50,7 +50,8 @@ theorem additive_coordinate_dvd (f : 𝓞 K →+ ℤ) (b : ℤ) (p q : 𝓞 K)
     (hpq : (b : 𝓞 K) ∣ p - q) : b ∣ f p - f q := by
   obtain ⟨u,hu⟩ := hpq
   refine ⟨f u,?_⟩
-  rw [← map_sub, hu, ← zsmul_eq_mul, map_zsmul] <;> simp [zsmul_eq_mul]
+  rw [← map_sub, hu, ← zsmul_eq_mul, map_zsmul]
+  simp
 
 theorem polynomial_entry_congruent {g : 𝓞 K → ℤ} (hg : PolynomialEntry g)
     (b : ℤ) (p q : 𝓞 K) (hpq : (b : 𝓞 K) ∣ p - q) : b ∣ g p - g q := by

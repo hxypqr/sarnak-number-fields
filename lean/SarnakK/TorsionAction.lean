@@ -95,7 +95,7 @@ theorem torsionMap_mul (b : ℕ) (hA : ColourMatrix A d) (hcong : EntryCongruent
     torsionMap_apply b hcong _ _ hs, hA.mul, torusAction_mul]
 
 /-- Use as a local instance for the chosen degree and substitution family. -/
-def torsionAction (b : ℕ) (hA : ColourMatrix A d) (hcong : EntryCongruent A b) :
+@[instance_reducible] def torsionAction (b : ℕ) (hA : ColourMatrix A d) (hcong : EntryCongruent A b) :
     MulAction (labelRing K b)ˣ ↥(torsion ι b) where
   smul u x := torsionMap A b u.val x
   one_smul x := torsionMap_one b hA hcong x
