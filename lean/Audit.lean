@@ -376,3 +376,8 @@ import SarnakK
 #print axioms SarnakK.FixedSide.joint
 #print axioms SarnakK.LocalUniformity.joint
 #print axioms SarnakK.joint_of_ordinary
+#print axioms SarnakK.bounded_vertical_word
+#print axioms SarnakK.phased_discrepancy
+#print axioms SarnakK.phase_amplitude_error
+#print axioms SarnakK.marked_fit_bound
+#print axioms SarnakK.marked_word_bound

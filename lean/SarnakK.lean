@@ -106,3 +106,6 @@ public import SarnakK.Localization
 public import SarnakK.MovingCover
 public import SarnakK.AllLengths
 public import SarnakK.JointLengths
+public import SarnakK.BoundedVertical
+public import SarnakK.PhasedDiscrepancy
+public import SarnakK.WordTransfer
