@@ -1,6 +1,6 @@
 # Sarnak’s conjecture over number fields
 
-[**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [TeX source](Sarnak_Number_Fields_AMS.tex) · [**Lean 4 code**](https://github.com/hxypqr/sarnak-number-fields/tree/lean-sarnak-k/lean) · [Formalization status](#lean-4-formalization) · [Main statements](#main-statements) · [Credits](#sources-and-contributions)
+[**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [TeX source](Sarnak_Number_Fields_AMS.tex) · [**Lean 4 code**](./lean) · [Formalization status](#lean-4-formalization) · [Main statements](#main-statements) · [Credits](#sources-and-contributions)
 
 **Status.** The manuscript presents a candidate proof under $(H_K)$. Lean verifies the reduction from ordinary Chowla correlations to uniform Sarnak disjointness over every number field. The arithmetic proof from $(H_K)$ remains incomplete in Lean.
 
@@ -30,7 +30,7 @@ The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Numbe
 
 ## Lean 4 formalization
 
-The [Lean project](https://github.com/hxypqr/sarnak-number-fields/tree/lean-sarnak-k/lean) lives on the `lean-sarnak-k` branch. The [proof guide and build instructions](https://github.com/hxypqr/sarnak-number-fields/blob/lean-sarnak-k/lean/README.md) describe each step and its hypotheses.
+The [Lean project](./lean) is in the `lean/` directory on `main`. The [proof guide and build instructions](./lean/README.md) describe each step and its hypotheses.
 
 ### What Lean verifies
 
