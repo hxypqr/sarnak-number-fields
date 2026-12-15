@@ -563,8 +563,15 @@ of the truncated square $H$. For $s(x)=1+H(x,x)$ it proves that
 $F(x,y)=H(x,y)^2/(s(x)s(y))$ lies in $[0,1]$ and
 $(\iint H)^2\le (\int s)^2\iint F$. The theorem `paths_of_gram`
 combines these estimates with the rectangle comparison and path bound.
-Constructing the spectral truncation for the actual graph, proving
-the scalar mass and error bounds and iterating along paths remain open.
+[SpectralTail](SarnakK/SpectralTail.lean) derives the rectangle error
+from a decomposition of the discarded modes, their Bessel bound and
+an upper bound $\delta$ on their squared eigenvalues. The normalized
+features contribute at most $1/4$ in total squared norm since
+$t/(1+t)^2\le 1/4$ for $t\ge 0$ and the vertex mass is at most one.
+Thus `paths_of_tail` has the explicit four-step lower bound
+$\max(0,h\kappa\sigma^4/200-\delta/2)^2$.
+Constructing that decomposition for the actual graph, obtaining the
+scalar mass bounds and iterating along paths remain open.
 
 ### The two-prime exchange
 

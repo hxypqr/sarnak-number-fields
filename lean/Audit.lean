@@ -588,3 +588,8 @@ import SarnakK
 #print axioms SarnakK.RobustSet.gram_bounds
 #print axioms SarnakK.RobustSet.comparison_density
 #print axioms SarnakK.RobustSet.paths_of_gram
+#print axioms SarnakK.RobustSet.rectangle_error
+#print axioms SarnakK.RobustSet.tail_pairing
+#print axioms SarnakK.RobustSet.tail_energy
+#print axioms SarnakK.RobustSet.normalized_trace
+#print axioms SarnakK.RobustSet.paths_of_tail

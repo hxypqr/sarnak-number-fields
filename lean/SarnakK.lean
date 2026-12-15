@@ -172,3 +172,4 @@ public import SarnakK.RobustPaths
 public import SarnakK.RobustThreshold
 public import SarnakK.RobustComparison
 public import SarnakK.RobustGram
+public import SarnakK.SpectralTail
