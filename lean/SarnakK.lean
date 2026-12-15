@@ -50,3 +50,7 @@ public import SarnakK.PeriodicFourier
 public import SarnakK.CubePhase
 public import SarnakK.LocalLimit
 public import SarnakK.SingleRecovery
+public import SarnakK.Resample
+public import SarnakK.FiniteMax
+public import SarnakK.RecordExtension
+public import SarnakK.BoundedDifferences

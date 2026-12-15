@@ -28,7 +28,7 @@ theorem periodic_fourier {K : Type} [Field K] [NumberField K]
     unfold I
     rw [Ne, Ideal.span_singleton_eq_bot]
     exact_mod_cast hd.ne'
-  letI : Finite (𝓞 K ⧸ I) := (Ideal.absNorm_ne_zero_iff I).mp
+  let : Finite (𝓞 K ⧸ I) := (Ideal.absNorm_ne_zero_iff I).mp
     (mt Ideal.absNorm_eq_zero_iff.mp hI)
   let F (z : 𝓞 K ⧸ I) := c (Quotient.out z)
   have hrep (x : 𝓞 K) : c x = F (Ideal.Quotient.mk I x) := by

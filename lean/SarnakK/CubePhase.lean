@@ -21,7 +21,7 @@ theorem cube_phase_bound {K : Type} [Field K] [NumberField K]
     (hψ : ∀ x y, ψ (x+y) = ψ x * ψ y) (hu : ∀ x, ‖ψ x‖ = 1) :
     ‖(∑ x ∈ cube e h, ψ x * (f x : ℂ)) / ((cube e h).card : ℂ)‖ ≤
       (2 : ℝ) ^ Module.finrank ℚ K * boxUniformity (cube e h) m f := by
-  letI : Fintype (ModRing K (2 * h)) :=
+  let : Fintype (ModRing K (2 * h)) :=
     @Fintype.ofFinite _ (modRing_finite K (by positivity : 0 < 2 * h))
   have hb := box_twisted_sum (preservesDiff_cube e (H := h) (q := 2 * h) le_rfl)
     m hm f ψ hψ hu

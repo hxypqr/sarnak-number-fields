@@ -5,6 +5,7 @@ public import SarnakK.AnnulusTail
 public import SarnakK.PeriodicFourier
 public import SarnakK.CubePhase
 public import SarnakK.LocalLimit
+public import SarnakK.ArithmeticMain
 
 /-!
 # Single-form recovery from a single local order
@@ -84,7 +85,7 @@ private theorem slide_projection (hΩ : Bornology.IsBounded Ω) (hb : volume (fr
         _ ≤ ∑ _n ∈ A \ T, (1 : ℝ) := Finset.sum_le_sum fun n _ =>
           (le_abs_self _).trans (boxUniformity_abs_le_one Q r (F n)
             (fun _ => abs_weight_le_one _ _))
-        _ = _ := by simp
+        _ = _ := by simp [A, T]
     have h₂ : ∑ n ∈ A ∩ T, U n ≤ δ * V := by
       refine (Finset.sum_le_sum_of_subset_of_nonneg
         (show A ∩ T ⊆ T from Finset.inter_subset_right)
@@ -201,5 +202,10 @@ theorem recovery_iff_multi_shift : RecoveryTarget K ↔ MultiShiftRecovery K := 
     by_cases he : s.card = 1
     · exact single_shift_family E U hU hb r hr hl s he
     · exact h E r hr hl U hU hb s (by omega) hk
+
+/-- Only the multi-point part of fixed-order recovery is required here. -/
+theorem both_of_short_and_multi (hshort : ShortBoxTarget K) (hmulti : MultiShiftRecovery K) :
+    Theorem12 K ∧ Theorem11 K :=
+  both_of_even_recovery hshort (evenRecovery_of_recovery (recovery_iff_multi_shift.mpr hmulti))
 
 end SarnakK

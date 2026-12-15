@@ -168,7 +168,50 @@ before the allowed phase twists. The single-word inequality is
 quantitative inequalities for arbitrary admissible data. The right side
 still needs analytic estimates.
 
+### The one-form case and the remaining shift orders
+
+[SingleRecovery](SarnakK/SingleRecovery.lean) proves
+`single_affine_of_local` from the iterated local limit at **one** order
+$r\ge 2$. It allows any nonzero slope, either sign weight, a periodic
+complex multiplier and any finite list of extra squarefree indicators.
+The proof slides by $Q_h-d$ for the shift $d$, so the local word has
+base point $n$ throughout.
+[PeriodicFourier](SarnakK/PeriodicFourier.lean) uses every residue class.
+[CubePhase](SarnakK/CubePhase.lean) embeds in the group of modulus $2h$,
+giving a factor $2^D$.
+[LocalLimit](SarnakK/LocalLimit.lean) proves eventual bounds for each
+fixed annulus before using its real limsup.
+
+[ExtraSquares](SarnakK/ExtraSquares.lean) proves that insertion of
+squarefree indicators preserves any bounded cancellation statement
+against all periodic multipliers. Keeping $(2)$ in a cofinal family of
+sieves kills zeros exactly. The extra forms may coincide with any other
+form and do not count against the order budget. For multiple signed
+forms `recovery_with_extra_squares` takes `RecoveryTarget K` as input.
+
+### Additional estimates for the manuscript argument
+
+The following results verify individual steps. Their hypotheses still
+have to be established for the constructions in the manuscript.
+
+| Module | Result and scope |
+| --- | --- |
+| [LiftCRT](SarnakK/LiftCRT.lean) | A common correction for compatible lattice congruences, via integer matrices and adjugates. |
+| [TwoLabels](SarnakK/TwoLabels.lean) | A bounded integral polynomial on a sufficiently large congruence grid is constant. Coprime denominator powers then give integral descent under the specified substitutions. |
+| [LocalFactor](SarnakK/LocalFactor.lean) | Pairwise uniformity of cube vertices and an explicit bound $2^k k^2 D^2 / p^2$ for the deviation of the local factor at $p\ge 2D$, including ramified primes. This supplies the local estimate only. |
+| [GramSelection](SarnakK/GramSelection.lean) | A simultaneous choice for four families from diagonal and off-diagonal bounds on a weighted Gram matrix. |
+| [Hellinger](SarnakK/Hellinger.lean) | A weighted total variation estimate from mutual information on finite alphabets. |
+| [Sampling](SarnakK/Sampling.lean) | Exact inclusion covariance, overlap counts and one sample with simultaneous size and weighted error bounds. |
+| [RecordFit](SarnakK/RecordFit.lean) | Transfer of fitting error, a common observation from uniform bias bounds, and the loss in removing a prefix. |
+| [ComplexErase](SarnakK/ComplexErase.lean) | Complex test words, growing row bounds and adaptive selection. The row estimate uses the unmarked and marked site masses. |
+| [BoundedDifferences](SarnakK/BoundedDifferences.lean) | Uniform concentration for records selected after drawing the independent residues. Combines [resampling](SarnakK/Resample.lean), a [two-sided exponential bound](SarnakK/FiniteMax.lean) and [extension from a common good set](SarnakK/RecordExtension.lean). |
+
 ## Open obligations
+
+`recovery_iff_multi_shift` reduces fixed-order recovery to periodic
+Liouville shifts with $2\le k\le r+1$. The entry point
+`both_of_short_and_multi` takes `ShortBoxTarget K` and
+`MultiShiftRecovery K` as explicit hypotheses.
 
 The direct route in `both_of_distinct_and_sliced` has two explicit
 arguments. Neither is declared as an axiom.

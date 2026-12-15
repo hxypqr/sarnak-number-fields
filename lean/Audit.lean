@@ -147,3 +147,12 @@ import SarnakK
 #print axioms SarnakK.single_shift_family
 #print axioms SarnakK.single_affine_of_local
 #print axioms SarnakK.recovery_iff_multi_shift
+#print axioms SarnakK.both_of_short_and_multi
+#print axioms SarnakK.expect_resample
+#print axioms SarnakK.finite_max_mgf
+#print axioms SarnakK.RecordExtension.extend_spec
+#print axioms SarnakK.RecordExtension.bad_event_loss
+#print axioms SarnakK.RecordExtension.uniform_extension
+#print axioms SarnakK.resampling_mgf
+#print axioms SarnakK.adaptive_bounded_differences
+#print axioms SarnakK.adaptive_good_set
