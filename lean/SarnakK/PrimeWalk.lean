@@ -44,6 +44,7 @@ theorem positive_prime_step (m : X → 𝓞 K) {Q h τ : ℝ}
       exact hgeo
   · exact False.elim (Nat.lt_irrefl 0 he)
 
+omit [NumberField K] in
 theorem region_prime_walk {τ L σ t₀ t β : ℝ} (hL : 0 < L) (hN : 0 < (P.card : ℝ))
     (hb : 0 < β) {U W : Finset ↥S} {Z : ℕ → Finset ↥S}
     (h : LiftRegion (1 / L) σ t₀ t β

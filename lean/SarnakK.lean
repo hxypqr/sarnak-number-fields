@@ -196,3 +196,12 @@ public import SarnakK.LiftSurvival
 public import SarnakK.WalkExceptions
 public import SarnakK.LiftRounds
 public import SarnakK.PrimeWalk
+public import SarnakK.LiftDeletion
+public import SarnakK.ForbiddenColours
+public import SarnakK.ClusterColours
+public import SarnakK.MiddleWalks
+public import SarnakK.ColourMatrix
+public import SarnakK.IntegralForms
+public import SarnakK.FormIntersection
+public import SarnakK.FormCorrection
+public import SarnakK.FormInterpolation

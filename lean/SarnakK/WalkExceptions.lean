@@ -106,9 +106,9 @@ theorem missed_charge {m t e : ℝ} (hm : 0 ≤ m) (T K : V → V → ℝ)
     refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun y _ => ?_) hm
     by_cases hy : P y
     · have hxy : K x y ≤ 0 := le_of_not_gt fun h => hxP (Or.inr ⟨y, hy, h⟩)
-      rw [if_neg (not_not.mpr hy)]
+      rw [ite_eq_right (not_not.mpr hy)]
       linarith only [hxy]
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       linarith only [hle x y]
   have he : (m * ∑ x ∈ R, m * ∑ y, (T x y - K x y)) ≤ e :=
     le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum_of_subset_of_nonneg
