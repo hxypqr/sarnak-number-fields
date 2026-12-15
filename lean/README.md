@@ -6,8 +6,11 @@ The arithmetic proof from the Hecke hypothesis remains open in this code.
 The project extends the block argument of
 [Norm90732 with Codex](https://github.com/Norm90732/sarnak-lean).
 
-The all-orders argument now reaches both conclusions through
-[`both_of_fixed_and_records`](SarnakK/RecordRecovery.lean).
+The [porting guide](#porting-the-ordinary-chowla-argument) compares
+the individual proof steps with the integer development. The new
+[`both_of_separated_and_windows`](SarnakK/WindowRecovery.lean) allows
+auxiliary randomness in the ordinary law. A deterministic alternative
+is [`both_of_fixed_and_records`](SarnakK/RecordRecovery.lean).
 The two remaining tasks are to obtain short-box cancellation from
 the Hecke hypothesis and to construct the ordinary-law records.
 [PrimeRecord](SarnakK/PrimeRecord.lean) specifies the data used for the
@@ -437,7 +440,79 @@ The project does not import the upstream proof.
   limit. They do not give the uniform growing-cutoff bound in the
   manuscript's earlier approximation argument.
 
+## Porting the ordinary Chowla argument
+
+The source links pin [Vojdanovski's project](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d).
+These are proof correspondences. The integer library is not imported.
+Its main theorem has a Dirichlet hypothesis. Its local-to-ordinary
+implication is a separate entry point. Using its all-lengths consequence
+to prove short-box cancellation would reverse a dependency.
+
+| Integer source under `Chowla/` | Number-field step | Status in this project |
+| --- | --- | --- |
+| [Minimax.ordinary_of_native](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Minimax/Endpoint.lean), [LocalUniformity.shift_of_native](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Paper/Transfer.lean) | [both_of_separated_and_windows](SarnakK/WindowRecovery.lean) | Conditional composition. Both arithmetic inputs remain explicit. |
+| [Direct.exists_native_inverse](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Direct/Inverse.lean) | [IntervalInverse](SarnakK/DigitInverse.lean) | The test family and interval result are parameters. Coding, cube counts and pullback are proved. |
+| [Ladder.theta_of_grh](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Ladder/ThetaGRH.lean), [Terminal.terminal_estimate](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Terminal/Proof.lean) | [SparseSeparatedTests](SarnakK/SeparatedTests.lean) | Extraction and separation of centres proved. The numerical estimates from Hecke data and the marked terminal argument remain open. |
+| [Law.I_substitute](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Swap.lean), [Law.exists_fit_away](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Omit.lean) | [SwapOrbit](SarnakK/SwapOrbit.lean), [SwapSupply](SarnakK/SwapSupply.lean), [SwapVisible](SarnakK/SwapVisible.lean) | Finite change of variables, prime pairs, and a conditional approximation by exterior observations. The actual limit-law slices still need to be constructed. |
+| [Law.Fit.weighted_products](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Products.lean) | [conditional_products_of_approx](SarnakK/ExteriorLimit.lean) | Proved on a finite measure space with exterior approximations. No independence of the signs is assumed. |
+| [Prefix.common_band and ordinary_recovery](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Prefix/Ordinary.lean) | [RowFrame](SarnakK/OrdinaryRows.lean), [OrdinaryObservation](SarnakK/OrdinaryObservation.lean) | Observation bounds are proved. Constructing the two compatible dictionaries and choosing the final prime band remain open. |
+| [Law.Fit.recoverMean_fin](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/RecoverMean.lean), [Law.Fit.wave_jensen](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Jensen.lean) | [RowSample.Good](SarnakK/RowSample.lean), [MixedRows](SarnakK/MixedRecovery.lean) | The selection theorem works with mean losses. The observable fit and test bounds on actual rows are inputs. |
+| [Gram.four](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Gram/Four.lean), [Raise.Stage.Valid.raised](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Raising/Single.lean), [Wave.change_one](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Waves/Auxiliary.lean), [Paper.Pigeonhole.marked](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Paper/Pigeonhole/Exit.lean) | [GramSelection](SarnakK/GramSelection.lean), [WeightedDescent](SarnakK/WeightedDescent.lean) | Selection inequalities and iteration are proved. The number-field upper approximants, error bounds and simultaneous prime bands needed by `Preparation` remain open. |
+| [Law.marked_identity and product_recovery](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Progression.lean) | [ExteriorWindow.product](SarnakK/WindowRecovery.lean), [PrimeRecord.cancellation](SarnakK/PrimeRecord.lean) | The product follows from a joint pushforward identity and the row estimates. The identity for the actual window must still be established. |
+
+### Why the auxiliary sample matters
+
+The residue modulo the product of the selected prime ideals need not
+determine the time or the rest of the process. In [MixedRecovery](SarnakK/MixedRecovery.lean),
+the inner average is uniform on that finite quotient. The outer variable
+has an arbitrary probability law which can change with scale. To realize
+this from a disintegration one must couple the conditional choices over
+the finitely many residues and preserve the joint tuple of all shifts.
+
+[select_path](SarnakK/SamplePath.lean) proves that a persistent bias
+would survive on a single path while each of countably many nonnegative
+losses goes to zero. At scale $n$ it controls the longest initial segment
+of length $k\le n$ whose total mean loss is at most $1/k$, allowing the
+empty segment. Every fixed length is eventually admissible. On the chosen
+path [RowSample.path_limit](SarnakK/RowSample.lean) gives cancellation.
+The [two-band proof](SarnakK/WeightedDescent.lean) is applied to each
+integrated test bound before selecting the path. Deterministic records
+consume the resulting decay estimates directly.
+
+### The two-prime exchange
+
+Choose a finite set of queries $J$ avoiding zero, then choose the
+primes. For distinct prime ideals $(p),(q)$ of sufficiently large
+norm the transformed queries $(p/q)J$ miss the prescribed finite
+forbidden set. The cutoff uses denominators of the finitely many
+ratios, also for nonintegral queries. A geometric sequence of prime
+windows supplies arbitrarily large reciprocal mass $m=\sum 1/\mathrm N(p)$
+under the stated Mitsui lower bound, norm bounds and uniqueness within
+each window.
+
+The exchange sends $D_p x$ to $D_q x$. The two prime signs cancel.
+The right slice costs $\mathrm N(q)/\mathrm N(p)$, bounded by the
+fixed window ratio. [ExchangeMoments](SarnakK/ExchangeMoments.lean)
+gives the left variance bound $\ell(I)/m$ and the right second moment
+bound $\ell(J')(1+1/m)$ under the uniform residue marginals on the
+respective windows. [SwapSlice](SarnakK/SwapSlice.lean) controls the
+error of the clipped predictor. [SwapVisible](SarnakK/SwapVisible.lean)
+gives exterior approximation when the slice data and convergent cylinder
+fits have been supplied. The finite-orbit calculation does not assert
+pointwise equivariance of a conditional expectation defined only almost
+everywhere in a limiting law. The initial dictionary in the manuscript
+also uses the divisor construction separately from this exterior step.
+
 ## Open obligations
+
+The [window formulation](SarnakK/WindowRecovery.lean) uses the cited
+interval input, `SparseSeparatedTests` under the Hecke hypothesis,
+and `WindowRealization`. The last condition includes the finite-window
+limit law, exterior approximations, the joint pushforward on the specified
+sites, the actual dictionaries and their two-band estimates. It also
+requires applying the counting inputs at the chosen windows. These are
+substantial open mathematical tasks.
+
 
 The all-orders path in [RecordRecovery](SarnakK/RecordRecovery.lean)
 has two explicit inputs.
@@ -450,9 +525,9 @@ has two explicit inputs.
    subsequence, a common dictionary and an exterior product approximating
    the ordinary moment. Supply the fits on the base box and the shifted
    sites, and the two-band upper approximations for each test class.
-   The finite period formulation fixes the auxiliary data before the
-   uniform residue is drawn. Passing from a law with additional randomness
-   to such models is part of the open construction.
+   For a law with additional randomness, the window formulation above
+   suffices. It does not require a single deterministic path to
+   reproduce the average of the process.
 
 See [cited results and internal applications](#cited-results-and-internal-applications)
 for the precise input statements and the checks still needed.

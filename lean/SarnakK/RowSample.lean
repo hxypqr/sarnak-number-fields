@@ -13,7 +13,7 @@ is used for all shifted sites, for every complexity, and for the fit.
 @[expose] public section
 noncomputable section
 namespace SarnakK
-open Filter Topology
+open Filter Topology PrimeClasses
 open scoped NumberField Classical BigOperators
 
 variable {K : Type} [Field K] [NumberField K] {e : Coordinates K} {k : ℕ}
@@ -58,12 +58,12 @@ def score (ψ : B.J n → 𝓞 K → ℂ) : ℝ :=
       ((d.F z x : ℂ) * ψ (d.pick z) x)‖
 
 theorem fit_nonneg : 0 ≤ d.fit := by
-  letI := B.qall n
+  let _ := B.qall n
   exact Finset.expect_nonneg fun _ _ => Finset.expect_nonneg fun _ _ =>
     mul_nonneg (wordMark_nonneg _ _ _) (sq_nonneg _)
 
 theorem gap_nonneg (s : Finset (𝓞 K)) (j : 𝓞 K) : 0 ≤ d.gap s j := by
-  letI := B.qall n
+  let _ := B.qall n
   refine Finset.expect_nonneg fun _ _ => Finset.expect_nonneg fun _ _ =>
     Finset.expect_nonneg fun _ _ => mul_nonneg ?_
       (Finset.sum_nonneg fun _ _ => abs_nonneg _)
@@ -98,6 +98,7 @@ def assemble (r : ∀ n, RowSample B n) (l : ℕ → ℕ → ℝ)
     intro ψ hψ
     exact hψ.mono fun n hn => (hg n).upper c (ψ n) hn
 
+set_option maxHeartbeats 1500000 in
 /-- Given one path of samples, the usual reduction now needs only
 one-site estimates along it. The comparison uses the original values
 of the product, before any site is replaced. -/

@@ -41,40 +41,43 @@ private theorem prime_generator_outside {p q : 𝓞 K}
   exact hne (((Ideal.isPrime_of_prime hq).isMaximal_of_ne_bot hq.ne_zero).eq_of_le
     (Ideal.isPrime_of_prime hp).ne_top ((Ideal.span_singleton_le_iff_mem _).mpr h)).symm
 
-set_option maxHeartbeats 1200000 in
-/-- The numerator need only be invertible modulo the chosen prime.
-This allows multiplication by the other denominator in a comparison
-of two swaps. -/
+private theorem denominator_spec (t : K) :
+    swapDen t ≠ 0 ∧ ∃ a : 𝓞 K, (a : K) / swapDen t = t :=
+  ⟨(fraction t).choose_spec.choose_spec.1,
+    (fraction t).choose, (fraction t).choose_spec.choose_spec.2⟩
+
+private theorem denominator_bound {P : Ideal (𝓞 K)}
+    (hp : P.IsPrime) {x y : 𝓞 K} (hx : x ∉ P) (hy : y ∈ P) (hy0 : y ≠ 0)
+    (b a : 𝓞 K) (hb : b ≠ 0) (he : (a : K) / b = (x : K) / y) :
+    Ideal.absNorm P ≤ Ideal.absNorm (Ideal.span {b}) := by
+  have hmul : x * b = a * y := by
+    apply NumberField.RingOfIntegers.coe_injective
+    have hy' : (y : K) ≠ 0 := by exact_mod_cast hy0
+    have hb' : (b : K) ≠ 0 := by exact_mod_cast hb
+    exact (div_eq_div_iff hy' hb').mp he.symm
+  have hmem : x * b ∈ P := hmul.symm ▸ P.mul_mem_left a hy
+  have hle : Ideal.span {b} ≤ P :=
+    (Ideal.span_singleton_le_iff_mem _).mpr ((hp.mem_or_mem hmem).resolve_left hx)
+  have hpos : 0 < Ideal.absNorm (Ideal.span {b}) := by
+    rw [Nat.pos_iff_ne_zero, Ne, Ideal.absNorm_eq_zero_iff, Ideal.span_singleton_eq_bot]
+    exact hb
+  exact Nat.le_of_dvd hpos (Ideal.absNorm_dvd_absNorm_of_le hle)
+
+private theorem cutoff_ge {I E : Finset K} {i e : K} (hi : i ∈ I) (he : e ∈ E) :
+    Ideal.absNorm (Ideal.span {swapDen (e / i)}) ≤ swapCutoff I E :=
+  Finset.le_sup (f := fun z : K × K => Ideal.absNorm (Ideal.span {swapDen (z.2 / z.1)}))
+    (show (i,e) ∈ I ×ˢ E from Finset.mem_product.mpr ⟨hi,he⟩)
+
+/-- The numerator need only be invertible modulo the chosen prime. -/
 theorem swap_exclusion (I E : Finset K) {P : Ideal (𝓞 K)}
     (hp : P.IsPrime) (hbig : swapCutoff I E < Ideal.absNorm P)
     {x y : 𝓞 K} (hx : x ∉ P) (hy : y ∈ P) (hy0 : y ≠ 0)
     {i : K} (hi : i ∈ I) (hi0 : i ≠ 0) : (x : K) / y * i ∉ E := by
   intro h
-  let e := (x : K) / y * i
-  let a := (fraction (e / i)).choose
-  let b := swapDen (e / i)
-  have hb : b ≠ 0 := (fraction (e / i)).choose_spec.choose_spec.1
-  have he : (x : K) / y = (a : K) / b := by
-    calc
-      _ = e / i := (mul_div_cancel_right₀ _ hi0).symm
-      _ = _ := (fraction (e / i)).choose_spec.choose_spec.2.symm
-  have hmul : x * b = a * y := by
-    apply NumberField.RingOfIntegers.coe_injective
-    have hy' : (y : K) ≠ 0 := by exact_mod_cast hy0
-    have hb' : (b : K) ≠ 0 := by exact_mod_cast hb
-    exact (div_eq_div_iff hy' hb').mp he
-  have hmem : x * b ∈ P := by
-    rw [hmul]
-    exact P.mul_mem_left a hy
-  have hd := Ideal.absNorm_dvd_absNorm_of_le
-    ((Ideal.span_singleton_le_iff_mem _).mpr ((hp.mem_or_mem hmem).resolve_left hx))
-  have hpos : 0 < Ideal.absNorm (Ideal.span {b}) := by
-    rw [Nat.pos_iff_ne_zero, Ne, Ideal.absNorm_eq_zero_iff, Ideal.span_singleton_eq_bot]
-    exact hb
-  have hcap : Ideal.absNorm (Ideal.span {b}) ≤ swapCutoff I E :=
-    Finset.le_sup (f := fun z : K × K => Ideal.absNorm (Ideal.span {swapDen (z.2 / z.1)}))
-      (show (i,e) ∈ I ×ˢ E from Finset.mem_product.mpr ⟨hi,h⟩)
-  exact hbig.not_ge ((Nat.le_of_dvd hpos hd).trans hcap)
+  have hcap := cutoff_ge hi h
+  rw [mul_div_cancel_right₀ _ hi0] at hcap
+  obtain ⟨hb,a,he⟩ := denominator_spec ((x : K) / y)
+  exact hbig.not_ge ((denominator_bound hp hx hy hy0 _ a hb he).trans hcap)
 
 theorem swap_avoids (I E : Finset K) {p q : 𝓞 K}
     (hp : Prime (Ideal.span {p})) (hq : Prime (Ideal.span {q}))

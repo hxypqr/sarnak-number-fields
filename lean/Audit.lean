@@ -501,3 +501,17 @@ import SarnakK
 #print axioms SarnakK.RowSample.value_bound
 #print axioms SarnakK.ExteriorProducts.visible_of_approx
 #print axioms SarnakK.ExteriorProducts.conditional_products_of_approx
+#print axioms SarnakK.separate_centres
+#print axioms SarnakK.sparse_of_separated
+#print axioms SarnakK.SwapPairs.Exchange.side_nonzero
+#print axioms SarnakK.SwapPairs.Exchange.side_coprime
+#print axioms SarnakK.SwapPairs.Exchange.mass_le_left
+#print axioms SarnakK.SwapPairs.Exchange.right_le_left
+#print axioms SarnakK.SwapPairs.Exchange.sum_normalized
+#print axioms SarnakK.SwapPairs.Exchange.left_variance
+#print axioms SarnakK.SwapPairs.Exchange.right_second
+#print axioms SarnakK.ExteriorSwap.Slices.measurable_predictor
+#print axioms SarnakK.ExteriorSwap.Slices.approx_of_sequence
+#print axioms SarnakK.ExteriorWindow.product
+#print axioms SarnakK.mixtures_of_windows
+#print axioms SarnakK.both_of_separated_and_windows

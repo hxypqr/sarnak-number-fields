@@ -105,6 +105,6 @@ theorem swapCount_normalized_second (hn : ∀ i, p i ≠ ⊥)
   have h := (swapCount_second p hp hn hc).trans
     (add_le_add (pow_le_pow_left₀ (swapMass_nonneg p) hm 2) hm)
   refine (div_le_div_of_nonneg_right h (sq_nonneg M)).trans_eq ?_
-  field_simp <;> ring
+  field_simp
 
 end SarnakK

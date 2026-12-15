@@ -58,14 +58,20 @@ Here $\lambda_K(n)$ is the Liouville function of the principal ideal $(n)$, exte
 | Prime replacement for arbitrary amplitudes dominated by the principal von Mangoldt weight | [`prime_lattice_majorant`](./lean/SarnakK/LatticeMajorant.lean) |
 | Marked product cancellation under the finite dictionary and linear forms hypotheses | [`PrimeRecord.cancellation`](./lean/SarnakK/PrimeRecord.lean) |
 
+### Porting the ordinary Chowla proof
+
+The [source map](./lean/README.md#porting-the-ordinary-chowla-argument) links the relevant theorems in Vojdanovski's formalization to their number-field counterparts and the missing steps.
+
+[WindowRecovery](./lean/SarnakK/WindowRecovery.lean) gives a second all-orders reduction. The ordinary law can keep its time and auxiliary randomness alongside the uniform residue. [SamplePath](./lean/SarnakK/SamplePath.lean) selects one path with simultaneous control of countably many losses. [ExteriorLimit](./lean/SarnakK/ExteriorLimit.lean) proves the weighted product identity from conditional expectations and exterior approximation. The short-box step can be tested on [separated centres](./lean/SarnakK/SeparatedTests.lean).
+
 ### What remains open in Lean
 
-The [all-orders reduction](./lean/SarnakK/RecordRecovery.lean) takes two inputs.
+The [deterministic reduction](./lean/SarnakK/RecordRecovery.lean) takes two inputs.
 
 1. Deduce `FixedSide` from $(H_K)$. For each order, annulus and tolerance, find one fixed positive integer side with small average local Gowers norm at every sufficiently large real cutoff.
 2. Prove `RecordRealization`. This requires constructing the exterior predictions and a common small dictionary in the ordinary limit law, establishing the upper estimates for the two prime bands and approximating the ordinary moment by the resulting marked product.
 
-The [proof map](./lean/README.md#open-obligations) distinguishes these internal constructions from the cited results on linear forms, prime elements and inverse detection. The code states the required inputs explicitly. The [new prime estimate](./lean/SarnakK/PrimeMajorant.lean) uses word order at least the number of shifts. Cauchy–Schwarz with the positive prime majorant removes the amplitude before replacement.
+The window version requires arithmetic sparsity for the pulled-back tests and a construction of the window law, prime rows and simultaneous estimates in addition to the cited inputs. The [proof map](./lean/README.md#open-obligations) distinguishes these internal constructions from the cited results on linear forms, prime elements and inverse detection. The code states the required inputs explicitly. The [new prime estimate](./lean/SarnakK/PrimeMajorant.lean) uses word order at least the number of shifts. Cauchy–Schwarz with the positive prime majorant removes the amplitude before replacement.
 
 [GitHub Actions](https://github.com/hxypqr/sarnak-number-fields/actions/workflows/lean.yml) builds the Lean 4.35.0 library and runs [the dependency audit](./lean/Audit.lean). The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The hypotheses in each theorem statement must also be checked.
 

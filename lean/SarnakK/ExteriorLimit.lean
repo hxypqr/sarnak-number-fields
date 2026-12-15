@@ -28,7 +28,8 @@ def Approx (μ : Measure Ω) (m : MeasurableSpace Ω) (F : Ω → ℝ) : Prop :=
 
 variable [IsFiniteMeasure μ]
 
-theorem visible_of_approx (h : Approx μ m F) : AEStronglyMeasurable[m] F μ := by
+theorem visible_of_approx (h : @Approx Ω mΩ μ m F) : AEStronglyMeasurable[m] F μ := by
+  let _ : MeasurableSpace Ω := mΩ
   choose g hg hi he using fun n : ℕ => h (1 / ((n : ℝ) + 1)) (by positivity)
   have hconv : TendstoInMeasure μ g atTop F := by
     rw [tendstoInMeasure_iff_measureReal_norm]
@@ -61,6 +62,7 @@ theorem visible_of_approx (h : Approx μ m F) : AEStronglyMeasurable[m] F μ := 
 private theorem abs_le_one_of_condExp {X : Ω → ℝ} (hm : m ≤ mΩ)
     (hi : Integrable X μ) (hx : ∀ᵐ y ∂μ, |X y| ≤ 1)
     (hc : μ[X | m] =ᵐ[μ] F) : ∀ᵐ y ∂μ, |F y| ≤ 1 := by
+  let _ : MeasurableSpace Ω := mΩ
   have hl := condExp_mono (m := m) (integrable_const (-1 : ℝ)) hi
     (hx.mono fun _ hy => (abs_le.mp hy).1)
   have hu := condExp_mono (m := m) hi (integrable_const (1 : ℝ))

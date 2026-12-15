@@ -121,7 +121,7 @@ theorem pair_inj {T : Finset (𝓞 K)} {i j : Fin (count T)} {b d : Bool}
     have hi := i.isLt
     have hj := j.isLt
     cases u <;> cases v <;> simp [idx] at he
-    all_goals first | exact ⟨he,rfl⟩ | exact ⟨Fin.ext he,rfl⟩ | omega
+    all_goals first | exact ⟨Fin.ext he,rfl⟩ | omega
   obtain ⟨hij,hbd⟩ := aux (if swap T i then !b else b) (if swap T j then !d else d) h
   subst j
   refine ⟨rfl,?_⟩

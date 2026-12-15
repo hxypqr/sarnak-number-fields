@@ -150,3 +150,7 @@ public import SarnakK.RowSample
 public import SarnakK.MixedRecovery
 public import SarnakK.SampleBound
 public import SarnakK.ExteriorLimit
+public import SarnakK.SeparatedTests
+public import SarnakK.ExchangeMoments
+public import SarnakK.SwapVisible
+public import SarnakK.WindowRecovery

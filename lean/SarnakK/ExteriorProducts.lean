@@ -32,7 +32,8 @@ def Tested (μ : Measure Ω) (m : MeasurableSpace Ω) (X F : Ω → ℝ) : Prop 
 theorem tested_of_condExp {m : MeasurableSpace Ω} {X F : Ω → ℝ}
     (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)] (hX : Integrable X μ)
     (hb : ∀ᵐ y ∂μ, |X y| ≤ 1) (hF : μ[X | m] =ᵐ[μ] F) :
-    Tested μ m X F := by
+    @Tested Ω mΩ μ m X F := by
+  let _ : MeasurableSpace Ω := mΩ
   intro g hg hi
   have hprod : Integrable (X • g) μ := by
     refine hi.norm.mono' (hX.aestronglyMeasurable.smul hi.aestronglyMeasurable) ?_
