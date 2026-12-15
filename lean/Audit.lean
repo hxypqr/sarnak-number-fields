@@ -62,3 +62,11 @@ import SarnakK
 #print axioms SarnakK.twisted_slope_von_neumann
 #print axioms SarnakK.prime_model_bound
 #print axioms SarnakK.shortBoxInput_iff_cubeMoments
+#print axioms SarnakK.region_embeddings
+#print axioms SarnakK.cubeCount_lower
+#print axioms SarnakK.degenerateCubes_card
+#print axioms SarnakK.degenerateCubes_density
+#print axioms SarnakK.distinctMoment_error
+#print axioms SarnakK.shortBoxInput_iff_distinctMoments
+#print axioms SarnakK.preservesDiff_cube
+#print axioms SarnakK.gowersPower_extendZero

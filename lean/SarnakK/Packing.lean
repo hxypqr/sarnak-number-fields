@@ -52,6 +52,32 @@ private lemma linear_cost (e : Coordinates K) {E : Type} [NormedAddCommGroup E]
     _ = B * ‖vec e x‖ := (Finset.sum_mul _ _ _).symm
     _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
 
+private lemma region_vec_bound (e : Coordinates K) (Ω : Set (Fin (Module.finrank ℚ K) → ℝ))
+    (hΩ : Bornology.IsBounded Ω) {M R : ℝ} (hmb : ∀ x ∈ Ω, ‖x‖ ≤ M)
+    (hp : 0 < R) {n : 𝓞 K} (hn : n ∈ region e Ω R) : ‖vec e n‖ ≤ M * R := by
+  have hm : ‖R⁻¹ • vec e n‖ ≤ M := by
+    apply hmb
+    convert (mem_region e Ω hΩ hp n).mp hn using 1
+    funext j
+    simp [vec, div_eq_mul_inv, mul_comm]
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp), mul_comm,
+    ← div_eq_mul_inv] at hm
+  exact (div_le_iff₀ hp).mp hm
+
+theorem region_embeddings (e : Coordinates K) (Ω : Set (Fin (Module.finrank ℚ K) → ℝ))
+    (hΩ : Bornology.IsBounded Ω) :
+    ∃ B : ℝ, 0 < B ∧ ∀ᶠ R : ℝ in atTop, ∀ x ∈ region e Ω R,
+      ∀ φ : K →+* ℂ, ‖φ (x : K)‖ ≤ B * R := by
+  obtain ⟨M, hM, hmb⟩ := hΩ.exists_pos_norm_le
+  let f := ((canonicalEmbedding K).comp (algebraMap (𝓞 K) K)).toAddMonoidHom
+  obtain ⟨L, hL, hf⟩ := linear_cost e f
+  refine ⟨L * M, mul_pos hL hM, ?_⟩
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with R hR
+  intro n hn φ
+  rw [mul_assoc]
+  exact (norm_le_pi_norm (f n) φ).trans ((hf n).trans
+    (mul_le_mul_of_nonneg_left (region_vec_bound e Ω hΩ hmb hR hn) hL.le))
+
 private lemma ideal_lower (e : Coordinates K) :
     ∃ L : ℝ, 0 < L ∧ ∀ I : Ideal (𝓞 K), ∀ x : 𝓞 K, x ∈ I → x ≠ 0 →
       (Ideal.absNorm I : ℝ) ≤ (L * ‖vec e x‖) ^ Module.finrank ℚ K := by
@@ -159,15 +185,7 @@ theorem ideal_packing (e : Coordinates K) (Ω : Set (Fin (Module.finrank ℚ K) 
   have hv (n : 𝓞 K) (hn : n ∈ S) : r ≤ ‖v n‖ ∧ ‖v n‖ ≤ A * R := by
     obtain ⟨hn',hne,hmem⟩ := Finset.mem_filter.mp hn
     refine ⟨hl _ hmem hne, ?_⟩
-    have hnorm : ‖vec e n‖ ≤ M * R := by
-      have hm : ‖R⁻¹ • vec e n‖ ≤ M := by
-        apply hmb
-        convert (mem_region e Ω hΩ hp n).mp hn' using 1
-        funext j
-        simp [vec, div_eq_mul_inv, mul_comm]
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp), mul_comm,
-        ← div_eq_mul_inv] at hm
-      exact (div_le_iff₀ hp).mp hm
+    have hnorm := region_vec_bound e Ω hΩ hmb hp hn'
     unfold v
     rw [map_add]
     refine (norm_add_le _ _).trans ?_

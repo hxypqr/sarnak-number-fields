@@ -167,7 +167,8 @@ theorem gowersPower_sq_le (n : ℕ) (f : G → ℂ) :
     simp only [gowersPower, multiplicativeDiff]
     exact (pow_le_pow_left₀ (sq_nonneg _) h 2).trans (avg_sq _)
   | succ n ih =>
-    rw [gowersPower (n+1) f, gowersPower (n+1+1) f]
+    conv_lhs => rw [gowersPower]
+    conv_rhs => rw [gowersPower]
     exact (avg_sq _).trans (Finset.expect_le_expect (fun _ _ => ih _))
 
 theorem le_gowersPower_of_le {f : G → ℂ} {x : ℝ} (hx : 0 ≤ x) {m n : ℕ}

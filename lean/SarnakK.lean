@@ -24,3 +24,6 @@ public import SarnakK.Residue
 public import SarnakK.Twist
 public import SarnakK.Replacement
 public import SarnakK.Moment
+public import SarnakK.CubeCount
+public import SarnakK.Distinct
+public import SarnakK.Embedding
