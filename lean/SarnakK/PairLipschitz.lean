@@ -19,7 +19,8 @@ open scoped BigOperators Classical
 
 variable {I V : Type} [Fintype I]
 
-private def changed {α : Type} (x y : α) : ℝ := if x = y then 0 else 1
+/-- Contribution of one coordinate to Hamming distance. -/
+def changed {α : Type} (x y : α) : ℝ := if x = y then 0 else 1
 
 private theorem changed_nonneg {α : Type} (x y : α) : 0 ≤ changed x y := by
   unfold changed
@@ -133,6 +134,7 @@ private theorem entry_mean (k : ∀ i, Z i → V → ℝ) (W : V → ℝ) (A : V
   refine Finset.expect_congr rfl fun i _ => ?_
   rw [Finset.expect_comm]
 
+omit [Fintype I] in
 private theorem entry_nonneg (k : ∀ i, Z i → V → ℝ) (W : V → ℝ) (A : V → I → ℝ)
     (hk : ∀ i x v, 0 ≤ k i x v) (hW : ∀ v, 0 ≤ W v) (z : ∀ i, Z i) (i j : I) :
     0 ≤ entry k W A z i j := by
@@ -140,6 +142,7 @@ private theorem entry_nonneg (k : ∀ i, Z i → V → ℝ) (W : V → ℝ) (A :
   exact Finset.expect_nonneg fun v _ => mul_nonneg (hW v) (mul_nonneg
     (mul_nonneg (hk i (z i) v) (hk j (z j) v)) (sq_nonneg _))
 
+omit [Fintype I] in
 private theorem entry_symm (k : ∀ i, Z i → V → ℝ) (W : V → ℝ) (A : V → I → ℝ)
     (z : ∀ i, Z i) (i j : I) : entry k W A z i j = entry k W A z j i := by
   unfold entry sites

@@ -193,3 +193,12 @@ import SarnakK
 #print axioms SarnakK.RecordFit.common_observation
 #print axioms SarnakK.boxUniformity_sub_pow_le
 #print axioms SarnakK.primeModel_uniform_bound
+#print axioms SarnakK.RecordFit.residueHit_mean
+#print axioms SarnakK.RecordFit.common_residue_observation
+#print axioms SarnakK.expect_prod_coords
+#print axioms SarnakK.PrimeClasses.model_on_cube
+#print axioms SarnakK.PrimeClasses.factor_average
+#print axioms SarnakK.PrimeClasses.factor_compl
+#print axioms SarnakK.PrimeClasses.decompose
+#print axioms SarnakK.PrimeClasses.mixed_of_classes
+#print axioms SarnakK.PrimeClasses.prime_boxes_of_classes

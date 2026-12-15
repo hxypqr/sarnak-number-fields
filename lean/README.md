@@ -217,7 +217,10 @@ weight and the normalized small-prime model. Under the explicit
 mixed-moment formula `PrimeMixedInput`, it proves `primeModel_iterated_limit`
 by expanding the product over cube vertices. Establishing the mixed-moment
 formula for the actual prime boxes still requires the linear forms theorem
-and the lattice count.
+and the lattice count. [PrimeClasses](SarnakK/PrimeClasses.lean) reduces
+that input to counts of products of von Mangoldt weights in fixed residue
+classes. [ProductAverage](SarnakK/ProductAverage.lean) separates the local
+averages over the small primes.
 
 ### From independent marks to a common observation
 
@@ -228,7 +231,9 @@ starts with one- and two-row mass bounds and fits that agree at hits. It
 controls the common observation even when the record is selected from the
 entire residue vector. To apply it one still needs the arithmetic construction
 of the records, the row bounds, the estimates for the fitted rows and the
-asymptotic parameter choices.
+asymptotic parameter choices. [ResidueObservation](SarnakK/ResidueObservation.lean)
+specializes the bound to divisibility indicators with a row-length bound
+and at most one common site per pair of rows.
 
 ## Open obligations
 

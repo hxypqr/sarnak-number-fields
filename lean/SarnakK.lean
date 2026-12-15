@@ -61,3 +61,6 @@ public import SarnakK.MarkAverage
 public import SarnakK.PairLipschitz
 public import SarnakK.RowTail
 public import SarnakK.CommonObservation
+public import SarnakK.ResidueObservation
+public import SarnakK.ProductAverage
+public import SarnakK.PrimeClasses

@@ -42,7 +42,7 @@ private lemma primeFactor_bound (s : Finset (Finset (Fin m))) {p : ℕ}
   · have hs : s.card ≤ 2 ^ m := by
       simpa only [Fintype.card_finset, Fintype.card_fin] using Finset.card_le_univ s
     have hs' : (s.card : ℝ) ≤ ((2 ^ m : ℕ) : ℝ) := by exact_mod_cast hs
-    rw [primeFactor, dif_pos hp]
+    rw [primeFactor, dite_eq_left hp]
     refine (modRing_beta_bound K hp hlarge s).trans
       (div_le_div_of_nonneg_right ?_ (sq_nonneg _))
     unfold coeff
@@ -50,7 +50,7 @@ private lemma primeFactor_bound (s : Finset (Finset (Fin m))) {p : ℕ}
     refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
     exact mul_le_mul (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hs)
       (pow_le_pow_left₀ (by positivity) hs' 2) (sq_nonneg _) (by positivity)
-  · rw [primeFactor, dif_neg hp, sub_self, abs_zero]
+  · rw [primeFactor, dite_eq_right hp, sub_self, abs_zero]
     exact div_nonneg (coeff_pos K m).le (sq_nonneg _)
 
 /-- The small primes enter the series as a finite initial segment. -/

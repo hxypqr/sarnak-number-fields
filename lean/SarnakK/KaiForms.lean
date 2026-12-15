@@ -48,10 +48,10 @@ private theorem separate {a b : Finset (Fin m)} {i : Fin m} (ha : i ∈ a) (hb :
     (x y : R) : ∃ z, vertex R a z = x ∧ vertex R b z = y := by
   refine ⟨(y, fun j => if i = j then x - y else 0), ?_, ?_⟩
   · change y + (∑ j ∈ a, if i = j then x - y else 0) = x
-    rw [Finset.sum_ite_eq, if_pos ha]
+    rw [Finset.sum_ite_eq, ite_eq_left ha]
     abel
   · change y + (∑ j ∈ b, if i = j then x - y else 0) = y
-    rw [Finset.sum_ite_eq, if_neg hb, add_zero]
+    rw [Finset.sum_ite_eq, ite_eq_right hb, add_zero]
 
 /-- A differing increment and the origin realize any two prescribed values. -/
 theorem vertex_pair (R : Type) [CommRing R] {a b : Finset (Fin m)} (hab : a ≠ b)
@@ -176,9 +176,11 @@ theorem classBeta_of_unit {d : R} (hd : IsUnit d) (b : CubeSpace R m)
       invFun := fun z => u • (z - b)
       left_inv := by
         intro z
+        change u • (b + d • z - b) = z
         rw [add_sub_cancel_left, smul_smul, mul_comm u d, hu, one_smul]
       right_inv := by
         intro z
+        change b + d • (u • (z - b)) = z
         rw [smul_smul, hu, one_smul]
         abel }
   unfold classBeta beta

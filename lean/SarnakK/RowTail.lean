@@ -80,8 +80,9 @@ theorem independent_row_tail (g : ∀ i, Z i → ℝ) {C b : ℝ} (hb : 0 < b)
       Real.add_one_le_exp (2 * t * C)]
   have hprod : (𝔼 z : (∀ i, Z i), ∏ i, f i (z i)) ≤ Real.exp (M * (2 * t * C)) := by
     rw [factor_coordinates]
-    refine (Finset.prod_le_prod (fun i _ => Finset.expect_nonneg
-      (fun x _ => (Real.exp_pos (t * g i x)).le)) (fun i _ => hfixed i)).trans_eq ?_
+    have hnn (i : I) : 0 ≤ 𝔼 x, f i x :=
+      Finset.expect_nonneg (fun x _ => (Real.exp_pos (t * g i x)).le)
+    refine (Finset.prod_le_prod₀ (fun i _ => hnn i) (fun i _ => hfixed i)).trans_eq ?_
     rw [Finset.prod_const, Finset.card_univ, ← Real.exp_nat_mul]
   have hbound (z : ∀ i, Z i) :
       (if (𝔼 i, g i (z i)) ≤ 4 * C then (0 : ℝ) else 1) ≤
@@ -160,7 +161,8 @@ theorem row_bad_probability (W : V → ℝ) (k : ∀ i, Z i → V → ℝ)
   have hnonneg (i : I) (z : ∀ j, Z j) : 0 ≤ bad i z := by
     unfold bad
     split <;> norm_num
-  have hunion (z : ∀ i, Z i) : (if z ∈ G then (0 : ℝ) else 1) ≤ ∑ i, bad i z := by
+  have hunion (z : ∀ i, Z i) :
+      @ite ℝ (z ∈ G) (Classical.propDecidable _) 0 1 ≤ ∑ i, bad i z := by
     split
     · exact Finset.sum_nonneg fun i _ => hnonneg i z
     · rename_i h

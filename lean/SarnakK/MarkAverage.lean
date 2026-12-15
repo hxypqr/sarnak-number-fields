@@ -119,8 +119,10 @@ theorem singleBias_update [Nonempty I] [Fintype V] (W : V → ℝ) (k : ∀ i, Z
   have hc (a b c : ℝ) : a - c - (b - c) = a - b := by ring
   rw [hf, hf, hc, ← Finset.expect_sub_distrib, Fintype.expect_eq_sum_div_card,
     Finset.sum_eq_single i]
-  · rw [Function.update_self, abs_div, abs_of_nonneg (Nat.cast_nonneg (Fintype.card I))]
-    apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  · have hcard : (0 : ℝ) ≤ Fintype.card I := Nat.cast_nonneg _
+    have habs : |(Fintype.card I : ℝ)| = (Fintype.card I : ℝ) := abs_of_nonneg hcard
+    rw [Function.update_self, abs_div, habs]
+    apply div_le_div_of_nonneg_right _ hcard
     rw [abs_le]
     constructor <;> linarith only [(hr x).1, (hr x).2, (hr (z i)).1, (hr (z i)).2]
   · intro j _ hj
