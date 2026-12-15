@@ -593,3 +593,7 @@ import SarnakK
 #print axioms SarnakK.RobustSet.tail_energy
 #print axioms SarnakK.RobustSet.normalized_trace
 #print axioms SarnakK.RobustSet.paths_of_tail
+#print axioms SarnakK.RobustSet.weighted_spectrum
+#print axioms SarnakK.RobustSet.mode_pairing
+#print axioms SarnakK.RobustSet.eigen_equation
+#print axioms SarnakK.RobustSet.retained_mass
