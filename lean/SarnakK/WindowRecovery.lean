@@ -61,12 +61,14 @@ def push (D : MixedRows (s := s) B W j) (n : ℕ) (g : (↥s → ℝ) → ℂ) :
       ((D.row n y).u i.val * g (fun t => (D.row n y).V z i x t.val))) ∂D.μ n
 
 theorem product (D : MixedRows (s := s) B W j) (c : ℂ) (n : ℕ)
-    (h : ∀ g : (↥s → ℝ) → ℂ, Continuous g → Z.evaluate g = c * push D n g) :
-    Z.original = c * D.moment n := by
-  letI := Z.space
-  letI := Z.finite
-  letI := D.meas n
-  letI := B.qall n
+    {δ : ℝ} (h : ∀ g : (↥s → ℝ) → ℂ, Continuous g →
+      (∀ a : ↥s → ℝ, (∀ i, |a i| ≤ 1) → ‖g a‖ ≤ 1) →
+      ‖Z.evaluate g - c * push D n g‖ ≤ δ) :
+    ‖Z.original - c * D.moment n‖ ≤ δ := by
+  let _ := Z.space
+  let _ := Z.finite
+  let _ := D.meas n
+  let _ := B.qall n
   let g : (↥s → ℝ) → ℂ := fun a => ∏ t : ↥s, (a t : ℂ)
   have hg : Continuous g := by unfold g; fun_prop
   have hp (a : 𝓞 K → ℝ) :
@@ -74,17 +76,26 @@ theorem product (D : MixedRows (s := s) B W j) (c : ℂ) (n : ℕ)
     Finset.prod_attach s (fun t => (a t : ℂ))
   have he := ExteriorProducts.conditional_products_of_approx Z.μ s Z.M
     Z.sign Z.F Z.sub Z.bound Z.other Z.approx Z.intSign Z.cond Z.w Z.intWeight Z.visible
-  refine he.trans ?_
+  have hg1 (a : ↥s → ℝ) (ha : ∀ i, |a i| ≤ 1) : ‖g a‖ ≤ 1 := by
+    unfold g
+    rw [norm_prod]
+    refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
+    rw [Complex.norm_real, Real.norm_eq_abs]
+    exact ha i
   have hu : Z.evaluate g = ∫ x, Z.w x * ∏ t ∈ s, (Z.F t x : ℂ) ∂Z.μ := by
     unfold evaluate
     exact integral_congr_ae (Eventually.of_forall fun x =>
       congrArg (Z.w x * ·) (hp (fun t => Z.F t x)))
-  rw [← hu, h g hg]
-  congr 1
-  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-  refine Finset.expect_congr rfl fun z _ => Finset.expect_congr rfl fun i _ =>
-    Finset.expect_congr rfl fun x _ => ?_
-  rw [hp ((D.row n y).V z i x)]
+  have hpushed : push D n g = D.moment n := by
+    unfold push MixedRows.moment
+    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+    unfold RowSample.value
+    refine Finset.expect_congr rfl fun z _ => Finset.expect_congr rfl fun i _ =>
+      Finset.expect_congr rfl fun x _ => ?_
+    rw [hp ((D.row n y).V z i x)]
+  have ha := h g hg hg1
+  rw [hu, hpushed, ← he] at ha
+  exact ha
 
 end ExteriorWindow
 
@@ -103,14 +114,18 @@ def WindowRealization (K : Type) [Field K] [NumberField K]
       LogPrimeAsymptotic B.T B.P ∧ KaiVolumeInput K
         (translateWindow (fun R => cube e (B.side R + 1)) B.offset) s.card ∧
       ∃ D : MixedRows (s := s) B W j, ∃ c : ℂ, ∀ n, ∀ g : (↥s → ℝ) → ℂ,
-        Continuous g → Z.evaluate g = c * ExteriorWindow.push D n g
+        Continuous g → (∀ a : ↥s → ℝ, (∀ i, |a i| ≤ 1) → ‖g a‖ ≤ 1) →
+          ‖Z.evaluate g - c * ExteriorWindow.push D n g‖ ≤ ε
 
 theorem mixtures_of_windows (hw : WindowRealization K W) : MixedRealization K W := by
   intro e hl Ω hΩ hb s hs he R hR ε hε
-  obtain ⟨φ,hφ,Z,ha,j,hj,B,hsum,hvol,D,c,h⟩ := hw e hl Ω hΩ hb s hs he R hR ε hε
+  obtain ⟨φ,hφ,Z,ha,j,hj,B,hsum,hvol,D,c,h⟩ := hw e hl Ω hΩ hb s hs he R hR (ε / 2) (half_pos hε)
   refine ⟨φ,hφ,j,hj,B,hsum,hvol,D,c,fun n => ?_⟩
-  rw [← Z.product D c n (h n)]
-  exact ha n
+  have hp := Z.product D c n (h n)
+  have htriangle := norm_add_le ((evenAverage e Ω s (R (φ n)) : ℂ) - Z.original)
+    (Z.original - c * D.moment n)
+  rw [sub_add_sub_cancel] at htriangle
+  exact htriangle.trans ((add_le_add (ha n) hp).trans_eq (add_halves ε))
 
 theorem both_of_separated_and_windows
     (hi : ∀ r : ℕ, 2 ≤ r → IntervalInverse W r)

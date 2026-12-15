@@ -48,7 +48,7 @@ def moment (n : ℕ) : ℂ :=
 theorem small_loss (c : ℕ) :
     letI := D.meas
     Tendsto (fun n => ∫ y, D.loss c n y ∂D.μ n) atTop (𝓝 0) := by
-  letI := D.meas
+  let _ := D.meas
   cases c with
   | zero => exact D.fitted
   | succ c =>
@@ -64,8 +64,8 @@ theorem no_bias
     (hvol : KaiVolumeInput K
       (translateWindow (fun R => cube e (B.side R + 1)) B.offset) s.card)
     {ε : ℝ} (hε : 0 < ε) (h : ∀ n, ε ≤ ‖D.moment n‖) : False := by
-  letI := D.meas
-  letI := D.prob
+  let _ := D.meas
+  let _ := D.prob
   obtain ⟨y, hy, ht⟩ := select_path D.μ (fun n y => (D.row n y).value s) D.loss
     D.integrable D.finite (Good := fun n y => (D.row n y).Good W s j (fun c => D.loss c n y))
     (fun n => (D.good n).mono fun y hy => ⟨hy, (D.row n y).value_bound s hy.amplitude hy.bounded⟩)

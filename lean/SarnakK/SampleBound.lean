@@ -23,8 +23,8 @@ theorem value_bound {K : Type} [Field K] [NumberField K] {e : Coordinates K}
     {k : ℕ} {B : RowFrame e k} {n : ℕ} (d : RowSample B n) (s : Finset (𝓞 K))
     (hu : ∀ y ∈ B.T n, ‖d.u y‖ ≤ 1) (hV : ∀ z i x t, |d.V z i x t| ≤ 1) :
     ‖d.value s‖ ≤ 1 := by
-  letI := B.qall n
-  letI := B.inh n
+  let _ := B.qall n
+  let _ := B.inh n
   have hrow (z : B.Period n) :
       (𝔼 i, 𝔼 x, mark B n z i x) =
         𝔼 x : ↥(cube e (B.P n)), wordMark (principalRow (B.T n)) z x.val :=
@@ -49,9 +49,9 @@ theorem value_bound {K : Type} [Field K] [NumberField K] {e : Coordinates K}
       rw [Finset.expect_comm]
       simp only [wordMark_mean]
       rcases isEmpty_or_nonempty ↥(cube e (B.P n)) with hx | hx
-      · letI := hx
-        simp [Fintype.expect_eq_sum_div_card]
-      · letI := hx
+      · let _ := hx
+        simp
+      · let _ := hx
         exact (Fintype.expect_const (ι := ↥(cube e (B.P n))) (1 : ℝ)).le
 
 end SarnakK.RowSample

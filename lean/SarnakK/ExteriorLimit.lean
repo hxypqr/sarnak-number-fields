@@ -18,7 +18,7 @@ open MeasureTheory Filter
 open scoped MeasureTheory Topology BigOperators Classical
 
 variable {Ω ι : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
-  {m : MeasurableSpace Ω} {F : Ω → ℝ}
+  {F : Ω → ℝ}
 
 /-- The squared errors must be integrable, since Lean's total integral
 also vanishes for nonintegrable functions. -/
@@ -28,7 +28,7 @@ def Approx (μ : Measure Ω) (m : MeasurableSpace Ω) (F : Ω → ℝ) : Prop :=
 
 variable [IsFiniteMeasure μ]
 
-theorem visible_of_approx (h : @Approx Ω mΩ μ m F) : AEStronglyMeasurable[m] F μ := by
+theorem visible_of_approx {m : MeasurableSpace Ω} (h : @Approx Ω mΩ μ m F) : AEStronglyMeasurable[m] F μ := by
   let _ : MeasurableSpace Ω := mΩ
   choose g hg hi he using fun n : ℕ => h (1 / ((n : ℝ) + 1)) (by positivity)
   have hconv : TendstoInMeasure μ g atTop F := by
@@ -45,7 +45,7 @@ theorem visible_of_approx (h : @Approx Ω mΩ μ m F) : AEStronglyMeasurable[m] 
       intro y hy
       change δ ≤ ‖g n y - F y‖ at hy
       rw [norm_sub_rev, Real.norm_eq_abs] at hy
-      simpa only [Set.mem_setOf_eq, sq_abs] using pow_le_pow_left₀ hδ.le hy 2
+      simpa only [Set.mem_ofPred_eq, sq_abs] using pow_le_pow_left₀ hδ.le hy 2
     refine (measureReal_mono (μ := μ) hs).trans ?_
     rw [le_div_iff₀ hd, mul_comm]
     exact (mul_meas_ge_le_integral_of_nonneg
@@ -59,7 +59,7 @@ theorem visible_of_approx (h : @Approx Ω mΩ μ m F) : AEStronglyMeasurable[m] 
   filter_upwards [hk, heq] with y hy ey
   simpa only [ey] using hy.limsup_eq.symm
 
-private theorem abs_le_one_of_condExp {X : Ω → ℝ} (hm : m ≤ mΩ)
+private theorem abs_le_one_of_condExp {m : MeasurableSpace Ω} {X : Ω → ℝ} (hm : m ≤ mΩ)
     (hi : Integrable X μ) (hx : ∀ᵐ y ∂μ, |X y| ≤ 1)
     (hc : μ[X | m] =ᵐ[μ] F) : ∀ᵐ y ∂μ, |F y| ≤ 1 := by
   let _ : MeasurableSpace Ω := mΩ

@@ -20,14 +20,14 @@ open MeasureTheory Filter OrdinaryLaw
 open scoped NumberField BigOperators Topology
 
 variable {K : Type} [Field K] [NumberField K]
-variable {X B : Type} [mX : MeasurableSpace X] [MeasurableSpace B]
+variable {X B : Type} {m : MeasurableSpace X} [mX : MeasurableSpace X] [MeasurableSpace B]
 
 /-- A cylinder makes only the queries in J. -/
 def cylinder {J : Finset K} (f : B × (↥J → ℝ) → ℝ) (t : B) (u : K → ℝ) : ℝ :=
   f (t, fun j => u j.val)
 
 theorem measurable_predictor {I : Type} [Fintype I] (S : Slices K X B I)
-    {m : MeasurableSpace X} {J : Finset K} (E : Finset K)
+    {J : Finset K} (E : Finset K)
     (f : B × (↥J → ℝ) → ℝ) (hf : Measurable f) (hJ : 0 ∉ J)
     (haux : Measurable[m] S.aux) (hmove : ∀ i, Measurable (S.move i))
     (hM : ∀ i, Measurable (S.M (S.p i)))
@@ -58,7 +58,7 @@ theorem approx_of_sequence {I : ℕ → Type} [∀ n, Fintype (I n)]
     {μ : Measure X} [IsFiniteMeasure μ] {F : X → ℝ}
     (hμ : ∀ n, (S n).μ = μ) (hF : ∀ n, (S n).F = F)
     (hFm : Measurable F) (hF₁ : ∀ᵐ x ∂μ, |F x| ≤ 1)
-    {m : MeasurableSpace X} (hm : m ≤ mX) (E : Finset K)
+    (hm : m ≤ mX) (E : Finset K)
     (J : ℕ → Finset K) (f : ∀ n, B × (↥(J n) → ℝ) → ℝ)
     (hf : ∀ n, Measurable (f n)) (hJ : ∀ n, 0 ∉ J n)
     (haux : ∀ n, Measurable[m] (S n).aux)
@@ -104,7 +104,7 @@ theorem approx_of_sequence {I : ℕ → Type} [∀ n, Fintype (I n)]
     rw [Real.norm_eq_abs, abs_pow]
     exact pow_le_pow_left₀ (abs_nonneg _) hbound 2
   refine ⟨g, hg.stronglyMeasurable.aestronglyMeasurable, ig, ?_⟩
-  letI : IsFiniteMeasure (S n).μ := by rw [hμ n]; infer_instance
+  let _ : IsFiniteMeasure (S n).μ := by rw [hμ n]; infer_instance
   have h := (S n).error (cylinder (f n)) (hδ n) hV hL (hη n) hA (hratio n)
     (by rw [hμ n, hF n]; exact hF₁)
     (by rw [hμ n, hF n]; exact ig)

@@ -24,7 +24,7 @@ def SeparatedCentres (A : Finset (𝓞 K)) (m : ℕ) : Prop :=
 
 theorem separate_centres (e : Coordinates K) (A : Finset (𝓞 K)) {m : ℕ} (hm : 0 < m) :
     ∃ B ⊆ A, SeparatedCentres B m ∧ A.card ≤ m ^ Module.finrank ℚ K * B.card := by
-  letI : NeZero m := ⟨hm.ne'⟩
+  let _ : NeZero m := ⟨hm.ne'⟩
   let Z := Fin (Module.finrank ℚ K) → ZMod m
   let f : 𝓞 K → Z := fun x j => (e x j : ZMod m)
   let B (z : Z) := A.filter fun x => f x = z
@@ -62,7 +62,13 @@ theorem separate_centres (e : Coordinates K) (A : Finset (𝓞 K)) {m : ℕ} (hm
       A.card = ∑ u : Z, (B u).card := by
         simp only [hcount]
         rw [Finset.sum_comm]
-        simp
+        have hone (x : 𝓞 K) : (∑ u : Z, if f x = u then (1 : ℕ) else 0) = 1 := by
+          rw [Finset.sum_eq_single (f x)]
+          · exact if_pos rfl
+          · intro y _ hne
+            exact if_neg (Ne.symm hne)
+          · exact fun h => (h (Finset.mem_univ _)).elim
+        simp only [hone, Finset.sum_const, smul_eq_mul, mul_one]
       _ ≤ ∑ _u : Z, (B z).card := Finset.sum_le_sum hz
       _ = _ := by simp [Z, ZMod.card]
 
@@ -74,7 +80,7 @@ def SparseSeparatedTests (e : Coordinates K) (tests : ℕ → Set (𝓞 K → �
     ∀ ρ : ℝ, 0 < ρ → ∃ C : ℕ, 0 < C ∧ ∀ δ : ℝ, 0 < δ → ∀ᶠ j in atTop,
       ∀ A : Finset (𝓞 K), A ⊆ annulus K L (X j) → SeparatedCentres A (C * h j) →
       ∀ w : ↥A → AdmissibleTests (tests k),
-        (∀ n, ρ ≤ testCorrelation e (h j) n.val (w n).val) →
+        (∀ n : ↥A, ρ ≤ testCorrelation e (h j) n.val (w n).val) →
         (h j : ℝ) ^ Module.finrank ℚ K * A.card ≤ δ * X j ^ Module.finrank ℚ K
 
 theorem sparse_of_separated {e : Coordinates K} {tests : ℕ → Set (𝓞 K → ℂ)}

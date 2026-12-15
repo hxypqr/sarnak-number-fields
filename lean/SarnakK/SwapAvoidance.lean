@@ -21,8 +21,12 @@ variable {K : Type} [Field K] [NumberField K]
 
 def swapDen (r : K) : 𝓞 K := (fraction r).choose_spec.choose
 
-def swapCutoff (I E : Finset K) : ℕ :=
-  (I ×ˢ E).sup fun z => Ideal.absNorm (Ideal.span {swapDen (z.2 / z.1)})
+def denominatorCost (r : K) : ℕ := Ideal.absNorm (Ideal.span {swapDen r})
+
+def pairCutoff (I E : Finset K) (f : K → ℕ) : ℕ :=
+  I.sup fun i => E.sup fun e => f (e / i)
+
+def swapCutoff (I E : Finset K) : ℕ := pairCutoff I E denominatorCost
 
 def swapForbidden (I E : Finset K) : Finset (Ideal (𝓞 K)) :=
   (Ideal.finite_setOfPred_absNorm_le (S := 𝓞 K) (swapCutoff I E)).toFinset
@@ -63,10 +67,10 @@ private theorem denominator_bound {P : Ideal (𝓞 K)}
     exact hb
   exact Nat.le_of_dvd hpos (Ideal.absNorm_dvd_absNorm_of_le hle)
 
-private theorem cutoff_ge {I E : Finset K} {i e : K} (hi : i ∈ I) (he : e ∈ E) :
-    Ideal.absNorm (Ideal.span {swapDen (e / i)}) ≤ swapCutoff I E :=
-  Finset.le_sup (f := fun z : K × K => Ideal.absNorm (Ideal.span {swapDen (z.2 / z.1)}))
-    (show (i,e) ∈ I ×ˢ E from Finset.mem_product.mpr ⟨hi,he⟩)
+private theorem cutoff_ge (f : K → ℕ) {I E : Finset K} {i e : K} (hi : i ∈ I) (he : e ∈ E) :
+    f (e / i) ≤ pairCutoff I E f :=
+  (Finset.le_sup (f := fun t => f (t / i)) he).trans
+    (Finset.le_sup (f := fun u => E.sup fun t => f (t / u)) hi)
 
 /-- The numerator need only be invertible modulo the chosen prime. -/
 theorem swap_exclusion (I E : Finset K) {P : Ideal (𝓞 K)}
@@ -74,10 +78,12 @@ theorem swap_exclusion (I E : Finset K) {P : Ideal (𝓞 K)}
     {x y : 𝓞 K} (hx : x ∉ P) (hy : y ∈ P) (hy0 : y ≠ 0)
     {i : K} (hi : i ∈ I) (hi0 : i ≠ 0) : (x : K) / y * i ∉ E := by
   intro h
-  have hcap := cutoff_ge hi h
+  have hcap := cutoff_ge denominatorCost hi h
   rw [mul_div_cancel_right₀ _ hi0] at hcap
   obtain ⟨hb,a,he⟩ := denominator_spec ((x : K) / y)
-  exact hbig.not_ge ((denominator_bound hp hx hy hy0 _ a hb he).trans hcap)
+  apply hbig.not_ge
+  apply le_trans _ hcap
+  exact denominator_bound hp hx hy hy0 _ a hb he
 
 theorem swap_avoids (I E : Finset K) {p q : 𝓞 K}
     (hp : Prime (Ideal.span {p})) (hq : Prime (Ideal.span {q}))

@@ -479,6 +479,27 @@ The [two-band proof](SarnakK/WeightedDescent.lean) is applied to each
 integrated test bound before selecting the path. Deterministic records
 consume the resulting decay estimates directly.
 
+### The overlap graph
+
+[SeparatedTests](SarnakK/SeparatedTests.lean) keeps a single congruence
+class modulo $C h$. The selected centres are separated by $C h$ in
+the maximum over embeddings and retain at least a fraction $(Ch)^{-D}$.
+
+For the manuscript's lemma on producing overlaps, the vertices of
+[OverlapGraph](SarnakK/OverlapGraph.lean) are pairs of a centre and
+a prime label. The graph uses ordered pairs of these vertices.
+[OverlapEnergy](SarnakK/OverlapEnergy.lean) opens the weighted second
+moment before taking absolute values. If the label sizes lie between
+$r$ and $Q$ in every embedding, the support radii are at most $h$, and
+the separation $H$ satisfies $4Qh<rH$, each first vertex and second
+label allow at most one second centre. The archimedean distance estimate
+excludes loops when every conjugate of the centre exceeds $2Qh$ in
+modulus. [OverlapCounting](SarnakK/OverlapCounting.lean) bounds the
+repeated-label cost and the contribution of weak overlaps. The resulting
+inequality keeps the total error of removing the old mark explicit.
+Bounding that error for nilsequence products and using the surviving
+edges for arithmetic propagation remain open.
+
 ### The two-prime exchange
 
 Choose a finite set of queries $J$ avoiding zero, then choose the

@@ -154,3 +154,8 @@ public import SarnakK.SeparatedTests
 public import SarnakK.ExchangeMoments
 public import SarnakK.SwapVisible
 public import SarnakK.WindowRecovery
+public import SarnakK.OverlapEnergy
+public import SarnakK.OverlapGeometry
+public import SarnakK.OverlapGraph
+public import SarnakK.OverlapUnique
+public import SarnakK.OverlapCounting
