@@ -43,8 +43,11 @@ theorem averaged_replacement_limit {α : Type} {l : Filter α}
   have hb := (ha.add (hu.const_mul C)).const_mul L
   have hi := integral_mono_ae (hz.norm.const_mul ε)
     (hb.add (integrable_const (μ := μ n) (ε ^ 2 / 4))) hh
-  simp only [Pi.add_apply, integral_add hb (integrable_const _), integral_const_mul,
-    integral_add ha (hu.const_mul C), integral_const, probReal_univ, one_smul] at hi
+  change (∫ y, ε * ‖Z n y‖ ∂μ n) ≤ ∫ y, L * (a + C * U n y) + ε ^ 2 / 4 ∂μ n at hi
+  have hb' : Integrable (fun y => L * (a + C * U n y)) (μ n) := hb
+  rw [integral_const_mul, integral_add hb' (integrable_const _), integral_const_mul,
+    integral_add ha (hu.const_mul C), integral_const_mul] at hi
+  simp only [integral_const, probReal_univ, one_smul] at hi
   have h1 : a < d := (abs_lt.mp hdisc).2
   have h2 : C * (∫ y, U n y ∂μ n) < d := by
     rw [mul_comm]

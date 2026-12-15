@@ -67,7 +67,7 @@ private theorem slope_cost (e : Coordinates K) (s : Finset ι) (a : ι → 𝓞 
     conv_lhs => rw [hy', map_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_zsmul]
-    simp [zsmul_eq_mul]
+    simp
   change (F y).natAbs ≤ (∑ j, (F (u j)).natAbs) * H
   rw [he, Finset.sum_mul]
   apply Int.ofNat_le.mp

@@ -69,7 +69,9 @@ theorem adaptive_word_deletion (e : Coordinates K) (H : ℕ)
       deletionAt e H p (fun j _ x => A j x.val) := by
   refine Finset.expect_le_expect fun z _ => ?_
   rw [word_deletion_identity]
-  exact le_ciSup (Set.finite_range _).bddAbove (pick z)
+  exact le_ciSup (f := fun j : J => ‖𝔼 i : I, 𝔼 x : ↥(cube e H),
+    (((if Quotient.out z + x.val ∈ p i then (Ideal.absNorm (p i) : ℝ) else 0)
+      - 1 : ℝ) : ℂ) * A j x.val‖) (Set.finite_range _).bddAbove (pick z)
 
 private theorem mean_sqrt_product {Z : Type} [Fintype Z] (m v : Z → ℝ)
     (hm : ∀ z, 0 ≤ m z) (hv : ∀ z, 0 ≤ v z) (hmass : (𝔼 z, m z) = 1) :

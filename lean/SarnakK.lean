@@ -119,3 +119,10 @@ public import SarnakK.AveragedReplacement
 public import SarnakK.LatticeMajorant
 public import SarnakK.WordLimit
 public import SarnakK.PrimeMass
+public import SarnakK.PrimeWordLimit
+public import SarnakK.PrimeOnly
+public import SarnakK.FiniteLaw
+public import SarnakK.MarkedAverage
+public import SarnakK.PrimeOnlyLimit
+public import SarnakK.PrimeRecord
+public import SarnakK.ProductFit

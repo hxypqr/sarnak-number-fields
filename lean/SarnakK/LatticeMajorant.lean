@@ -58,7 +58,7 @@ theorem prime_lattice_majorant (e : Coordinates K) (s : Finset ι) (hs : 2 ≤ s
   refine ⟨((2 * (c : ℝ)) ^ Module.finrank ℚ K) ^ 3, by positivity, ?_⟩
   intro H hH A B hA hB w hw b P M hb C hC hM n hn f ξ hξ hξ' hwj
   obtain ⟨q, hp, _, hq', hu, hres⟩ := hq H hH
-  letI : Fintype (ModRing K q) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
+  let : Fintype (ModRing K q) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
   obtain ⟨hA', hB', hlift⟩ := hres A B hA hB
   obtain ⟨W, hW, hjW, hsum⟩ := hlift w hw
   rw [hwj] at hjW

@@ -409,3 +409,15 @@ import SarnakK
 #print axioms SarnakK.prime_lattice_majorant
 #print axioms SarnakK.word_uniformity_limit
 #print axioms SarnakK.prime_mass_bound
+#print axioms SarnakK.prime_word_limit
+#print axioms SarnakK.principalMangoldt_prime
+#print axioms SarnakK.primeOnly_le
+#print axioms SarnakK.prime_only_reweight
+#print axioms SarnakK.exists_uniform_law
+#print axioms SarnakK.finite_averaging_limit
+#print axioms SarnakK.prime_expect_eq
+#print axioms SarnakK.marked_average_limit
+#print axioms SarnakK.primeWord_le
+#print axioms SarnakK.prime_only_limit
+#print axioms SarnakK.PrimeRecord.cancellation
+#print axioms SarnakK.product_fit_bound
