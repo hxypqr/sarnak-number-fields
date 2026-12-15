@@ -79,7 +79,11 @@ a disk growth bound in addition to $(H_K)$.
 The [generator estimate](./lean/SarnakK/UnitMain.lean) groups associates
 by their ideal, with a separate contribution from the constant mode.
 The proof takes the unit-group Fourier expansion and a summable error
-bound as inputs. The [open obligations](./lean/README.md#open-obligations)
+bound as inputs. For nontrivial residue characters,
+[ray_estimate](./lean/SarnakK/RayEstimate.lean) constructs the Hecke
+extensions with the required principal coefficients from compatible
+finite and angular data. It retains explicit growth, expansion and
+summability hypotheses. The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
 
 ### What remains open in Lean

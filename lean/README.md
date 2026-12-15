@@ -575,10 +575,50 @@ distinguished constant mode with trivial extension and nontrivial
 remaining modes. The main term is the Mellin mass of the distinguished
 weight multiplied by $X/h_K$.
 
-To apply this to the manuscript's prime-element weights one still needs
-the concrete continuous character on the open subgroup with the required
-residue and angular values, the growth estimate in the conductor aspect,
-the unit-lattice expansion and the bounds for its coefficients.
+### Realizing finite and angular characters
+
+[RayOpen](SarnakK/RayOpen.lean) proves openness of the congruence
+condition by testing integrality of the finite part of $(u-1)/b$.
+[RayUnits](SarnakK/RayUnits.lean) embeds the global residue ring
+into the product of the local residue rings at places dividing $b$.
+Divisibility of the circle suffices to extend the character along
+this injection. [ArchExtension](SarnakK/ArchExtension.lean) pulls
+the inverse angular character back at infinity.
+
+[RayLift](SarnakK/RayLift.lean) computes the finite correction on
+principal representatives. [RayCharacter](SarnakK/RayCharacter.lean)
+constructs a Hecke character from the two factors when their product
+is trivial on global units. It proves that the extension is unramified
+away from the modulus and has the prescribed principal coefficients.
+[RayEstimate](SarnakK/RayEstimate.lean) chooses these extensions inside
+the nontrivial residue estimate. The expansion hypothesis only refers
+to the original finite and angular factors. The theorem retains the
+restriction to the ray subgroup for each class twist so that the finite
+modulus and angular character are available in the growth estimate.
+
+[NormOne](SarnakK/NormOne.lean) proves compactness of the norm-one
+group modulo the integral units using the bounded part of the fundamental
+cone. [NormOneHausdorff](SarnakK/NormOneHausdorff.lean) proves the units
+are discrete and closed. [Periodized](SarnakK/Periodized.lean) constructs
+the continuous periodization of a compactly supported continuous function
+and identifies its values as sums over units. [AngularLift](SarnakK/AngularLift.lean)
+normalizes the mixed archimedean vector by its positive radial factor.
+[TorsionTwist](SarnakK/TorsionTwist.lean) and [UnitTwist](SarnakK/UnitTwist.lean)
+first match the torsion character at an infinite place and then interpolate
+on the unit lattice to obtain a compatible continuous angular character.
+
+[CompactFourier](SarnakK/CompactFourier.lean) proves Fourier inversion
+on a compact abelian group with probability Haar measure, assuming its
+continuous characters separate points and the coefficients are absolutely
+summable. Stone–Weierstrass gives uniqueness in the space of continuous
+functions. [ModeBudget](SarnakK/ModeBudget.lean) proves an explicit
+total error bound from polynomial counts of modes in each shell, linear
+growth of the archimedean parameter and decay of the radial weights
+and their Mellin costs.
+
+For the manuscript weights one must still supply growth in the
+conductor aspect, the unit-lattice expansion and quantitative bounds
+for its coefficients.
 Outside the cutoff regime one must also account for primes omitted at
 the modulus.
 
