@@ -36,7 +36,11 @@ private theorem polar_error {P : Option ℂ} (hp : ∀ p, P = some p → p.re = 
   | none =>
     have hx : 0 < X := by linarith
     have h : 0 ≤ 10 * W * X ^ sigma₀ * Real.pi := by positivity
-    simpa [vertical, polar, poleMain] using h
+    refine ⟨?_,?_⟩
+    · simp only [polar, mul_zero]
+      change Integrable (fun _ : ℝ => (0 : ℂ))
+      simp
+    · simpa [vertical, polar, poleMain] using h
   | some p => exact pole_shift_bound (hp p rfl) hX hW hw hw'
 
 variable {K : Type} [Field K] [NumberField K] {χ : HeckeCharacter K}
@@ -66,8 +70,9 @@ theorem Regularized.integral_error (D : Regularized χ)
     ring
   change ‖(∫ y, vertical (fun z => v z * (-logDeriv D.f z)) 2 y) -
     2 * Real.pi * poleMain D.pole v‖ ≤ _
-  rw [he, integral_add (show Integrable (vertical g 2) from hg)
-    (show Integrable (vertical k 2) from hk), add_sub_right_comm]
+  rw [he]
+  change ‖(∫ y, vertical g 2 y + vertical k 2 y) - 2 * Real.pi * poleMain D.pole v‖ ≤ _
+  rw [integral_add (f := vertical g 2) (g := vertical k 2) hg hk, add_sub_right_comm]
   exact (norm_add_le _ _).trans ((add_le_add hg' hk').trans_eq (by unfold shiftCost; ring))
 
 theorem Regularized.smoothed (D : Regularized χ)

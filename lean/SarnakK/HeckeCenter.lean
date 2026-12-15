@@ -27,7 +27,8 @@ private theorem log_motion {f b : ℝ → ℂ} {a C : ℝ} (ha : 2 ≤ a)
     rw [norm_div, div_le_iff₀ hp] at h
     unfold d
     rw [Real.norm_eq_abs, abs_div, abs_mul, abs_of_pos zero_lt_two,
-      abs_of_nonneg (sq_nonneg _), div_le_iff₀ (pow_pos hp _)]
+      show |‖f x‖ ^ 2| = ‖f x‖ ^ 2 from abs_of_nonneg (sq_nonneg ‖f x‖),
+      div_le_iff₀ (pow_pos hp _)]
     calc
       _ ≤ 2 * (‖f x‖ * (C * ‖f x‖)) :=
         mul_le_mul_of_nonneg_left ((abs_real_inner_le_norm _ _).trans
