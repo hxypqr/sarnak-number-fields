@@ -6,6 +6,17 @@ The arithmetic proof from the Hecke hypothesis remains open in this code.
 The project extends the block argument of
 [Norm90732 with Codex](https://github.com/Norm90732/sarnak-lean).
 
+The [porting guide](#porting-the-ordinary-chowla-argument) compares
+the individual proof steps with the integer development. The new
+[`both_of_separated_and_windows`](SarnakK/WindowRecovery.lean) allows
+auxiliary randomness in the ordinary law. A deterministic alternative
+is [`both_of_fixed_and_records`](SarnakK/RecordRecovery.lean).
+The two remaining tasks are to obtain short-box cancellation from
+the Hecke hypothesis and to construct the ordinary-law records.
+[PrimeRecord](SarnakK/PrimeRecord.lean) specifies the data used for the
+last step of the proof. The cancellation of their marked products is
+proved inside Lean.
+
 ## What the kernel checks
 
 The entry point is [Field.lean](SarnakK/Field.lean). The following names live
@@ -119,8 +130,51 @@ $h\to\infty$, $X\to\infty$, $\log h/\log X\to0$.
 ordinary even Liouville correlations to iterated local uniformity. The
 nonnegative cube sum allows enlargement to the Jordan box constructed
 in [OuterBox](SarnakK/OuterBox.lean). At fixed $h$ there are finitely many
-correlations, then the proof sends $h$ to infinity. This does not give the
-joint short-box estimate.
+correlations, then the proof sends $h$ to infinity. The separate localization
+argument below upgrades this conclusion to joint decay.
+
+### Changing the length without a rate
+
+The [mathematical proof](Localization.md) follows the Lean declarations,
+including the support factor and the two ranges of lengths.
+
+For a fixed coordinate system and order $s\ge 2$, let $U(h,X,L)$
+denote the local average on the archimedean annulus, normalized by $X^D$.
+The following three conditions are equivalent, with each condition required
+for every $L>1$.
+
+1. For each $\varepsilon>0$ there is **one** integer $h>0$ with
+   $U(h,X,L)<\varepsilon$ for every sufficiently large real $X$.
+2. The iterated local limit is zero.
+3. $U(H,X,L)$ tends to zero as $H,X\to\infty$ independently.
+
+The implication from 1 to 3 is [`FixedSide.joint`](SarnakK/JointLengths.lean).
+The short-box statement restricted to subpower sequences fits between
+3 and 2 by [Diagonal](SarnakK/Diagonal.lean). This leaves the first
+condition as a sufficient analytic estimate. It still has to be proved
+for the Liouville weight under the Hecke hypothesis.
+
+The main deterministic estimate is [`localize_cube`](SarnakK/Localization.lean).
+There is a constant $C$ such that, for each fixed $h$ and tolerance $\eta>0$,
+all sufficiently large $H$ and all real one-bounded $f$ satisfy
+
+$$
+\|f\|_{U^s(Q_H)}^{2^s}
+\le C\,\mathbb E_{t\in Q_H}\|f(t+\cdot)\|_{U^s(Q_h)}+\eta.
+$$
+
+The proof keeps the increments of the large cube in the ring modulo
+$2H$. It slides the origin over the small box and groups the other
+vertices by a direction each contains. In [SparseVN](SarnakK/SparseVN.lean)
+the Cauchy–Schwarz bound gains a factor
+$(|D_0|/|G|)^{2^s-s-1}$, where $D_0$ contains the differences of support
+points of the distinguished function on $G$. This cancels the excess
+powers of the large modulus in [LocalDual](SarnakK/LocalDual.lean).
+For $H\le X$ the translated starts fit in a bounded region at scale $X$.
+For $H\ge X$ the same argument at scale $H$ works separately for every
+start in the annulus. See [MovingCover](SarnakK/MovingCover.lean).
+The implication from ordinary Chowla to unrestricted joint decay
+is [`joint_of_ordinary`](SarnakK/JointLengths.lean).
 
 [ShortTransfer](SarnakK/ShortTransfer.lean) and [Net](SarnakK/Net.lean)
 reduce the analytic problem to inverse detection and maximal cancellation
@@ -168,7 +222,818 @@ before the allowed phase twists. The single-word inequality is
 quantitative inequalities for arbitrary admissible data. The right side
 still needs analytic estimates.
 
+### A shorter last step when all orders are available
+
+For $k$ distinct shifts we use word order $s\ge k$ and distinguish a
+shift at zero. Put $T(p)=\mathbb E_x\prod_j w_j(x+a_jp)$ on the finite
+residue ring. Write $P$ for a nonnegative majorant, $M$ for the model
+at a fixed sieve level and $b$ for any complex coefficient with
+$|b|\le P$. [PrimeMajorant](SarnakK/PrimeMajorant.lean) proves
+
+$$
+|\mathbb E_p b(p)T(p)|^2
+\le (\mathbb E P)
+\left(\|P-M\|_{U^k(A)}+C\|f\|_{U^s(B)}\right).
+$$
+
+Here the first norm uses the lattice discrepancy before zero extension,
+the zero-slope word is the zero extension of a linear phase times $f$,
+and $|M|\le C$. The proof has three steps.
+
+1. Cauchy–Schwarz removes the amplitude of $b$ and gives the second
+   moment against $P$. [SecondVertical](SarnakK/SecondVertical.lean)
+   fixes the difference of the two horizontal starts. Each pair of words
+   then has a common slope, so order $k$ suffices to replace $P$ by $M$.
+2. Regard $M\overline{T}$ as one bounded vertical factor.
+   [BoundedVertical](SarnakK/BoundedVertical.lean) eliminates it along
+   with the other $k-1$ slopes. This extra direction explains $s\ge k$.
+   The argument needs no smoothness or Fourier expansion of $b$ or $M$.
+3. [LatticeLift](SarnakK/LatticeLift.lean) chooses the rational prime
+   modulus and constructs the words. [LatticeMajorant](SarnakK/LatticeMajorant.lean)
+   restores the lattice normalization. [PrimeMass](SarnakK/PrimeMass.lean)
+   bounds the mass using one fixed cutoff. [PrimeWordLimit](SarnakK/PrimeWordLimit.lean)
+   first selects the sieve level, then sends the scale to infinity.
+   [PrimeOnly](SarnakK/PrimeOnly.lean) sets $b$ to zero off the selected
+   prime elements, so proper powers contribute exactly zero.
+
+The original, lower-order route remains available through
+[PhasedDiscrepancy](SarnakK/PhasedDiscrepancy.lean) and
+[BoxReplacement](SarnakK/BoxReplacement.lean). The all-orders argument
+does not improve the fixed-order range $k=s+1$.
+
+### The one-form case and the remaining shift orders
+
+[SingleRecovery](SarnakK/SingleRecovery.lean) proves
+`single_affine_of_local` from the iterated local limit at **one** order
+$r\ge 2$. It allows any nonzero slope, either sign weight, a periodic
+complex multiplier and any finite list of extra squarefree indicators.
+The proof slides by $Q_h-d$ for the shift $d$, so the local word has
+base point $n$ throughout.
+[PeriodicFourier](SarnakK/PeriodicFourier.lean) uses every residue class.
+[CubePhase](SarnakK/CubePhase.lean) embeds in the group of modulus $2h$,
+giving a factor $2^D$.
+[LocalLimit](SarnakK/LocalLimit.lean) proves eventual bounds for each
+fixed annulus before using its real limsup.
+
+[ExtraSquares](SarnakK/ExtraSquares.lean) proves that insertion of
+squarefree indicators preserves any bounded cancellation statement
+against all periodic multipliers. Keeping $(2)$ in a cofinal family of
+sieves kills zeros exactly. The extra forms may coincide with any other
+form and do not count against the order budget. For multiple signed
+forms `recovery_with_extra_squares` takes `RecoveryTarget K` as input.
+
+### Additional estimates for the manuscript argument
+
+The following results verify individual steps. Their hypotheses still
+have to be established for the constructions in the manuscript.
+
+| Module | Result and scope |
+| --- | --- |
+| [LiftCRT](SarnakK/LiftCRT.lean) | A common correction for compatible lattice congruences, via integer matrices and adjugates. |
+| [TwoLabels](SarnakK/TwoLabels.lean) | A bounded integral polynomial on a sufficiently large congruence grid is constant. Coprime denominator powers then give integral descent under the specified substitutions. |
+| [LocalFactor](SarnakK/LocalFactor.lean) | Pairwise uniformity of cube vertices and an explicit bound $2^k k^2 D^2 / p^2$ for the deviation of the local factor at $p\ge 2D$, including ramified primes. This supplies the local estimate only. |
+| [GramSelection](SarnakK/GramSelection.lean) | A simultaneous choice for four families from diagonal and off-diagonal bounds on a weighted Gram matrix. |
+| [Hellinger](SarnakK/Hellinger.lean) | A weighted total variation estimate from mutual information on finite alphabets. |
+| [Sampling](SarnakK/Sampling.lean) | Exact inclusion covariance, overlap counts and one sample with simultaneous size and weighted error bounds. |
+| [RecordFit](SarnakK/RecordFit.lean) | Transfer of fitting error, a common observation from uniform bias bounds, and the loss in removing a prefix. |
+| [ComplexErase](SarnakK/ComplexErase.lean) | Complex test words, growing row bounds and adaptive selection. The row estimate uses the unmarked and marked site masses. |
+| [BoundedDifferences](SarnakK/BoundedDifferences.lean) | Uniform concentration for records selected after drawing the independent residues. Combines [resampling](SarnakK/Resample.lean), a [two-sided exponential bound](SarnakK/FiniteMax.lean) and [extension from a common good set](SarnakK/RecordExtension.lean). |
+
+### From local factors to the prime model
+
+[KaiForms](SarnakK/KaiForms.lean) checks the finite-index condition for
+scaled cube vertices and the use of two separate copies for a single
+form. [EulerTail](SarnakK/EulerTail.lean) gives convergence of the
+Euler product with a uniform tail error of order $1/w$ at fixed order.
+[PrimeModel](SarnakK/PrimeModel.lean) defines the principal von Mangoldt
+weight and the normalized small-prime model. Under the explicit
+mixed-moment formula `PrimeMixedInput`, it proves `primeModel_iterated_limit`
+by expanding the product over cube vertices. Establishing the mixed-moment
+formula for the actual prime boxes still requires the linear forms theorem
+and a lattice count. [PrimeClasses](SarnakK/PrimeClasses.lean) reduces
+that input to counts of products of von Mangoldt weights in fixed residue
+classes. [ProductAverage](SarnakK/ProductAverage.lean) separates the local
+averages over the small primes.
+
+[ClassCRT](SarnakK/ClassCRT.lean) lifts the simultaneous residues to
+integral base and increment coordinates. It reindexes the sum on the
+corresponding affine lattice and factors the Euler product, including
+the primes dividing the modulus. On growing translated integral cubes
+[EmptyClass](SarnakK/EmptyClass.lean) proves the unweighted lattice count.
+[PairClass](SarnakK/PairClass.lean) obtains the one-vertex count from
+the product domain of two independent copies by positivity. Thus
+`PrimeClasses.prime_translated_cubes_of_twoForms` requires counts involving
+at least two forms, including that product domain. The asymptotic for
+these weighted counts remains an input.
+
+### From independent marks to a common observation
+
+[CommonObservation](SarnakK/CommonObservation.lean) uses
+[MarkAverage](SarnakK/MarkAverage.lean), [PairLipschitz](SarnakK/PairLipschitz.lean)
+and [RowTail](SarnakK/RowTail.lean). Its theorem `RecordFit.common_observation`
+starts with one- and two-row mass bounds and fits that agree at hits. It
+controls the common observation even when the record is selected from the
+entire residue vector. To apply it one still needs the arithmetic construction
+of the records, the row bounds, the estimates for the fitted rows and the
+asymptotic parameter choices. [ResidueObservation](SarnakK/ResidueObservation.lean)
+specializes the bound to divisibility indicators with a row-length bound
+and at most one common site per pair of rows.
+[ObservationBudget](SarnakK/ObservationBudget.lean) eliminates the
+exponential-moment parameter. With $M$ independent residues, $J$ possible
+records, $\log(2J)\le M\varepsilon^2$ and $0<\varepsilon\le 1/2$, the bound is
+
+$$
+F_{\rm common}\le 4F_2+2F_1+384C\varepsilon+
+2(4Mb+16C)M\exp(-C/b).
+$$
+
+Here $C$ bounds the weighted mass of one row, $Mb$ bounds the mass
+of each distinct pair, and $F_1,F_2$ are the two fitted-row errors.
+
+### Applying the observation estimate over the ring of integers
+
+* [IdealLaw](SarnakK/IdealLaw.lean) proves the conditional CRT identity.
+  [WindowLaw](SarnakK/WindowLaw.lean) transfers it to ordinary windows
+  for fixed moduli. [Transversal](SarnakK/Transversal.lean) proves that
+  the half-open coordinate cube represents every residue modulo its side
+  once. [MarkCorrelation](SarnakK/MarkCorrelation.lean) treats arbitrary
+  nonzero ideals, including overlapping prime factors and shifted marks.
+* [IdealRows](SarnakK/IdealRows.lean) gives the row count
+  $1+cR^D/\mathrm N\mathfrak p$ for any translated residue class.
+  [IdealPair](SarnakK/IdealPair.lean) bounds a pair of rows by one hit
+  when the product norm exceeds the norm of every site difference.
+  [ProductRows](SarnakK/ProductRows.lean) also treats products sharing
+  factors. These proofs do not require distinct residue characteristics.
+* [CellLaw](SarnakK/CellLaw.lean) normalizes the two marked labels in a
+  cell and proves the conditional symmetry. [SlotScale](SarnakK/SlotScale.lean)
+  bounds the variance of the mark product in every public residue fiber,
+  with the two slot sizes of the manuscript. It assumes the prime cells,
+  their norm ranges, total masses and small-cell bounds are available.
+* [WordEnvelope](SarnakK/WordEnvelope.lean) maximizes the signed error
+  difference over every record and every real upper word at a fixed
+  residue vector. This permits arbitrary dependence of the word on
+  the marks. For $N$ sites, $M$ top prime ideals of norms in $[P,2P]$
+  and weight cap $B$, [OrdinaryObservation](SarnakK/OrdinaryObservation.lean)
+  gives $C=2(1+c)B$ and $b=4BP^2/(NM)$ under the stated separation and
+  size conditions. [PublicObservation](SarnakK/PublicObservation.lean)
+  allows the hypothetical rows to depend on finer public information.
+  [RecordCost](SarnakK/RecordCost.lean) derives vanishing error from
+  explicit growth conditions on $B,P,N,M$ and the record count.
+* [IdealEraseTime](SarnakK/IdealEraseTime.lean) proves the mark-deletion
+  estimate for a time-dependent measurable dictionary of complex arrays,
+  under the uniform conditional residue law and the stated size bounds.
+* [FractionalSign](SarnakK/FractionalSign.lean) extends the principal-ideal
+  sign to all of $K$, proves the shift and dilation identities, and counts
+  the exceptional starts for the zero convention on a finite cylinder.
+  [HarmonicDilation](SarnakK/HarmonicDilation.lean) gives the exact
+  change of variables on arbitrary finite harmonic windows and the
+  prime prediction inequality for an equivariant target.
+
+## Cited results and internal applications
+
+The entry point [`both_of_interval_and_rows`](SarnakK/CitedInputs.lean)
+keeps the interval inverse theorem explicit and uses the same test family
+in the short-box argument and the ordinary-law argument. The two counting
+inputs occur inside the witness for the selected windows. They would be
+false if imposed on arbitrary subsets or arbitrary thin domains. No paper
+reference creates a proof constant. The Lean results in this section are
+implications from the stated specializations.
+
+| Source and scope | Explicit statement used here | Internal proof |
+| --- | --- | --- |
+| Green–Tao–Ziegler, [Annals 176 (2012)](https://arxiv.org/abs/1009.3998), and Leng–Sah–Sawhney, [Theorem 1.2](https://arxiv.org/abs/2402.17994), on an integer interval. At order two use Fourier analysis. | [`IntervalInverse W s`](SarnakK/DigitInverse.lean) requires a positive correlation, uniform in the length, for real bounded inputs. | [DigitMap](SarnakK/DigitMap.lean) encodes a box in base $4H$. [IntervalLift](SarnakK/IntervalLift.lean) matches the unnormalized cube sums. [DigitInverse](SarnakK/DigitInverse.lean) controls the ratio of cube counts and pulls a test back to the box. |
+| Mitsui's prime element theorem as stated in [Kai's notes, Theorem 1.2.1](https://arxiv.org/abs/2209.11816), with a fixed modulus and a dilated positive-volume convex window. | [`LogPrimeAsymptotic`](SarnakK/CitedInputs.lean) asks for a positive limit of the sum of log norms divided by $P^D$ on the actual prime elements. | `OrdinaryRows.count` turns the logarithmic sum into a cardinality lower bound using the window's upper norm bound. [MitsuiScale](SarnakK/MitsuiScale.lean) deduces divergence, normalization and coprimality for distinct principal prime ideals. |
+| Kai, [Theorem 12.1 and Remark 12.2](https://arxiv.org/abs/2306.16983), applied to the ring of integers in a fixed integral basis. | [`KaiVolumeCounts`](SarnakK/KaiVolume.lean) requests the volume main term with little-o remainder at fixed sieve cutoff. Geometry is separate in `KaiVolumeGeometry`. | [KaiForms](SarnakK/KaiForms.lean) and [KaiVolume](SarnakK/KaiVolume.lean) check the dimensions and finite indices, and pass from volume to a lattice average. [KaiNormalization](SarnakK/KaiNormalization.lean) proves the residue density, including its square on the product domain. |
+
+### Hecke hypothesis
+
+The manuscript keeps $(H_K)$ in its main statements.
+[Hecke.lean](SarnakK/Hecke.lean) packages the conclusion of
+[`heckeL_zeroFree` in the upstream solution](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/Solution/HeckeSevenEighthsSolution.lean)
+for a fixed field and quantifies over all unitary characters.
+The character and coefficient definitions and the conclusion were
+compared at that revision, including the simple pole on $\Re s=1$,
+absolute-norm Dirichlet series on $\Re s>1$, and zero-free region
+$\Re s>7/8$ away from the pole. This was a source comparison.
+The project does not import the upstream proof.
+
+[HeckeRegular](SarnakK/HeckeRegular.lean) applies the hypothesis to
+each character. It cancels the possible simple pole, splits the negative
+logarithmic derivative and keeps the original Dirichlet series.
+Zeros of the regularized function have distance at least $1/100$
+from the shifted line. [HeckeContour](SarnakK/HeckeContour.lean)
+shifts the regular part from $2$ to $7/8+1/100$ with explicit
+vertical integrability and horizontal decay hypotheses.
+
+[HeckeLocalZeros](SarnakK/HeckeLocalZeros.lean) bounds the number of
+nearby zeros, with multiplicities, by five times the sum of the real
+parts of their reciprocal differences at real part two. Under explicit
+bounds for this sum and the remainder of the partial fraction formula,
+[HeckeShiftBound](SarnakK/HeckeShiftBound.lean) derives the regular
+integral estimate from four powers of decay of the weight. In particular,
+[HeckeDecay](SarnakK/HeckeDecay.lean) supplies vertical integrability,
+decay on the horizontal sides and the exponent of the shifted line.
+
+[PoleRectangle](SarnakK/PoleRectangle.lean) computes the contribution
+of a pole by integrating logarithm branches along four sides.
+[WeightedPole](SarnakK/WeightedPole.lean) removes the singularity in the
+difference quotient of the weight. [ShiftPole](SarnakK/ShiftPole.lean)
+then computes the residue term in the vertical parametrization under
+explicit convergence conditions.
+
+[HeckeDerivative](SarnakK/HeckeDerivative.lean) differentiates the
+Dirichlet series on the index set of integral ideals using absolute
+convergence on a line to the left. [IdealDivisorLog](SarnakK/IdealDivisorLog.lean)
+expresses the logarithm of the norm of a nonzero integral ideal as a sum
+over positive powers of prime ideals dividing it. [HeckePrimeSeries](SarnakK/HeckePrimeSeries.lean)
+uses absolute convergence to exchange these sums, expressing the
+negative logarithmic derivative as a series over prime ideal powers.
+[HeckePrimeIntegral](SarnakK/HeckePrimeIntegral.lean) gives the
+termwise integral on any vertical line of real part greater than one.
+
+[HeckeMellin](SarnakK/HeckeMellin.lean) applies Mellin inversion to
+that integral. [PoleBound](SarnakK/PoleBound.lean) supplies convergence
+and the error estimate for the polar term uniformly in the height of
+the pole. [HeckeSmoothed](SarnakK/HeckeSmoothed.lean) combines this
+with the regular part. [MellinRadial](SarnakK/MellinRadial.lean) and
+[MellinDecay](SarnakK/MellinDecay.lean) derive fourth-order decay from
+a smooth weight supported in a compact subinterval of the positive
+axis. The cost uses endpoint integrals for the weight and its fourth
+radial derivative.
+
+[HeckeHigher](SarnakK/HeckeHigher.lean) compares each higher power
+to a power of roughly half the exponent for the trivial character.
+[HeckeRemovePowers](SarnakK/HeckeRemovePowers.lean) sums the comparison,
+using the parity of the exponent to make the index map injective.
+This gives an error $O_{K,θ}(M(RX)^θ)$ for any fixed $θ>1/2$,
+where $M$ bounds the weight and $R$ bounds its support from above.
+[SmoothedPrimeIdeals](SarnakK/SmoothedPrimeIdeals.lean) combines these
+steps into a conditional prime ideal estimate at the exponent
+$7/8+1/100$. It takes an explicit bound for the logarithmic
+derivative on the strip. One sufficient input is the pair of local
+partial fraction estimates above. [HeckeDisk](SarnakK/HeckeDisk.lean)
+and [HeckeGrowth](SarnakK/HeckeGrowth.lean) give another sufficient
+input via a holomorphic primitive, Borel–Carathéodory on a disk of
+radius $9/8$ and a derivative estimate on a smaller disk. This route
+uses a uniform lower bound at real part two and a polynomial upper
+bound for the pole-cleared function. [HeckeDistant](SarnakK/HeckeDistant.lean)
+compares coefficients with the trivial character and bounds the
+logarithmic derivative on the right of real part two.
+[HeckeCenter](SarnakK/HeckeCenter.lean) propagates the lower bound
+from a distant vertical line back to real part two by bounding the
+derivative of the real logarithm of the squared norm. Thus the disk
+route still requires the upper growth estimate.
+
+[NormPowerTest](SarnakK/NormPowerTest.lean) tests a putative norm power
+on $1+bn$. [ResidueRays](SarnakK/ResidueRays.lean) rounds in the
+mixed archimedean space using the integral lattice of the field.
+[PrincipalPole](SarnakK/PrincipalPole.lean) shows that an identity with
+a norm power on all nonzero integral elements prime to the modulus
+forces the frequency to vanish and both the angular and finite
+characters to be trivial. These arguments address the principal-ideal
+test.
+
+[PoleClassification](SarnakK/PoleClassification.lean) separates the
+external norm-character alternative from the zero-free statement.
+For a unitary Hecke character, either the coefficient at every nonzero
+integral ideal is a single norm power $N(J)^{it}$ or the series has
+an entire continuation. The first case follows by specializing
+[heckeIdealCoefficient_normTwist](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/HeckeGeneral/Analysis/HeckeSeries.lean)
+to the trivial character, using
+[primeCoefficient_trivial](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/HeckeGeneral/Analysis/HeckeNormPole.lean)
+and the ideal coefficient product. In the other case use
+[differentiable_heckeContinuation_of_nonNorm and heckeContinuation_eq_series](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/HeckeGeneral/Analysis/HeckeContinuation.lean).
+The translation to the coefficients used here is the same as for
+the zero-free input. These results are cited as an explicit hypothesis.
+The Lean proof applies the identity theorem to the normalized
+continuation, then checks the restriction on principal ideals.
+
+### Class twists and prime generators
+
+[CircleExtension](SarnakK/CircleExtension.lean) constructs integral roots
+in the circle and uses divisibility to extend an algebraic character.
+[OpenExtension](SarnakK/OpenExtension.lean) proves continuity for an
+extension from an open subgroup and descends modulo principal idèles.
+[LocalExtension](SarnakK/LocalExtension.lean) proves independence of the
+uniformizer at unramified places. [IdeleOpen](SarnakK/IdeleOpen.lean)
+and [PrincipalExtension](SarnakK/PrincipalExtension.lean) identify an
+open subgroup with arbitrary infinite components and units at all finite
+places. Compatibility with the diagonal on this subgroup reduces to
+global units. [IdealExtension](SarnakK/IdealExtension.lean) constructs a
+representative for each nonzero integral ideal and computes the value
+on a principal ideal whenever its prime factors are unramified.
+
+[IdealClass](SarnakK/IdealClass.lean) characterizes the class of a prime
+ideal. [IdeleProduct](SarnakK/IdeleProduct.lean) takes the product of
+these classes with exponents given by the negative logarithms of the
+finite valuations. [PrincipalClass](SarnakK/PrincipalClass.lean) uses
+fractional ideal factorization to kill principal idèles. This gives
+the map with open kernel in [IdeleClassMap](SarnakK/IdeleClassMap.lean).
+[UnramifiedTwist](SarnakK/UnramifiedTwist.lean) and
+[TwistCoefficient](SarnakK/TwistCoefficient.lean) pull the class
+characters back along this map. Twisting preserves the ramification
+test and all principal ideal coefficients.
+
+[ClassAverage](SarnakK/ClassAverage.lean) and
+[SmoothClass](SarnakK/SmoothClass.lean) project onto any ideal class.
+The normalized average preserves a common absolute error bound.
+[ZetaPole](SarnakK/ZetaPole.lean) groups the series by absolute norm and
+uses the nonzero Dedekind zeta residue to locate the trivial pole.
+[ClassPole](SarnakK/ClassPole.lean) uses the norm-character alternative
+and the prescribed values on principal ideals to show that at most one
+class twist contributes a pole. A nontrivial finite or angular character
+rules out that pole.
+
+In [ClassPrimeEstimate](SarnakK/ClassPrimeEstimate.lean),
+`smooth_count_class` gives, with $h_K$ the order of the ideal class group,
+
+$$
+\left|\sum_{[\mathfrak p]=c} \log N\mathfrak p\,
+ f(N\mathfrak p/X) - \frac{X\,\mathcal M f(1)}{h_K}\right|
+ \le \mathrm{classError}.
+$$
+
+Here $f$ is smooth with support in a compact subinterval of the positive
+axis. The displayed result assumes `Hypothesis K`, `NormAlternative K`
+and `DiskGrowth` for the chosen continuations of all class twists.
+The two powers of $X$ in the error are $7/8+1/100$ and any fixed
+$\theta>1/2$. The accompanying factors are explicit in `classError`.
+
+[GeneratorSum](SarnakK/GeneratorSum.lean) groups prime elements by their
+principal ideals. A common radial support makes the ideal sum finite,
+even for an infinite family of angular modes.
+[GeneratorEstimate](SarnakK/GeneratorEstimate.lean) sums the nontrivial
+mode estimates under a fibrewise expansion and a summable error budget.
+
+[UnitFibres](SarnakK/UnitFibres.lean) identifies each nonempty generator
+fibre with the full global unit group. If $b^D < rX$, every prime
+generator that is a nonunit modulo $b$ has norm below the radial support.
+[UnitExpansion](SarnakK/UnitExpansion.lean) then reduces the expansion
+to a sum over units for each coprime generator, assuming the original
+weight vanishes on nonunits. [UnitMain](SarnakK/UnitMain.lean) treats a
+distinguished constant mode with trivial extension and nontrivial
+remaining modes. The main term is the Mellin mass of the distinguished
+weight multiplied by $X/h_K$.
+
+To apply this to the manuscript's prime-element weights one still needs
+the concrete continuous character on the open subgroup with the required
+residue and angular values, the growth estimate in the conductor aspect,
+the unit-lattice expansion and the bounds for its coefficients.
+Outside the cutoff regime one must also account for primes omitted at
+the modulus.
+
+### Conditions that still need checking on concrete data
+
+* The interval result is used in its qualitative form. Identify the actual
+  bounded test class, normalize its Lipschitz functions, and check the
+  shift from $[1,N]$ to $[0,N)$, the cube convention and conjugation.
+  The coding lemma takes care of the change in dimension. A bound for
+  the maximal correlation of **all the pulled-back tests** is a separate
+  arithmetic task.
+* The prime set must come from the stated window with any boundary
+  adjustment justified. Check positive volume, norm bounds, and absence
+  of distinct associates. Each mark used by [OrdinaryRows](SarnakK/OrdinaryRows.lean)
+  is the ideal generated by the corresponding prime element.
+* Kai requires at least two forms, at least two scalar variables, a
+  convex domain inside the prescribed coordinate box, and the source's
+  coefficient bound. The independent-copy argument handles a single
+  vertex. Compare the volume of the substituted domain with its actual
+  lattice count and bound its enclosing scale. Arbitrary translates
+  are allowed by the finite counting identities. The cited asymptotic
+  needs its scale hypotheses checked for each family of translates.
+* These consequences only use a **fixed** cutoff followed by an outer
+  limit. They do not give the uniform growing-cutoff bound in the
+  manuscript's earlier approximation argument.
+
+## Porting the ordinary Chowla argument
+
+The source links pin [Vojdanovski's project](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d).
+These are proof correspondences. The integer library is not imported.
+Its main theorem has a Dirichlet hypothesis. Its local-to-ordinary
+implication is a separate entry point. Using its all-lengths consequence
+to prove short-box cancellation would reverse a dependency.
+
+| Integer source under `Chowla/` | Number-field step | Status in this project |
+| --- | --- | --- |
+| [Minimax.ordinary_of_native](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Minimax/Endpoint.lean), [LocalUniformity.shift_of_native](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Paper/Transfer.lean) | [both_of_separated_and_windows](SarnakK/WindowRecovery.lean) | Conditional composition. Both arithmetic inputs remain explicit. |
+| [Direct.exists_native_inverse](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Direct/Inverse.lean) | [IntervalInverse](SarnakK/DigitInverse.lean) | The test family and interval result are parameters. Coding, cube counts and pullback are proved. |
+| [Ladder.theta_of_grh](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Ladder/ThetaGRH.lean), [Terminal.terminal_estimate](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Terminal/Proof.lean) | [SparseSeparatedTests](SarnakK/SeparatedTests.lean) | Extraction and separation of centres proved. The numerical estimates from Hecke data and the marked terminal argument remain open. |
+| [Law.I_substitute](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Swap.lean), [Law.exists_fit_away](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Omit.lean) | [SwapOrbit](SarnakK/SwapOrbit.lean), [SwapSupply](SarnakK/SwapSupply.lean), [SwapVisible](SarnakK/SwapVisible.lean) | Finite change of variables, prime pairs, and a conditional approximation by exterior observations. The actual limit-law slices still need to be constructed. |
+| [Law.Fit.weighted_products](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Products.lean) | [conditional_products_of_approx](SarnakK/ExteriorLimit.lean) | Proved on a finite measure space with exterior approximations. No independence of the signs is assumed. |
+| [Prefix.common_band and ordinary_recovery](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Prefix/Ordinary.lean) | [RowFrame](SarnakK/OrdinaryRows.lean), [OrdinaryObservation](SarnakK/OrdinaryObservation.lean) | Observation bounds are proved. Constructing the two compatible dictionaries and choosing the final prime band remain open. |
+| [Law.Fit.recoverMean_fin](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/RecoverMean.lean), [Law.Fit.wave_jensen](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Jensen.lean) | [RowSample.Good](SarnakK/RowSample.lean), [MixedRows](SarnakK/MixedRecovery.lean) | The selection theorem works with mean losses. The observable fit and test bounds on actual rows are inputs. |
+| [Gram.four](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Gram/Four.lean), [Raise.Stage.Valid.raised](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Raising/Single.lean), [Wave.change_one](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Waves/Auxiliary.lean), [Paper.Pigeonhole.marked](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Paper/Pigeonhole/Exit.lean) | [GramSelection](SarnakK/GramSelection.lean), [WeightedDescent](SarnakK/WeightedDescent.lean) | Selection inequalities and iteration are proved. The number-field upper approximants, error bounds and simultaneous prime bands needed by `Preparation` remain open. |
+| [Law.marked_identity and product_recovery](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Progression.lean) | [ExteriorWindow.product](SarnakK/WindowRecovery.lean), [PrimeRecord.cancellation](SarnakK/PrimeRecord.lean) | The product follows from a joint pushforward identity and the row estimates. The identity for the actual window must still be established. |
+
+### Why the auxiliary sample matters
+
+The residue modulo the product of the selected prime ideals need not
+determine the time or the rest of the process. In [MixedRecovery](SarnakK/MixedRecovery.lean),
+the inner average is uniform on that finite quotient. The outer variable
+has an arbitrary probability law which can change with scale. To realize
+this from a disintegration one must couple the conditional choices over
+the finitely many residues and preserve the joint tuple of all shifts.
+
+[ResidueSection](SarnakK/ResidueSection.lean) constructs such a coupling
+for a probability law with a uniform finite marginal. Normalize the
+restriction to each fibre and take the product over residues. Almost
+every sample is a right inverse of the residue map. Integrating the
+average of any integrable observable over that random section recovers
+its original integral. Apply this at fixed time if the prime amplitude
+depends on time. The disintegration in time and measurability in that
+parameter still have to be supplied for the number-field process.
+
+[select_path](SarnakK/SamplePath.lean) proves that a persistent bias
+would survive on a single path while each of countably many nonnegative
+losses goes to zero. At scale $n$ it controls the longest initial segment
+of length $k\le n$ whose total mean loss is at most $1/k$, allowing the
+empty segment. Every fixed length is eventually admissible. On the chosen
+path [RowSample.path_limit](SarnakK/RowSample.lean) gives cancellation.
+The [two-band proof](SarnakK/WeightedDescent.lean) is applied to each
+integrated test bound before selecting the path. Deterministic records
+consume the resulting decay estimates directly.
+
+### The overlap graph
+
+[SeparatedTests](SarnakK/SeparatedTests.lean) keeps a single congruence
+class modulo $C h$. The selected centres are separated by $C h$ in
+the maximum over embeddings and retain at least a fraction $(Ch)^{-D}$.
+
+For the manuscript's lemma on producing overlaps, the vertices of
+[OverlapGraph](SarnakK/OverlapGraph.lean) are pairs of a centre and
+a prime label. The graph uses ordered pairs of these vertices.
+[OverlapEnergy](SarnakK/OverlapEnergy.lean) opens the weighted second
+moment before taking absolute values. If the label sizes lie between
+$r$ and $Q$ in every embedding, the support radii are at most $h$, and
+the separation $H$ satisfies $4Qh<rH$, each first vertex and second
+label allow at most one second centre. The archimedean distance estimate
+excludes loops when every conjugate of the centre exceeds $2Qh$ in
+modulus. [OverlapCounting](SarnakK/OverlapCounting.lean) bounds the
+repeated-label cost and the contribution of weak overlaps. The resulting
+inequality keeps the total error of removing the old mark explicit.
+
+[PrimeGraph](SarnakK/PrimeGraph.lean) uses the rational prime below
+each element as the label for deletion. For $a$ centres and $N$ prime
+elements generating distinct prime ideals, at most $a N D$ active
+ordered pairs have matching rational labels. Indeed,
+[PrimeFibre](SarnakK/PrimeFibre.lean) bounds each fibre by $D=[K:\mathbb Q]$
+using the ramification and inertia identity, and
+[OverlapFibre](SarnakK/OverlapFibre.lean) counts possible targets.
+[OverlapPhases](SarnakK/OverlapPhases.lean) aligns the opened sums and
+preserves both the graph and the absolute mark errors.
+
+Write $W$ for total mark mass, $E$ for an upper bound on the sum of
+absolute mark errors, $M$ for an upper bound on one unweighted overlap,
+and $\rho$ for a lower bound on each opened row in modulus.
+[OverlapExtract](SarnakK/OverlapExtract.lean) and
+[OverlapPrune](SarnakK/OverlapPrune.lean) give the following criterion
+in `Overlap.prime_core`. With the spacing and support conditions above, if
+
+$$
+W\big(E+aNDM+aN^2\tau+2daM\big)<(a\rho)^2,
+$$
+
+then more than $2da$ ordered edges survive the threshold $\tau$, and a
+nonempty subset of centres has minimum labelled outdegree at least $d$.
+The two labels stay attached when computing degrees. The separate
+large-centre condition in `primeEdges_geometry` rules out loops.
+The required error estimate for nilsequence products, expansion and
+arithmetic propagation along these edges remain open.
+
+### Four-step paths
+
+The path argument in the manuscript uses a symmetric nonnegative
+matrix $T$ on a finite set with equal point mass $m$ and total mass at
+most one. Matrix products include the factor $m$ at each summation.
+Suppose $0\le F\le1$, its double integral is at least $4\kappa+h$,
+and on every rectangle $S\times Z$ its integral is at most
+$\langle 1_Z,T^2 1_S\rangle+\varepsilon$.
+[RobustThreshold](SarnakK/RobustThreshold.lean) gives a set of mass
+at least $\kappa$ in which every two subsets $S,S'$ of mass at least
+$\sigma$ satisfy
+
+$$
+\langle 1_S,T^4 1_{S'}\rangle\ \ge\
+\big(\max(0,h\kappa\sigma^4/200-2\varepsilon)\big)^2.
+$$
+
+[RobustSet](SarnakK/RobustSet.lean) selects a column neighbourhood
+with few pairs of low codegree by double counting. [RobustPaths](SarnakK/RobustPaths.lean)
+uses the two rectangles cut out by comparing $T^2 1_S$ with $T^2 1_{S'}$.
+[RobustComparison](SarnakK/RobustComparison.lean) derives the rectangle
+inequality for a factored kernel from bounds on tests of the two-step
+error, with a loss equal to the sum of the squared feature norms.
+[RobustGram](SarnakK/RobustGram.lean) starts with a Gram representation
+of the truncated square $H$. For $s(x)=1+H(x,x)$ it proves that
+$F(x,y)=H(x,y)^2/(s(x)s(y))$ lies in $[0,1]$ and
+$(\iint H)^2\le (\int s)^2\iint F$. The theorem `paths_of_gram`
+combines these estimates with the rectangle comparison and path bound.
+[SpectralTail](SarnakK/SpectralTail.lean) derives the rectangle error
+from a decomposition of the discarded modes, their Bessel bound and
+an upper bound $\delta$ on their squared eigenvalues. The normalized
+features contribute at most $1/4$ in total squared norm since
+$t/(1+t)^2\le 1/4$ for $t\ge 0$ and the vertex mass is at most one.
+Thus `paths_of_tail` has the explicit four-step lower bound
+$\max(0,h\kappa\sigma^4/200-\delta/2)^2$.
+[WeightedSpectrum](SarnakK/WeightedSpectrum.lean) diagonalizes the real
+symmetric matrix $mT$, with $m$ the mass of each vertex. Dividing the
+orthonormal columns by $\sqrt m$ gives the expansion relative to this
+measure. [SpectralTruncation](SarnakK/SpectralTruncation.lean) proves the
+Bessel bound, keeps $|\lambda|=a$ in the main term, and derives the
+lower bound $m|V|d^2-a^2$ for the double integral of the retained square
+from the row lower bound $d$.
+
+[SpectralAbsorption](SarnakK/SpectralAbsorption.lean) and
+[SpectralTrace](SarnakK/SpectralTrace.lean) control the retained trace.
+Suppose $0\le T\le C+E$, row integrals are at most one and
+$|\langle f,Ef\rangle|\le\epsilon\|f\|_2^2$ for all real $f$.
+For $a>0$, $2\epsilon\le a^2$ and $4C\epsilon\le a^4$,
+`retained_trace_bound` gives $\sum_{|\lambda_i|\ge a}\lambda_i^2\le 2C$.
+The proof tests the error on products of eigenfunctions. It does not
+apply an operator bound to the pointwise absolute value of the error.
+
+For a nonempty symmetric graph of total mass at most one,
+`paths_of_majorant` now gives the four-step estimate with $\delta=a^2$
+provided $a^2\le m|V|d^2$ and
+$(1+2C)^2(4\kappa+h)\le(m|V|d^2-a^2)^2$.
+The estimate is useful when the expression inside the maximum is positive.
+[PrunedPaths](SarnakK/PrunedPaths.lean) bounds the loss on deleting
+edges of mass $e$ by $4e$ for a four-step pairing, with the same
+measure before and after deletion.
+
+[QuantitativeCore](SarnakK/QuantitativeCore.lean) makes the choice
+$\kappa=d^6/(80C^2(1+2C)^2)$ and $\beta=(\kappa^2\sigma^4/400)^2$
+explicit. In addition to the cutoff conditions above, assume
+$2\epsilon\le d$, $2a^2\le d^3/(2C)$ and
+$a^2\le\kappa^2\sigma^4/200$ with positive $C,d,\sigma$.
+Then `robust_core` gives one set of mass at least $\kappa$ on which
+the four-step pairing for all test sets of mass at least $\sigma$
+remains at least $3\beta/4$ after any deletion of edge mass at most
+$\beta/16$. The core can depend on $\sigma$ but its mass bound cannot.
+
+[FirstExit](SarnakK/FirstExit.lean) also handles restriction to expanding
+neighbourhoods without charging all deleted edges. If the subkernel
+agrees with the original kernel between successive layers and every
+vertex outside the next layer receives mass at most $t$ from the current
+one, the loss after $n$ steps is at most $nt$. Thus `four_after_exit`
+preserves $3\beta/4$ when $16t\le\beta$.
+
+[PruningBudget](SarnakK/PruningBudget.lean) accounts for all deletion
+rounds together. Each newly removed vertex must have lost at least
+$t/2$ of its required degree to external deletions or previously
+removed vertices. With cumulative external loss $e$, the small-root
+and single-vertex increment conditions in `pruned_mass` imply
+$t\mu(R)\le 4e$. The resulting four-step loss is at most
+$4(e+2\mu(R))$. Under the explicit error condition in
+`pruned_path_floor`, a bound of $3\beta/4$ survives as $\beta/2$.
+
+### Passing from the marked sums to paths
+
+[LabelMultiplicity](SarnakK/LabelMultiplicity.lean) counts ordered label
+pairs before projecting to centres. Separation makes the labelling
+injective on each row. [LabelKernel](SarnakK/LabelKernel.lean) divides
+the degrees by $N^2$ and [KernelCompression](SarnakK/KernelCompression.lean)
+restricts the quadratic error to the pruned set by zero extension.
+The change of vertex mass from $1/Y$ to $1/L$ multiplies the bounded part
+by $L/Y$ and leaves the operator error unchanged. Here $Y$ is the
+volume denoted by $Y^D$ in the manuscript.
+
+[PrimeRegion](SarnakK/PrimeRegion.lean) combines the mark-removal
+budget and the comparison on the original centres. The output includes
+the pruned set, the two vertex classes and four nested layers.
+[LiftRegion](SarnakK/LiftRegion.lean) uses separate thresholds
+$t_0=d\kappa/100$ and $t_1=\min(t_0,\beta/1000)$. The fourth layer
+retains a path floor $3\beta/4$. [LabelledWalks](SarnakK/LabelledWalks.lean)
+converts this into an integer count with denominator $LN^8$.
+[PrimeWalk](SarnakK/PrimeWalk.lean) recovers the labels and simultaneous
+displacement bounds at each step.
+
+[PeelingProcess](SarnakK/PeelingProcess.lean) constructs a terminating
+sequence of single-vertex removals. For a fixed external deletion the
+intersection of all admissible removal sets is itself admissible.
+This gives nested sets through successive rounds. In
+[LiftRounds](SarnakK/LiftRounds.lean), a per-round mass loss at most
+$\delta$ gives $t_1\mu(R_k)\le 4k\delta$ at every prefix. The initial
+two degree thresholds and the path floor are halved just once.
+[WalkExceptions](SarnakK/WalkExceptions.lean) then bounds the mass
+missed after four strong steps and six weak ones. Its first weak
+step uses polarization with the arithmetic mean of the two masses.
+
+[FrequencyRegion](SarnakK/FrequencyRegion.lean) gives a route starting
+one step earlier. [EdgeComparison](SarnakK/EdgeComparison.lean)
+specifies the frequency space, position characters, weighted prime
+amplitudes, smoothing functions and pointwise bounds. Opening the two
+labels gives a squared prime sum. Taking the minimum of its spectral
+density with the main envelope gives the bounded contribution.
+Orthogonality of the larger smoothing weight at distinct centres
+controls the remaining quadratic form. If its integral is at most $W$
+and the prime error is $\eta$, the operator error with mass $1/Y$
+is at most $2\eta^2 W/Y$. Constructing these weights for the actual
+archimedean group and proving the prime estimate from the Hecke data
+remain open.
+
+### Lattices and simultaneous correction
+
+[ColourMatrix](SarnakK/ColourMatrix.lean) uses two identities for a
+matrix family $A$, multiplicativity and $A(n)=n^d I$ for natural $n$.
+For $p$ above the rational prime $r$ write $r=ps$. Then
+$\det A(p)$ divides a power of $r$. This proves the coprimality
+required by [LiftCRT](SarnakK/LiftCRT.lean) for disjoint sets of
+colours. [MatrixLift](SarnakK/MatrixLift.lean) constructs vertex
+corrections across degrees from compatible local comparisons and
+transported edges, and composes them on descending edge sets.
+
+[IntegralForms](SarnakK/IntegralForms.lean) provides a second, direct
+model on the integer lattice. Integral additive coordinates generate
+the forms under addition and multiplication. Two disjoint substitutions
+are inverted together by a scalar Bézout identity in each degree.
+[FormRigidity](SarnakK/FormRigidity.lean) extracts a top term by
+forward differences on translated progressions. Integrality and a
+strict size gap make it vanish. [CommonForm](SarnakK/CommonForm.lean)
+then reconstructs the common positive part. [MarkForms](SarnakK/MarkForms.lean)
+uses integer rounding and one-variable interpolation to pass from
+a fit on a principal sublattice to the inner box. The statement
+specifies the radius, multiplication bounds, degree and unscaled
+exclusion required for the marking argument.
+
+[TwoStepComparison](SarnakK/TwoStepComparison.lean) treats the order of the
+right factors, the central difference formula and uniqueness on an
+integral grid. [MiddleWalks](SarnakK/MiddleWalks.lean) counts actual
+two-step walks with distinct endpoint colours.
+[ClusterCover](SarnakK/ClusterCover.lean) and
+[CoverMultiplicity](SarnakK/CoverMultiplicity.lean) bound total
+covering size using pair intersections. [LiftDeletion](SarnakK/LiftDeletion.lean)
+and [ClusterColours](SarnakK/ClusterColours.lean) control propagation
+and the mass lost during a lift. The geometric incidence estimates,
+compatible comparisons and choices of the lifting primes still have
+to be supplied for the manuscript's polynomial trajectories.
+
+### Closed walks and denominators
+
+[PrimeWalkRows](SarnakK/PrimeWalkRows.lean) retains the labels throughout
+the walk count. For a fixed norm ratio in lowest terms, every colour in
+a column occurs in that column of a reference walk. A column of length
+$\ell$ gives at most $\ell D$ choices per entry for $D=[K:\mathbb Q]$.
+[ColumnMultiplicity](SarnakK/ColumnMultiplicity.lean) uses the resulting
+$(\ell D)^{2\ell}$ bound to force two walks with the same endpoint and
+unequal ratios. [ClosedComparison](SarnakK/ClosedComparison.lean)
+telescopes their comparisons including the lattice and the real error.
+
+[EmbeddingPowers](SarnakK/EmbeddingPowers.lean) distinguishes the
+eigenvalues by taking norms in a finite overfield.
+[MonomialMatrix](SarnakK/MonomialMatrix.lean) deduces a nonzero
+determinant given injective monomial coordinates for the substitution.
+[TerminalMatrix](SarnakK/TerminalMatrix.lean) uses the adjugate to
+split the rational and small terms, and proves an exact edge identity
+under a strict contraction bound. [TorusMatrix](SarnakK/TorusMatrix.lean)
+passes to the torus and propagates the minimal denominator on the
+component of a vertex of maximal order after deleting noninvertible
+colours. [OrbitOrders](SarnakK/OrbitOrders.lean) constructs quotient
+labels given a compatible action.
+
+[ScalarOrbit](SarnakK/ScalarOrbit.lean) compares the orbit with the
+image of the $d$-th power map on scalar units. For odd prime powers
+[PowerImagePrime](SarnakK/PowerImagePrime.lean) uses cyclicity, and for
+$2^k$ it uses the order of $5$ when the unit group is noncyclic.
+[PowerImageCRT](SarnakK/PowerImageCRT.lean) multiplies the image
+sizes. [PrimePowerLoss](SarnakK/PrimePowerLoss.lean) absorbs the local
+losses outside primes below $(4d)^2$. Together they give
+[OrbitSize](SarnakK/OrbitSize.lean), with
+$b\le ((4d)^2)^{(4d)^2}|G/H_1|^2$ for an action with the prescribed
+scalar restriction.
+
+[MatrixHeight](SarnakK/MatrixHeight.lean) bounds the determinant and
+each adjugate row from entry bounds. [ArchScaling](SarnakK/ArchScaling.lean)
+uses a fixed injective archimedean coordinate map to control products
+and inverse costs. [TerminalColumns](SarnakK/TerminalColumns.lean)
+chooses the paths vertex by vertex, bounds all clearing denominators
+and shows that the original integer witnesses work on every edge.
+The required monomial coordinates and scale inequalities are explicit
+inputs to these steps.
+
+### From residue units to a common denominator
+
+[PolynomialEntries](SarnakK/PolynomialEntries.lean) proves congruence
+for integral polynomial matrix entries in additive coordinates.
+[TorsionAction](SarnakK/TorsionAction.lean) constructs the action
+of $(\mathcal O_K/b\mathcal O_K)^\times$ on the $b$-torsion of the
+coefficient torus. [ResidueUnits](SarnakK/ResidueUnits.lean) proves
+finiteness and invertibility of the unmarked labels. The action is
+only needed on this torsion group.
+
+[ComponentDegree](SarnakK/ComponentDegree.lean) bounds the cost of
+removing both columns of colours dividing $b$ by
+$2D\omega(b)|P|$ per row. [ResidueOrbit](SarnakK/ResidueOrbit.lean)
+and [ComponentOrbit](SarnakK/ComponentOrbit.lean) construct the
+stabilizer quotient, bound its size and prove the quotient relation
+on the very same induced graph that retains the minimum degree.
+
+[QuotientTwist](SarnakK/QuotientTwist.lean) uses inverse labels in
+the prime sum to retain the equation $q\xi_x=p\xi_y$.
+[QuotientExpansion](SarnakK/QuotientExpansion.lean) sums over all
+characters. Only the main term is divided by the order of the quotient.
+[TerminalExpansion](SarnakK/TerminalExpansion.lean) gives the bound
+on $b(t/4)^2$ from the untwisted smoothing and the bounds on individual
+twists. [CommonDenominator](SarnakK/CommonDenominator.lean) restores
+the original graph once all orders are below every label colour, and
+takes the product of the orders at **one** root across all degrees.
+
+[QuotientCharacter](SarnakK/QuotientCharacter.lean) extends the inverse
+quotient character by zero on nonunits. [NonunitCost](SarnakK/NonunitCost.lean)
+charges the exceptional terms by $D\omega(b)$ times the uniform amplitude
+bound, for a prime family with distinct principal ideals.
+[TwistSeparation](SarnakK/TwistSeparation.lean) derives integrability and
+twisted separation from uniform bounds and complex orthogonality.
+[ResidueTwists](SarnakK/ResidueTwists.lean) supplies the character
+hypotheses of the terminal expansion estimate from a prime-sum bound
+on the full residue ring and the stated geometric conditions.
+
+The application still needs the actual smooth weights, the estimates
+for the twisted prime sums under the Hecke hypothesis, the substitution
+matrices for the polynomial trajectories and the simultaneous choice
+of admissible scales. In particular the finite group argument on its
+own gives no estimate for a Hecke prime sum.
+
+### The two-prime exchange
+
+Choose a finite set of queries $J$ avoiding zero, then choose the
+primes. For distinct prime ideals $(p),(q)$ of sufficiently large
+norm the transformed queries $(p/q)J$ miss the prescribed finite
+forbidden set. The cutoff uses denominators of the finitely many
+ratios, also for nonintegral queries. A geometric sequence of prime
+windows supplies arbitrarily large reciprocal mass $m=\sum 1/\mathrm N(p)$
+under the stated Mitsui lower bound, norm bounds and uniqueness within
+each window.
+
+The exchange sends $D_p x$ to $D_q x$. The two prime signs cancel.
+The right slice costs $\mathrm N(q)/\mathrm N(p)$, bounded by the
+fixed window ratio. [ExchangeMoments](SarnakK/ExchangeMoments.lean)
+gives the left variance bound $\ell(I)/m$ and the right second moment
+bound $\ell(J')(1+1/m)$ under the uniform residue marginals on the
+respective windows. [SwapSlice](SarnakK/SwapSlice.lean) controls the
+error of the clipped predictor. [SwapVisible](SarnakK/SwapVisible.lean)
+gives exterior approximation when the slice data and convergent cylinder
+fits have been supplied. The finite-orbit calculation does not assert
+pointwise equivariance of a conditional expectation defined only almost
+everywhere in a limiting law. The initial dictionary in the manuscript
+also uses the divisor construction separately from this exterior step.
+
+[SliceTransfer](SarnakK/SliceTransfer.lean) derives the moment bounds
+and integrability of the mark sums from the two uniform residue laws.
+For a cylinder fit of squared error at most $\eta^2$ on the larger
+window and smaller-window mass at most $V^2$, reciprocal mass at least
+$\max(1,V^2/\eta^2)$ suffices. The theorem `approx_of_exchange` still
+requires actual dilation slices, measurable cylinder fits and mixed
+integrability for the process.
+
 ## Open obligations
+
+The [window formulation](SarnakK/WindowRecovery.lean) uses the cited
+interval input, `SparseSeparatedTests` under the Hecke hypothesis,
+and `WindowRealization`. The last condition includes the finite-window
+limit law, exterior approximations, the joint pushforward on the specified
+sites, the actual dictionaries and their two-band estimates. It also
+requires applying the counting inputs at the chosen windows. These are
+substantial open mathematical tasks.
+
+
+The all-orders path in [RecordRecovery](SarnakK/RecordRecovery.lean)
+has two explicit inputs.
+
+1. Prove `FixedSide e s` under the Hecke hypothesis for each $s\ge 2$.
+   This includes the number-field rigidity and propagation steps used
+   to rule out a persistent short-box bias.
+2. Prove `RecordRealization K` from the ordinary limit law. For any
+   requested cutoff tolerance and sequence of scales, construct a
+   subsequence, a common dictionary and an exterior product approximating
+   the ordinary moment. Supply the fits on the base box and the shifted
+   sites, and the two-band upper approximations for each test class.
+   For a law with additional randomness, the window formulation above
+   suffices. It does not require a single deterministic path to
+   reproduce the average of the process.
+
+See [cited results and internal applications](#cited-results-and-internal-applications)
+for the precise input statements and the checks still needed.
+
+**What is proved for such records.** [WeightedDescent](SarnakK/WeightedDescent.lean)
+derives a squared norm decrement $\delta^2/(32M)$ from separate upper
+approximation estimates and iterates it. [WordLimit](SarnakK/WordLimit.lean)
+uses the weighted estimate, the fit and one test per deterministic
+word to remove the first mark. [PrimeRecord.cancellation](SarnakK/PrimeRecord.lean)
+uses the prime estimate and deletes the second mark on the whole
+product. [ProductFit](SarnakK/ProductFit.lean) replaces the shifted
+factors with the exterior values at a cost bounded by the sum of the
+one-site errors. The subsequence argument in `even_of_records` then
+gives ordinary even Liouville moments.
+
+The fixed-order alternative in [AllLengths](SarnakK/AllLengths.lean)
+uses `CylinderRecovery K`. It retains a periodic character and permits
+$2\le k\le s+1$.
+
+`recovery_iff_multi_shift` reduces fixed-order recovery to periodic
+Liouville shifts with $2\le k\le r+1$. The entry point
+`both_of_short_and_multi` takes `ShortBoxTarget K` and
+`MultiShiftRecovery K` as explicit hypotheses.
 
 The direct route in `both_of_distinct_and_sliced` has two explicit
 arguments. Neither is declared as an axiom.
@@ -216,11 +1081,13 @@ must still be read to see their mathematical hypotheses.
 * [Rogerhu12/hecke-seven-eighths at c77efa92](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/Challenge/HeckeSevenEighthsChallenge.lean),
   Apache-2.0. The challenge statement is adapted as a proposition for
   a single field.
-* [Vlado-V/ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla)
-  and its [proof guide](https://github.com/Vlado-V/ordinary-chowla/blob/HEAD/PROOF.md)
-  inform the decomposition into ordinary recovery, dictionary estimates,
-  and progression detection. The number-field reductions here follow
-  the manuscript in this repository. No integer theorem is invoked over
-  a general ring of integers.
+* [Vlado-V/ordinary-chowla at eb022d3b](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla.lean)
+  proves `Chowla.shift_chowla` and `Chowla.all_lengths` on the integers
+  under `DirichletGRH`. See the [proof guide](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/PROOF.md).
+  Its ordinary-law and dictionary arguments inform the organization here.
+  In this project the sign counts prime ideals with multiplicity. The
+  interval lengths become integral cubes, and separate prime ideals
+  over one rational prime can occur in the same CRT calculation.
+  The integer declarations are not imported as number-field results.
 * This Lean extension was developed with Codex. The [Apache-2.0 license](LICENSE)
   in this directory covers the code here.

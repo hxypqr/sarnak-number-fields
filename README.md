@@ -30,7 +30,7 @@ The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Numbe
 
 ## Lean 4 formalization
 
-The [Lean project](./lean) is in the `lean/` directory on `main`. The [proof guide and build instructions](./lean/README.md) describe each step and its hypotheses.
+The [Lean project](./lean) is in the `lean/` directory. The [proof guide and build instructions](./lean/README.md) describe each step and its hypotheses.
 
 ### What Lean verifies
 
@@ -46,19 +46,52 @@ Here $\lambda_K(n)$ is the Liouville function of the principal ideal $(n)$, exte
 
 | Verified result | Lean declaration |
 | --- | --- |
-| Equivalence on one region | [`affine_iff_even_liouville`](https://github.com/hxypqr/sarnak-number-fields/blob/1ffbe65ba95801c79eab47de239aa0dd43a7fc1f/lean/SarnakK/Core.lean) |
-| Theorem 1.2 implies Theorem 1.1 | [`theorem11_of_theorem12`](https://github.com/hxypqr/sarnak-number-fields/blob/1ffbe65ba95801c79eab47de239aa0dd43a7fc1f/lean/SarnakK/Field.lean) |
-| Ordinary correlations imply iterated local Gowers uniformity | [`localUniformity_of_ordinaryChowla`](https://github.com/hxypqr/sarnak-number-fields/blob/1ffbe65ba95801c79eab47de239aa0dd43a7fc1f/lean/SarnakK/Converse.lean) |
-| Quantitative prime replacement bound on lattice boxes | [`box_prime_model_bound`](https://github.com/hxypqr/sarnak-number-fields/blob/1ffbe65ba95801c79eab47de239aa0dd43a7fc1f/lean/SarnakK/BoxReplacement.lean) |
+| Equivalence on one region | [`affine_iff_even_liouville`](./lean/SarnakK/Core.lean) |
+| Theorem 1.2 implies Theorem 1.1 | [`theorem11_of_theorem12`](./lean/SarnakK/Field.lean) |
+| Ordinary correlations imply iterated local Gowers uniformity | [`localUniformity_of_ordinaryChowla`](./lean/SarnakK/Converse.lean) |
+| Quantitative prime replacement bound on lattice boxes | [`box_prime_model_bound`](./lean/SarnakK/BoxReplacement.lean) |
+| One good fixed side at each tolerance gives joint decay for all growing lengths | [`FixedSide.joint`](./lean/SarnakK/JointLengths.lean) |
+| Exact CRT and common prediction bound on prime ideal rows | [`dyadic_observation`](./lean/SarnakK/OrdinaryObservation.lean) |
+| Removal of prime marks for time-dependent complex tests | [`ideal_erase_time`](./lean/SarnakK/IdealEraseTime.lean) |
+| Recovery for one signed affine form with extra squarefree conditions | [`single_affine_of_local`](./lean/SarnakK/SingleRecovery.lean) |
+| Weighted change of length from two-band upper estimates | [`WeightedDescent.tendsto_zero`](./lean/SarnakK/WeightedDescent.lean) |
+| Prime replacement for arbitrary amplitudes dominated by the principal von Mangoldt weight | [`prime_lattice_majorant`](./lean/SarnakK/LatticeMajorant.lean) |
+| Marked product cancellation under the finite dictionary and linear forms hypotheses | [`PrimeRecord.cancellation`](./lean/SarnakK/PrimeRecord.lean) |
+
+### Porting the ordinary Chowla proof
+
+The [source map](./lean/README.md#porting-the-ordinary-chowla-argument) links the relevant theorems in Vojdanovski's formalization to their number-field counterparts and the missing steps.
+
+[WindowRecovery](./lean/SarnakK/WindowRecovery.lean) gives a second all-orders reduction. The ordinary law can keep its time and auxiliary randomness alongside the uniform residue. [SamplePath](./lean/SarnakK/SamplePath.lean) selects one path with simultaneous control of countably many losses. [ExteriorLimit](./lean/SarnakK/ExteriorLimit.lean) proves the weighted product identity from conditional expectations and exterior approximation. The short-box step can be tested on [separated centres](./lean/SarnakK/SeparatedTests.lean).
+
+### Hecke characters and prime sums
+
+The [analytic proof guide](./lean/README.md#hecke-hypothesis) follows the
+Dirichlet series, Mellin inversion, contour shift and removal of higher
+prime powers. The [class group calculation](./lean/README.md#class-twists-and-prime-generators)
+constructs the finite divisor map on idèle classes and projects onto
+a specified ideal class. For a smooth weight supported inside the
+positive axis, [smooth_count_class](./lean/SarnakK/ClassPrimeEstimate.lean)
+has main term $X\mathcal M f(1)/h_K$ for the sum weighted by
+$\log N\mathfrak p$. This theorem uses the norm-character alternative and
+a disk growth bound in addition to $(H_K)$.
+
+The [generator estimate](./lean/SarnakK/UnitMain.lean) groups associates
+by their ideal, with a separate contribution from the constant mode.
+The proof takes the unit-group Fourier expansion and a summable error
+bound as inputs. The [open obligations](./lean/README.md#open-obligations)
+explain where these estimates fit in the arithmetic argument.
 
 ### What remains open in Lean
 
-The [arithmetic reduction](https://github.com/hxypqr/sarnak-number-fields/blob/1ffbe65ba95801c79eab47de239aa0dd43a7fc1f/lean/SarnakK/ArithmeticMain.lean) still requires two estimates.
+The [deterministic reduction](./lean/SarnakK/RecordRecovery.lean) takes two inputs.
 
-1. Deduce short-box Gowers cancellation from $(H_K)$ as the side length $h$ and ambient scale $X$ grow together with $\log h/\log X\to 0$.
-2. Starting from the iterated local estimate at order $r\ge 2$, recover ordinary correlations of up to $r+1$ distinct Liouville shifts with a periodic weight. The verified converse starts from ordinary correlations of all orders.
+1. Deduce `FixedSide` from $(H_K)$. For each order, annulus and tolerance, find one fixed positive integer side with small average local Gowers norm at every sufficiently large real cutoff.
+2. Prove `RecordRealization`. This requires constructing the exterior predictions and a common small dictionary in the ordinary limit law, establishing the upper estimates for the two prime bands and approximating the ordinary moment by the resulting marked product.
 
-[GitHub Actions verified commit `1ffbe65b`](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49512514137) with Lean 4.35.0. The build covers 44 modules. The [axiom audit](https://github.com/hxypqr/sarnak-number-fields/blob/1ffbe65ba95801c79eab47de239aa0dd43a7fc1f/lean/Audit.lean) checked 93 declarations and found only `propext`, `Classical.choice` and `Quot.sound`. The two remaining estimates are explicit hypotheses in the reduction.
+The window version requires arithmetic sparsity for the pulled-back tests and a construction of the window law, prime rows and simultaneous estimates in addition to the cited inputs. The [proof map](./lean/README.md#open-obligations) distinguishes these internal constructions from the cited results on linear forms, prime elements and inverse detection. The code states the required inputs explicitly. The [new prime estimate](./lean/SarnakK/PrimeMajorant.lean) uses word order at least the number of shifts. Cauchy–Schwarz with the positive prime majorant removes the amplitude before replacement.
+
+[GitHub Actions](https://github.com/hxypqr/sarnak-number-fields/actions/workflows/lean.yml) builds the Lean 4.35.0 library and runs [the dependency audit](./lean/Audit.lean). The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The hypotheses in each theorem statement must also be checked.
 
 ## Sources and contributions
 
