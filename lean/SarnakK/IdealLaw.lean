@@ -23,7 +23,7 @@ variable {R I : Type} [CommRing R] [Fintype I]
   (hp : Pairwise (fun i j => IsCoprime (p i) (p j)))
 
 include hq in
-private theorem coprime_all : IsCoprime q (⨅ i, p i) := by
+theorem coprime_all : IsCoprime q (⨅ i, p i) := by
   simpa using Ideal.isCoprime_biInf (I := q) (J := p) (s := Finset.univ)
     (fun i _ => hq i)
 

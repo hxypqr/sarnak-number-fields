@@ -26,8 +26,8 @@ theorem ideal_quotient_card (p : Ideal (𝓞 K)) [Fintype (𝓞 K ⧸ p)] :
 theorem prime_ideal_coprime {p q : Ideal (𝓞 K)}
     (hp : p.IsPrime) (hp0 : p ≠ ⊥) (hq : q.IsPrime) (hq0 : q ≠ ⊥) (hpq : p ≠ q) :
     IsCoprime p q := by
-  haveI : p.IsMaximal := hp.isMaximal_of_ne_bot hp0
-  haveI : q.IsMaximal := hq.isMaximal_of_ne_bot hq0
+  have hpm : p.IsMaximal := hp.isMaximal_of_ne_bot hp0
+  have hqm : q.IsMaximal := hq.isMaximal_of_ne_bot hq0
   exact Ideal.isCoprime_of_isMaximal hpq
 
 theorem ideal_pair_separation {p q : Ideal (𝓞 K)} (hcop : IsCoprime p q)

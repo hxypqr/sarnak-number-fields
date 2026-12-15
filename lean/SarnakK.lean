@@ -68,3 +68,16 @@ public import SarnakK.ObservationBudget
 public import SarnakK.IdealLaw
 public import SarnakK.IdealRows
 public import SarnakK.IdealPair
+public import SarnakK.AlignedStarts
+public import SarnakK.Transversal
+public import SarnakK.UniformResidue
+public import SarnakK.ClassCRT
+public import SarnakK.CellLaw
+public import SarnakK.MarkVariance
+public import SarnakK.WordEnvelope
+public import SarnakK.PrimeEnvelope
+public import SarnakK.WindowLaw
+public import SarnakK.ProductRows
+public import SarnakK.IdealMoment
+public import SarnakK.CellVariance
+public import SarnakK.RecordCost
