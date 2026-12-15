@@ -27,6 +27,7 @@ theorem PeriodicWeight.mul {c d : 𝓞 K → ℂ} (hc : PeriodicWeight c) (hd : 
   obtain ⟨p, hp, hcp⟩ := hc
   obtain ⟨q, hq, hdq⟩ := hd
   refine ⟨p * q, Nat.mul_pos hp hq, fun n z => ?_⟩
+  dsimp only
   rw [Nat.cast_mul, mul_assoc, hcp, mul_left_comm (p : 𝓞 K) (q : 𝓞 K), hdq]
 
 theorem PeriodicWeight.prod {ι : Type} (s : Finset ι) (f : ι → 𝓞 K → ℂ)
@@ -95,6 +96,7 @@ theorem sieve_periodic (P : Finset (Ideal (𝓞 K))) (a b : 𝓞 K) :
     exact ⟨fun h I hI h0 h1 => mt (hmem I hI h0).mpr (h I hI h0 h1),
       fun h I hI h0 h1 => mt (hmem I hI h0).mp (h I hI h0 h1)⟩
   unfold sieve
+  dsimp only
   rw [hiff]
 
 /-- Every discrepancy is a nonzero hit on an omitted proper ideal square.

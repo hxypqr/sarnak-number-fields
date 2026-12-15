@@ -9,3 +9,7 @@ public import SarnakK.Reduction
 public import SarnakK.Dilation
 public import SarnakK.Mixed
 public import SarnakK.Packing
+public import SarnakK.Transfer
+public import SarnakK.PeriodicShifts
+public import SarnakK.ShortTransfer
+public import SarnakK.Amplification

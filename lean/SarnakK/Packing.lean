@@ -37,7 +37,9 @@ private lemma linear_cost (e : Coordinates K) {E : Type} [NormedAddCommGroup E]
   have hx : x = ∑ j, (e x j) • u j := by
     apply e.injective
     funext i
-    simp [map_sum, map_zsmul, Finset.sum_apply, u, Pi.single_apply, smul_ite]
+    simp only [map_sum, map_zsmul, Finset.sum_apply, u, AddEquiv.apply_symm_apply,
+      Pi.smul_apply, Pi.single_apply, smul_ite, smul_zero]
+    simp
   calc
     ‖f x‖ = ‖∑ j, (e x j) • f (u j)‖ := by
       conv_lhs => rw [hx, map_sum]
@@ -138,6 +140,7 @@ theorem ideal_packing (e : Coordinates K) (Ω : Set (Fin (Module.finrank ℚ K) 
   let N := (Ideal.absNorm I : ℝ)
   have hN : 0 < N := by
     have hne : Ideal.absNorm I ≠ 0 := mt Ideal.absNorm_eq_zero_iff.mp hI
+    unfold N
     exact_mod_cast Nat.pos_of_ne_zero hne
   let r := N ^ ((D : ℝ)⁻¹) / L
   have hr : 0 < r := by unfold r; positivity

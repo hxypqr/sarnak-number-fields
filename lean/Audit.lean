@@ -24,3 +24,13 @@ import SarnakK
 #print axioms SarnakK.sieve_periodic
 #print axioms SarnakK.mixed_error
 #print axioms SarnakK.ideal_packing
+#print axioms SarnakK.ideal_square_tail
+#print axioms SarnakK.summable_ideal_inverse_square
+#print axioms SarnakK.square_tail
+#print axioms SarnakK.mixed_of_shifts
+#print axioms SarnakK.recovery_iff_shift
+#print axioms SarnakK.disjoint_shift_blocks
+#print axioms SarnakK.annulus_card_bound
+#print axioms SarnakK.boxUniformity_abs_le_one
+#print axioms SarnakK.shortBoxInput_of_tests
+#print axioms SarnakK.Amplification.polynomial_obstruction
