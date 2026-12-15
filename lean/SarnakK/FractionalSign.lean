@@ -96,16 +96,16 @@ theorem dilate_mul (a b : 𝓞 K) (X : K → ℝ) :
   change weight .liouville a * (weight .liouville b * X (r / a / b)) =
     weight .liouville (a * b) * X (r / ((a : K) * b))
   rw [liouville_mul, mul_assoc, show r / (a : K) / b = r / ((a : K) * b) by
-    simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]]
+    simp [div_eq_mul_inv, mul_comm, mul_assoc]]
 
 /-- The sign convention at zero only changes a finite list of starts. -/
 theorem exceptional_count (S : Finset (𝓞 K)) (E : Finset K) :
-    (S.filter (fun n => ∃ r ∈ E, (n : K) + r = 0)).card ≤ E.card := by
+    (S.filter (fun n : 𝓞 K => ∃ r ∈ E, (n : K) + r = 0)).card ≤ E.card := by
   refine Finset.card_le_card_of_injOn (fun n : 𝓞 K => -(n : K)) ?_ ?_
   · intro n hn
     obtain ⟨_, r, hr, he⟩ := Finset.mem_filter.mp hn
-    rw [show -(n : K) = r by linear_combination -he]
-    exact hr
+    have hh : -(n : K) = r := by linear_combination -he
+    exact hh.symm ▸ hr
   · exact (neg_injective.comp NumberField.RingOfIntegers.coe_injective).injOn
 
 end SarnakK.OrdinaryLaw

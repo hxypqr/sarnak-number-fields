@@ -87,3 +87,9 @@ public import SarnakK.EmptyClass
 public import SarnakK.OrdinaryObservation
 public import SarnakK.FractionalSign
 public import SarnakK.PublicObservation
+public import SarnakK.MarkCorrelation
+public import SarnakK.SlotScale
+public import SarnakK.IdealErase
+public import SarnakK.PairClass
+public import SarnakK.HarmonicDilation
+public import SarnakK.CylinderRecovery

@@ -58,7 +58,7 @@ theorem period_mark_variance (hq : ∀ l, IsCoprime q (p l)) (a : 𝓞 K ⧸ q)
     (𝔼 n : {n // (crt n).1 = a},
       ((∏ s, slot (b s) (slotWeights (I s) (x s)) (r s)
         (fun j i => (crt n.val).2 ⟨s, ⟨j, i⟩⟩)) - 1)^2) ≤ 12 * ∑ s, (v s)⁻¹ := by
-  letI : ∀ l, Nontrivial (𝓞 K ⧸ p l) :=
+  let _ : ∀ l, Nontrivial (𝓞 K ⧸ p l) :=
     fun l => Ideal.Quotient.nontrivial_iff.mpr (hprime l).ne_top
   let e := (IdealLaw.fiberEquiv q p hq (label_coprime p hinj hprime hpos) a).trans
     (splitResidues (fun l => 𝓞 K ⧸ p l))

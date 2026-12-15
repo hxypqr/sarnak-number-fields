@@ -143,7 +143,7 @@ theorem first_force [∀ i, Nonempty (Z i)] (r : I) (F : (∀ i, Z i) → ℝ) :
   refine Finset.expect_congr rfl fun z _ => ?_
   have hn : (Fintype.card (Z r) : ℝ) ≠ 0 := by positivity
   simp only [first, Function.update_self, U_update, Fintype.expect_eq_sum_div_card,
-    hit, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    hit, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   field_simp
 
 theorem L_force [∀ i, Nonempty (Z i)] (F : (∀ i, Z i) → ℝ) :

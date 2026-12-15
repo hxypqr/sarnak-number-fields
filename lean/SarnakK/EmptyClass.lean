@@ -57,7 +57,7 @@ private theorem around_inj (v : Finset (Fin m)) :
 private def points (B : Finset (𝓞 K)) (m : ℕ) :=
   (cubesIn B m).image (parameters K B)
 
-private def lost {G : Type} [AddCommGroup G] (S : Finset G) (t : G) : Finset G :=
+private def lost {G : Type} [AddCommGroup G] [DecidableEq G] (S : Finset G) (t : G) : Finset G :=
   S.filter fun x => x - t ∉ S
 
 private theorem lost_count (B : Finset (𝓞 K)) (t : CubeSpace (𝓞 K) m) :
@@ -90,7 +90,7 @@ private theorem lost_count (B : Finset (𝓞 K)) (t : CubeSpace (𝓞 K) m) :
   simpa only [Fintype.card_prod, Fintype.card_fun, Fintype.card_coe, Fintype.card_fin, L]
     using Fintype.card_le_of_injective f hf
 
-private theorem lost_sum {G : Type} [AddCommGroup G] (S : Finset G) (t : G)
+private theorem lost_sum {G : Type} [AddCommGroup G] [DecidableEq G] (S : Finset G) (t : G)
     (a : G → ℝ) (ha : ∀ n, |a n| ≤ 1) :
     |(∑ n ∈ S, a (n+t)) - ∑ n ∈ S, a n| ≤ 2 * ((lost S t).card : ℝ) := by
   let T := S.image (fun n => n+t)
@@ -274,7 +274,7 @@ private theorem cube_eq_unitBox (e : Coordinates K) (h : ℕ) (hh : 0 < h) :
     cube e (h+1) = region e (unitBox (Module.finrank ℚ K)) h := by
   have hp : (0 : ℝ) < h := by exact_mod_cast hh
   ext x
-  rw [mem_cube_coords, mem_region _ _ isBounded_closedBall hp, unitBox, mem_closedBall,
+  rw [mem_cube_coords, unitBox, mem_region _ _ isBounded_closedBall hp, mem_closedBall,
     dist_eq_norm, pi_norm_le_iff_of_nonneg (by norm_num : (0 : ℝ) ≤ 1/2)]
   refine forall_congr' fun i => ?_
   change 0 ≤ e x i ∧ e x i < ((h+1 : ℕ) : ℤ) ↔ ‖(e x i : ℝ) / h - 1/2‖ ≤ 1/2
@@ -284,7 +284,7 @@ private theorem cube_eq_unitBox (e : Coordinates K) (h : ℕ) (hh : 0 < h) :
   have hdiv : ((0 : ℝ) ≤ e x i ∧ (e x i : ℝ) ≤ h) ↔
       (0 : ℝ) ≤ (e x i : ℝ) / h ∧ (e x i : ℝ) / h ≤ 1 := by
     rw [le_div_iff₀ hp, div_le_iff₀ hp, zero_mul, one_mul]
-  rw [Int.lt_add_one_iff, hcast, hdiv]
+  rw [show e x i < (h : ℤ) + 1 ↔ e x i ≤ (h : ℤ) by omega, hcast, hdiv]
   constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith only [h₁,h₂]
 
 theorem growing_cube_regular (e : Coordinates K) {h : ℝ → ℕ} (hh : Tendsto h atTop atTop) :

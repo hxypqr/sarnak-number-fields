@@ -87,7 +87,7 @@ theorem conditional (a : R ⧸ q) (F : (∀ i, R ⧸ p i) → ℝ) :
   have hn : (Fintype.card (R ⧸ q) : ℝ) ≠ 0 := by positivity
   rw [joint q p hq hp (fun b z => if b = a then F z else 0)]
   rw [Fintype.expect_eq_sum_div_card, Fintype.sum_eq_single a]
-  · simp only [if_true]
+  · simp only [ite_true]
     rw [mul_comm, div_mul_cancel₀ _ hn]
   · intro b hb
     simp [hb]

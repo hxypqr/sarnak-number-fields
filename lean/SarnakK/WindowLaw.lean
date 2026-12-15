@@ -33,7 +33,7 @@ theorem window_uniform {B ε : ℝ} (hB : 0 < B) (hε : 0 < ε) :
         F (fun i => Ideal.Quotient.mk (p i) n) else 0) -
         ((A T).card : ℝ) * (𝔼 z, F z)| ≤ ε * W T := by
   let J := q ⊓ ⨅ i, p i
-  letI : Fintype (R ⧸ J) := Fintype.ofEquiv _ (crt q p hq hp).symm
+  let : Fintype (R ⧸ J) := Fintype.ofEquiv _ (crt q p hq hp).symm
   have hj : Function.Surjective (Ideal.Quotient.mk J).toAddMonoidHom :=
     fun z => ⟨Quotient.out z, Ideal.Quotient.mk_out z⟩
   have hb : 0 < (Fintype.card (R ⧸ q) : ℝ) * B := by positivity
@@ -56,7 +56,7 @@ theorem window_uniform {B ε : ℝ} (hB : 0 < B) (hε : 0 < ε) :
       (Fintype.card (R ⧸ q) : ℝ) * (if Ideal.Quotient.mk q n = a then
         F (fun i => Ideal.Quotient.mk (p i) n) else 0) := by
     change g (Ideal.Quotient.mk J n) = _
-    simp only [g, J, crt_mk]
+    by_cases hn : Ideal.Quotient.mk q n = a <;> simp [g, J, hn]
   have h := hT g hg
   rw [Finset.sum_sub_distrib, hmean, Finset.sum_const, nsmul_eq_mul] at h
   simpa only [hmk, ← Finset.mul_sum] using h
@@ -109,7 +109,7 @@ theorem window_all (g : (R ⧸ q) → (∀ i, R ⧸ p i) → ℝ)
       g (Ideal.Quotient.mk q n) (fun i => Ideal.Quotient.mk (p i) n)) →
       (∑ n ∈ A T, f n) ≤ ((A T).card : ℝ) * C + ε * W T := by
   let J := q ⊓ ⨅ i, p i
-  letI : Fintype (R ⧸ J) := Fintype.ofEquiv _ (crt q p hq hp).symm
+  let : Fintype (R ⧸ J) := Fintype.ofEquiv _ (crt q p hq hp).symm
   have hj : Function.Surjective (Ideal.Quotient.mk J).toAddMonoidHom :=
     fun z => ⟨Quotient.out z, Ideal.Quotient.mk_out z⟩
   let G (x : R ⧸ J) := g (crt q p hq hp x).1 (crt q p hq hp x).2
@@ -166,9 +166,9 @@ theorem window_aligned (m : Ideal R) [Fintype (R ⧸ m)] (hm : q ≤ m)
       G (Ideal.Quotient.mk q n) (fun i => Ideal.Quotient.mk (p i) n) := by
     simp only [u, G, Ideal.Quotient.factor_mk]
     apply mul_le_mul_of_nonneg_left _ hM.le
-    split
-    · exact hf n ‹_›
-    · exact le_rfl
+    by_cases hn : Ideal.Quotient.mk m n = a
+    · simpa [hn] using hf n hn
+    · simp [hn]
   simpa only [u, M, ← Finset.mul_sum] using hT u hu
 
 end SarnakK.IdealLaw

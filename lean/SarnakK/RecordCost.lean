@@ -142,7 +142,7 @@ theorem dyadic_budget {J B N P : α → ℝ} {c : ℝ}
   refine ⟨zero_lt_one.trans_le hci, hbi, hti.1, hti.2.1, hti.2.2, ?_, ?_⟩
   · rw [div_le_iff₀ h₂]
     calc
-      _ = 2 * B i * P i + 2 * B i * (c * N i) := by field_simp; ring
+      _ = 2 * B i * P i + 2 * B i * (c * N i) := by field_simp
       _ ≤ 2 * B i * N i + 2 * B i * (c * N i) :=
         add_le_add (mul_le_mul_of_nonneg_left hp.2 (by positivity)) le_rfl
       _ = C i * N i := by unfold C; ring
