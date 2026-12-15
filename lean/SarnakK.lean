@@ -181,3 +181,9 @@ public import SarnakK.PrunedPaths
 public import SarnakK.QuantitativeCore
 public import SarnakK.FirstExit
 public import SarnakK.PruningBudget
+public import SarnakK.LabelMultiplicity
+public import SarnakK.KernelCompression
+public import SarnakK.LabelKernel
+public import SarnakK.BipartitePrune
+public import SarnakK.ExpansionLayers
+public import SarnakK.LabelledWalks
