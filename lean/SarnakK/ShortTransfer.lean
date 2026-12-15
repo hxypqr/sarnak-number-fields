@@ -92,7 +92,7 @@ theorem boxUniformity_abs_le_one {G : Type} [AddCommGroup G]
   unfold boxUniformity
   refine (Real.abs_rpow_le_abs_rpow _ _).trans
     (Real.rpow_le_one (abs_nonneg _) ?_ (by positivity))
-  rw [abs_div, abs_of_nonneg (Nat.cast_nonneg _)]
+  rw [abs_div, abs_of_nonneg (show (0 : ℝ) ≤ (cubesIn B s).card by positivity)]
   by_cases hz : (cubesIn B s).card = 0
   · simp [hz]
   rw [div_le_one₀ (by positivity)]

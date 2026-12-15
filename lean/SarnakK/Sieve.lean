@@ -19,9 +19,11 @@ open scoped Classical NumberField
 
 variable {K : Type} [Field K] [NumberField K]
 
+omit [NumberField K] in
 theorem PeriodicWeight.const (z : ℂ) : PeriodicWeight (fun _ : 𝓞 K => z) :=
   ⟨1, Nat.one_pos, fun _ _ => rfl⟩
 
+omit [NumberField K] in
 theorem PeriodicWeight.mul {c d : 𝓞 K → ℂ} (hc : PeriodicWeight c) (hd : PeriodicWeight d) :
     PeriodicWeight (fun n => c n * d n) := by
   obtain ⟨p, hp, hcp⟩ := hc
@@ -30,6 +32,7 @@ theorem PeriodicWeight.mul {c d : 𝓞 K → ℂ} (hc : PeriodicWeight c) (hd : 
   dsimp only
   rw [Nat.cast_mul, mul_assoc, hcp, mul_left_comm (p : 𝓞 K) (q : 𝓞 K), hdq]
 
+omit [NumberField K] in
 theorem PeriodicWeight.prod {ι : Type} (s : Finset ι) (f : ι → 𝓞 K → ℂ)
     (hf : ∀ i ∈ s, PeriodicWeight (f i)) :
     PeriodicWeight (fun n => ∏ i ∈ s, f i n) := by
@@ -49,7 +52,7 @@ theorem PeriodicWeight.bounded {c : 𝓞 K → ℂ} (hc : PeriodicWeight c) :
     unfold I
     rw [Ne, Ideal.span_singleton_eq_bot]
     exact_mod_cast hd.ne'
-  haveI : Finite (𝓞 K ⧸ I) := (Ideal.absNorm_ne_zero_iff I).mp
+  have : Finite (𝓞 K ⧸ I) := (Ideal.absNorm_ne_zero_iff I).mp
     (mt Ideal.absNorm_eq_zero_iff.mp hI)
   let g (z : 𝓞 K ⧸ I) := ‖c (Quotient.out z)‖
   obtain ⟨B, hB⟩ := (Set.finite_range g).bddAbove
@@ -67,6 +70,7 @@ contains x. The unit and zero ideals are ignored even if included in P. -/
 noncomputable def sieve (P : Finset (Ideal (𝓞 K))) (x : 𝓞 K) : ℝ :=
   if ∀ I ∈ P, I ≠ ⊥ → I ≠ 1 → x ∉ I ^ 2 then 1 else 0
 
+omit [NumberField K] in
 theorem abs_sieve_le_one (P : Finset (Ideal (𝓞 K))) (x : 𝓞 K) :
     |sieve P x| ≤ 1 := by
   unfold sieve
@@ -97,7 +101,9 @@ theorem sieve_periodic (P : Finset (Ideal (𝓞 K))) (a b : 𝓞 K) :
       fun h I hI h0 h1 => mt (hmem I hI h0).mp (h I hI h0 h1)⟩
   unfold sieve
   dsimp only
-  rw [hiff]
+  by_cases h : ∀ I ∈ P, I ≠ ⊥ → I ≠ 1 → a * n + b ∉ I ^ 2
+  · rw [if_pos (hiff.mpr h), if_pos h]
+  · rw [if_neg (mt hiff.mp h), if_neg h]
 
 /-- Every discrepancy is a nonzero hit on an omitted proper ideal square.
 In particular there is no exceptional term from a zero of an affine form. -/

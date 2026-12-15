@@ -34,3 +34,16 @@ import SarnakK
 #print axioms SarnakK.boxUniformity_abs_le_one
 #print axioms SarnakK.shortBoxInput_of_tests
 #print axioms SarnakK.Amplification.polynomial_obstruction
+#print axioms SarnakK.periodic_average
+#print axioms SarnakK.shifts_of_even
+#print axioms SarnakK.affine_iff_even_liouville
+#print axioms SarnakK.ordinary_iff_even
+#print axioms SarnakK.sarnak_of_even_liouville
+#print axioms SarnakK.both_of_even_recovery
+#print axioms SarnakK.orbitTests_hasTestNets
+#print axioms SarnakK.shortBoxInput_of_nets
+#print axioms SarnakK.PrimeTransfer.trlevels
+#print axioms SarnakK.PrimeTransfer.lower_support
+#print axioms SarnakK.eventually_pair_forms
+#print axioms SarnakK.independent_sum
+#print axioms SarnakK.modRing_finite

@@ -13,3 +13,8 @@ public import SarnakK.Transfer
 public import SarnakK.PeriodicShifts
 public import SarnakK.ShortTransfer
 public import SarnakK.Amplification
+public import SarnakK.Unweight
+public import SarnakK.Core
+public import SarnakK.Net
+public import SarnakK.PrimeTransfer
+public import SarnakK.PairForms

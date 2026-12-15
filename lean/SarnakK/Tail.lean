@@ -26,7 +26,7 @@ private lemma ideal_count_upper (K : Type) [Field K] [NumberField K] :
   have hlim : Tendsto
       (fun m : ℕ => (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I ≤ m} : ℝ) / (m : ℝ))
       atTop (𝓝 c) := by
-    simpa only [Function.comp_def, Nat.cast_le] using
+    simpa only [Function.comp_def, Nat.cast_le, c, NumberField.dedekindZeta_residue] using!
       (NumberField.Ideal.tendsto_norm_le_div_atTop K).comp
         (tendsto_natCast_atTop_atTop (R := ℝ))
   refine ⟨c+1, by positivity, ?_⟩
@@ -35,10 +35,12 @@ private lemma ideal_count_upper (K : Type) [Field K] [NumberField K] :
   intro F hF
   have hfinite := Ideal.finite_setOfPred_absNorm_le (S := 𝓞 K) m
   have hcard : F.card ≤ Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I ≤ m} := by
-    letI : Finite {I : Ideal (𝓞 K) // Ideal.absNorm I ≤ m} := hfinite
+    let _ : Finite {I : Ideal (𝓞 K) // Ideal.absNorm I ≤ m} := hfinite
     rw [← Nat.card_eq_finsetCard]
     refine Nat.card_le_card_of_injective (fun I : F => ⟨I.val, hF _ I.property⟩) ?_
-    exact fun _ _ h => Subtype.ext (congrArg Subtype.val h)
+    intro x y h
+    apply Subtype.ext
+    exact congrArg (fun J : {I : Ideal (𝓞 K) // Ideal.absNorm I ≤ m} => J.val) h
   exact (Nat.cast_le.mpr hcard).trans ((div_lt_iff₀ (by positivity : (0:ℝ) < m)).mp hcount).le
 
 /-- Dyadic decomposition above m. The induction parameter bounds the
@@ -82,7 +84,7 @@ private lemma dyadic_square_sum {C : ℝ} (hC : 0 < C) {M : ℕ}
     refine (add_le_add hlow hhigh).trans_eq ?_
     push_cast
     field_simp
-    <;> ring
+    ring
 
 /-- A bound uniform over all finite subsums outside an increasing finite cutoff. -/
 theorem ideal_square_tail (K : Type) [Field K] [NumberField K] (ε : ℝ) (hε : 0 < ε) :
@@ -106,7 +108,11 @@ theorem ideal_square_tail (K : Type) [Field K] [NumberField K] (ε : ℝ) (hε :
   intro I hI
   have hnorm : m < Ideal.absNorm I := by
     by_contra! hle
-    exact hF I hI (hP (Set.Finite.mem_toFinset.mpr hle))
+    have hmem : I ∈ P₀ := by
+      unfold P₀
+      rw [Set.Finite.mem_toFinset]
+      exact hle
+    exact hF I hI (hP hmem)
   exact ⟨hnorm, (Finset.le_sup (f := fun J => Ideal.absNorm J) hI).trans
     (Nat.le_add_left _ _)⟩
 
