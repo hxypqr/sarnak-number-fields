@@ -16,7 +16,7 @@ open scoped NumberField BigOperators
 
 variable {R ι : Type} [CommRing R] [Fintype ι]
 
-theorem direction_image (b : Module.Basis ι ℤ R) (a : R) {B : ℤ} (hb : 0 ≤ B)
+theorem direction_image (b : Module.Basis ι ℤ R) (a : R) {B : ℤ} (_hb : 0 ≤ B)
     (ha : ∀ i j, |b.equivFun (a * b j) i| ≤ B)
     {d : ℕ} (v : ι → ℕ) (hv : ∀ i, v i ≤ d) (i : ι) :
     |b.equivFun (a * testDirection b v) i| ≤ Fintype.card ι * ((d : ℤ) * B) := by

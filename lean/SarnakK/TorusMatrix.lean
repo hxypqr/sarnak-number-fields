@@ -107,9 +107,9 @@ theorem torusAction_scalar (n : ℤ) (x : ι → AddCircle (1 : ℝ)) :
   funext i
   change (∑ j, (n • (1 : Matrix ι ι ℤ) i j) • x j) = n • x i
   rw [Finset.sum_eq_single i]
-  · simp [zsmul_eq_mul]
+  · simp
   · intro j _ hji
-    simp [Matrix.one_apply, Ne.symm hji]
+    simp [Ne.symm hji]
   · simp
 
 theorem torusAction_adjugate (B : Matrix ι ι ℤ) (x : ι → AddCircle (1 : ℝ)) :

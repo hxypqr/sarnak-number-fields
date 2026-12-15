@@ -241,3 +241,15 @@ public import SarnakK.ScalarOrbit
 public import SarnakK.PrimePowerLoss
 public import SarnakK.OrbitSize
 public import SarnakK.FrequencyDegree
+public import SarnakK.ReachableOrbit
+public import SarnakK.TorsionAction
+public import SarnakK.PolynomialEntries
+public import SarnakK.ResidueUnits
+public import SarnakK.ResidueOrbit
+public import SarnakK.ComponentDegree
+public import SarnakK.ArchScaling
+public import SarnakK.MatrixHeight
+public import SarnakK.TerminalColumns
+public import SarnakK.MeanKernels
+public import SarnakK.QuotientTwist
+public import SarnakK.TwistComparison

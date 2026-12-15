@@ -50,7 +50,7 @@ theorem frequency_degree (hY : 0 < Y) (hN : 0 < N) (D : EdgeData μ I E Y N C W 
     (hsub : S ⊆ A) (hne : S.Nonempty)
     (hmin : ∀ x ∈ S, t * N ^ 2 ≤ ((outgoing E (fun a => a.1.val) S x).card : ℝ)) :
     t ≤ (1 / Y) * (2 * e ^ 2) * W + C * ((1 / Y) * S.card) := by
-  haveI : Nonempty ↥S := hne.to_subtype
+  have : Nonempty ↥S := hne.to_subtype
   obtain ⟨F,hdom,herr⟩ := edge_comparison hY D
   obtain ⟨G,hg,hG⟩ := labelKernel_majorant E (fun a => a.1.val) S hsub hY hY N F hdom herr
   have hl (x : ↥S) : t ≤ (1 / Y) * ∑ y, labelKernel E (fun a => a.1.val) S Y N x y := by

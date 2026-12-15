@@ -32,12 +32,10 @@ theorem common_form {P Q : R → ℝ} (hP : Level d M P) (hQ : Level d M Q)
   refine ⟨_,level_plus (level_scale u (level_substitute c hP))
     (level_scale v (level_substitute e hQ)),?_,?_⟩
   · intro x
-    try dsimp only
     rw [mul_left_comm c a, mul_left_comm e a, ← he, ← mul_assoc a c,
       ← mul_assoc b e, ← hc', ← he', h₁ r, h₁ s]
     linear_combination P x * hbez
   · intro x
-    try dsimp only
     rw [mul_left_comm c b, mul_left_comm e b, he, ← mul_assoc a c,
       ← mul_assoc b e, ← hc', ← he', h₂ r, h₂ s]
     linear_combination Q x * hbez

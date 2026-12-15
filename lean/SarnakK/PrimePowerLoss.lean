@@ -58,7 +58,7 @@ theorem square_bound (f : ℕ → ℕ) {B b : ℕ} (hB : 0 < B) (hb : b ≠ 0)
       Nat.prod_primeFactors_pow_factorization hb
     _ ≤ ∏ p ∈ b.primeFactors, (if p < C ^ 2 then C ^ 2 else 1) *
           f (p ^ b.factorization p) ^ 2 := by
-      refine Finset.prod_le_prod (fun _ _ => Nat.zero_le _) ?_
+      apply Finset.prod_le_prod
       intro p hp
       obtain ⟨hprime,hdvd,_⟩ := Nat.mem_primeFactors.mp hp
       have hk := hprime.factorization_pos_of_dvd hb hdvd
@@ -68,7 +68,7 @@ theorem square_bound (f : ℕ → ℕ) {B b : ℕ} (hB : 0 < B) (hb : b ≠ 0)
         rw [show C = 2 * B from rfl, mul_assoc]
         exact Nat.mul_le_mul_left 2 (hlocal p _ hprime hk))
     _ ≤ _ := by
-      rw [Finset.prod_mul_distrib, ← Finset.prod_pow, ← hprod]
+      rw [Finset.prod_mul_distrib, Finset.prod_pow, ← hprod]
       exact Nat.mul_le_mul_right _ (small_prime_cost _ (show 0 < C by unfold C; omega))
 
 end SarnakK.PowerImage

@@ -45,7 +45,7 @@ theorem size_mul (d : ℕ) {m n : ℕ} (h : m.Coprime n) :
   exact (Nat.card_congr (rangeProd d e)).trans (Nat.card_prod _ _)
 
 theorem size_one (d : ℕ) : size d 1 = 1 := by
-  letI : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.mpr rfl
+  let : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.mpr rfl
   unfold size
   refine Nat.card_eq_one_iff_exists.mpr ⟨⟨(1 : (ZMod 1)ˣ) ^ d,1,rfl⟩,?_⟩
   intro y

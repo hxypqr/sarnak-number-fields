@@ -20,7 +20,7 @@ theorem order_power_le_size {b : ℕ} [NeZero b] (d : ℕ) (g : (ZMod b)ˣ) :
   have hsub : (Submonoid.powers (g ^ d) : Set ((ZMod b)ˣ)) ⊆
       Set.range (fun a : (ZMod b)ˣ => a ^ d) := by
     rintro _ ⟨i,rfl⟩
-    exact ⟨g ^ i,by rw [← pow_mul, ← pow_mul, Nat.mul_comm]⟩
+    exact ⟨g ^ i,by change (g ^ i) ^ d = (g ^ d) ^ i; rw [← pow_mul, ← pow_mul, Nat.mul_comm]⟩
   rw [← Nat.card_submonoidPowers]
   exact Nat.card_mono (Set.toFinite (Set.range fun a : (ZMod b)ˣ => a ^ d)) hsub
 
@@ -35,7 +35,7 @@ theorem order_le_power_image {b d : ℕ} [NeZero b] (hd : 0 < d) (g : (ZMod b)ˣ
 theorem large_order_prime_power {p : ℕ} (hp : p.Prime) (k : ℕ) :
     ∃ g : (ZMod (p ^ k))ˣ, Nat.totient (p ^ k) ≤ 2 * orderOf g := by
   by_cases hc : IsCyclic (ZMod (p ^ k))ˣ
-  · haveI : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  · have : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.ne_zero⟩
     obtain ⟨g,hg⟩ := isCyclic_iff_exists_orderOf_eq_natCard.mp hc
     rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient] at hg
     exact ⟨g,by rw [hg]; omega⟩
@@ -59,7 +59,7 @@ theorem large_order_prime_power {p : ℕ} (hp : p.Prime) (k : ℕ) :
 
 theorem totient_le_prime_power {p k d : ℕ} (hp : p.Prime) (hd : 0 < d) :
     Nat.totient (p ^ k) ≤ 2 * d * size d (p ^ k) := by
-  haveI : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  have : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.ne_zero⟩
   obtain ⟨g,hg⟩ := large_order_prime_power hp k
   rw [mul_assoc]
   exact hg.trans (Nat.mul_le_mul_left 2 (order_le_power_image hd g))

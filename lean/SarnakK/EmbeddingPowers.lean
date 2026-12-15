@@ -59,6 +59,7 @@ theorem closed_injective {d : ℕ} (hd : 0 < d) {ι X : Type} [AddCommGroup X]
     {R S : 𝓞 K} (hne : Ideal.absNorm (Ideal.span {R}) ≠ Ideal.absNorm (Ideal.span {S})) :
     Function.Injective (fun x => A R x - A S x) := by
   intro x y he
+  change A R x - A S x = A R y - A S y at he
   have hz : A R (x-y) = A S (x-y) := by
     rw [map_sub, map_sub]
     calc

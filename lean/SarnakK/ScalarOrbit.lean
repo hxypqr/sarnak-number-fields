@@ -46,7 +46,7 @@ theorem scalar_orbit_lower [AddCommGroup G] [CommGroup A] [Finite A] [MulAction 
     (f : (ZMod b)ˣ → A) (hf : ∀ a, f a • z = (a.val.val ^ d) • z) :
     Nat.card (↥(Set.range fun a : (ZMod b)ˣ => a ^ d)) ≤
       Nat.card (A ⧸ MulAction.stabilizer A z) := by
-  letI : NeZero b := ⟨hb.ne'⟩
+  let : NeZero b := ⟨hb.ne'⟩
   let P := Set.range fun a : (ZMod b)ˣ => a ^ d
   have hp (t : ↥P) : ∃ a : (ZMod b)ˣ, a ^ d = t.val := t.property
   choose r hr using hp
@@ -92,7 +92,7 @@ theorem power_image_mul_roots (U : Type) [CommGroup U] (d : ℕ) :
 theorem unit_power_image_mul_roots (hb : 0 < b) (d : ℕ) :
     Nat.card (↥(Set.range fun a : (ZMod b)ˣ => a ^ d)) *
       Nat.card {a : (ZMod b)ˣ // a ^ d = 1} = Nat.totient b := by
-  letI : NeZero b := ⟨hb.ne'⟩
+  let : NeZero b := ⟨hb.ne'⟩
   rw [power_image_mul_roots, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
 
 theorem totient_le_orbit_mul_roots [AddCommGroup G] [CommGroup A] [Finite A] [MulAction A G]
