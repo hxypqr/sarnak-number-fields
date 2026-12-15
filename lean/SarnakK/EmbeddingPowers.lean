@@ -43,7 +43,7 @@ theorem monomial_ne {d : ℕ} (hd : 0 < d) (σ τ : Fin d → L ≃ₐ[ℚ] L) {
     monomialValue σ R ≠ monomialValue τ S := by
   intro he
   have heq := congrArg (fun x : L => |Algebra.norm ℚ x|) he
-  dsimp only at heq
+  change |Algebra.norm ℚ (monomialValue σ R)| = |Algebra.norm ℚ (monomialValue τ S)| at heq
   rw [norm_monomial, norm_monomial] at heq
   have hp : 0 < Module.finrank K L * d := Nat.mul_pos Module.finrank_pos hd
   have hnat : Ideal.absNorm (Ideal.span {R}) ^ (Module.finrank K L * d) =
@@ -61,14 +61,16 @@ theorem closed_injective {d : ℕ} (hd : 0 < d) {ι X : Type} [AddCommGroup X]
   intro x y he
   have hz : A R (x-y) = A S (x-y) := by
     rw [map_sub, map_sub]
-    exact sub_eq_sub_comm.mp he
+    calc
+      A R x - A R y = (A R x - A S x) - (A R y - A S y) + (A S x - A S y) := by abel
+      _ = _ := by rw [he, sub_self, zero_add]
   have hw : A R 0 = A S 0 := by rw [map_zero, map_zero]
   apply sub_eq_zero.mp
   apply hu
   funext i
   have hzero (z : X) (h : A R z = A S z) : u z i = 0 := by
     have h' := congrArg (fun w => u w i) h
-    dsimp only at h'
+    change u (A R z) i = u (A S z) i at h'
     rw [hA, hA] at h'
     have heq := sub_eq_zero.mpr h'
     rw [← sub_mul] at heq

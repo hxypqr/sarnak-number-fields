@@ -49,6 +49,7 @@ theorem leading_vanishes (D : ℕ → R → ℝ) (d : ℕ) (hd : ∀ i ≤ d, In
   by_contra hne
   have hz : a ≠ 0 := fun h' => hne (by rw [h', Int.cast_zero])
   have h1 : (1 : ℝ) ≤ |(a : ℝ)| := by
+    have ha' : 0 < |a| := abs_pos.mpr hz
     exact_mod_cast (show (1 : ℤ) ≤ |a| by omega)
   rw [abs_mul, abs_mul, abs_of_nonneg (by positivity : 0 ≤ (k : ℝ) ^ d),
     abs_of_nonneg (by positivity : 0 ≤ (d.factorial : ℝ))] at ht

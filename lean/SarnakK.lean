@@ -233,3 +233,11 @@ public import SarnakK.EmbeddingPowers
 public import SarnakK.ClosedComparison
 public import SarnakK.PrimeWalkRows
 public import SarnakK.TerminalMatrix
+public import SarnakK.MonomialMatrix
+public import SarnakK.TorusMatrix
+public import SarnakK.PowerImageCRT
+public import SarnakK.PowerImagePrime
+public import SarnakK.ScalarOrbit
+public import SarnakK.PrimePowerLoss
+public import SarnakK.OrbitSize
+public import SarnakK.FrequencyDegree

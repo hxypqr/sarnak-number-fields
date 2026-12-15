@@ -29,7 +29,7 @@ theorem walkRow_edge (x : V) (e : J × J) (he : e ∈ walkRow E z p S x) :
     ∃ a b, (a,b) ∈ E ∧ z a ∈ S ∧ z b ∈ S ∧ z a = x ∧
       (p a,p b) = e ∧ z b = walkTarget E z p S x e := by
   have h : ∃ f ∈ outgoing E z S x, (p f.1,p f.2) = e := Finset.mem_image.mp he
-  rw [walkTarget, dif_pos h]
+  rw [walkTarget, dite_eq_left h]
   obtain ⟨ho,he'⟩ := Classical.choose_spec h
   obtain ⟨hi,hx⟩ := Finset.mem_filter.mp ho
   obtain ⟨hf,ha,hb⟩ := Finset.mem_filter.mp hi

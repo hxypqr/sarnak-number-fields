@@ -128,7 +128,7 @@ theorem overlapCost_windows {G : Finset (Finset α)} {k M : ℕ}
       obtain ⟨w,hw,hxw⟩ := hcover T hT x hxT
       refine le_trans ?_ (Finset.single_le_sum (f := fun v => cost v T S)
         (fun _ _ => Nat.zero_le _) hw)
-      simp only [cost, hnear w hw T hT x hxw hxT, hnear w hw S hSG x hxw hxS, if_true]
+      simp only [cost, hnear w hw T hT x hxw hxT, hnear w hw S hSG x hxw hxS, ite_true]
       exact (hs T hT S hSG (Ne.symm hne)).le
     · rw [Finset.not_nonempty_iff_eq_empty.mp he, Finset.card_empty]
       exact Nat.zero_le _
@@ -139,7 +139,7 @@ theorem overlapCost_windows {G : Finset (Finset α)} {k M : ℕ}
     rw [Finset.sum_comm]
     refine Finset.sum_le_sum fun w hw => ?_
     by_cases ht : T ∈ near w
-    · simp only [cost,ht,if_true]
+    · simp only [cost,ht,ite_true]
       exact membership_sum (hM w hw) _ _
     · simp [cost,ht]
   refine (Finset.sum_le_sum hrow).trans ?_

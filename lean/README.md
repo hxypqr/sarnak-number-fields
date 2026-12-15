@@ -703,6 +703,42 @@ and the mass lost during a lift. The geometric incidence estimates,
 compatible comparisons and choices of the lifting primes still have
 to be supplied for the manuscript's polynomial trajectories.
 
+### Closed walks and denominators
+
+[PrimeWalkRows](SarnakK/PrimeWalkRows.lean) retains the labels throughout
+the walk count. For a fixed norm ratio in lowest terms, every colour in
+a column occurs in that column of a reference walk. A column of length
+$\ell$ gives at most $\ell D$ choices per entry for $D=[K:\mathbb Q]$.
+[ColumnMultiplicity](SarnakK/ColumnMultiplicity.lean) uses the resulting
+$(\ell D)^{2\ell}$ bound to force two walks with the same endpoint and
+unequal ratios. [ClosedComparison](SarnakK/ClosedComparison.lean)
+telescopes their comparisons including the lattice and the real error.
+
+[EmbeddingPowers](SarnakK/EmbeddingPowers.lean) distinguishes the
+eigenvalues by taking norms in a finite overfield.
+[MonomialMatrix](SarnakK/MonomialMatrix.lean) deduces a nonzero
+determinant given injective monomial coordinates for the substitution.
+[TerminalMatrix](SarnakK/TerminalMatrix.lean) uses the adjugate to
+split the rational and small terms, and proves an exact edge identity
+under a strict contraction bound. [TorusMatrix](SarnakK/TorusMatrix.lean)
+passes to the torus and propagates the minimal denominator on the
+component of a vertex of maximal order after deleting noninvertible
+colours. [OrbitOrders](SarnakK/OrbitOrders.lean) constructs quotient
+labels given a compatible action. The construction of monomial
+coordinates, uniform matrix and contraction estimates, and the
+application of expansion to the actual quotient still require proof.
+
+[ScalarOrbit](SarnakK/ScalarOrbit.lean) compares the orbit with the
+image of the $d$-th power map on scalar units. For odd prime powers
+[PowerImagePrime](SarnakK/PowerImagePrime.lean) uses cyclicity, and for
+$2^k$ it uses the order of $5$ when the unit group is noncyclic.
+[PowerImageCRT](SarnakK/PowerImageCRT.lean) multiplies the image
+sizes. [PrimePowerLoss](SarnakK/PrimePowerLoss.lean) absorbs the local
+losses outside primes below $(4d)^2$. Together they give
+[OrbitSize](SarnakK/OrbitSize.lean), with
+$b\le ((4d)^2)^{(4d)^2}|G/H_1|^2$ for an action with the prescribed
+scalar restriction.
+
 ### The two-prime exchange
 
 Choose a finite set of queries $J$ avoiding zero, then choose the

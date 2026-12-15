@@ -22,6 +22,7 @@ variable {K : Type} [Field K] [NumberField K] {P : Finset (𝓞 K)}
 def normKey (w : List (𝓞 K × 𝓞 K)) : ℕ × ℕ :=
   (columnNorm (w.map Prod.fst),columnNorm (w.map Prod.snd))
 
+omit [NumberField K] in
 theorem prime_entries (hp : ∀ p ∈ P, Prime (Ideal.span {p})) (hw : columnSafe P w) :
     (∀ p ∈ w.map Prod.fst, Prime (Ideal.span {p})) ∧
     (∀ p ∈ w.map Prod.snd, Prime (Ideal.span {p})) := by
