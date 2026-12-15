@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Principal-ideal weights and the affine specialization
@@ -8,6 +10,8 @@ The specialization follows the unit-slope argument of Norm90732,
 full ring of integers. We index the forms by an arbitrary finite set
 so that the shifts themselves can serve as indices.
 -/
+
+@[expose] public section
 
 namespace SarnakK
 

@@ -1,6 +1,8 @@
-import SarnakK.Arithmetic
-import SarnakK.Dynamics
-import SarnakK.Complex
+module
+
+public import SarnakK.Arithmetic
+public import SarnakK.Dynamics
+public import SarnakK.Complex
 
 /-!
 # From even correlations to uniform disjointness
@@ -8,6 +10,8 @@ import SarnakK.Complex
 The theorem for an arbitrary bounded real weight on an additive group
 is independent of the arithmetic and the geometry of the sampling windows.
 -/
+
+@[expose] public section
 
 namespace SarnakK
 open Filter Topology

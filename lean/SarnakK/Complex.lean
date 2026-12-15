@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Uniform complex observables
@@ -7,6 +9,8 @@ Adapted from `real_to_complex` in Norm90732/sarnak-lean, proof/SarnakBlocks.lean
 credit @58trgrgy2s-oss (Left to Solve), Apache-2.0. The two real thresholds
 here are chosen before the starting point, with a general real normalizer.
 -/
+
+@[expose] public section
 
 namespace SarnakK
 open Filter Topology
@@ -63,7 +67,7 @@ theorem uniform_complex [MetricSpace X] [CompactSpace X]
       rw [hre, him, abs_mul, abs_mul, abs_of_pos hK]
       exact add_le_add (mul_le_mul_of_nonneg_left (h₁ x) hK.le)
         (mul_le_mul_of_nonneg_left (h₂ x) hK.le)
-    _ = ε / 2 * W R := by unfold η; field_simp <;> ring
+    _ = ε / 2 * W R := by unfold η; field_simp; ring
     _ < ε * W R := mul_lt_mul_of_pos_right (half_lt_self hε) hR
 
 /-- The real supremum is zero on an empty index type. The eventual uniform

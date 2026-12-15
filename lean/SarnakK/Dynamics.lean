@@ -1,4 +1,6 @@
-import SarnakK.Products
+module
+
+public import SarnakK.Products
 
 /-!
 # Sliding and uniform disjointness
@@ -8,6 +10,8 @@ The block can be any finite subset of an additive group. The exceptional
 threshold is chosen after the net is fixed and before the initial point
 is introduced. No restriction of the action to a cyclic subgroup is used.
 -/
+
+@[expose] public section
 
 namespace SarnakK
 open Filter Topology
@@ -87,6 +91,7 @@ lemma block_approx (hT : IsContinuousAction T) (ha : ∀ n, |a n| ≤ 1)
       _ = ε * B.card := by simp [mul_comm]
   exact sub_le_iff_le_add'.mp ((abs_sub_abs_le_abs_sub _ _).trans herr)
 
+omit [AddCommGroup G] [MetricSpace X] in
 lemma charge_cover (C : Finset X) (F B : Finset G) (ε d V : ℝ)
     (he : 0 < ε) (hV : 0 < V) (hc : (C.card : ℝ) ≤ Real.exp (d * B.card))
     (v : G → ℝ) (s : X → G → ℝ)
@@ -146,7 +151,7 @@ theorem bounded_real [CompactSpace X]
   have hcoef : 2 * L + 1 ≤ ε * Real.exp (d * B.card) := by
     calc
       _ ≤ ε * (d * B.card) := by
-        rw [← mul_assoc, mul_comm]
+        rw [← mul_assoc, mul_comm (ε * d)]
         exact ((div_lt_iff₀ (mul_pos he hd)).mp hbig).le
       _ ≤ ε * Real.exp (d * B.card) :=
         mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (d * B.card)]) he.le

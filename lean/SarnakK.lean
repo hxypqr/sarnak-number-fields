@@ -1,4 +1,7 @@
-import SarnakK.Arithmetic
-import SarnakK.Products
-import SarnakK.Diagonal
-import SarnakK.Disjointness
+module
+
+public import SarnakK.Arithmetic
+public import SarnakK.Products
+public import SarnakK.Diagonal
+public import SarnakK.Disjointness
+public import SarnakK.Hecke

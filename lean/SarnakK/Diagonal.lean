@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Passing from short boxes to the iterated local estimate
@@ -9,6 +11,8 @@ Fix the order and the archimedean annulus first. The function `U h X` denotes
 the resulting normalized local average. The short-box estimate is a hypothesis.
 There is no assumption of joint convergence for arbitrary diverging pairs.
 -/
+
+@[expose] public section
 
 namespace SarnakK
 open Filter Topology

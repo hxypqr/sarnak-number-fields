@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Symmetric product bound on finite additive blocks
@@ -8,6 +10,8 @@ The modifications allow arbitrary finite sets of shifts and a separate
 volume normalizer. We remove the empty moment before taking the limit,
 so even windows of asymptotically zero density are allowed.
 -/
+
+@[expose] public section
 
 namespace SarnakK
 open Filter Topology
