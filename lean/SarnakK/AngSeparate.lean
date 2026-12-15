@@ -16,6 +16,8 @@ using the first place and its free unit values by logarithmic interpolation.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField NumberField.mixedEmbedding NumberField.Units
 open NumberField.Units.dirichletUnitTheorem

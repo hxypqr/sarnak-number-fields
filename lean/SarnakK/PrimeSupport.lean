@@ -13,6 +13,8 @@ counts the individual generators, including all their associates.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField SarnakK.Frequency
 
@@ -28,7 +30,7 @@ theorem prime_finite_support (W : C(mixedEmbedding.mixedSpace K, ℂ)) (hW : Has
   have hc : IsCompact (tsupport W) := hW
   have hs := hc.image (show Continuous (fun x : mixedEmbedding.mixedSpace K => Q • x) from
     (continuous_const (y := Q)).smul (show Continuous (fun v : mixedEmbedding.mixedSpace K => v) from continuous_id))
-  have hf := ZSpan.setFinite_inter (mixedEmbedding.latticeBasis K) hs.isBounded
+  have hf := ZSpan.setFinite_inter (mixedEmbedding.latticeBasis K) (IsCompact.isBounded (α := mixedEmbedding.mixedSpace K) hs)
   refine (Set.Finite.preimage hi.injOn hf).subset ?_
   intro p hp
   refine ⟨⟨Q⁻¹ • arch K p.val,subset_tsupport W hp,smul_inv_smul₀ hQ.ne' _⟩,?_⟩

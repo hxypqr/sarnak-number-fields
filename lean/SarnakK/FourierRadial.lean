@@ -21,6 +21,7 @@ variable {G : Type*} [CommGroup G] [TopologicalSpace G] [CompactSpace G]
 
 def radialMap (F : ℝ → C(G, ℂ)) (x : ℝ) : C(G, ℂ) := x • deriv F x
 
+omit [CommGroup G] in
 theorem radialMap_smooth (F : ℝ → C(G, ℂ)) (hF : ContDiff ℝ ∞ F) (k : ℕ) :
     ContDiff ℝ ∞ (radialMap^[k] F) := by
   induction k with

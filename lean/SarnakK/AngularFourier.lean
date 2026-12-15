@@ -15,6 +15,8 @@ Multiplication by the extension after inversion restores the unit twist.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField MeasureTheory SarnakK.ColourMatrix SarnakK.Frequency
 
@@ -57,13 +59,14 @@ theorem twistedPeriod_sum {η : MulChar (labelRing K b) ℂ}
   have hs := periodize_hasSum (CompactFourier.wave τ⁻¹ * F)
     (hF.mul_left (f := fun y => CompactFourier.wave τ⁻¹ y)) x
   refine (hs.mul_left (τ x : ℂ)).congr_fun fun e => ?_
+  symm
   have hu : (τ (normUnits K e) : ℂ) ≠ 0 := Circle.coe_ne_zero _
   have he : η (reduceLabel K b e.val) = (τ (normUnits K e) : ℂ)⁻¹ :=
     mul_right_cancel₀ hu ((hτ e).trans (inv_mul_cancel₀ hu).symm)
-  change (τ x : ℂ) * ((((τ (x * normUnits K e))⁻¹ : Circle) : ℂ) * _) = _
+  change (τ x : ℂ) * ((((τ (x * normUnits K e))⁻¹ : Circle) : ℂ) * F (x * normUnits K e)) = _
   rw [he,map_mul,Circle.coe_inv,Circle.coe_mul,mul_inv_rev]
   have hx : (τ x : ℂ) ≠ 0 := Circle.coe_ne_zero _
-  field_simp
+  rw [← mul_assoc,mul_left_comm (τ x : ℂ),mul_inv_cancel₀ hx,mul_one]
 
 variable [MeasurableSpace (AngQuot K)] [BorelSpace (AngQuot K)]
     (μ : Measure (AngQuot K)) [IsProbabilityMeasure μ] [μ.IsHaarMeasure]

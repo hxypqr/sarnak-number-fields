@@ -1,6 +1,7 @@
 module
 
 public import SarnakK.AngularHeight
+public import SarnakK.AngularLift
 public import SarnakK.CompactNet
 
 /-!
@@ -13,6 +14,8 @@ the angular ball. The exponent is the ambient real dimension.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField MeasureTheory
 open NumberField.mixedEmbedding NumberField.mixedEmbedding.fundamentalCone

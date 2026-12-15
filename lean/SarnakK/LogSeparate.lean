@@ -12,6 +12,8 @@ the omitted place also has absolute value one, by the norm equation.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField NumberField.mixedEmbedding NumberField.InfinitePlace
 open NumberField.Units NumberField.Units.dirichletUnitTheorem

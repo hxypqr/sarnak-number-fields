@@ -16,6 +16,8 @@ summability of the Fourier coefficients at its normalized norm.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField MeasureTheory SarnakK.ColourMatrix SarnakK.Frequency
 open scoped Classical
@@ -91,6 +93,7 @@ theorem prime_expansion {η : MulChar (labelRing K b) ℂ}
   simp_rw [he]
   rw [tsum_mul_left]
   refine (hi.mul_left a).congr_fun fun ν => ?_
+  symm
   change a * (_ * _) = (Real.log (Ideal.absNorm (primePlace p).asIdeal : ℝ) : ℂ) *
     (η (reduceLabel K b p.val) * (unitModeChar τ ν (direction (arch K p.val)) : ℂ)) *
       radialCoeff μ τ W hW ν r

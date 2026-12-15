@@ -12,6 +12,8 @@ this slice, and its inclusion into the unit group is continuous.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField SarnakK.Frequency Topology
 open NumberField.mixedEmbedding
@@ -83,7 +85,7 @@ theorem normOne_closedEmbedding (K : Type) [Field K] [NumberField K] :
       change mixedEmbedding.norm x = 1 at h
       exact ⟨⟨mixedUnit x (ne_of_eq_of_ne h one_ne_zero),h⟩, rfl⟩
   have he : IsEmbedding (Units.val : (mixedSpace K)ˣ → mixedSpace K) :=
-    Units.isOpenEmbedding_val.isEmbedding
+    (Units.isOpenEmbedding_val (R := mixedSpace K)).isEmbedding
   refine ⟨he.comp IsEmbedding.subtypeVal, ?_⟩
   rw [hr]
   exact isClosed_eq (mixedEmbedding.continuous_norm K) continuous_const
@@ -94,7 +96,7 @@ theorem angular_representatives :
       ∃ u ∈ A, QuotientGroup.mk' (normUnits K).range u = z := by
   let A := (fun u : ↥(normOne K) => u.val.val) ⁻¹' closure (normLeOne K)
   have hb : Bornology.IsBounded (normLeOne K) := isBounded_normLeOne (K := K)
-  have hc : IsCompact (closure (normLeOne K)) := hb.isCompact_closure
+  have hc : IsCompact (closure (normLeOne K)) := Bornology.IsBounded.isCompact_closure (α := mixedSpace K) (s := normLeOne K) hb
   have ha : IsCompact A := (normOne_closedEmbedding K).isCompact_preimage hc
   refine ⟨A,ha,fun z => ?_⟩
   obtain ⟨x,hx⟩ := QuotientGroup.mk'_surjective (normUnits K).range z

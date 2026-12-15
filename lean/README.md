@@ -661,6 +661,11 @@ Fourier basis, shell counts or coefficient bounds remains as an input
 to this estimate. Establishing the profile and conductor bounds for
 the manuscript weights remains open.
 
+[ModeSaving](SarnakK/ModeSaving.lean) converts the error budget at
+$\theta=3/4$ into $O(X^{-1/10})$ after multiplication by $\log(X)/X$.
+Here $BT_0\le X^m$ for a fixed natural $m$, and the profile and disk
+bound constants must be uniform in $X$.
+
 [PrincipalModes](SarnakK/PrincipalModes.lean) selects the trivial Hecke
 extension for the constant mode, and rules out poles on the other
 modes. For the untwisted sum, [untwisted_main](SarnakK/UntwistedMain.lean)

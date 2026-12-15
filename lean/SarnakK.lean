@@ -349,3 +349,4 @@ public import SarnakK.PrincipalModes
 public import SarnakK.UntwistedMain
 public import SarnakK.PrimeSamples
 public import SarnakK.SampleTwists
+public import SarnakK.ModeSaving

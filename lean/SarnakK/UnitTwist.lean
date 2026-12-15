@@ -15,6 +15,8 @@ This construction includes unit rank zero.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField NumberField.mixedEmbedding
 open NumberField.Units NumberField.Units.dirichletUnitTheorem

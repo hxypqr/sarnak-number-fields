@@ -13,6 +13,8 @@ locus to the norm-one group. The value off this locus plays no role.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField SarnakK.Frequency Topology Filter
 open scoped Classical
@@ -82,7 +84,7 @@ theorem direction_smul {t : ℝ} (ht : 0 < t) (x : V) : direction (t • x) = di
 theorem direction_continuousAt {x : V} (hx : mixedEmbedding.norm x ≠ 0) :
     ContinuousAt direction x := by
   have hi : IsEmbedding (fun u : ↥(normOne K) => u.val.val) :=
-    Units.isOpenEmbedding_val.isEmbedding.comp IsEmbedding.subtypeVal
+    (normOne_closedEmbedding K).isEmbedding
   apply hi.isInducing.continuousAt_iff.mpr
   have hn : ContinuousAt (mixedEmbedding.norm : V → ℝ) x :=
     (mixedEmbedding.continuous_norm K).continuousAt
@@ -102,7 +104,7 @@ theorem angularLift_angular (χ : ↥(normOne K) →ₜ* Circle) : Angular (angu
     intro x y hx hy
     simp only [angularLift,direction_mul hx hy,map_mul,Circle.coe_mul]
   unit := fun _ _ => Circle.norm_coe _
-  cont := fun x hx => (χ.continuous.continuousAt.comp (direction_continuousAt hx)).subtype_val
+  cont := fun _ hx => (continuous_subtype_val.comp χ.continuous).continuousAt.comp (direction_continuousAt hx)
 
 theorem angularLift_unit (χ : ↥(normOne K) →ₜ* Circle) (e : (𝓞 K)ˣ) :
     angularLift χ (arch K e.val) = (χ (normUnits K e) : ℂ) := by

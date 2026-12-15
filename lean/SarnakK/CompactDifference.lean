@@ -50,6 +50,7 @@ theorem coeff_norm_le (F : C(G, ℂ)) (χ : G →ₜ* Circle) :
 
 variable [BorelSpace G] [μ.IsHaarMeasure] [IsTopologicalGroup G]
 
+omit [IsProbabilityMeasure μ] in
 theorem coeff_difference (h : G) (F : C(G, ℂ)) (χ : G →ₜ* Circle) :
     coeff μ (difference h F) χ = ((χ h : ℂ) - 1) * coeff μ F χ := by
   have hχ : Continuous (fun x => conj (χ x : ℂ)) := by

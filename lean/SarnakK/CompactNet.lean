@@ -60,10 +60,10 @@ theorem compact_net {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
       ∃ t : Finset E, (↑t : Set E) ⊆ S ∧
         (t.card : ℝ) ≤ C * (ε⁻¹) ^ Module.finrank ℝ E ∧
         ∀ x ∈ S, ∃ y ∈ t, dist x y ≤ ε := by
-  letI : MeasurableSpace E := borel E
-  letI : BorelSpace E := ⟨rfl⟩
+  let : MeasurableSpace E := borel E
+  let : BorelSpace E := ⟨rfl⟩
   let μ : Measure E := Measure.addHaar
-  haveI : Measure.IsAddHaarMeasure μ := by unfold μ; infer_instance
+  have : Measure.IsAddHaarMeasure μ := by unfold μ; infer_instance
   obtain ⟨R, hR, hb⟩ := hS.isBounded.exists_pos_norm_le
   let D := Module.finrank ℝ E
   refine ⟨(2 * (R + 1)) ^ D, by positivity, ?_⟩

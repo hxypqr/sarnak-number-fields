@@ -12,6 +12,8 @@ supported weight gives a compactly supported function for periodization.
 
 @[expose] public section
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke
 open NumberField SarnakK.Frequency Topology
 

@@ -1360,3 +1360,4 @@ import SarnakK
 #print axioms SarnakK.Hecke.primeWeight_one_tsum
 #print axioms SarnakK.Hecke.prime_samples
 #print axioms SarnakK.Frequency.residue_twists_of_weights
+#print axioms SarnakK.Hecke.mode_saving

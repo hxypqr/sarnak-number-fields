@@ -52,9 +52,9 @@ theorem residue_twists_of_weights (hb : 0 < b) (D : EdgeData μ I E Y N C W e)
   by_cases he : η = 1
   · rw [ite_eq_left he,he]
     simp_rw [primeWeight_one (F ξ) hQ hb hcut (hs ξ)]
-    have ht := add_le_add (hmain ξ) (hm ξ)
-    rw [add_comm δ] at ht
-    simpa only [sub_add_cancel] using (norm_add_le _ _).trans ht
+    have ht := norm_add_le_of_le (hmain ξ) (hm ξ)
+    rw [sub_add_cancel,add_comm δ] at ht
+    exact ht
   · rw [ite_eq_right he,zero_add]
     exact htwist η he ξ
 
