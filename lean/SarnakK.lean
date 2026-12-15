@@ -308,3 +308,6 @@ public import SarnakK.ClassPole
 public import SarnakK.ClassPrimeEstimate
 public import SarnakK.GeneratorSum
 public import SarnakK.GeneratorEstimate
+public import SarnakK.UnitFibres
+public import SarnakK.UnitExpansion
+public import SarnakK.UnitMain

@@ -32,7 +32,7 @@ theorem twist_coeff (J : (Ideal (𝓞 K))⁰) :
     obtain rfl : u = ⊤ := by simpa using hu
     intro h
     have he := (ClassGroup.mk0_eq_one_iff h).mpr
-      (Submodule.isPrincipal_iff.mpr ⟨(1 : 𝓞 K),Ideal.span_singleton_one.symm⟩)
+      (by rw [Submodule.isPrincipal_iff]; exact ⟨(1 : 𝓞 K),Ideal.span_singleton_one.symm⟩)
     rw [coeff_top, coeff_top, he, show Additive.ofMul (1 : ClassGroup (𝓞 K)) = 0 from rfl,
       ψ.map_zero_eq_one, mul_one]
   · intro L p hL hp ih h
@@ -54,7 +54,7 @@ theorem twist_principal (x : 𝓞 K) (hx : x ≠ 0) :
     coeff (C.twist χ ψ) (Ideal.span {x}) = coeff χ (Ideal.span {x}) := by
   have h : Ideal.span ({x} : Set (𝓞 K)) ∈ (Ideal (𝓞 K))⁰ :=
     mem_nonZeroDivisors_of_ne_zero (mt Ideal.span_singleton_eq_bot.mp hx)
-  have he := (ClassGroup.mk0_eq_one_iff h).mpr (Submodule.isPrincipal_iff.mpr ⟨x,rfl⟩)
+  have he := (ClassGroup.mk0_eq_one_iff h).mpr (by rw [Submodule.isPrincipal_iff]; exact ⟨x,rfl⟩)
   have ht := C.twist_coeff χ ψ ⟨Ideal.span {x},h⟩
   rw [he, show Additive.ofMul (1 : ClassGroup (𝓞 K)) = 0 from rfl,
     ψ.map_zero_eq_one, mul_one] at ht

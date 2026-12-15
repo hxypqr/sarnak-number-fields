@@ -72,8 +72,10 @@ theorem extend_idele {K : Type} [Field K] [NumberField K]
   have hi : IsOpenMap i := by
     change IsOpenMap ((QuotientGroup.mk' P) ∘ (Subtype.val : U → IdeleGroup (𝓞 K) K))
     exact hq.comp hU.isOpenMap_subtype_val
-  refine extend_open_map i hi χ ?_
-  intro u hu
-  exact hk u ((QuotientGroup.eq_one_iff (N := P) (u : IdeleGroup (𝓞 K) K)).mp hu)
+  have hk' : ∀ u : U, i u = 1 → χ u = 1 := by
+    intro u hu
+    exact hk u ((QuotientGroup.eq_one_iff (N := P) (u : IdeleGroup (𝓞 K) K)).mp hu)
+  have hex := extend_open_map (G := IdeleClassGroup (𝓞 K) K) (A := ↥U) i hi χ hk'
+  exact hex
 
 end SarnakK.Hecke

@@ -1216,3 +1216,12 @@ import SarnakK
 #print axioms SarnakK.Hecke.finite_prime_window
 #print axioms SarnakK.Hecke.generator_modes
 #print axioms SarnakK.Hecke.generator_estimate
+#print axioms SarnakK.Hecke.generator_nonzero
+#print axioms SarnakK.Hecke.unit_span
+#print axioms SarnakK.Hecke.unit_place
+#print axioms SarnakK.Hecke.generatorSum_units
+#print axioms SarnakK.Hecke.generatorSum_nonprincipal
+#print axioms SarnakK.Hecke.small_nonunit
+#print axioms SarnakK.Hecke.unitMode_eq
+#print axioms SarnakK.Hecke.unit_expansion
+#print axioms SarnakK.Hecke.generator_estimate_main

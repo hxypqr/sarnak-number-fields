@@ -564,11 +564,23 @@ principal ideals. A common radial support makes the ideal sum finite,
 even for an infinite family of angular modes.
 [GeneratorEstimate](SarnakK/GeneratorEstimate.lean) sums the nontrivial
 mode estimates under a fibrewise expansion and a summable error budget.
+
+[UnitFibres](SarnakK/UnitFibres.lean) identifies each nonempty generator
+fibre with the full global unit group. If $b^D < rX$, every prime
+generator that is a nonunit modulo $b$ has norm below the radial support.
+[UnitExpansion](SarnakK/UnitExpansion.lean) then reduces the expansion
+to a sum over units for each coprime generator, assuming the original
+weight vanishes on nonunits. [UnitMain](SarnakK/UnitMain.lean) treats a
+distinguished constant mode with trivial extension and nontrivial
+remaining modes. The main term is the Mellin mass of the distinguished
+weight multiplied by $X/h_K$.
+
 To apply this to the manuscript's prime-element weights one still needs
 the concrete continuous character on the open subgroup with the required
 residue and angular values, the growth estimate in the conductor aspect,
 the unit-lattice expansion and the bounds for its coefficients.
-The argument also needs to account for primes omitted at the modulus.
+Outside the cutoff regime one must also account for primes omitted at
+the modulus.
 
 ### Conditions that still need checking on concrete data
 
