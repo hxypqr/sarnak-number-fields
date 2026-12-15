@@ -18,3 +18,6 @@ public import SarnakK.Core
 public import SarnakK.Net
 public import SarnakK.PrimeTransfer
 public import SarnakK.PairForms
+public import SarnakK.BoxPositive
+public import SarnakK.VonNeumann
+public import SarnakK.Residue

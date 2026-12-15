@@ -48,14 +48,14 @@ variable {Y : Type} [MetricSpace Y]
 
 /-- A model on a compact metric space. The cutoff and the orbit may
 vary freely within their classes after fixing an observable. -/
-def orbitTests (A : Set (Y →ᵇ ℂ)) (orbits : Set (𝓞 K → Y))
+def orbitTests (A : Set (BoundedContinuousFunction Y ℂ)) (orbits : Set (𝓞 K → Y))
     (cutoffs : Set (𝓞 K → ℂ)) : Set (𝓞 K → ℂ) :=
   {w | ∃ f ∈ A, ∃ g ∈ orbits, ∃ c ∈ cutoffs,
     (∀ i, ‖c i‖ ≤ 1) ∧ ∀ i, w i = c i * f (g i)}
 
 /-- Arzelà–Ascoli allows the individual estimates to depend on the
 observable. The same finite list works simultaneously for all orbits. -/
-theorem orbitTests_hasTestNets [CompactSpace Y] (A : Set (Y →ᵇ ℂ))
+theorem orbitTests_hasTestNets [CompactSpace Y] (A : Set (BoundedContinuousFunction Y ℂ))
     (orbits : Set (𝓞 K → Y)) (cutoffs : Set (𝓞 K → ℂ))
     (hb : ∀ f ∈ A, ∀ x, ‖f x‖ ≤ 1)
     (heq : Equicontinuous (fun f : A => fun x => f.val x))
@@ -67,7 +67,7 @@ theorem orbitTests_hasTestNets [CompactSpace Y] (A : Set (Y →ᵇ ℂ))
       (isCompact_closedBall _ _) A (fun f x hf => ?_) heq
     simpa only [Metric.mem_closedBall, dist_zero_right] using hb f hf x
   obtain ⟨F, hFA, hfin, hcov⟩ := exists_finite_cover_balls_of_isCompact_closure hcompact hη
-  let U := fun f : Y →ᵇ ℂ => orbitTests {f} orbits cutoffs
+  let U := fun f : BoundedContinuousFunction Y ℂ => orbitTests {f} orbits cutoffs
   refine ⟨hfin.toFinset.image U, ?_, ?_⟩
   · intro V hV
     obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp hV

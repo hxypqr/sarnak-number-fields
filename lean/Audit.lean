@@ -47,3 +47,12 @@ import SarnakK
 #print axioms SarnakK.eventually_pair_forms
 #print axioms SarnakK.independent_sum
 #print axioms SarnakK.modRing_finite
+#print axioms SarnakK.CubeFaces.sum_squares
+#print axioms SarnakK.cube_sum_nonneg
+#print axioms SarnakK.boxUniformity_nonneg
+#print axioms SarnakK.boxUniformity_pow
+#print axioms SarnakK.localAverage_nonneg
+#print axioms SarnakK.generalized_von_neumann
+#print axioms SarnakK.vertical_von_neumann
+#print axioms SarnakK.slope_von_neumann
+#print axioms SarnakK.eventually_residue_von_neumann

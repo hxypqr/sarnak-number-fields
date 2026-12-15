@@ -102,8 +102,8 @@ theorem sieve_periodic (P : Finset (Ideal (𝓞 K))) (a b : 𝓞 K) :
   unfold sieve
   dsimp only
   by_cases h : ∀ I ∈ P, I ≠ ⊥ → I ≠ 1 → a * n + b ∉ I ^ 2
-  · rw [if_pos (hiff.mpr h), if_pos h]
-  · rw [if_neg (mt hiff.mp h), if_neg h]
+  · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
+  · rw [ite_eq_right (mt hiff.mp h), ite_eq_right h]
 
 /-- Every discrepancy is a nonzero hit on an omitted proper ideal square.
 In particular there is no exceptional term from a zero of an affine form. -/

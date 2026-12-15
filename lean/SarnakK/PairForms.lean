@@ -59,6 +59,7 @@ theorem vertical_bijective (a : R) :
     simp [f,g,slopeForm]
   exact ⟨hl.injective,hr.surjective⟩
 
+omit [CommRing R] in
 theorem independent_sum [Fintype R] (u v : R × R → R)
     (h : Function.Bijective (fun z => (u z,v z))) (F G : R → ℂ) :
     (∑ z : R × R, F (u z) * G (v z)) = (∑ x, F x) * (∑ y, G y) := by

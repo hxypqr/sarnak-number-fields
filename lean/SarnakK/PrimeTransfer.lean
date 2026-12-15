@@ -35,6 +35,7 @@ theorem prime_sign {p : 𝓞 K} (hp : Prime (Ideal.span ({p} : Set (𝓞 K)))) :
 
 def quotient (p n : 𝓞 K) : 𝓞 K := if h : p ∣ n then Classical.choose h else 0
 
+omit [NumberField K] in
 theorem quotient_mul {p : 𝓞 K} (hp : p ≠ 0) (m : 𝓞 K) : quotient p (p*m) = m := by
   have hd : p ∣ p*m := dvd_mul_right _ _
   unfold quotient
@@ -116,13 +117,13 @@ theorem trlevels (hP : ∀ p ∈ P, Prime (Ideal.span ({p} : Set (𝓞 K))))
   simp only [Finset.mul_sum, Finset.sum_div]
   rw [Finset.sum_comm (s := preimages P S)]
   refine Finset.sum_congr rfl fun p hp => ?_
-  obtain ⟨hne, hλ⟩ := prime_sign (hP p hp)
+  obtain ⟨hne, hsign⟩ := prime_sign (hP p hp)
   have hs (n : 𝓞 K) (hn : n ∉ S) : f p n = 0 := by simp [f, hA _ hn]
   have hd (n : 𝓞 K) (hn : ¬p ∣ n) : f p n = 0 := by simp [f, hn]
   rw [reindex P hne hp S (f p) hs hd]
   refine Finset.sum_congr rfl fun m _ => ?_
   simp only [f, level, ite_eq_left (dvd_mul_right p m), quotient_mul hne, normN_mul,
-    liouville_mul, hλ, hW p hp, Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_one,
+    liouville_mul, hsign, hW p hp, Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_one,
     div_eq_mul_inv, mul_inv_rev]
   ring
 

@@ -24,6 +24,7 @@ noncomputable def mask (P : Finset (Ideal (𝓞 K))) (w : Weight) (x : 𝓞 K) :
   | .mobius => sieve P x
   | .liouville => 1
 
+omit [NumberField K] in
 theorem mask_bound (P : Finset (Ideal (𝓞 K))) (w : Weight) (x : 𝓞 K) :
     |mask P w x| ≤ 1 := by
   cases w with
@@ -37,7 +38,7 @@ theorem mask_periodic (P : Finset (Ideal (𝓞 K))) (w : Weight) (a b : 𝓞 K) 
   | liouville => exact ⟨1, Nat.one_pos, fun _ _ => rfl⟩
 
 /-- Zeroes of the form never need to be excluded. Both weights vanish there. -/
-def largeSquare (P : Finset (Ideal (𝓞 K))) (x : 𝓞 K) : Prop :=
+abbrev largeSquare (P : Finset (Ideal (𝓞 K))) (x : 𝓞 K) : Prop :=
   x ≠ 0 ∧ ∃ I : Ideal (𝓞 K), I ≠ ⊥ ∧ I ≠ 1 ∧ I ∉ P ∧ x ∈ I ^ 2
 
 lemma weight_eq_mask (P : Finset (Ideal (𝓞 K))) (w : Weight) (x : 𝓞 K)
