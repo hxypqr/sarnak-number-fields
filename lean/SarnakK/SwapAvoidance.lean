@@ -31,6 +31,7 @@ theorem swap_large_iff (I E : Finset K) (P : Ideal (𝓞 K)) :
     P ∉ swapForbidden I E ↔ swapCutoff I E < Ideal.absNorm P := by
   unfold swapForbidden
   rw [Set.Finite.mem_toFinset]
+  change ¬ Ideal.absNorm P ≤ swapCutoff I E ↔ _
   exact not_le
 
 private theorem prime_generator_outside {p q : 𝓞 K}
@@ -40,6 +41,7 @@ private theorem prime_generator_outside {p q : 𝓞 K}
   exact hne (((Ideal.isPrime_of_prime hq).isMaximal_of_ne_bot hq.ne_zero).eq_of_le
     (Ideal.isPrime_of_prime hp).ne_top ((Ideal.span_singleton_le_iff_mem _).mpr h)).symm
 
+set_option maxHeartbeats 1200000 in
 /-- The numerator need only be invertible modulo the chosen prime.
 This allows multiplication by the other denominator in a comparison
 of two swaps. -/

@@ -28,7 +28,7 @@ def principalRow (T : Finset (𝓞 K)) (i : ↥T) : Ideal (𝓞 K) :=
 /-- Data before the input theorems are applied. H encloses the prime
 window and the word box. The lower and upper norm bounds are separate
 from any assertion about the number of prime elements. -/
-structure OrdinaryRows (e : Coordinates K) (k : ℕ) (W : ℕ → Set (ℤ → ℂ)) where
+structure RowFrame (e : Coordinates K) (k : ℕ) where
   T : ℕ → Finset (𝓞 K)
   [inh : ∀ n, Nonempty ↥(T n)]
   [qsingle : ∀ n i, Fintype (𝓞 K ⧸ principalRow (T n) i)]
@@ -37,9 +37,6 @@ structure OrdinaryRows (e : Coordinates K) (k : ℕ) (W : ℕ → Set (ℤ → �
   [codes : ∀ n, Fintype (J n)]
   [oneCode : ∀ n, Nonempty (J n)]
   f : ∀ n, J n → 𝓞 K → ℝ
-  pick : ∀ n, (𝓞 K ⧸ (⨅ i, principalRow (T n) i)) → J n
-  F : ∀ n, (𝓞 K ⧸ (⨅ i, principalRow (T n) i)) → 𝓞 K → ℝ
-  u : ℕ → 𝓞 K → ℂ
   P : ℕ → ℕ
   H : ℕ → ℕ
   r : ℕ → ℝ
@@ -64,10 +61,18 @@ structure OrdinaryRows (e : Coordinates K) (k : ℕ) (W : ℕ → Set (ℤ → �
     (Ideal.absNorm (principalRow (T n) i) : ℝ) ≤ L * (P n : ℝ) ^ Module.finrank ℚ K
   entropy : Tendsto (fun n => Real.log (Fintype.card (J n)) / Fintype.card ↥(T n)) atTop (𝓝 0)
   bounded : ∀ᶠ n in atTop, ∀ j x, |f n j x| ≤ 1
+
+/-- A deterministic realization of the sampled quantities on the common frame.
+A mixture need only satisfy the test bounds after integration. -/
+structure OrdinaryRows (e : Coordinates K) (k : ℕ) (W : ℕ → Set (ℤ → ℂ))
+    extends RowFrame e k where
+  pick : ∀ n, (𝓞 K ⧸ (⨅ i, principalRow (T n) i)) → J n
+  F : ∀ n, (𝓞 K ⧸ (⨅ i, principalRow (T n) i)) → 𝓞 K → ℝ
+  u : ℕ → 𝓞 K → ℂ
   amplitude : ∀ᶠ n in atTop, ∀ y ∈ T n, ‖u n y‖ ≤ 1
   fit : Tendsto (fun n => 𝔼 z, 𝔼 x ∈ cube e (P n), wordMark (principalRow (T n)) z x *
     (f n (pick n z) x + F n z x) ^ 2) atTop (𝓝 0)
-  upper : ∀ c : ℕ, ∃ b : ℕ → ℝ, Nonempty (WeightedDescent.Preparation b) ∧
+  upper : ∀ c : ℕ, ∃ b : ℕ → ℝ, Tendsto b atTop (𝓝 0) ∧
     ∀ ψ : ∀ n, J n → 𝓞 K → ℂ, (∀ᶠ n in atTop, ∀ j, ψ n j ∈ pulledTests e W c) →
       ∀ᶠ n in atTop, (𝔼 z, ‖𝔼 x ∈ cube e (P n),
         (wordMark (principalRow (T n)) z x : ℂ) *

@@ -30,7 +30,8 @@ private theorem harmonic_tail (f : ℕ → ℝ) {d : ℝ} (hd : 0 < d)
     calc
       d / 2 = ∑ _n ∈ Finset.Ico b (b+b), d / ((b:ℝ) + b) := by
         rw [Finset.sum_const, nsmul_eq_mul, Nat.card_Ico, Nat.add_sub_cancel]
-        field_simp <;> ring
+        field_simp
+        ring
       _ ≤ _ := by
         refine Finset.sum_le_sum fun n hn => ?_
         obtain ⟨hl,hu⟩ := Finset.mem_Ico.mp hn
@@ -71,7 +72,7 @@ theorem mass {M : ℕ → ℕ} (N : ∀ n, Fin (M n) → ℝ) (B : ℕ → ℝ)
       c / C / ((n : ℝ) + 1) ≤ ∑ i, 1 / N n i := by
     obtain ⟨hB,hm,hN⟩ := (ha n hn).1
     calc
-      _ = (c * B n / ((n : ℝ) + 1)) * (1 / (C * B n)) := by field_simp <;> ring
+      _ = (c * B n / ((n : ℝ) + 1)) * (1 / (C * B n)) := by field_simp
       _ ≤ (M n : ℝ) * (1 / (C * B n)) :=
         mul_le_mul_of_nonneg_right hm (by positivity)
       _ = ∑ _i : Fin (M n), 1 / (C * B n) := by
@@ -87,7 +88,7 @@ def norm (x : 𝓞 K) : ℝ := Ideal.absNorm (Ideal.span ({x} : Set (𝓞 K)))
 
 def count (T : Finset (𝓞 K)) : ℕ := T.card / 2
 
-private def idx (T : Finset (𝓞 K)) (i : Fin (count T)) (b : Bool) :
+def idx (T : Finset (𝓞 K)) (i : Fin (count T)) (b : Bool) :
     Fin (Fintype.card ↥T) :=
   ⟨if b then count T + i.val else i.val, by
     rw [Fintype.card_coe]
@@ -95,10 +96,10 @@ private def idx (T : Finset (𝓞 K)) (i : Fin (count T)) (b : Bool) :
     unfold count at hi ⊢
     split <;> omega⟩
 
-private def raw (T : Finset (𝓞 K)) (i : Fin (count T)) (b : Bool) : ↥T :=
+def raw (T : Finset (𝓞 K)) (i : Fin (count T)) (b : Bool) : ↥T :=
   (Fintype.equivFin ↥T).symm (idx T i b)
 
-private def swap (T : Finset (𝓞 K)) (i : Fin (count T)) : Bool :=
+def swap (T : Finset (𝓞 K)) (i : Fin (count T)) : Bool :=
   decide (norm (raw T i true).val < norm (raw T i false).val)
 
 def pair (T : Finset (𝓞 K)) (i : Fin (count T)) (b : Bool) : 𝓞 K :=
@@ -167,7 +168,7 @@ theorem supply {T : ℕ → Finset (𝓞 K)} {P : ℕ → ℕ} {c C A : ℝ}
         exact_mod_cast (show (T n).card ≤ 3 * count (T n) by unfold count; omega)
       apply le_of_mul_le_mul_left _ (by norm_num : (0 : ℝ) < 3)
       calc
-        _ = d * B n / (A * ((n : ℝ) + 1)) := by field_simp <;> ring
+        _ = d * B n / (A * ((n : ℝ) + 1)) := by field_simp
         _ ≤ d * B n / Real.log (P n : ℝ) :=
           div_le_div_of_nonneg_left (mul_pos hd hBn).le (Real.log_pos hpn) hln
         _ ≤ _ := hcn.trans hh) m R

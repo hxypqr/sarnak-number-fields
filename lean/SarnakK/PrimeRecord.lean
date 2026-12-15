@@ -95,7 +95,7 @@ structure PrimeRecord (e : Coordinates K) (k : ℕ) where
     ∀ᶠ n in atTop, ∀ j, ∃ ψ ∈ tests c n, (∀ x, ‖ψ x‖ ≤ 1) ∧
       (η ≤ boxUniformity (cube e (P n)) (m+2) (f n j) →
         δ ≤ ‖𝔼 x ∈ cube e (P n), (f n j x : ℂ) * ψ x‖)
-  upper : ∀ c : ℕ, ∃ b : ℕ → ℝ, Nonempty (WeightedDescent.Preparation b) ∧
+  upper : ∀ c : ℕ, ∃ b : ℕ → ℝ, Tendsto b atTop (𝓝 0) ∧
     ∀ ψ : ∀ n, J n → 𝓞 K → ℂ, (∀ᶠ n in atTop, ∀ j, ψ n j ∈ tests c n) →
       ∀ᶠ n in atTop, (𝔼 z, ‖𝔼 x ∈ cube e (P n),
         (wordMark (p n) z x : ℂ) * ((F n z x : ℂ) * ψ n (pick n z) x)‖) ≤ b n
@@ -132,9 +132,9 @@ theorem cancellation (s : Finset ι) (hs : 2 ≤ s.card)
     hL D.large hnorm D.coprime D.many D.entropy D.bounded D.fit (by
       intro η hη
       obtain ⟨δ,hδ,c,hd⟩ := D.detect η hη
-      obtain ⟨b,⟨prep⟩,hbound⟩ := D.upper c
+      obtain ⟨b,hb,hbound⟩ := D.upper c
       refine ⟨δ,hδ,D.tests c,hd,fun ψ hψ => ?_⟩
-      exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds prep.decay
+      exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hb
         (Eventually.of_forall fun _ => Finset.expect_nonneg fun _ _ => norm_nonneg _)
         (hbound ψ hψ))
   have hprime := prime_regular_of_twoForms e D.grows D.offset hs hk

@@ -140,3 +140,13 @@ public import SarnakK.SelectSample
 public import SarnakK.SwapPairs
 public import SarnakK.SwapAvoidance
 public import SarnakK.ExteriorSwap
+public import SarnakK.ExteriorProducts
+public import SarnakK.SamplePath
+public import SarnakK.SwapMoments
+public import SarnakK.SwapOrbit
+public import SarnakK.SwapSlice
+public import SarnakK.SwapSupply
+public import SarnakK.RowSample
+public import SarnakK.MixedRecovery
+public import SarnakK.SampleBound
+public import SarnakK.ExteriorLimit
