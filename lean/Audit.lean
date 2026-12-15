@@ -90,3 +90,6 @@ import SarnakK
 #print axioms SarnakK.both_of_distinct_and_sliced
 #print axioms SarnakK.dictionary_erasure
 #print axioms SarnakK.row_centered
+#print axioms SarnakK.erase_tendsto
+#print axioms SarnakK.erase_small_dictionary
+#print axioms SarnakK.box_twisted_sum

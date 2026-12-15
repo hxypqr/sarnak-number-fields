@@ -67,7 +67,7 @@ theorem dictionary_erasure (a : J → ∀ i, Z i → ℝ)
   · have hcard : 0 < (Fintype.card (∀ i, Z i) : ℝ) := by exact_mod_cast Fintype.card_pos
     rw [Fintype.expect_eq_sum_div_card, div_le_iff₀ hcard]
     refine (Finset.sum_le_sum (s := Finset.univ) (fun z _ => hpoint z)).trans_eq ?_
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_comm]
+    rw [Finset.sum_add_distrib, Finset.sum_const, ← Finset.mul_sum, Finset.sum_comm]
     simp only [hsum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, C]
     ring
   · have hz := Fintype.card_eq_zero_iff.mpr (not_nonempty_iff.mp hZ)
@@ -85,5 +85,70 @@ theorem row_centered {Y A : Type} [Fintype Y] (B : Finset A) (r : A → Y) (b : 
     (∑ x : Y, ∑ i ∈ B, mark (r i) x * b i) = 0 := by
   rw [Finset.sum_comm]
   simp only [← Finset.sum_mul, mark_centered, zero_mul, Finset.sum_const_zero]
+
+/-- The finite threshold for deletion. Once the dictionary and the prime
+band satisfy these two cardinality bounds, all adaptive choices work. -/
+theorem erase_small_dictionary (a : J → ∀ i, Z i → ℝ)
+    (hc : ∀ j i, ∑ x, a j i x = 0) (hb : ∀ j i x, |a j i x| ≤ 1)
+    (pick : (∀ i, Z i) → J) {ε : ℝ} (he : 0 < ε) (he' : ε ≤ 1)
+    (hsize : (Fintype.card J : ℝ) ≤ Real.exp (ε ^ 2 / 8 * Fintype.card I))
+    (hlarge : 2 ≤ ε * (ε ^ 2 / 8 * Fintype.card I)) :
+    (𝔼 z : ∀ i, Z i, |∑ i, a (pick z) i (z i)|) / (Fintype.card I : ℝ) ≤ 2 * ε := by
+  let m := (Fintype.card I : ℝ)
+  let d := ε ^ 2 / 8 * m
+  have hm : 0 < m := by
+    by_contra! h
+    have hzero : (Fintype.card I : ℝ) = 0 := le_antisymm h (by positivity)
+    rw [hzero, mul_zero, mul_zero] at hlarge
+    norm_num at hlarge
+  have hbnd : 2 ≤ ε * Real.exp d :=
+    hlarge.trans (mul_le_mul_of_nonneg_left
+      (le_trans (by linarith : d ≤ d+1) (Real.add_one_le_exp d)) he.le)
+  have haux : 2 * (Fintype.card J : ℝ) ≤ ε * (Real.exp d * Real.exp d) := by
+    rw [← mul_assoc]
+    exact mul_le_mul hbnd hsize (by positivity) (by positivity)
+  have heq : Real.exp (-(ε ^ 2 / 4) * m) = (Real.exp d * Real.exp d)⁻¹ := by
+    rw [← Real.exp_add, ← Real.exp_neg]
+    unfold d
+    ring_nf
+  refine (div_le_iff₀ hm).mpr ((dictionary_erasure a hc hb pick ε he he').trans ?_)
+  rw [heq]
+  calc
+    _ ≤ ε * m + m * (Real.exp d * Real.exp d)⁻¹ * (ε * (Real.exp d * Real.exp d)) :=
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left haux (by positivity))
+    _ = _ := by
+      rw [mul_assoc m, mul_left_comm _ ε, inv_mul_cancel₀ (by positivity), mul_one]
+      ring
+
+open Filter Topology
+
+/-- The independent-residue estimate with varying alphabets. In applications
+the rows are divided by a fixed uniform bound. -/
+theorem erase_tendsto {P D : ℕ → Type} [∀ n, Fintype (P n)] [∀ n, Fintype (D n)]
+    {Y : ∀ n, P n → Type} [∀ n i, Fintype (Y n i)]
+    (a : ∀ n, D n → ∀ i, Y n i → ℝ)
+    (hc : ∀ n j i, ∑ x, a n j i x = 0) (hb : ∀ n j i x, |a n j i x| ≤ 1)
+    (pick : ∀ n, (∀ i, Y n i) → D n)
+    (hp : Tendsto (fun n => Fintype.card (P n)) atTop atTop)
+    (hd : ∀ d : ℝ, 0 < d → ∀ᶠ n in atTop,
+      (Fintype.card (D n) : ℝ) ≤ Real.exp (d * Fintype.card (P n))) :
+    Tendsto (fun n => (𝔼 z : ∀ i, Y n i, |∑ i, a n (pick n z) i (z i)|) /
+      (Fintype.card (P n) : ℝ)) atTop (𝓝 0) := by
+  apply Metric.tendsto_nhds.mpr
+  intro δ hδ
+  let ε := min (δ / 4) 1
+  have he : 0 < ε := by unfold ε; positivity
+  have he' : ε ≤ 1 := min_le_right _ _
+  have hsmall : 2 * ε < δ := by linarith [show ε ≤ δ/4 from min_le_left _ _]
+  have hm : Tendsto (fun n => (Fintype.card (P n) : ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.comp hp
+  filter_upwards [hd (ε^2/8) (by positivity),
+    hm.eventually (eventually_ge_atTop (2 / (ε * (ε^2/8))))] with n hn hm'
+  have hlarge : 2 ≤ ε * (ε ^ 2 / 8 * Fintype.card (P n)) := by
+    rw [← mul_assoc, mul_comm]
+    exact (div_le_iff₀ (by positivity)).mp hm'
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (div_nonneg
+    (Finset.expect_nonneg (fun _ _ => abs_nonneg _)) (by positivity))]
+  exact (erase_small_dictionary (a n) (hc n) (hb n) (pick n) he he' hn hlarge).trans_lt hsmall
 
 end SarnakK

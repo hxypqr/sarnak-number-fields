@@ -132,9 +132,11 @@ iteration contradiction *assuming* its stated step and endpoint estimates.
 
 ### Recovery and prime replacement
 
-[Erase](SarnakK/Erase.lean) proves a finite exponential bound for a
-dictionary chosen after observing independent uniform residues. It requires
-centered, uniformly bounded real rows. [PairForms](SarnakK/PairForms.lean)
+[Erase](SarnakK/Erase.lean) proves a finite exponential bound for the choice
+of a word from a fixed dictionary after observing independent uniform
+residues. Its limit theorem assumes centered real rows bounded by one and
+subexponential dictionary size in the number of primes.
+[PairForms](SarnakK/PairForms.lean)
 proves that distinct slopes have invertible differences for every
 sufficiently large rational prime. The residue ring may have zero divisors.
 
@@ -161,8 +163,10 @@ $$
 $$
 
 Here $g$ is the vertical discrepancy and $f$ the distinguished word,
-before the allowed phase twists. This is a quantitative inequality for
-arbitrary admissible data. The right side still needs analytic estimates.
+before the allowed phase twists. The single-word inequality is
+`box_twisted_sum`, with the ambient group size as denominator. These are
+quantitative inequalities for arbitrary admissible data. The right side
+still needs analytic estimates.
 
 ## Open obligations
 

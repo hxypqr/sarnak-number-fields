@@ -57,7 +57,7 @@ private lemma average_upper (B : Finset G) (s : ℕ) (hB : B.Nonempty)
     nsmul_eq_mul, nsmul_eq_mul] at hb
   refine (div_le_div_of_nonneg_right hb hN.le).trans_eq ?_
   unfold degenerateCubes
-  field_simp <;> ring
+  field_simp
 
 theorem EvenCorrelations.cube_upper (hc : EvenCorrelations A W a)
     (ha : ∀ n, |a n| ≤ 1) (reg : RegularWindows A W) (B : ℕ → Finset G)

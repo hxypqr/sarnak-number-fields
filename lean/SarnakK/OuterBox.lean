@@ -28,7 +28,8 @@ private theorem coordinates_from_embeddings (e : Coordinates K) :
   let b := RingOfIntegers.basis K
   let A := (canonicalEmbedding.latticeBasis K).constr ℂ (fun i => u (b i))
   have hw (i) : w (b i) = canonicalEmbedding.latticeBasis K i := by
-    rw [canonicalEmbedding.latticeBasis_apply, integralBasis_apply] <;> rfl
+    change canonicalEmbedding K (algebraMap (𝓞 K) K (RingOfIntegers.basis K i)) = _
+    rw [canonicalEmbedding.latticeBasis_apply, integralBasis_apply]
   refine ⟨A.toContinuousLinearMap, fun x => ?_⟩
   change A (w x) = u x
   rw [← b.sum_repr x]

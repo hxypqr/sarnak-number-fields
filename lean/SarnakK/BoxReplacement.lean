@@ -56,4 +56,23 @@ theorem box_prime_model_bound {A B : Finset G} {ρ : G →+ R}
   · rw [hword]
     exact phased_box_bound hB (n+2) (by omega) f ξ hξ huξ
 
+/-- One word, with no prime variable. The denominator is the size of the
+ambient group, as in the zero-extension argument. -/
+theorem box_twisted_sum {B : Finset G} {ρ : G →+ R} (hB : PreservesDiff B ρ)
+    (m : ℕ) (hm : 2 ≤ m) (f : G → ℝ) (ψ : G → ℂ)
+    (hψ : ∀ x y, ψ (x+y) = ψ x * ψ y) (hu : ∀ x, ‖ψ x‖ = 1) :
+    ‖(∑ x ∈ B, ψ x * (f x : ℂ)) / (Fintype.card R : ℂ)‖ ≤ boxUniformity B m f := by
+  let F := extendZero B ρ (fun x => ψ x * (f x : ℂ))
+  have h₀ : ‖𝔼 x, F x‖ ^ (2 ^ (0 + 1 : ℕ)) ≤ gowersPower 0 F := by
+    simp only [gowersPower, zero_add, pow_one, le_refl]
+  have h := le_gowersPower_of_le (norm_nonneg _) (Nat.zero_le (m-1)) h₀
+  rw [Nat.sub_add_cancel (by omega : 1 ≤ m)] at h
+  have h' := h.trans (phased_box_bound hB m hm f ψ hψ hu)
+  rw [Fintype.expect_eq_sum_div_card] at h'
+  unfold F at h'
+  rw [extendZero_sum hB] at h'
+  by_contra! hlt
+  exact (pow_lt_pow_left₀ hlt (boxUniformity_nonneg _ (by omega) _)
+    (by positivity : (2 : ℕ) ^ m ≠ 0)).not_ge h'
+
 end SarnakK
