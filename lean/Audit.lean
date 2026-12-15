@@ -582,3 +582,9 @@ import SarnakK
 #print axioms SarnakK.RobustSet.sum_squareKernel
 #print axioms SarnakK.RobustSet.gram_error
 #print axioms SarnakK.RobustSet.rectangle_of_features
+#print axioms SarnakK.RobustSet.weight_ge
+#print axioms SarnakK.RobustSet.gram_normalized
+#print axioms SarnakK.RobustSet.comparison_eq
+#print axioms SarnakK.RobustSet.gram_bounds
+#print axioms SarnakK.RobustSet.comparison_density
+#print axioms SarnakK.RobustSet.paths_of_gram

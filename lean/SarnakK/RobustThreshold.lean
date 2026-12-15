@@ -36,7 +36,8 @@ theorem column_density {m h κ : ℝ} (hm : 0 ≤ m) (hcap : m * Fintype.card V 
           exact (not_le.mp hn).le
       _ = (m * Fintype.card V) * h + mass m (columns F h w) := by
         rw [Finset.sum_add_distrib, ← Finset.sum_filter, Finset.sum_const, Finset.sum_const,
-          Finset.card_univ, nsmul_eq_mul, nsmul_eq_mul, mul_one, mul_add, ← mul_assoc] <;> rfl
+          Finset.card_univ, nsmul_eq_mul, nsmul_eq_mul, mul_one, mul_add, ← mul_assoc]
+        rfl
       _ ≤ _ := add_le_add (mul_le_of_le_one_left hh hcap) le_rfl
   have hu := hdense.trans (mul_le_mul_of_nonneg_left
     (Finset.sum_le_sum (s := Finset.univ) fun w _ => hb w) hm)

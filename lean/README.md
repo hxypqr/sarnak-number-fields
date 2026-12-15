@@ -558,8 +558,13 @@ uses the two rectangles cut out by comparing $T^2 1_S$ with $T^2 1_{S'}$.
 [RobustComparison](SarnakK/RobustComparison.lean) derives the rectangle
 inequality for a factored kernel from bounds on tests of the two-step
 error, with a loss equal to the sum of the squared feature norms.
+[RobustGram](SarnakK/RobustGram.lean) starts with a Gram representation
+of the truncated square $H$. For $s(x)=1+H(x,x)$ it proves that
+$F(x,y)=H(x,y)^2/(s(x)s(y))$ lies in $[0,1]$ and
+$(\iint H)^2\le (\int s)^2\iint F$. The theorem `paths_of_gram`
+combines these estimates with the rectangle comparison and path bound.
 Constructing the spectral truncation for the actual graph, proving
-the requisite bounds and then iterating along paths remain open.
+the scalar mass and error bounds and iterating along paths remain open.
 
 ### The two-prime exchange
 

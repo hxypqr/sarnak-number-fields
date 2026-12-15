@@ -26,13 +26,14 @@ def gram (b : J → V → ℝ) (x w : V) : ℝ := ∑ j, b j x * b j w
 theorem sum_squareKernel (m : ℝ) (T : V → V → ℝ) (S : Finset V) (w : V) :
     m * (∑ x ∈ S, squareKernel m T x w) = two m T S w := by
   have hs (y : V) : step m T (ind S) y = m * ∑ x ∈ S, T y x := by
-    simp [step, ind, mul_ite, ← Finset.sum_filter]
+    simp [step, ind, mul_ite]
   change _ = m * ∑ y, T w y * step m T (ind S) y
   simp only [squareKernel, hs, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun x _ => ?_
   ring
 
+omit [Fintype V] in
 theorem gram_error (m : ℝ) (S Z : Finset V) (B : V → V → ℝ) (b : J → V → ℝ) :
     (m * ∑ w ∈ Z, m * ∑ x ∈ S, B x w * gram b x w) =
       ∑ j, m * ∑ w ∈ Z, m * ∑ x ∈ S, B x w * (b j x * b j w) := by

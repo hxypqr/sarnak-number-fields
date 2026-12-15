@@ -39,7 +39,7 @@ theorem four_identity (m : ℝ) {T : V → V → ℝ} (hsym : ∀ x y, T x y = T
     m * (∑ x ∈ S, step m T (step m T (two m T S')) x) =
     m * ∑ x, two m T S x * two m T S' x := by
   have he (g : V → ℝ) : (∑ x ∈ S, g x) = ∑ x, ind S x * g x := by
-    simp [ind, ite_mul, ← Finset.sum_filter]
+    simp [ind, ite_mul]
   rw [he, adjoint m hsym]
   exact congrArg (m * ·) (adjoint m hsym (step m T (ind S)) (two m T S'))
 

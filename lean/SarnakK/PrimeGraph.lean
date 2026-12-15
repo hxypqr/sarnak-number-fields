@@ -25,6 +25,7 @@ variable {K : Type} [Field K] [NumberField K] {A P : Finset (𝓞 K)}
 def primeEdges (τ : ℝ) :=
   graph v (fun a => rationalBelow a.2.val) τ
 
+omit [NumberField K] in
 theorem primeEdges_symmetric {τ : ℝ} {a b : ↥A × ↥P}
     (he : (a,b) ∈ primeEdges v τ) : (b,a) ∈ primeEdges v τ :=
   symmetric v (fun c => rationalBelow c.2.val) he
