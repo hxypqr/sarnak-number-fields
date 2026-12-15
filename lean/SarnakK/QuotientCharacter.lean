@@ -32,7 +32,10 @@ def quotientUnitHom : Rˣ →* ℂˣ where
     change ψ (Additive.ofMul ((QuotientGroup.mk' H (x * y))⁻¹)) =
       ψ (Additive.ofMul ((QuotientGroup.mk' H x)⁻¹)) *
         ψ (Additive.ofMul ((QuotientGroup.mk' H y)⁻¹))
-    rw [map_mul, mul_inv_rev, mul_comm ((QuotientGroup.mk' H y)⁻¹)]
+    rw [map_mul]
+    refine Eq.trans (congrArg (fun t : Rˣ ⧸ H => ψ (Additive.ofMul t))
+      ((mul_inv_rev (QuotientGroup.mk' H x) (QuotientGroup.mk' H y)).trans
+        (mul_comm _ _))) ?_
     exact ψ.map_add_eq_mul (Additive.ofMul ((QuotientGroup.mk' H x)⁻¹))
       (Additive.ofMul ((QuotientGroup.mk' H y)⁻¹))
 
@@ -51,8 +54,9 @@ theorem quotientCharacter_eq_one_iff : quotientCharacter H ψ = 1 ↔ ψ = 0 := 
   · intro h t
     obtain ⟨x,hx⟩ := QuotientGroup.mk'_surjective H ((Additive.toMul t)⁻¹)
     have he := h x
-    rw [quotientCharacter_unit, hx, inv_inv] at he
-    exact he
+    rw [quotientCharacter_unit, hx] at he
+    exact (congrArg (fun s : Rˣ ⧸ H => ψ (Additive.ofMul s))
+      (inv_inv (Additive.toMul t))).symm.trans he
   · intro h x
     rw [quotientCharacter_unit]
     exact h _

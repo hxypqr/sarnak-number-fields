@@ -417,6 +417,24 @@ absolute-norm Dirichlet series on $\Re s>1$, and zero-free region
 $\Re s>7/8$ away from the pole. This was a source comparison.
 The project does not import the upstream proof.
 
+[HeckeRegular](SarnakK/HeckeRegular.lean) applies the hypothesis to
+each character. It cancels the possible simple pole, splits the negative
+logarithmic derivative and keeps the original Dirichlet series.
+Zeros of the regularized function have distance at least $1/100$
+from the shifted line. [HeckeContour](SarnakK/HeckeContour.lean)
+shifts the regular part from $2$ to $7/8+1/100$ with explicit
+vertical integrability and horizontal decay hypotheses.
+
+[NormPowerTest](SarnakK/NormPowerTest.lean) tests a putative norm power
+on $1+bn$. [ResidueRays](SarnakK/ResidueRays.lean) rounds in the
+mixed archimedean space using the integral lattice of the field.
+[PrincipalPole](SarnakK/PrincipalPole.lean) shows that an identity with
+a norm power on all nonzero integral elements prime to the modulus
+forces the frequency to vanish and both the angular and finite
+characters to be trivial. These arguments address the principal-ideal
+test. The Hecke extension, the pole classification, the completed
+function estimates and the Mellin inversion for primes remain open.
+
 ### Conditions that still need checking on concrete data
 
 * The interval result is used in its qualitative form. Identify the actual
@@ -772,6 +790,16 @@ on $b(t/4)^2$ from the untwisted smoothing and the bounds on individual
 twists. [CommonDenominator](SarnakK/CommonDenominator.lean) restores
 the original graph once all orders are below every label colour, and
 takes the product of the orders at **one** root across all degrees.
+
+[QuotientCharacter](SarnakK/QuotientCharacter.lean) extends the inverse
+quotient character by zero on nonunits. [NonunitCost](SarnakK/NonunitCost.lean)
+charges the exceptional terms by $D\omega(b)$ times the uniform amplitude
+bound, for a prime family with distinct principal ideals.
+[TwistSeparation](SarnakK/TwistSeparation.lean) derives integrability and
+twisted separation from uniform bounds and complex orthogonality.
+[ResidueTwists](SarnakK/ResidueTwists.lean) supplies the character
+hypotheses of the terminal expansion estimate from a prime-sum bound
+on the full residue ring and the stated geometric conditions.
 
 The application still needs the actual smooth weights, the estimates
 for the twisted prime sums under the Hecke hypothesis, the substitution

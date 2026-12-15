@@ -261,3 +261,8 @@ public import SarnakK.NonunitCost
 public import SarnakK.QuotientCharacter
 public import SarnakK.TwistSeparation
 public import SarnakK.ResidueTwists
+public import SarnakK.NormPowerTest
+public import SarnakK.ResidueRays
+public import SarnakK.PrincipalPole
+public import SarnakK.HeckeRegular
+public import SarnakK.HeckeContour

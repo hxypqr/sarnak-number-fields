@@ -1089,3 +1089,17 @@ import SarnakK
 #print axioms SarnakK.Frequency.twist_densityInt
 #print axioms SarnakK.Frequency.twistInput_of_bounds
 #print axioms SarnakK.Frequency.residue_twists
+#print axioms SarnakK.Frequency.norm_power_test
+#print axioms SarnakK.Frequency.arch_round
+#print axioms SarnakK.Frequency.coset_round
+#print axioms SarnakK.Frequency.coset_rays
+#print axioms SarnakK.Frequency.progression_trivial
+#print axioms SarnakK.Frequency.constant_on_rays
+#print axioms SarnakK.Frequency.principal_pole
+#print axioms SarnakK.Hecke.regularize
+#print axioms SarnakK.Hecke.Regularized.analytic_log
+#print axioms SarnakK.Hecke.Regularized.zero_gap
+#print axioms SarnakK.Hecke.Regularized.zero_sum
+#print axioms SarnakK.Hecke.horizontal_zero
+#print axioms SarnakK.Hecke.shift_regular
+#print axioms SarnakK.Hecke.Regularized.shift

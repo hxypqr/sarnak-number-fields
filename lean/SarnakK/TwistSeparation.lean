@@ -33,6 +33,7 @@ private theorem norm_twist (z : Ω → V → ℂ) (a : V → G) (ψ : DualLabels
     ‖twist z a ψ ξ x‖ = ‖z ξ x‖ := by
   rw [twist, norm_mul, ψ.norm_apply, mul_one]
 
+omit [Fintype G] in
 theorem twist_separated (z : Ω → V → ℂ) (a : V → G) (w : Ω → ℝ)
     (hw : Integrable w μ) (hz : ∀ x, Measurable (fun ξ => z ξ x))
     (hu : ∀ ξ x, ‖z ξ x‖ = 1)
