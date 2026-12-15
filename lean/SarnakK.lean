@@ -130,3 +130,7 @@ public import SarnakK.RecordRecovery
 public import SarnakK.DigitMap
 public import SarnakK.IntervalLift
 public import SarnakK.KaiNormalization
+public import SarnakK.DigitInverse
+public import SarnakK.KaiVolume
+public import SarnakK.MitsuiScale
+public import SarnakK.OrdinaryRows

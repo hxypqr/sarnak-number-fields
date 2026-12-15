@@ -433,3 +433,17 @@ import SarnakK
 #print axioms SarnakK.PrimeClasses.latticeDomain_density
 #print axioms SarnakK.PrimeClasses.normalize_kai_averages
 #print axioms SarnakK.PrimeClasses.kaiTwoFormInput_of_average
+#print axioms SarnakK.card_intSegment
+#print axioms SarnakK.box_inverse_of_interval
+#print axioms SarnakK.detection_of_interval
+#print axioms SarnakK.shortBoxInput_of_interval
+#print axioms SarnakK.dictionary_detection_of_interval
+#print axioms SarnakK.PrimeClasses.mean_of_volume_error
+#print axioms SarnakK.PrimeClasses.kaiAverageInput_of_volume
+#print axioms SarnakK.principal_primes_coprime
+#print axioms SarnakK.MitsuiLower.many
+#print axioms SarnakK.primeScale_of_mitsui
+#print axioms SarnakK.OrdinaryRows.toRecord
+#print axioms SarnakK.OrdinaryRows.forms_of_volume
+#print axioms SarnakK.OrdinaryRows.cancellation
+#print axioms SarnakK.both_of_interval_and_records
