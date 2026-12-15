@@ -36,16 +36,16 @@ theorem hit_mean (r : ∀ i, Z i) (i : I) :
 
 theorem hit_moment (r : ∀ i, Z i) (i j : I) :
     (𝔼 z : (∀ k, Z k), hit r i (z i) * hit r j (z j)) =
-      if i = j then Fintype.card (Z i) else (1 : ℝ) := by
+      if i = j then (Fintype.card (Z i) : ℝ) else 1 := by
   by_cases h : i = j
   · subst j
     have hsq (x : Z i) :
         hit r i x * hit r i x = (Fintype.card (Z i) : ℝ) * hit r i x := by
       unfold hit residueHit
       split <;> simp
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp only [hsq, ← Finset.mul_expect, hit_mean, mul_one]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact mark_pair (residueHit (fun k (_ : Unit) => r k)) (residueHit_mean _) h ()
 
 theorem mixture_mean (a : I → ℝ) (r : ∀ i, Z i) (ha : ∑ i, a i = 1) :
@@ -83,9 +83,9 @@ theorem weighted_second (a : I → ℝ) (f : ∀ i, Z i → ℝ)
         simp only [hr, ← Finset.mul_expect]
         by_cases h : i = j
         · subst j
-          rw [hdg, if_pos rfl]
+          rw [hdg, ite_eq_left rfl]
           exact hd i
-        · rw [hoff i j h, mul_one, if_neg h, add_zero]
+        · rw [hoff i j h, mul_one, ite_eq_right h, add_zero]
       _ = _ := by rw [Finset.sum_add_distrib, ha]; simp
   have he (z : ∀ i, Z i) :
       (m z)^2 = ∑ i, a i * (f i (z i) * m z) := by

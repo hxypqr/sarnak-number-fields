@@ -1,6 +1,7 @@
 module
 
 public import SarnakK.ProductAverage
+public import SarnakK.Resample
 
 /-!
 # The two labels in a prime cell
@@ -74,8 +75,7 @@ theorem pair_eq (r s : I) (z : ∀ i, Z i) :
 theorem pair_swap (r s : I) (z : ∀ i, Z i) : pair a r s z = pair a s r z := by
   unfold pair
   refine Finset.prod_congr rfl fun i _ => ?_
-  unfold eFactor
-  rw [show (i = r ∨ i = s) ↔ (i = s ∨ i = r) from or_comm]
+  simp only [eFactor, or_comm]
 
 theorem first_eq (r : I) (z : ∀ i, Z i) :
     first a r z = 𝔼 s ∈ Finset.univ.erase r, pair a r s z := by
@@ -96,6 +96,61 @@ theorem second_unique {r s t : I} (hs : s ≠ r) (z : ∀ i, Z i)
 private theorem erase_ne [Nontrivial I] (r : I) : (Finset.univ.erase r).Nonempty := by
   obtain ⟨s, hs⟩ := exists_ne r
   exact ⟨s, Finset.mem_erase.mpr ⟨hs, Finset.mem_univ _⟩⟩
+
+/-- The exclusion law forgets the first coordinate completely. -/
+theorem U_congr (r : I) (z w : ∀ i, Z i)
+    (h : ∀ i, i ≠ r → (z i = a i ↔ w i = a i)) : U a r z = U a r w := by
+  unfold U
+  refine Finset.expect_congr rfl fun s _ => ?_
+  unfold second
+  refine Finset.prod_congr rfl fun i _ => ?_
+  by_cases hi : i = r
+  · simp only [uFactor, ite_eq_left hi]
+  by_cases hx : z i = a i
+  · simp only [uFactor, hit, miss, ite_eq_left hx, ite_eq_left ((h i hi).mp hx)]
+  · simp only [uFactor, hit, miss, ite_eq_right hx, ite_eq_right (mt (h i hi).mpr hx)]
+
+theorem U_update (r : I) (z : ∀ i, Z i) (x : Z r) :
+    U a r (Function.update z r x) = U a r z :=
+  U_congr a r _ _ fun _ hi => by rw [Function.update_of_ne hi]
+
+/-- A multiplier can vanish at the chosen prime. Its other cell
+residues need only be units in their respective quotient rings. -/
+theorem U_mul_invariance [∀ i, CommRing (Z i)] (r : I) (t z : ∀ i, Z i)
+    (h : ∀ i, i ≠ r → IsUnit (t i)) :
+    U (fun i => (0 : Z i)) r (fun i => t i * z i) = U (fun i => (0 : Z i)) r z :=
+  U_congr _ r _ _ fun i hi => (h i hi).mul_right_eq_zero
+
+/-- This applies to the product of all chosen prefix primes and
+to any top prime. No condition is imposed at the selected prime. -/
+theorem U_coprime {R : Type} [CommRing R] (p : I → Ideal R)
+    [∀ i, Fintype (R ⧸ p i)] (r : I) (d : R) (z : ∀ i, R ⧸ p i)
+    (hd : ∀ i, i ≠ r → IsCoprime (Ideal.span {d}) (p i)) :
+    U (fun i => (0 : R ⧸ p i)) r (fun i => Ideal.Quotient.mk (p i) d * z i) =
+      U (fun i => (0 : R ⧸ p i)) r z := by
+  refine U_mul_invariance r (fun i => Ideal.Quotient.mk (p i) d) z fun i hi => ?_
+  obtain ⟨x, hx, y, hy, h⟩ := Ideal.isCoprime_iff_exists.mp (hd i hi)
+  obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton.mp hx
+  have he := congrArg (Ideal.Quotient.mk (p i)) h
+  rw [map_add, map_mul, Ideal.Quotient.eq_zero_iff_mem.mpr hy, add_zero, map_one] at he
+  exact isUnit_iff_exists_inv.mpr ⟨_, he⟩
+
+/-- Biasing by the first-label hit is equivalent to forcing that
+residue. The remaining exclusion weight can be kept unchanged. -/
+theorem first_force [∀ i, Nonempty (Z i)] (r : I) (F : (∀ i, Z i) → ℝ) :
+    (𝔼 z, first a r z * F z) = 𝔼 z, U a r z * F (Function.update z r (a r)) := by
+  rw [← expect_resample (fun z => first a r z * F z) r]
+  refine Finset.expect_congr rfl fun z _ => ?_
+  have hn : (Fintype.card (Z r) : ℝ) ≠ 0 := by positivity
+  simp only [first, Function.update_self, U_update, Fintype.expect_eq_sum_div_card,
+    hit, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  field_simp
+
+theorem L_force [∀ i, Nonempty (Z i)] (F : (∀ i, Z i) → ℝ) :
+    (𝔼 z, L a z * F z) = 𝔼 r, 𝔼 z, U a r z * F (Function.update z r (a r)) := by
+  simp only [L, Finset.expect_mul]
+  rw [Finset.expect_comm]
+  exact Finset.expect_congr rfl fun r _ => first_force a r F
 
 variable [∀ i, Nontrivial (Z i)]
 
@@ -124,18 +179,18 @@ theorem second_mean (r s : I) : (𝔼 z, second a r s z) = 1 := by
   rw [expect_prod_coords (uFactor a r s)]
   refine Finset.prod_eq_one fun i _ => ?_
   by_cases h : i = r
-  · simp only [uFactor, if_pos h, Fintype.expect_const]
+  · simp only [uFactor, ite_eq_left h, Fintype.expect_const]
   by_cases h' : i = s
-  · simp only [uFactor, if_neg h, if_pos h', hit_mean]
-  · simp only [uFactor, if_neg h, if_neg h', miss_mean]
+  · simp only [uFactor, ite_eq_right h, ite_eq_left h', hit_mean]
+  · simp only [uFactor, ite_eq_right h, ite_eq_right h', miss_mean]
 
 theorem pair_mean (r s : I) : (𝔼 z, pair a r s z) = 1 := by
   unfold pair
   rw [expect_prod_coords (eFactor a r s)]
   refine Finset.prod_eq_one fun i _ => ?_
   by_cases h : i = r ∨ i = s
-  · simp only [eFactor, if_pos h, hit_mean]
-  · simp only [eFactor, if_neg h, miss_mean]
+  · simp only [eFactor, ite_eq_left h, hit_mean]
+  · simp only [eFactor, ite_eq_right h, miss_mean]
 
 theorem U_mean [Nontrivial I] (r : I) : (𝔼 z, U a r z) = 1 := by
   unfold U
@@ -177,8 +232,11 @@ omit [∀ i, Nontrivial (Z i)] in
 private theorem first_off {r s : I} (z : ∀ i, Z i)
     (h : ∀ i, z i = a i ↔ i = r ∨ i = s) (i : I) (hi : i ∉ ({r, s} : Finset I)) :
     first a i z = 0 := by
-  have hx : z i ≠ a i := fun hz => hi (by simpa only [Finset.mem_insert,
-    Finset.mem_singleton] using (h i).mp hz)
+  have hx : z i ≠ a i := by
+    intro hz
+    apply hi
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    exact (h i).mp hz
   simp [first, hit, hx]
 
 private theorem first_average {r s : I} (hrs : r ≠ s) (z : ∀ i, Z i)
@@ -345,7 +403,7 @@ theorem erase_mean [Nontrivial I] (f : I → ℝ) :
       Finset.sum_erase_eq_sub (Finset.mem_univ r)]
   have hi : 1 < (Fintype.card I : ℝ) := by exact_mod_cast Fintype.one_lt_card
   simp only [h, ← Finset.expect_div, Finset.expect_sub_distrib, Fintype.expect_const]
-  rw [div_eq_iff₀ (sub_pos.mpr hi).ne', ← Fintype.card_mul_expect f]
+  rw [div_eq_iff (sub_pos.mpr hi).ne', ← Fintype.card_mul_expect f]
   ring
 
 end SarnakK.CellLaw

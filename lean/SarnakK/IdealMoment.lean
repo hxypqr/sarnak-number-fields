@@ -15,7 +15,7 @@ noncomputable section
 namespace SarnakK
 open scoped NumberField Classical BigOperators
 
-private theorem uniform_factor_mean {R S : Type} [CommRing R] [CommRing S]
+theorem uniform_factor_mean {R S : Type} [CommRing R] [CommRing S]
     [Fintype R] [Fintype S] (φ : R →+* S) (hs : Function.Surjective φ) (f : S → ℝ) :
     (𝔼 x, f (φ x)) = 𝔼 y, f y := by
   have h₁ (y : S) : (𝔼 x, f (φ x + y)) = 𝔼 x, f (φ x) := by
@@ -41,7 +41,7 @@ theorem idealMark_mean [Fintype (𝓞 K ⧸ T)] (hp : T ≤ p) :
     (𝔼 z, idealMark hp z) = 1 := by
   have hs := Ideal.Quotient.factor_surjective hp
   have : Finite (𝓞 K ⧸ p) := Finite.of_surjective _ hs
-  letI := Fintype.ofFinite (𝓞 K ⧸ p)
+  let _ := Fintype.ofFinite (𝓞 K ⧸ p)
   refine (uniform_factor_mean (Ideal.Quotient.factor hp) hs
     (fun y => if y = 0 then (Ideal.absNorm p : ℝ) else 0)).trans ?_
   rw [Fintype.expect_eq_sum_div_card, ← ideal_quotient_card p]
@@ -59,7 +59,7 @@ theorem idealMark_product (hp : T ≤ p) (hq : T ≤ q) (z : 𝓞 K ⧸ T) :
   simp only [idealMark_mk, hmem]
   by_cases hx : x ∈ p
   · by_cases hy : x ∈ q
-    · rw [if_pos hx, if_pos hy, if_pos (And.intro hx hy)]
+    · rw [ite_eq_left hx, ite_eq_left hy, ite_eq_left (And.intro hx hy)]
       exact_mod_cast hnorm.symm
     · simp [hy]
   · simp [hx]
@@ -94,7 +94,7 @@ theorem idealMark_shifted_moment [Fintype (𝓞 K ⧸ T)]
     by_cases hx : x ∈ p
     · have hy : x + d ∉ q := fun h =>
         hd (Submodule.mem_sup.mpr ⟨-x, p.neg_mem hx, x + d, h, by abel⟩)
-      rw [if_neg hy, mul_zero]
-    · rw [if_neg hx, zero_mul]
+      rw [ite_eq_right hy, mul_zero]
+    · rw [ite_eq_right hx, zero_mul]
 
 end SarnakK

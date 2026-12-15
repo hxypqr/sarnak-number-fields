@@ -81,3 +81,9 @@ public import SarnakK.ProductRows
 public import SarnakK.IdealMoment
 public import SarnakK.CellVariance
 public import SarnakK.RecordCost
+public import SarnakK.SlotWeights
+public import SarnakK.SlotCRT
+public import SarnakK.EmptyClass
+public import SarnakK.OrdinaryObservation
+public import SarnakK.FractionalSign
+public import SarnakK.PublicObservation

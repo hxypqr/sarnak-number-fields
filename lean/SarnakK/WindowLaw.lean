@@ -1,6 +1,7 @@
 module
 
 public import SarnakK.IdealLaw
+public import SarnakK.IdealMoment
 public import SarnakK.UniformResidue
 
 /-!
@@ -99,5 +100,75 @@ theorem window_upper (a : R ⧸ q) (g : (∀ i, R ⧸ p i) → ℝ)
   split
   · exact hf n ‹_›
   · exact le_rfl
+
+/-- Integrate a different envelope for each public class. Only the joint
+mean of the envelopes is used. -/
+theorem window_all (g : (R ⧸ q) → (∀ i, R ⧸ p i) → ℝ)
+    {C ε : ℝ} (hg : (𝔼 b, 𝔼 z, g b z) ≤ C) (he : 0 < ε) :
+    ∀ᶠ T in atTop, ∀ f : R → ℝ, (∀ n, f n ≤
+      g (Ideal.Quotient.mk q n) (fun i => Ideal.Quotient.mk (p i) n)) →
+      (∑ n ∈ A T, f n) ≤ ((A T).card : ℝ) * C + ε * W T := by
+  let J := q ⊓ ⨅ i, p i
+  letI : Fintype (R ⧸ J) := Fintype.ofEquiv _ (crt q p hq hp).symm
+  have hj : Function.Surjective (Ideal.Quotient.mk J).toAddMonoidHom :=
+    fun z => ⟨Quotient.out z, Ideal.Quotient.mk_out z⟩
+  let G (x : R ⧸ J) := g (crt q p hq hp x).1 (crt q p hq hp x).2
+  have hm : (𝔼 x, G x) ≤ C := (joint q p hq hp g).le.trans hg
+  let B := 1 + ∑ x, |G x|
+  have hB : 0 < B := by unfold B; positivity
+  have hb (x) : |G x| ≤ B :=
+    (Finset.single_le_sum (f := fun y => |G y|) (fun y _ => abs_nonneg _)
+      (Finset.mem_univ x)).trans (le_add_of_nonneg_left zero_le_one)
+  filter_upwards [reg.uniform_quotient _ hj hB he] with T hT
+  intro f hf
+  have h := (abs_le.mp (hT G hb)).2
+  rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] at h
+  refine le_trans ?_ ((sub_le_iff_le_add'.mp h).trans
+    (add_le_add (mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg _)) le_rfl))
+  refine Finset.sum_le_sum fun n _ => ?_
+  change f n ≤ G (Ideal.Quotient.mk J n)
+  simpa only [G, J, crt_mk] using hf n
+
+/-- The alignment ideal can be strictly coarser than the public ideal.
+The bounds are needed only for public residues above the chosen class.
+In particular the public data may also record all earlier prime labels. -/
+theorem window_aligned (m : Ideal R) [Fintype (R ⧸ m)] (hm : q ≤ m)
+    (a : R ⧸ m) (g : (R ⧸ q) → (∀ i, R ⧸ p i) → ℝ) {C ε : ℝ}
+    (hg : ∀ b, Ideal.Quotient.factor hm b = a → (𝔼 z, g b z) ≤ C) (he : 0 < ε) :
+    ∀ᶠ T in atTop, ∀ f : R → ℝ, (∀ n, Ideal.Quotient.mk m n = a →
+      f n ≤ g (Ideal.Quotient.mk q n) (fun i => Ideal.Quotient.mk (p i) n)) →
+      (Fintype.card (R ⧸ m) : ℝ) *
+        (∑ n ∈ A T, if Ideal.Quotient.mk m n = a then f n else 0) ≤
+      ((A T).card : ℝ) * C + ε * W T := by
+  let M := (Fintype.card (R ⧸ m) : ℝ)
+  have hM : 0 < M := by unfold M; positivity
+  let G (b : R ⧸ q) (z : ∀ i, R ⧸ p i) :=
+    M * (if Ideal.Quotient.factor hm b = a then g b z else 0)
+  have hG : (𝔼 b, 𝔼 z, G b z) ≤ C := by
+    calc
+      _ ≤ 𝔼 b, if Ideal.Quotient.factor hm b = a then M * C else 0 := by
+        refine Finset.expect_le_expect fun b _ => ?_
+        by_cases hb : Ideal.Quotient.factor hm b = a
+        · simp only [G, ite_eq_left hb, ← Finset.mul_expect]
+          exact mul_le_mul_of_nonneg_left (hg b hb) hM.le
+        · simp [G, hb]
+      _ = 𝔼 c, if c = a then M * C else 0 :=
+        uniform_factor_mean _ (Ideal.Quotient.factor_surjective hm)
+          (fun c => if c = a then M * C else 0)
+      _ = C := by
+        rw [Fintype.expect_eq_sum_div_card, Fintype.sum_ite_eq' a (fun _ => M * C)]
+        change M * C / M = C
+        field_simp
+  filter_upwards [window_all reg q p hq hp G hG he] with T hT
+  intro f hf
+  let u (n : R) := M * (if Ideal.Quotient.mk m n = a then f n else 0)
+  have hu (n : R) : u n ≤
+      G (Ideal.Quotient.mk q n) (fun i => Ideal.Quotient.mk (p i) n) := by
+    simp only [u, G, Ideal.Quotient.factor_mk]
+    apply mul_le_mul_of_nonneg_left _ hM.le
+    split
+    · exact hf n ‹_›
+    · exact le_rfl
+  simpa only [u, M, ← Finset.mul_sum] using hT u hu
 
 end SarnakK.IdealLaw

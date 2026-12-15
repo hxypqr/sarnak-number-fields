@@ -55,7 +55,7 @@ theorem RegularWindows.uniform_quotient (reg : RegularWindows A W)
       (Finset.expect_le_expect fun z _ => (abs_le.mp (hd z)).1),
     Finset.expect_le Finset.univ_nonempty fun z _ => (abs_le.mp (hd z)).2⟩
 
-variable {K : Type} [Field K] [NumberField K]
+variable {K : Type} [Field K]
 
 /-- All finite ideal quotients, including composite and nonprincipal ideals. -/
 theorem uniform_residue {S : ℝ → Finset (𝓞 K)} (reg : RegularWindows S W)
@@ -74,6 +74,8 @@ theorem uniform_residue {S : ℝ → Finset (𝓞 K)} (reg : RegularWindows S W)
   filter_upwards [reg.pos, reg.uniform_quotient _ hq hB (half_pos hε)] with R hR h
   rw [Real.dist_eq, sub_zero, abs_div, abs_of_pos hR, div_lt_iff₀ hR]
   exact (h g hg).trans_lt (mul_lt_mul_of_pos_right (half_lt_self hε) hR)
+
+variable [NumberField K]
 
 /-- Ordinary averages in any fixed Jordan region in integral coordinates. -/
 theorem region_uniform_residue (e : Coordinates K)

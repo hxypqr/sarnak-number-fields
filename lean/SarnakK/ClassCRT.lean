@@ -26,6 +26,7 @@ theorem classModulus_pos (w : ℕ) : 0 < classModulus w := by
 
 variable (K : Type) [Field K] [NumberField K]
 
+omit [NumberField K] in
 private theorem coprime_cast (w : ℕ) :
     Pairwise (fun p q : Small w => IsCoprime (p.val : 𝓞 K) (q.val : 𝓞 K)) := by
   intro p q hpq
@@ -95,7 +96,8 @@ theorem residueOf_iff (B : Finset (𝓞 K)) (x : B × (Fin m → B)) (b : CubeSp
       ∃ z : CubeSpace (𝓞 K) m, parameters K B x = b + (classModulus w : 𝓞 K) • z :=
   same_cube K w (parameters K B x) b
 
-private theorem parameters_inj (B : Finset (𝓞 K)) :
+omit [NumberField K] in
+theorem parameters_inj (B : Finset (𝓞 K)) :
     Function.Injective (parameters K (m := m) B) := by
   intro x y h
   have h₀ : (x.1 : 𝓞 K) = y.1 := congrArg Prod.fst h
@@ -105,7 +107,8 @@ private theorem parameters_inj (B : Finset (𝓞 K)) :
   rw [h₀, sub_left_inj] at hi
   exact Subtype.ext hi
 
-private theorem parameter_image (B : Finset (𝓞 K)) (y : CubeSpace (𝓞 K) m) :
+omit [NumberField K] in
+theorem parameter_image (B : Finset (𝓞 K)) (y : CubeSpace (𝓞 K) m) :
     y ∈ (cubesIn B m).image (parameters K B) ↔ ∀ v, vertex (𝓞 K) v y ∈ B := by
   constructor
   · intro hy
@@ -122,7 +125,7 @@ private theorem parameter_image (B : Finset (𝓞 K)) (y : CubeSpace (𝓞 K) m)
     rw [← he] at h
     exact h
 
-private theorem affine_inj (w : ℕ) (b : CubeSpace (𝓞 K) m) :
+theorem affine_inj (w : ℕ) (b : CubeSpace (𝓞 K) m) :
     Function.Injective (fun z : CubeSpace (𝓞 K) m => b + (classModulus w : 𝓞 K) • z) := by
   have hq : (classModulus w : 𝓞 K) ≠ 0 := Nat.cast_ne_zero.mpr (classModulus_pos w).ne'
   intro x y h

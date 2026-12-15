@@ -63,7 +63,7 @@ theorem aligned_starts {R V : Type} [CommRing R] [Fintype V]
     · have ha : a + e (e.symm (Ideal.Quotient.mk q n - a)) = Ideal.Quotient.mk q n := by
         rw [Equiv.apply_symm_apply]
         abel
-      simp only [f, ha, if_pos rfl]
+      exact ite_eq_left ha.symm
     · intro i hi
       have hn : Ideal.Quotient.mk q n ≠ a + e i := by
         intro h
@@ -71,11 +71,12 @@ theorem aligned_starts {R V : Type} [CommRing R] [Fintype V]
         apply e.injective
         rw [Equiv.apply_symm_apply, h]
         abel
-      exact if_neg hn
+      exact ite_eq_right hn
   have ht := tendsto_finsetSum (Finset.univ : Finset V) (fun i _ =>
     shift_error reg (v i) (f i) hB (hf i))
   simp only [Finset.sum_const_zero] at ht
   refine ht.congr' (Eventually.of_forall fun T => ?_)
+  dsimp only
   have he : (∑ i, ∑ n ∈ A T, f i T n) = ∑ n ∈ A T, F T n := by
     rw [Finset.sum_comm]
     simp only [hsum]
