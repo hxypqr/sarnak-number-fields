@@ -30,7 +30,7 @@ private theorem uniformizer_values (v : HeightOneSpectrum (𝓞 K)) (a : (v.adic
   by_cases h : w = v
   · subst w
     rw [Pi.mulSingle_eq_same,ha,FractionalIdeal.count_self]
-  · rw [Pi.mulSingle_eq_of_ne h,map_one,FractionalIdeal.count_maximal_coprime K w h.symm,
+  · rw [Pi.mulSingle_eq_of_ne h,map_one,FractionalIdeal.count_maximal_coprime K w (Ne.symm h),
       neg_zero,WithZero.exp_zero]
 
 theorem idele_of_ideal (J : Ideal (𝓞 K)) : J ≠ ⊥ → ∃ d : IdeleGroup (𝓞 K) K,
@@ -120,7 +120,8 @@ theorem coeff_generator (χ : finiteUnits K →ₜ* Circle)
       (QuotientGroup.eq_one_iff (N := P) _).mpr
         ⟨Units.mk0 (x : K) (RingOfIntegers.coe_ne_zero_iff.mpr hx),rfl⟩
     have hq : q d = q u := by
-      rw [← hmul,map_mul,ht,mul_one]
+      rw [← hmul,map_mul,ht]
+      exact mul_one (q u)
     refine (hψ ψ (fun w hw => hu w (hd w hw))).trans ?_
     exact congrArg (fun z : Circle => (z : ℂ)) ((congrArg ψ hq).trans (he u))
 

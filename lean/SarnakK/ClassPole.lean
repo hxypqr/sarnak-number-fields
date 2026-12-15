@@ -91,10 +91,12 @@ theorem PrincipalData.class_poles (P : PrincipalData χ b) (L : ClassMap K)
     have ht : TrivialCoeffs (L.twist χ ψ) := Classical.choose_spec h
     have hp : (D ψ).pole = some 1 := (D ψ).trivial_pole ht
     rw [Finset.sum_eq_single ψ]
-    · rw [hp, poleMain]
+    · change poleMain (D ψ).pole w * ψ (-Additive.ofMul c) / _ = w 1 * ψ (-Additive.ofMul c) / _
+      rw [hp, poleMain]
     · intro τ _ hne
+      change poleMain (D τ).pole w * τ (-Additive.ofMul c) = 0
       cases he : (D τ).pole with
-      | none => exact zero_mul _
+      | none => exact zero_mul (τ (-Additive.ofMul c))
       | some p => exact (hne (L.unique_trivial (P.pole L (D τ) hc he).1 ht)).elim
     · simp
   next hn =>
