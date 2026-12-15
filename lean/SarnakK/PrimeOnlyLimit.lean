@@ -24,6 +24,7 @@ def primeWord (s : Finset ι) (a : ι → 𝓞 K) (u : 𝓞 K → ℂ)
     (f : 𝓞 K → ℝ) (p x : 𝓞 K) : ℂ :=
   u p * ∏ k ∈ s, (f (x + a k * p) : ℂ)
 
+omit [NumberField K] in
 theorem primeWord_le (s : Finset ι) (a : ι → 𝓞 K) (u : 𝓞 K → ℂ)
     (f : 𝓞 K → ℝ) (p x : 𝓞 K) (hu : ‖u p‖ ≤ 1) (hf : ∀ t, |f t| ≤ 1) :
     ‖primeWord s a u f p x‖ ≤ 1 := by

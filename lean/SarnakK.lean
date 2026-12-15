@@ -126,3 +126,4 @@ public import SarnakK.MarkedAverage
 public import SarnakK.PrimeOnlyLimit
 public import SarnakK.PrimeRecord
 public import SarnakK.ProductFit
+public import SarnakK.RecordRecovery

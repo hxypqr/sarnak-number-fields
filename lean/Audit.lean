@@ -421,3 +421,7 @@ import SarnakK
 #print axioms SarnakK.prime_only_limit
 #print axioms SarnakK.PrimeRecord.cancellation
 #print axioms SarnakK.product_fit_bound
+#print axioms SarnakK.WeightedDescent.Preparation.decay
+#print axioms SarnakK.PrimeRecord.exterior_limit
+#print axioms SarnakK.even_of_records
+#print axioms SarnakK.both_of_fixed_and_records

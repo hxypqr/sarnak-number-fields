@@ -54,13 +54,18 @@ Here $\lambda_K(n)$ is the Liouville function of the principal ideal $(n)$, exte
 | Exact CRT and common prediction bound on prime ideal rows | [`dyadic_observation`](./lean/SarnakK/OrdinaryObservation.lean) |
 | Removal of prime marks for time-dependent complex tests | [`ideal_erase_time`](./lean/SarnakK/IdealEraseTime.lean) |
 | Recovery for one signed affine form with extra squarefree conditions | [`single_affine_of_local`](./lean/SarnakK/SingleRecovery.lean) |
+| Weighted change of length from two-band upper estimates | [`WeightedDescent.tendsto_zero`](./lean/SarnakK/WeightedDescent.lean) |
+| Prime replacement for arbitrary amplitudes dominated by the principal von Mangoldt weight | [`prime_lattice_majorant`](./lean/SarnakK/LatticeMajorant.lean) |
+| Marked product cancellation under the finite dictionary and linear forms hypotheses | [`PrimeRecord.cancellation`](./lean/SarnakK/PrimeRecord.lean) |
 
 ### What remains open in Lean
 
-The [reduction to fixed sides and cylinders](./lean/SarnakK/AllLengths.lean) has two explicit hypotheses.
+The [all-orders reduction](./lean/SarnakK/RecordRecovery.lean) takes two inputs.
 
-1. Deduce `FixedSide` from $(H_K)$. At each order, annulus and tolerance, find one fixed positive integer side with small average local Gowers norm at all sufficiently large real cutoffs. The formal length argument then gives joint decay with no growth restriction on the side.
-2. Prove [`CylinderRecovery`](./lean/SarnakK/CylinderRecovery.lean). From the iterated local estimate at order $r\ge2$, obtain cancellation on harmonic slices for a finite additive character and $2$ to $r+1$ distinct Liouville shifts including zero. The proof must still construct the predictions and establish the analytic estimates used in prime replacement.
+1. Deduce `FixedSide` from $(H_K)$. For each order, annulus and tolerance, find one fixed positive integer side with small average local Gowers norm at every sufficiently large real cutoff.
+2. Prove `RecordRealization`. This requires constructing the exterior predictions and a common small dictionary in the ordinary limit law, establishing the upper estimates for the two prime bands and approximating the ordinary moment by the resulting marked product.
+
+The [proof map](./lean/README.md#open-obligations) distinguishes these internal constructions from the cited results on linear forms, prime elements and inverse detection. The code states the required inputs explicitly. The [new prime estimate](./lean/SarnakK/PrimeMajorant.lean) uses word order at least the number of shifts. Cauchy–Schwarz with the positive prime majorant removes the amplitude before replacement.
 
 [GitHub Actions](https://github.com/hxypqr/sarnak-number-fields/actions/workflows/lean.yml) builds the Lean 4.35.0 library and runs [the dependency audit](./lean/Audit.lean). The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The hypotheses in each theorem statement must also be checked.
 

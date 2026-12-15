@@ -6,12 +6,13 @@ The arithmetic proof from the Hecke hypothesis remains open in this code.
 The project extends the block argument of
 [Norm90732 with Codex](https://github.com/Norm90732/sarnak-lean).
 
-Two useful entry points for the number-field work are
-[`FixedSide.joint`](SarnakK/JointLengths.lean), which handles simultaneous
-growth of the two scales, and [`RecordFit.dyadic_observation`](SarnakK/OrdinaryObservation.lean),
-which bounds the common prediction error on actual ideal divisibility rows.
-The remaining inputs to the two main statements are visible in
-[`both_of_fixed_and_cylinders`](SarnakK/AllLengths.lean).
+The all-orders argument now reaches both conclusions through
+[`both_of_fixed_and_records`](SarnakK/RecordRecovery.lean).
+The two remaining tasks are to obtain short-box cancellation from
+the Hecke hypothesis and to construct the ordinary-law records.
+[PrimeRecord](SarnakK/PrimeRecord.lean) specifies the data used for the
+last step of the proof. The cancellation of their marked products is
+proved inside Lean.
 
 ## What the kernel checks
 
@@ -218,6 +219,45 @@ before the allowed phase twists. The single-word inequality is
 quantitative inequalities for arbitrary admissible data. The right side
 still needs analytic estimates.
 
+### A shorter last step when all orders are available
+
+For $k$ distinct shifts we use word order $s\ge k$ and distinguish a
+shift at zero. Put $T(p)=\mathbb E_x\prod_j w_j(x+a_jp)$ on the finite
+residue ring. Write $P$ for a nonnegative majorant, $M$ for the model
+at a fixed sieve level and $b$ for any complex coefficient with
+$|b|\le P$. [PrimeMajorant](SarnakK/PrimeMajorant.lean) proves
+
+$$
+|\mathbb E_p b(p)T(p)|^2
+\le (\mathbb E P)
+\left(\|P-M\|_{U^k(A)}+C\|f\|_{U^s(B)}\right).
+$$
+
+Here the first norm uses the lattice discrepancy before zero extension,
+the zero-slope word is the zero extension of a linear phase times $f$,
+and $|M|\le C$. The proof has three steps.
+
+1. Cauchy–Schwarz removes the amplitude of $b$ and gives the second
+   moment against $P$. [SecondVertical](SarnakK/SecondVertical.lean)
+   fixes the difference of the two horizontal starts. Each pair of words
+   then has a common slope, so order $k$ suffices to replace $P$ by $M$.
+2. Regard $M\overline{T}$ as one bounded vertical factor.
+   [BoundedVertical](SarnakK/BoundedVertical.lean) eliminates it along
+   with the other $k-1$ slopes. This extra direction explains $s\ge k$.
+   The argument needs no smoothness or Fourier expansion of $b$ or $M$.
+3. [LatticeLift](SarnakK/LatticeLift.lean) chooses the rational prime
+   modulus and constructs the words. [LatticeMajorant](SarnakK/LatticeMajorant.lean)
+   restores the lattice normalization. [PrimeMass](SarnakK/PrimeMass.lean)
+   bounds the mass using one fixed cutoff. [PrimeWordLimit](SarnakK/PrimeWordLimit.lean)
+   first selects the sieve level, then sends the scale to infinity.
+   [PrimeOnly](SarnakK/PrimeOnly.lean) sets $b$ to zero off the selected
+   prime elements, so proper powers contribute exactly zero.
+
+The original, lower-order route remains available through
+[PhasedDiscrepancy](SarnakK/PhasedDiscrepancy.lean) and
+[BoxReplacement](SarnakK/BoxReplacement.lean). The all-orders argument
+does not improve the fixed-order range $k=s+1$.
+
 ### The one-form case and the remaining shift orders
 
 [SingleRecovery](SarnakK/SingleRecovery.lean) proves
@@ -348,20 +388,45 @@ of each distinct pair, and $F_1,F_2$ are the two fitted-row errors.
 
 ## Open obligations
 
-The shortest description of this version is
-[`both_of_fixed_and_cylinders`](SarnakK/AllLengths.lean). Its inputs are
+The all-orders path in [RecordRecovery](SarnakK/RecordRecovery.lean)
+has two explicit inputs.
 
-1. Under the Hecke hypothesis, prove `FixedSide e s` at every order $s\ge 2$.
-2. Prove [`CylinderRecovery K`](SarnakK/CylinderRecovery.lean). This is
-   cancellation on the compact harmonic slices, for one finite-order
-   additive character and $2\le k\le s+1$ distinct integral shifts
-   including zero, from local uniformity at order $s$.
+1. Prove `FixedSide e s` under the Hecke hypothesis for each $s\ge 2$.
+   This includes the number-field rigidity and propagation steps used
+   to rule out a persistent short-box bias.
+2. Prove `RecordRealization K` from the ordinary limit law. For any
+   requested cutoff tolerance and sequence of scales, construct a
+   subsequence, a common dictionary and an exterior product approximating
+   the ordinary moment. Supply the fits on the base box and the shifted
+   sites, and the two-band upper approximations for each test class.
+   The finite period formulation fixes the auxiliary data before the
+   uniform residue is drawn. Passing from a law with additional randomness
+   to such models is part of the open construction.
 
-For the second input the approximate exterior predictions and dictionary
-construction, the weighted change of length and the analytic prime
-estimates still have to be established and connected. The observation
-bound controls the cost of combining fitted rows. It does not construct
-accurate fitted rows.
+**Boundary with cited results.** The project takes the relevant multi-form
+asymptotics in Kai's linear forms theorem as mathematical inputs in
+`PrimeRecord.Forms`. Their exact lattice version is in
+[PairClass](SarnakK/PairClass.lean). The prime supply in `PrimeScale` and
+the test detection property in `PrimeRecord.detect` isolate uses of the
+prime element and inverse theorems. Matching each cited theorem's
+hypotheses to the actual boxes, normalizations and wave classes still
+belongs to the application. The number-field dictionary construction
+and the two-band estimates are internal work.
+
+**What is proved for such records.** [WeightedDescent](SarnakK/WeightedDescent.lean)
+derives a squared norm decrement $\delta^2/(32M)$ from separate upper
+approximation estimates and iterates it. [WordLimit](SarnakK/WordLimit.lean)
+uses the weighted estimate, the fit and one test per deterministic
+word to remove the first mark. [PrimeRecord.cancellation](SarnakK/PrimeRecord.lean)
+uses the prime estimate and deletes the second mark on the whole
+product. [ProductFit](SarnakK/ProductFit.lean) replaces the shifted
+factors with the exterior values at a cost bounded by the sum of the
+one-site errors. The subsequence argument in `even_of_records` then
+gives ordinary even Liouville moments.
+
+The fixed-order alternative in [AllLengths](SarnakK/AllLengths.lean)
+uses `CylinderRecovery K`. It retains a periodic character and permits
+$2\le k\le s+1$.
 
 `recovery_iff_multi_shift` reduces fixed-order recovery to periodic
 Liouville shifts with $2\le k\le r+1$. The entry point

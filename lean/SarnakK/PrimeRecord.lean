@@ -2,6 +2,7 @@ module
 
 public import SarnakK.PrimeOnlyLimit
 public import SarnakK.WordLimit
+public import SarnakK.WeightedDescent
 
 /-!
 # The final marked correlation on a common residue period
@@ -17,6 +18,36 @@ noncomputable section
 namespace SarnakK
 open Filter Topology PrimeClasses
 open scoped NumberField Classical BigOperators
+
+namespace WeightedDescent
+
+/-- Witnesses for a sequence of upper bounds on the marked test scores.
+The pair of bands must work throughout each prescribed finite iteration. -/
+structure Preparation (b : ℕ → ℝ) where
+  E : ℕ → Type
+  [normed : ∀ n, SeminormedAddCommGroup (E n)]
+  [space : ∀ n, InnerProductSpace ℝ (E n)]
+  x : ∀ n, E n
+  d : ∀ n, E n →+ E n
+  base : ∀ n, E n → Prop
+  M : ℝ
+  pos : 0 < M
+  bound : ∀ᶠ n in atTop, ‖x n‖ ^ 2 ≤ M
+  nonneg : ∀ᶠ n in atTop, 0 ≤ b n
+  select : ∀ δ : ℝ, 0 < δ → ∀ᶠ i in atTop, δ ≤ b i →
+    ∃ A, base i A ∧ ‖A‖ ^ 2 ≤ M ∧ 3 * δ / 4 ≤ score (x i) (d i) A
+  upper : ∀ δ : ℝ, 0 < δ → ∀ m : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
+    ∃ (U V N : E i → E i) (Test : ℕ → E i → Prop),
+      (∀ a, base i a → Test 0 a) ∧
+      ∀ n < m, ∀ a, Test n a → δ / 2 ≤ score (x i) (d i) a →
+        Nonempty (Upper (x i) (d i) U V N a (Test (n+1)) ε)
+
+theorem Preparation.decay {b : ℕ → ℝ} (P : Preparation b) : Tendsto b atTop (𝓝 0) := by
+  let : ∀ n, SeminormedAddCommGroup (P.E n) := P.normed
+  let : ∀ n, InnerProductSpace ℝ (P.E n) := P.space
+  exact tendsto_zero P.x P.d P.base b P.pos P.bound P.nonneg P.select P.upper
+
+end WeightedDescent
 
 variable {K : Type} [Field K] [NumberField K] {ι : Type}
 
@@ -64,9 +95,10 @@ structure PrimeRecord (e : Coordinates K) (k : ℕ) where
     ∀ᶠ n in atTop, ∀ j, ∃ ψ ∈ tests c n, (∀ x, ‖ψ x‖ ≤ 1) ∧
       (η ≤ boxUniformity (cube e (P n)) (m+2) (f n j) →
         δ ≤ ‖𝔼 x ∈ cube e (P n), (f n j x : ℂ) * ψ x‖)
-  weighted : ∀ c : ℕ, ∀ ψ : ∀ n, J n → 𝓞 K → ℂ, (∀ᶠ n in atTop, ∀ j, ψ n j ∈ tests c n) →
-    Tendsto (fun n => 𝔼 z, ‖𝔼 x ∈ cube e (P n),
-      (wordMark (p n) z x : ℂ) * ((F n z x : ℂ) * ψ n (pick n z) x)‖) atTop (𝓝 0)
+  upper : ∀ c : ℕ, ∃ b : ℕ → ℝ, Nonempty (WeightedDescent.Preparation b) ∧
+    ∀ ψ : ∀ n, J n → 𝓞 K → ℂ, (∀ᶠ n in atTop, ∀ j, ψ n j ∈ tests c n) →
+      ∀ᶠ n in atTop, (𝔼 z, ‖𝔼 x ∈ cube e (P n),
+        (wordMark (p n) z x : ℂ) * ((F n z x : ℂ) * ψ n (pick n z) x)‖) ≤ b n
 
 namespace PrimeRecord
 variable {e : Coordinates K} {k : ℕ}
@@ -76,7 +108,7 @@ def rows (D : PrimeRecord e k) (s : Finset ι) (a : ι → 𝓞 K)
   primeWord s a (D.u n) (D.f n j) i.val x.val
 
 def marked (D : PrimeRecord e k) (s : Finset ι) (a : ι → 𝓞 K) (n : ℕ) : ℝ :=
-  letI := D.qall n
+  let _ := D.qall n
   𝔼 z : 𝓞 K ⧸ (⨅ i, D.p n i), ‖𝔼 i : ↥(D.T n), 𝔼 x : ↥(cube e (D.P n)),
     ((if Quotient.out z + x.val ∈ D.p n i then
       (Ideal.absNorm (D.p n i) : ℝ) else 0 : ℝ) : ℂ) * D.rows s a n (D.pick n z) i x‖
@@ -89,18 +121,22 @@ theorem cancellation (s : Finset ι) (hs : 2 ≤ s.card)
     (j : ι) (hj : j ∈ s) (a : ι → 𝓞 K) (ha : a j = 0) (hinj : Set.InjOn a ↑s)
     (D : PrimeRecord e s.card) (hk : D.Forms) :
     Tendsto (D.marked s a) atTop (𝓝 0) := by
-  letI := D.inh
-  letI := D.qsingle
-  letI := D.qall
-  letI := D.codes
-  letI := D.oneCode
+  let _ := D.inh
+  let _ := D.qsingle
+  let _ := D.qall
+  let _ := D.codes
+  let _ := D.oneCode
   obtain ⟨L, hL, hnorm⟩ := D.norms
   obtain ⟨C, hscale⟩ := D.geometry
   have hw := word_uniformity_limit e (D.m+2) (by omega) D.p D.f D.pick D.F
     hL D.large hnorm D.coprime D.many D.entropy D.bounded D.fit (by
       intro η hη
       obtain ⟨δ,hδ,c,hd⟩ := D.detect η hη
-      exact ⟨δ,hδ,D.tests c,hd,D.weighted c⟩)
+      obtain ⟨b,⟨prep⟩,hbound⟩ := D.upper c
+      refine ⟨δ,hδ,D.tests c,hd,fun ψ hψ => ?_⟩
+      exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds prep.decay
+        (Eventually.of_forall fun _ => Finset.expect_nonneg fun _ _ => norm_nonneg _)
+        (hbound ψ hψ))
   have hprime := prime_regular_of_twoForms e D.grows D.offset hs hk
   have hraw := prime_only_limit e s hs j hj a ha hinj _ hprime D.diverges D.H D.T
     (fun n => cube e (D.P n)) D.d hscale D.u D.amplitude

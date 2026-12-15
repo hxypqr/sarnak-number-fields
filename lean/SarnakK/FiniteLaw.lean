@@ -22,7 +22,7 @@ theorem exists_uniform_law (Z : Type) [Fintype Z] [Nonempty Z]
       (∀ f : Z → ℝ, Integrable f μ ∧ (∫ z, f z ∂μ) = 𝔼 z, f z) ∧
       ∀ f : Z → ℂ, Integrable f μ := by
   let μ := ((Measure.count : Measure Z) Set.univ)⁻¹ • (Measure.count : Measure Z)
-  haveI hp : IsProbabilityMeasure μ := by unfold μ; infer_instance
+  have hp : IsProbabilityMeasure μ := by unfold μ; infer_instance
   refine ⟨μ, hp, fun f => ⟨Integrable.of_finite, ?_⟩, fun _ => Integrable.of_finite⟩
   have hcard : (Measure.count : Measure Z) Set.univ = (Fintype.card Z : ℝ≥0∞) := by
     simpa only [Finset.coe_univ, Finset.card_univ] using
@@ -43,11 +43,11 @@ theorem finite_averaging_limit {α : Type} {l : Filter α} {Z : α → Type}
       Tendsto (fun n => ∫ z, U n z ∂μ n) l (𝓝 0) →
       Tendsto (fun n => ∫ z, ‖V n z‖ ∂μ n) l (𝓝 0)) :
     Tendsto (fun n => 𝔼 z, ‖V n z‖) l (𝓝 0) := by
-  letI : ∀ n, MeasurableSpace (Z n) := fun _ => ⊤
-  letI : ∀ n, MeasurableSingletonClass (Z n) :=
+  let : ∀ n, MeasurableSpace (Z n) := fun _ => ⊤
+  let : ∀ n, MeasurableSingletonClass (Z n) :=
     fun _ => ⟨fun _ => MeasurableSpace.measurableSet_top⟩
   choose μ hp hr hc using fun n => exists_uniform_law (Z n)
-  letI : ∀ n, IsProbabilityMeasure (μ n) := hp
+  let : ∀ n, IsProbabilityMeasure (μ n) := hp
   have hi : Tendsto (fun n => ∫ z, U n z ∂μ n) l (𝓝 0) :=
     hu.congr' (Eventually.of_forall fun n => (hr n (U n)).2.symm)
   have ht := h μ (Eventually.of_forall fun n => hc n (V n))
