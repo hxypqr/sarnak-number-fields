@@ -290,3 +290,14 @@ public import SarnakK.HeckeGrowth
 public import SarnakK.HeckeDistant
 public import SarnakK.HeckeCenter
 public import SarnakK.CircleExtension
+public import SarnakK.IdealClass
+public import SarnakK.ClassAverage
+public import SarnakK.OpenExtension
+public import SarnakK.LocalExtension
+public import SarnakK.IdeleOpen
+public import SarnakK.IdeleProduct
+public import SarnakK.PrincipalClass
+public import SarnakK.UnramifiedTwist
+public import SarnakK.TwistCoefficient
+public import SarnakK.IdeleClassMap
+public import SarnakK.SmoothClass
