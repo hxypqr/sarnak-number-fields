@@ -37,3 +37,7 @@ public import SarnakK.OuterBox
 public import SarnakK.Converse
 public import SarnakK.ArithmeticMain
 public import SarnakK.Erase
+public import SarnakK.ExtraSquares
+public import SarnakK.Sampling
+public import SarnakK.RecordFit
+public import SarnakK.GramSelection
