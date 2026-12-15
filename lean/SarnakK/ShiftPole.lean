@@ -43,7 +43,8 @@ theorem shift_pole {p : ℂ} {a b : ℝ} (ha : a < p.re) (hb : p.re < b)
     filter_upwards [eventually_gt_atTop |p.im|] with T hT
     obtain ⟨hc,hd⟩ := abs_lt.mp hT
     exact weighted_pole_rectangle ha hb hc hd w g hw (fun _ _ => rfl)
-  have he := tendsto_nhds_unique lim (tendsto_const_nhds.congr' hrect.symm)
+  have he := tendsto_nhds_unique lim (tendsto_const_nhds.congr'
+    (hrect.mono fun _ hT => hT.symm))
   rw [sub_self, zero_add] at he
   apply mul_left_cancel₀ Complex.I_ne_zero
   linear_combination he

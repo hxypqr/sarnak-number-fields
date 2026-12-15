@@ -13,7 +13,7 @@ passing to a continuous character on the idèle class group.
 noncomputable section
 namespace SarnakK.Hecke
 
-private def circleDivisible : DivisibleBy (Additive Circle) ℤ where
+@[instance_reducible] private def circleDivisible : DivisibleBy (Additive Circle) ℤ where
   div a n := Additive.ofMul (Circle.exp ((a.toMul : ℂ).arg / (n : ℝ)))
   div_zero a := by
     change Additive.ofMul (Circle.exp ((a.toMul : ℂ).arg / ((0 : ℤ) : ℝ))) = 0
@@ -34,7 +34,7 @@ private def asAdd {A B : Type} [CommGroup A] [CommGroup B] (f : A →* B) :
 theorem extend_unitary {A G : Type} [CommGroup A] [CommGroup G]
     (i : A →* G) (hi : Function.Injective i) (χ : A →* Circle) :
     ∃ ψ : G →* Circle, ∀ x, ψ (i x) = χ x := by
-  letI : DivisibleBy (Additive Circle) ℤ := circleDivisible
+  let : DivisibleBy (Additive Circle) ℤ := circleDivisible
   have hin : Function.Injective (asAdd i) := by
     intro x y h
     exact Additive.toMul.injective (hi (congrArg Additive.toMul h))

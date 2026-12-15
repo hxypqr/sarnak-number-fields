@@ -102,7 +102,6 @@ theorem Regularized.disk_log (D : Regularized χ) {z : ℂ}
   have hcw : c+w = z := by
     apply Complex.ext
     · simp [c,w]
-      <;> ring
     · simp [c,w]
   rw [hcw] at he
   rw [← he]

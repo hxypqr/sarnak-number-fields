@@ -52,7 +52,8 @@ theorem high_pointwise {X R B θ : ℝ} (hX : 0 < X) (hR : 0 < R) (hB : 0 ≤ B)
     rw [powerTerm,idealTerm,norm_mul,norm_mul,
       Complex.norm_natCast_cpow_of_pos (powerNorm_pos (halfIndex q)),
       Complex.neg_re,Complex.ofReal_re,Real.rpow_neg (Nat.cast_nonneg _),
-      Real.rpow_mul (Nat.cast_nonneg _),Real.rpow_two] <;> rfl
+      Real.rpow_mul (Nat.cast_nonneg _),Real.rpow_two]
+    rfl
   by_cases h : R < (Ideal.absNorm N : ℝ) / X
   · change ‖(powerLog q : ℂ) * coeff χ N * f ((Ideal.absNorm N : ℝ)/X)‖ ≤ _
     rw [hs _ h,mul_zero,norm_zero]
@@ -67,7 +68,7 @@ theorem high_pointwise {X R B θ : ℝ} (hX : 0 < X) (hR : 0 < R) (hB : 0 ≤ B)
       mul_le_mul (mul_le_mul_of_nonneg_left hc (norm_nonneg _))
         (hb _ (div_pos hN hX)) (norm_nonneg _) (by positivity)
     _ = ‖(powerLog q : ℂ)‖ * (‖coeff (1 : HeckeCharacter K) L‖ * t⁻¹) * (B*t) := by
-      field_simp <;> ring
+      field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ht' hB) (by positivity)
 
 end SarnakK.Hecke

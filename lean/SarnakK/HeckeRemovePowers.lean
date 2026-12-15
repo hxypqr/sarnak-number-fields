@@ -51,7 +51,7 @@ theorem drop_higher (H : Hypothesis K) {θ : ℝ} (hθ : 1/2 < θ) :
   have hsum := (D.prime_power_series s (by change 1 < 2*θ; linarith)).summable.norm
   let G := fun x : PrimeIndex K × Fin 2 => ‖powerTerm (1 : HeckeCharacter K) s x.1‖
   have hG : Summable G := by
-    have hf : Summable (fun _ : Fin 2 => (1 : ℝ)) := summable_fintype _
+    have hf : Summable (fun _ : Fin 2 => (1 : ℝ)) := Summable.of_finite
     simpa only [G, mul_one] using
       hsum.mul_of_nonneg hf (fun _ => norm_nonneg _) (fun _ => zero_le_one)
   refine ⟨∑' x, G x, tsum_nonneg (fun _ => norm_nonneg _), ?_⟩

@@ -13,7 +13,7 @@ open scoped Classical
 variable {K : Type} [Field K] [NumberField K]
 
 theorem coeff_top (χ : HeckeCharacter K) : coeff χ ⊤ = 1 := by
-  change coeff χ 1 = 1
+  rw [← Ideal.one_eq_top]
   rw [coeff, ite_eq_right (show (1 : Ideal (𝓞 K)) ≠ ⊥ from one_ne_zero),
     normalizedFactors_one, Multiset.map_zero, Multiset.prod_zero]
 
@@ -95,6 +95,6 @@ theorem far_log_bound (H : Hypothesis K) :
   refine mul_le_mul_of_nonneg_left (mul_le_mul (coeff_dom χ q.1 q.2 q.2) ?_
     (norm_nonneg _) (norm_nonneg _)) (norm_nonneg _)
   exact Complex.norm_natCast_cpow_le_norm_natCast_cpow_of_pos (powerNorm_pos q)
-    (by simp only [Complex.neg_re, Complex.ofNat_re]; linarith)
+    (by rw [Complex.neg_re, Complex.neg_re, show (2 : ℂ).re = 2 by norm_num]; exact neg_le_neg hz)
 
 end SarnakK.Hecke
