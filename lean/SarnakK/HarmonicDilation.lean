@@ -26,6 +26,7 @@ theorem mass_pos {a : 𝓞 K} (ha : a ≠ 0) : 0 < mass a := by
   have h : Ideal.absNorm (Ideal.span {a}) ≠ 0 := by
     rw [Ne, Ideal.absNorm_eq_zero_iff, Ideal.span_singleton_eq_bot]
     exact ha
+  unfold mass
   exact_mod_cast Nat.pos_of_ne_zero h
 
 def divisor (a n : 𝓞 K) : ℝ := if a ∣ n then mass a else 0

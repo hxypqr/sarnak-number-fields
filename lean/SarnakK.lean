@@ -101,3 +101,8 @@ public import SarnakK.DualKernel
 public import SarnakK.SparseVN
 public import SarnakK.IdealEraseTime
 public import SarnakK.RealPairing
+public import SarnakK.LocalDual
+public import SarnakK.Localization
+public import SarnakK.MovingCover
+public import SarnakK.AllLengths
+public import SarnakK.JointLengths

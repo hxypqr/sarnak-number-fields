@@ -21,7 +21,7 @@ theorem dualCube_bound (s : ℕ) (g : G → ℝ) (hg : ∀ x, |g x| ≤ 1) (x : 
   refine le_trans (b := 𝔼 h : Fin s → G, |∏ ω ∈ (Finset.univ : Finset (Finset (Fin s))).erase ∅,
     g (x + ∑ i ∈ ω, h i)|) ?_ ?_
   · rw [Fintype.expect_eq_sum_div_card, Fintype.expect_eq_sum_div_card, abs_div,
-      abs_of_nonneg (Nat.cast_nonneg _)]
+      abs_of_nonneg (Nat.cast_nonneg (Fintype.card (Fin s → G)) : (0:ℝ) ≤ _)]
     exact div_le_div_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) (by positivity)
   refine Finset.expect_le Finset.univ_nonempty fun h _ => ?_
   rw [Finset.abs_prod]

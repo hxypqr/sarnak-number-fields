@@ -75,7 +75,7 @@ theorem sparse_von_neumann (s : Finset ι) (hs : s.Nonempty)
     rcases s.eq_empty_or_nonempty with h | h
     · subst s
       simp only [Finset.card_insert_of_notMem hi, Finset.card_empty, zero_add, pow_one,
-        Nat.sub_self, show (2 : ℕ) - (1 + 1) = 0 by rfl, pow_zero, one_mul,
+        show (2 : ℕ) - (1 + 1) = 0 by rfl, pow_zero, one_mul,
         gowersPower, Finset.prod_insert hi, Finset.prod_empty, mul_one]
       refine pow_le_pow_left₀ (norm_nonneg _) ?_ 2
       rw [average_insert t (fun x => f (L x)) (w i) hB]
@@ -119,7 +119,8 @@ theorem sparse_von_neumann (s : Finset ι) (hs : s.Nonempty)
       refine (pow_le_pow_left₀ (sq_nonneg _) (cs_step t F (w i) hB hb) _).trans ?_
       refine (sparse_avg_pow (fun k => ‖C k‖) (fun _ => norm_nonneg _) s.card D hC).trans ?_
       rw [hexp, pow_add, mul_assoc]
-      refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+      refine mul_le_mul_of_nonneg_left ?_
+        (pow_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) _)
       rw [Finset.mul_expect]
       refine Finset.expect_le_expect fun k _ => ?_
       let v (j : ι) := multiplicativeDiff (w j) (t k)
