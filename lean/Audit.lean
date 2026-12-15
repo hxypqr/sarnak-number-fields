@@ -425,3 +425,11 @@ import SarnakK
 #print axioms SarnakK.PrimeRecord.exterior_limit
 #print axioms SarnakK.even_of_records
 #print axioms SarnakK.both_of_fixed_and_records
+#print axioms SarnakK.digit_preserves
+#print axioms SarnakK.digit_mem
+#print axioms SarnakK.interval_normalization
+#print axioms SarnakK.PrimeClasses.latticeMoment_eq_average
+#print axioms SarnakK.PrimeClasses.pairMoment_eq_average
+#print axioms SarnakK.PrimeClasses.latticeDomain_density
+#print axioms SarnakK.PrimeClasses.normalize_kai_averages
+#print axioms SarnakK.PrimeClasses.kaiTwoFormInput_of_average

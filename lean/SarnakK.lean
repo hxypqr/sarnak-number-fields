@@ -127,3 +127,6 @@ public import SarnakK.PrimeOnlyLimit
 public import SarnakK.PrimeRecord
 public import SarnakK.ProductFit
 public import SarnakK.RecordRecovery
+public import SarnakK.DigitMap
+public import SarnakK.IntervalLift
+public import SarnakK.KaiNormalization
