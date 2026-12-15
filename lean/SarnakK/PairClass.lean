@@ -79,7 +79,7 @@ private theorem log_norm_nonneg (I : Ideal (𝓞 K)) : 0 ≤ Real.log (I.absNorm
   · simp [h]
   exact Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr h)
 
-private theorem mangoldt_nonneg (x : 𝓞 K) : 0 ≤ principalMangoldt x := by
+theorem mangoldt_nonneg (x : 𝓞 K) : 0 ≤ principalMangoldt x := by
   unfold principalMangoldt
   split
   · exact le_rfl

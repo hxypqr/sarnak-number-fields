@@ -66,7 +66,7 @@ theorem bounded_vertical_word {B : Finset G} {ρ : G →+ R} (hB : PreservesDiff
     rw [hjv]
     have hc : (C : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hC.ne'
     rw [mul_left_comm (C : ℂ), ← mul_assoc (C : ℂ), mul_div_cancel₀ _ hc,
-      mul_left_comm (M z.2)]
+      mul_left_comm (M z.2), show slopeHom (a j) z = slopeForm (a j) z from rfl]
   have hp := Finset.card_pos.mpr (show t.Nonempty from ⟨j, hj⟩)
   have hpow : ‖𝔼 z, F z‖ ^ (2 ^ (n+2)) ≤ gowersPower (n+1) (w j) := by
     refine le_gowersPower_of_le (norm_nonneg _) (m := t.card - 1) (by omega) ?_

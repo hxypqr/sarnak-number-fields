@@ -322,7 +322,7 @@ private theorem card_translateWindow (a : ℝ → 𝓞 K) (R : ℝ) :
     (translateWindow B a R).card = (B R).card :=
   Finset.card_image_of_injective _ fun _ _ h => add_right_cancel h
 
-private theorem translate_regular (reg : RegularWindows B (fun R => ((B R).card : ℝ)))
+theorem translate_regular (reg : RegularWindows B (fun R => ((B R).card : ℝ)))
     (a : ℝ → 𝓞 K) :
     RegularWindows (translateWindow B a) (fun R => ((translateWindow B a R).card : ℝ)) where
   pos := by simpa only [card_translateWindow] using reg.pos
@@ -335,7 +335,7 @@ private theorem translate_regular (reg : RegularWindows B (fun R => ((B R).card 
     rw [card_translateWindow, translateWindow, Finset.sum_image hi.injOn, Finset.sum_image hi.injOn]
     simpa only [add_right_comm _ i (a R)] using hR (fun x => u (x + a R)) (fun x => hu _)
 
-private theorem translate_lower (lower : CubeLower B m) (a : ℝ → 𝓞 K) :
+theorem translate_lower (lower : CubeLower B m) (a : ℝ → 𝓞 K) :
     CubeLower (translateWindow B a) m := by
   obtain ⟨C,hC,hb⟩ := lower
   refine ⟨C,hC,?_⟩

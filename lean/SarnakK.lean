@@ -109,3 +109,13 @@ public import SarnakK.JointLengths
 public import SarnakK.BoundedVertical
 public import SarnakK.PhasedDiscrepancy
 public import SarnakK.WordTransfer
+public import SarnakK.SecondVertical
+public import SarnakK.PrimeMajorant
+public import SarnakK.LatticeLift
+public import SarnakK.PrimeBounds
+public import SarnakK.WordDictionary
+public import SarnakK.WeightedDescent
+public import SarnakK.AveragedReplacement
+public import SarnakK.LatticeMajorant
+public import SarnakK.WordLimit
+public import SarnakK.PrimeMass
