@@ -204,3 +204,16 @@ import SarnakK
 #print axioms SarnakK.PrimeClasses.prime_boxes_of_classes
 #print axioms SarnakK.RecordFit.observation_budget
 #print axioms SarnakK.PrimeClasses.card_residues
+#print axioms SarnakK.coset_packing
+#print axioms SarnakK.ideal_rows
+#print axioms SarnakK.ideal_quotient_card
+#print axioms SarnakK.prime_ideal_coprime
+#print axioms SarnakK.ideal_pair_separation
+#print axioms SarnakK.ideal_pair_overlap
+#print axioms SarnakK.coordinate_norm_cap
+#print axioms SarnakK.IdealLaw.level_eq_product
+#print axioms SarnakK.IdealLaw.crt_mk
+#print axioms SarnakK.IdealLaw.fiberMean
+#print axioms SarnakK.IdealLaw.fiberProduct
+#print axioms SarnakK.IdealLaw.joint
+#print axioms SarnakK.IdealLaw.conditional

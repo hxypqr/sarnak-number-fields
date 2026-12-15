@@ -65,3 +65,6 @@ public import SarnakK.ResidueObservation
 public import SarnakK.ProductAverage
 public import SarnakK.PrimeClasses
 public import SarnakK.ObservationBudget
+public import SarnakK.IdealLaw
+public import SarnakK.IdealRows
+public import SarnakK.IdealPair
