@@ -81,3 +81,12 @@ import SarnakK
 #print axioms SarnakK.residueMean_lattice
 #print axioms SarnakK.phased_box_bound
 #print axioms SarnakK.box_prime_model_bound
+#print axioms SarnakK.annulus_cover
+#print axioms SarnakK.localUniformity_of_evenLiouville
+#print axioms SarnakK.localUniformity_of_ordinaryChowla
+#print axioms SarnakK.theorem12_iff_even
+#print axioms SarnakK.evenRecovery_iff_equivalence
+#print axioms SarnakK.shortBoxTarget_iff_distinct
+#print axioms SarnakK.both_of_distinct_and_sliced
+#print axioms SarnakK.dictionary_erasure
+#print axioms SarnakK.row_centered

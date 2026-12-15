@@ -86,7 +86,6 @@ private lemma slice_card {B L R : ℝ} (hB : 0 < B) (hp : 0 < R) (N : ℕ)
     have he' : x.val + (t i : 𝓞 K) = y.val + (t j : 𝓞 K) := congrArg Subtype.val he
     have hij : i = j := by
       have h := congrArg (fun z : 𝓞 K => φ (z : K)) he'
-      dsimp only at h
       rw [hcast, hcast] at h
       have h' := congrArg Complex.re h
       simp only [Complex.add_re, Complex.natCast_re] at h'
@@ -117,7 +116,7 @@ theorem annulus_tail (e : Coordinates K) (Ω : Set (Fin (Module.finrank ℚ K) �
   have hp := zero_lt_one.trans hR
   obtain ⟨t, ht, hgap⟩ := slice_shifts N hB hL hR hbig
   let A := region e Ω R
-  let S (φ : K →+* ℂ) := A.filter fun x => ‖φ (x : K)‖ < R / L
+  let S (φ : K →+* ℂ) : Finset (𝓞 K) := A.filter fun x : 𝓞 K => ‖φ (x : K)‖ < R / L
   have hsub : A \ annulus K L R ⊆ F.biUnion S := by
     intro x hx
     obtain ⟨hx', hout⟩ := Finset.mem_sdiff.mp hx

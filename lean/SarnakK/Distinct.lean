@@ -38,7 +38,8 @@ private lemma collision_card (B : Finset G) (s : ℕ) (w : Finset (Fin s) × Fin
   refine le_trans (b := (Finset.univ : Finset (B × (rest → B))).card)
     (Finset.card_le_card_of_injOn π (fun _ _ => Finset.mem_univ _) ?_) ?_
   · intro p hp q hq he
-    have h₀ : p.1 = q.1 := congrArg Prod.fst he
+    have h₀ := congrArg Prod.fst he
+    change p.1 = q.1 at h₀
     have hrest (j : Fin s) (hj : j ≠ i) : p.2 j = q.2 j :=
       congrFun (congrArg Prod.snd he) ⟨j, Finset.mem_erase.mpr ⟨hj, Finset.mem_univ _⟩⟩
     have heq (ω : Finset (Fin s)) (hω : i ∉ ω) :
@@ -58,7 +59,7 @@ private lemma collision_card (B : Finset G) (s : ℕ) (w : Finset (Fin s) × Fin
       exact Subtype.ext (sub_left_inj.mp (add_right_cancel (add_left_cancel (h₁.trans h₂.symm))))
     · exact hrest j hj
   · have hs : 1 ≤ s := Nat.succ_le_of_lt ((Nat.zero_le i.val).trans_lt i.isLt)
-    simp [rest, Finset.card_erase_of_mem, ← pow_succ', Nat.sub_add_cancel hs]
+    simp [rest, ← pow_succ', Nat.sub_add_cancel hs]
 
 theorem degenerateCubes_card (B : Finset G) (s : ℕ) :
     (degenerateCubes B s).card ≤ 4 ^ s * B.card ^ s := by

@@ -33,7 +33,8 @@ private theorem extendZero_pairing {B : Finset A} (hB : PreservesDiff B ρ.toAdd
   refine Finset.sum_congr rfl fun t _ => ?_
   by_cases h : ∃ x ∈ B, ρ x = t
   · obtain ⟨x,hx,rfl⟩ := h
-    rw [extendZero_apply hB _ hx, extendZero_apply hB _ hx]
+    exact (congrArg (fun z => z * v (ρ x)) (extendZero_apply hB f hx)).trans
+      (extendZero_apply hB (fun y => f y * v (ρ y)) hx).symm
   · simp [extendZero, h]
 
 theorem residueMean_lattice (s : Finset ι) (j : ι) (hj : j ∈ s) (a : ι → A) (ha : a j = 0)

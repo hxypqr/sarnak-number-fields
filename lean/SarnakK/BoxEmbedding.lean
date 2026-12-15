@@ -44,7 +44,7 @@ private theorem ambientCube_mem (hB : PreservesDiff B ρ) (y : H × (Fin s → H
   let p : B × (Fin s → B) := (⟨v ∅, hvB ∅⟩, fun i => ⟨v {i}, hvB {i}⟩)
   have he (ω : Finset (Fin s)) : cubeVertex B s p ω = v ω := by
     induction ω using Finset.induction_on with
-    | empty => rw [cubeVertex_empty]; rfl
+    | empty => rw [cubeVertex_empty]
     | @insert i ω hi ih =>
       have hd : v (insert i ω) - v ω = v {i} - v ∅ := by
         refine hB _ (hvB _) _ (hvB _) _ (hvB _) _ (hvB _) ?_

@@ -33,3 +33,7 @@ public import SarnakK.CubeExpansion
 public import SarnakK.BoxEmbedding
 public import SarnakK.LatticeMean
 public import SarnakK.BoxReplacement
+public import SarnakK.OuterBox
+public import SarnakK.Converse
+public import SarnakK.ArithmeticMain
+public import SarnakK.Erase
