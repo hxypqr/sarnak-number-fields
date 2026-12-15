@@ -19,7 +19,7 @@ private theorem reciprocal_square {x : ℝ} (hx : 1 ≤ x) :
     1 / x ^ 2 ≤ 2 * (1 / x - 1 / (x + 1)) := by
   have hx' : 0 < x := by linarith
   have hy : 0 < x + 1 := by linarith
-  field_simp <;> nlinarith
+  field_simp; nlinarith
 
 private theorem shell_squares (N : ℕ) :
     (∑ k ∈ Finset.range N, 1 / (1 + (k : ℝ)) ^ 2) ≤ 2 := by
@@ -72,7 +72,7 @@ theorem sum_by_shells {I : Type*} (n : I → ℕ) (d : ℕ) (e : I → ℝ)
           _ = _ := by
             rw [pow_add]
             have hx : 0 < 1 + (k : ℝ) := by positivity
-            field_simp <;> ring
+            field_simp
       _ = C₀ * Z * (∑ k ∈ Finset.range N, 1 / (1 + (k : ℝ)) ^ 2) := by
         rw [Finset.mul_sum]
       _ ≤ C₀ * Z * 2 := mul_le_mul_of_nonneg_left (shell_squares N) (mul_nonneg hC₀ hZ)
@@ -143,7 +143,7 @@ theorem mode_budget {I : Type*} (n : I → ℕ) (d : ℕ) (f : I → ℝ → ℂ
         mul_le_mul_of_nonneg_right ((hf i).trans (hdec 4 (by decide))) (by positivity)
       _ = _ := by
         rw [show d + 4 = d + 2 + 2 from rfl, pow_add x (d + 2) 2]
-        field_simp <;> ring
+        field_simp
   unfold classError
   calc
     _ ≤ (L * W / x ^ (d + 2)) * X ^ sigma₀ / 2 + A * ((L / x ^ (d + 2)) * (R * X) ^ θ) :=

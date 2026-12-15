@@ -119,7 +119,7 @@ theorem mem_rayKernel (b : ℕ) (u : finiteUnits K) :
   have h (v : RayPlace K b) : rayIntegral K b u v = 1 ↔
       Valued.v (u.val.val.2 v.val - 1) ≤ v.val.intValuation (b : 𝓞 K) := by
     change Ideal.Quotient.mk (rayIdeal b v.val) (rayLocal v.val u) = 1 ↔ _
-    rw [← map_one (Ideal.Quotient.mk (rayIdeal b v.val)),Ideal.Quotient.eq,rayIdeal_mem] <;> rfl
+    rw [← map_one (Ideal.Quotient.mk (rayIdeal b v.val)),Ideal.Quotient.eq,rayIdeal_mem]; rfl
   constructor
   · intro hu v hv
     have he : rayIntegral K b u = 1 :=
@@ -159,10 +159,10 @@ theorem finite_character (hb : 0 < b) (η : MulChar (labelRing K b) ℂ) :
       (χ u : ℂ) = η (reduceLabel K b x) := by
   let : Finite (labelRing K b)ˣ := residue_units_finite K hb
   let : Fintype (labelRing K b)ˣ := Fintype.ofFinite _
-  let i := Units.map (rayGlobal K b).toMonoidHom
+  let i : (labelRing K b)ˣ →* (RayProduct K b)ˣ := Units.map (rayGlobal K b).toMonoidHom
   have hi : Function.Injective i :=
     Units.map_injective (f := (rayGlobal K b).toMonoidHom) (rayGlobal_injective K hb)
-  obtain ⟨ψ,hψ⟩ := extend_unitary i hi (circleResidue η)
+  obtain ⟨ψ,hψ⟩ := extend_unitary (A := (labelRing K b)ˣ) (G := (RayProduct K b)ˣ) i hi (circleResidue η)
   let f := ψ.comp (rayReduction K b)
   have hc : Continuous f := by
     refine continuous_of_tendsto_nhds_one f ?_

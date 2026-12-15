@@ -107,13 +107,14 @@ theorem eq_zero_of_coeff_eq_zero
 
 variable [IsTopologicalGroup G]
 
+omit [CompactSpace G] in
 theorem integral_wave (χ : G →ₜ* Circle) :
     (∫ x, wave χ x ∂μ) = if χ = 1 then 1 else 0 := by
   by_cases h : χ = 1
-  · rw [if_pos h, h]
+  · rw [ite_eq_left h, h]
     change (∫ _x : G, (1 : ℂ) ∂μ) = 1
     simp
-  rw [if_neg h]
+  rw [ite_eq_right h]
   obtain ⟨y,hy⟩ : ∃ y, χ y ≠ 1 := by
     by_contra! hn
     exact h (DFunLike.ext _ _ hn)
@@ -149,9 +150,9 @@ theorem uniform_inversion
     have hi := (pairing μ (wave χ)).hasSum hs
     let F (ψ : G →ₜ* Circle) := pairing μ (wave χ) (coeff μ f ψ • wave ψ)
     have hz (ψ) (hne : ψ ≠ χ) : F ψ = 0 := by
-      simp only [F, map_smul, pairing_wave, coeff_wave, if_neg hne, smul_zero]
+      simp only [F, map_smul, pairing_wave, coeff_wave, ite_eq_right hne, smul_zero]
     have hd : F χ = coeff μ f χ := by
-      simp only [F, map_smul, pairing_wave, coeff_wave, if_pos rfl, smul_eq_mul, mul_one]
+      simp only [F, map_smul, pairing_wave, coeff_wave, ite_true, smul_eq_mul, mul_one]
     exact (hi.unique (hasSum_single (f := F) χ hz)).trans hd
   rw [sub_eq_zero.mp he] at hs
   exact hs

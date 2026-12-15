@@ -72,6 +72,7 @@ def normUnits : (𝓞 K)ˣ →* ↥(normOne K) where
 abbrev AngQuot := ↥(normOne K) ⧸ (normUnits K).range
 
 set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1600000 in
 instance angQuotCompact : CompactSpace (AngQuot K) := by
   let S := closure (normLeOne K) ∩ {x : mixedSpace K | mixedEmbedding.norm x = 1}
   have hc : IsCompact S := (isBounded_normLeOne K).isCompact_closure.inter_right

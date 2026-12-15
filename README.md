@@ -82,8 +82,10 @@ The proof takes the unit-group Fourier expansion and a summable error
 bound as inputs. For nontrivial residue characters,
 [ray_estimate](./lean/SarnakK/RayEstimate.lean) constructs the Hecke
 extensions with the required principal coefficients from compatible
-finite and angular data. It retains explicit growth, expansion and
-summability hypotheses. The [open obligations](./lean/README.md#open-obligations)
+finite and angular data. [smooth_residue](./lean/SarnakK/SmoothResidue.lean)
+derives the expansion for compactly supported weights by Fourier inversion
+on the norm-one group modulo the integral units. It still requires
+quantitative growth and Fourier bounds. The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
 
 ### What remains open in Lean

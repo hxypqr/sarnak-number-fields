@@ -616,9 +616,41 @@ total error bound from polynomial counts of modes in each shell, linear
 growth of the archimedean parameter and decay of the radial weights
 and their Mellin costs.
 
-For the manuscript weights one must still supply growth in the
-conductor aspect, the unit-lattice expansion and quantitative bounds
-for its coefficients.
+[LogSeparate](SarnakK/LogSeparate.lean) and [AngSeparate](SarnakK/AngSeparate.lean)
+separate points on the actual quotient using Dirichlet lattice coordinates
+and the phase at each infinite place. [AngularFourier](SarnakK/AngularFourier.lean)
+proves the twisted inversion formula. The twist is removed before
+periodization and restored after Fourier inversion.
+
+[RadialSlice](SarnakK/RadialSlice.lean) identifies the radial variable
+with the scaled ideal norm. [PrimeSupport](SarnakK/PrimeSupport.lean)
+proves finiteness of the support on prime generators.
+[PrimeExpansion](SarnakK/PrimeExpansion.lean) and
+[RadialSupport](SarnakK/RadialSupport.lean) expand the sum over the
+associates of each prime generator and recover the same radial support.
+[RayBudget](SarnakK/RayBudget.lean) gives both summability statements.
+The resulting [smooth_residue](SarnakK/SmoothResidue.lean) estimates
+
+$
+\sum_{(p)\ {\rm prime}}\log N(p)\,\eta(p)\,W(p/Q)
+$
+
+for a nontrivial residue character and a compactly supported continuous
+weight in a positive norm annulus. The sum counts elements. Its bound
+uses the norm-character alternative, disk growth on each twist,
+polynomial shell counts, and smoothness and decay estimates for the
+explicit radial Fourier coefficients. The expansion identity is proved
+in Lean. [AngularHeight](SarnakK/AngularHeight.lean) measures each quotient
+character by the first neighbourhood where it stays within $1/2$
+of one. The [compact net](SarnakK/CompactNet.lean) yields a
+[Haar volume bound](SarnakK/AngularVolume.lean) for these neighbourhoods.
+[Orthogonality](SarnakK/CompactBessel.lean) then gives a polynomial
+[bound on the number of characters](SarnakK/AngularCount.lean) of
+each height. [CompactDifference](SarnakK/CompactDifference.lean) and
+[AngularDecay](SarnakK/AngularDecay.lean) convert quantitative differences
+under small translations into coefficient decay. Establishing the
+difference, radial derivative and growth bounds for the manuscript
+weights remains open.
 Outside the cutoff regime one must also account for primes omitted at
 the modulus.
 

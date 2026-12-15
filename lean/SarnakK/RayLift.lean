@@ -19,6 +19,7 @@ open scoped Classical
 
 variable {K : Type} [Field K] [NumberField K] {b : ℕ}
 
+omit [NumberField K] in
 theorem avoids_modulus {x : 𝓞 K} (hx : IsUnit (reduceLabel K b x))
     (v : HeightOneSpectrum (𝓞 K)) (hb : (b : 𝓞 K) ∈ v.asIdeal) : x ∉ v.asIdeal := by
   intro hm

@@ -73,7 +73,7 @@ def forward (hφ : Angular φ) : finiteUnits K →ₜ* Circle where
   continuous_toFun := by
     have hc : Continuous (fun u : finiteUnits K => φ (projection K u)) :=
       continuous_iff_continuousAt.mpr fun u =>
-        (hφ.cont _ (projection_nonzero u)).comp u (projection_continuous K).continuousAt
+        (hφ.cont _ (projection_nonzero u)).comp (projection_continuous K).continuousAt
     exact hc.subtype_mk _
 
 def pull (hφ : Angular φ) : finiteUnits K →ₜ* Circle := hφ.forward⁻¹

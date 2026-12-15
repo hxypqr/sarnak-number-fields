@@ -50,7 +50,7 @@ def direction (x : V) : ↥(normOne K) :=
 
 theorem direction_val {x : V} (hx : mixedEmbedding.norm x ≠ 0) :
     (direction x).val.val = (radius x)⁻¹ • x := by
-  rw [direction, dif_pos hx]
+  rw [direction, dite_eq_left hx]
   exact mixedUnit_val _ _
 
 theorem direction_normOne (u : ↥(normOne K)) : direction u.val.val = u := by
@@ -102,7 +102,7 @@ theorem angularLift_angular (χ : ↥(normOne K) →ₜ* Circle) : Angular (angu
     intro x y hx hy
     simp only [angularLift,direction_mul hx hy,map_mul,Circle.coe_mul]
   unit := fun _ _ => Circle.norm_coe _
-  cont := fun x hx => (χ.continuous.continuousAt.comp x (direction_continuousAt hx)).subtype_val
+  cont := fun x hx => (χ.continuous.continuousAt.comp (direction_continuousAt hx)).subtype_val
 
 theorem angularLift_unit (χ : ↥(normOne K) →ₜ* Circle) (e : (𝓞 K)ˣ) :
     angularLift χ (arch K e.val) = (χ (normUnits K e) : ℂ) := by
