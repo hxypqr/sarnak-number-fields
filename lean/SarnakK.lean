@@ -159,3 +159,11 @@ public import SarnakK.OverlapGeometry
 public import SarnakK.OverlapGraph
 public import SarnakK.OverlapUnique
 public import SarnakK.OverlapCounting
+public import SarnakK.ResidueSection
+public import SarnakK.OverlapPrune
+public import SarnakK.OverlapPhases
+public import SarnakK.PrimeFibre
+public import SarnakK.OverlapFibre
+public import SarnakK.OverlapExtract
+public import SarnakK.PrimeGraph
+public import SarnakK.SliceTransfer

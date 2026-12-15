@@ -469,6 +469,15 @@ has an arbitrary probability law which can change with scale. To realize
 this from a disintegration one must couple the conditional choices over
 the finitely many residues and preserve the joint tuple of all shifts.
 
+[ResidueSection](SarnakK/ResidueSection.lean) constructs such a coupling
+for a probability law with a uniform finite marginal. Normalize the
+restriction to each fibre and take the product over residues. Almost
+every sample is a right inverse of the residue map. Integrating the
+average of any integrable observable over that random section recovers
+its original integral. Apply this at fixed time if the prime amplitude
+depends on time. The disintegration in time and measurability in that
+parameter still have to be supplied for the number-field process.
+
 [select_path](SarnakK/SamplePath.lean) proves that a persistent bias
 would survive on a single path while each of countably many nonnegative
 losses goes to zero. At scale $n$ it controls the longest initial segment
@@ -497,8 +506,34 @@ excludes loops when every conjugate of the centre exceeds $2Qh$ in
 modulus. [OverlapCounting](SarnakK/OverlapCounting.lean) bounds the
 repeated-label cost and the contribution of weak overlaps. The resulting
 inequality keeps the total error of removing the old mark explicit.
-Bounding that error for nilsequence products and using the surviving
-edges for arithmetic propagation remain open.
+
+[PrimeGraph](SarnakK/PrimeGraph.lean) uses the rational prime below
+each element as the label for deletion. For $a$ centres and $N$ prime
+elements generating distinct prime ideals, at most $a N D$ active
+ordered pairs have matching rational labels. Indeed,
+[PrimeFibre](SarnakK/PrimeFibre.lean) bounds each fibre by $D=[K:\mathbb Q]$
+using the ramification and inertia identity, and
+[OverlapFibre](SarnakK/OverlapFibre.lean) counts possible targets.
+[OverlapPhases](SarnakK/OverlapPhases.lean) aligns the opened sums and
+preserves both the graph and the absolute mark errors.
+
+Write $W$ for total mark mass, $E$ for an upper bound on the sum of
+absolute mark errors, $M$ for an upper bound on one unweighted overlap,
+and $\rho$ for a lower bound on each opened row in modulus.
+[OverlapExtract](SarnakK/OverlapExtract.lean) and
+[OverlapPrune](SarnakK/OverlapPrune.lean) give the following criterion
+in `Overlap.prime_core`. With the spacing and support conditions above, if
+
+$$
+W\big(E+aNDM+aN^2\tau+2daM\big)<(a\rho)^2,
+$$
+
+then more than $2da$ ordered edges survive the threshold $\tau$, and a
+nonempty subset of centres has minimum labelled outdegree at least $d$.
+The two labels stay attached when computing degrees. The separate
+large-centre condition in `primeEdges_geometry` rules out loops.
+The required error estimate for nilsequence products, expansion and
+arithmetic propagation along these edges remain open.
 
 ### The two-prime exchange
 
@@ -523,6 +558,14 @@ fits have been supplied. The finite-orbit calculation does not assert
 pointwise equivariance of a conditional expectation defined only almost
 everywhere in a limiting law. The initial dictionary in the manuscript
 also uses the divisor construction separately from this exterior step.
+
+[SliceTransfer](SarnakK/SliceTransfer.lean) derives the moment bounds
+and integrability of the mark sums from the two uniform residue laws.
+For a cylinder fit of squared error at most $\eta^2$ on the larger
+window and smaller-window mass at most $V^2$, reciprocal mass at least
+$\max(1,V^2/\eta^2)$ suffices. The theorem `approx_of_exchange` still
+requires actual dilation slices, measurable cylinder fits and mixed
+integrability for the process.
 
 ## Open obligations
 
