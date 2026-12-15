@@ -304,6 +304,7 @@ theorem estimate_unbiased (hd : ∀ d ∈ D, d ≠ 0) (hV : ∀ d ∈ D, sites J
     ← Finset.sum_mul, ← Finset.sum_div, total_mass, unbiased a hV hθ, one_mul,
     zero_div, add_zero]
 
+omit [DecidableEq K] [Field K] in
 theorem truncated_bound (a : K → ℝ) (ha : ∀ d ∈ D, |a d| ≤ 1) {w : ℝ}
     (hD : D.card ≤ w) (hw : 0 < w) : |truncated D a w| ≤ 1 := by
   rw [truncated, abs_div, abs_of_pos hw, div_le_iff₀ hw, one_mul]

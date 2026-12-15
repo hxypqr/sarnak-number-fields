@@ -61,7 +61,7 @@ theorem pairs_le (k A : I → ℝ) (y : ℝ) (hk : ∀ p, 0 ≤ k p) :
       by_cases h : p = q
       · subst q
         simp [f]
-      · simp only [f, if_neg h, if_neg (Ne.symm h)]
+      · simp only [f, ite_eq_right h, ite_eq_right (Ne.symm h)]
         exact (mul_le_mul_of_nonneg_left (through (A p) y (A q))
           (mul_nonneg (hk p) (hk q))).trans_eq (by ring)
     _ = 2 * (𝔼 p, 𝔼 q, f p q) + 2 * (𝔼 p, 𝔼 q, f q p) := by

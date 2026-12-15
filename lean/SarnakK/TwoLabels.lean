@@ -74,7 +74,7 @@ theorem label_clear_power (inc sub : MvPolynomial σ ℤ →+* MvPolynomial σ �
   | C a =>
     refine ⟨0, (a : MvPolynomial σ ℤ), ?_⟩
     have heq : (C a : MvPolynomial σ ℤ) = (a : MvPolynomial σ ℤ) := by
-      simpa using (map_intCast (C : ℤ →+* MvPolynomial σ ℤ) a)
+      simp
     rw [pow_zero, one_mul, heq, map_intCast, map_intCast]
   | add p q hp hq =>
     obtain ⟨k, R, hR⟩ := hp
@@ -145,7 +145,7 @@ theorem twoLabel_polynomial [Finite σ]
   have hdiff : left P - right Q = inc (C (eval a D)) := by
     apply hinj
     have hcast : (C (eval a D) : MvPolynomial σ ℤ) = (eval a D : MvPolynomial σ ℤ) := by
-      simpa using (map_intCast (C : ℤ →+* MvPolynomial σ ℤ) (eval a D))
+      simp
     exact heq.trans ((congrArg inc hflat).trans (by rw [hcast, map_intCast, map_intCast]))
   obtain ⟨k, R, hR⟩ := label_clear_power inc left m hl P
   obtain ⟨l, U, hU⟩ := label_clear_power inc right n hr Q

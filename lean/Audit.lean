@@ -138,3 +138,12 @@ import SarnakK
 #print axioms SarnakK.Sampling.estimate_unbiased
 #print axioms SarnakK.RecordFit.fit_transfer
 #print axioms SarnakK.LocalFactor.beta_univ
+#print axioms SarnakK.periodic_fourier
+#print axioms SarnakK.cube_phase_bound
+#print axioms SarnakK.localAverage_eventually_bounded
+#print axioms SarnakK.regularLocal_of_limsup
+#print axioms SarnakK.phase_shift_of_local
+#print axioms SarnakK.periodic_shift_of_local
+#print axioms SarnakK.single_shift_family
+#print axioms SarnakK.single_affine_of_local
+#print axioms SarnakK.recovery_iff_multi_shift

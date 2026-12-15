@@ -59,7 +59,7 @@ private lemma form_pair_aux {a b : Finset (Fin m)} {i : Fin m}
   have he (x : R) : (𝔼 t, f (x + t)) = 𝔼 t, f t :=
     Fintype.expect_equiv (Equiv.addLeft x) _ _ (fun _ => rfl)
   rw [shift_average d (fun z => f (form a z) * g (form b z))]
-  simp only [hd, if_pos ha, if_neg hb, add_zero, ← Finset.expect_mul, he]
+  simp only [hd, ite_eq_left ha, ite_eq_right hb, add_zero, ← Finset.expect_mul, he]
   rw [← Finset.mul_expect, form_uniform]
 
 /-- No invertibility or characteristic hypothesis is needed. -/
@@ -155,7 +155,8 @@ theorem beta_univ (R : Type) [CommRing R] [Fintype R] (m : ℕ) :
       gowersPower m (fun x : R => (((1 - bad x) / (1 - density R) : ℝ) : ℂ)) := by
   rw [gowersPower_real m (fun x : R => (1 - bad x) / (1 - density R)),
     beta, Fintype.expect_eq_sum_div_card, Fintype.card_prod, Fintype.card_fun,
-    Fintype.card_fin, Nat.cast_mul, Nat.cast_pow, ← pow_succ'] <;> rfl
+    Fintype.card_fin, Nat.cast_mul, Nat.cast_pow, ← pow_succ']
+  rfl
 
 theorem beta_error (s : Finset (Finset (Fin m))) (hu : density R < 1) :
     |beta R s - 1| ≤
@@ -193,7 +194,7 @@ private lemma count_nonunits {p D : ℕ} [Fact p.Prime] (hp : p.Prime)
   have hinj : Function.Injective lift := by
     intro f g h
     funext i
-    letI : Nontrivial (R ⧸ I i) := Ideal.Quotient.nontrivial_iff.mpr (hI i)
+    let _ : Nontrivial (R ⧸ I i) := Ideal.Quotient.nontrivial_iff.mpr (hI i)
     apply (π i).injective
     rw [← hlift, ← hlift, h]
   have h := Fintype.card_le_of_injective lift hinj
@@ -204,7 +205,7 @@ private lemma count_nonunits {p D : ℕ} [Fact p.Prime] (hp : p.Prime)
 commutative rings of order p^D killed by the prime p. -/
 theorem density_le {p D : ℕ} (hp : p.Prime) (hz : (p : R) = 0)
     (hc : Fintype.card R = p ^ D) : density R ≤ (D : ℝ) / p := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   let φ := ZMod.castHom (ringChar.dvd hz) R
   unfold density
   rw [shift_average φ bad]
@@ -234,8 +235,9 @@ theorem beta_bound {p D : ℕ} (hp : p.Prime) (hz : (p : R) = 0)
       refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
       nlinarith [Nat.cast_nonneg (α := ℝ) s.card]
     _ ≤ (s.card : ℝ) ^ 2 * ((D : ℝ) / p) ^ 2 / ((1 : ℝ) / 2) ^ s.card :=
-      div_le_div₀ (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu h 2) (sq_nonneg _))
-        (by positivity) hv' (by positivity)
+      div_le_div₀ (by positivity)
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hu h 2) (sq_nonneg _))
+        (by positivity) hv'
     _ = _ := by
       rw [div_pow, one_div, inv_pow, div_inv_eq_mul]
       ring
@@ -250,7 +252,7 @@ theorem modRing_beta_bound (K : Type) [Field K] [NumberField K]
     letI : Fintype (ModRing K p) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
     |beta (ModRing K p) s - 1| ≤
       2 ^ s.card * (s.card : ℝ) ^ 2 * (Module.finrank ℚ K : ℝ) ^ 2 / (p : ℝ) ^ 2 := by
-  letI : Fintype (ModRing K p) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
+  let _ : Fintype (ModRing K p) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
   have hz : (p : ModRing K p) = 0 := by
     rw [← map_natCast (reduceMod K p)]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))

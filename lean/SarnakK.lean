@@ -46,3 +46,7 @@ public import SarnakK.LiftCRT
 public import SarnakK.TwoLabels
 public import SarnakK.LocalFactor
 public import SarnakK.Hellinger
+public import SarnakK.PeriodicFourier
+public import SarnakK.CubePhase
+public import SarnakK.LocalLimit
+public import SarnakK.SingleRecovery

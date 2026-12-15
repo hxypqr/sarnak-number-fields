@@ -15,7 +15,7 @@ depend on both bands. The row bound is allowed to grow with the scale.
 @[expose] public section
 namespace SarnakK
 open Filter Topology
-open scoped Classical
+open scoped Classical BigOperators
 
 variable {I J : Type} [Fintype I] [Fintype J]
 variable {Z : I → Type} [∀ i, Fintype (Z i)]
@@ -56,7 +56,7 @@ theorem erase_complex_bound (a : J → ∀ i, Z i → ℂ)
     {ε : ℝ} (he : 0 < ε) (he' : ε ≤ 1)
     (hsize : (Fintype.card J : ℝ) ≤ Real.exp (ε ^ 2 / 8 * Fintype.card I))
     (hlarge : 2 ≤ ε * (ε ^ 2 / 8 * Fintype.card I)) :
-    (𝔼 z : ∀ i, Z i, ‖∑ i, a (pick z) i (z i)‖) / (Fintype.card I : ℝ) ≤
+    (𝔼 z : (∀ i, Z i), ‖∑ i, a (pick z) i (z i)‖) / (Fintype.card I : ℝ) ≤
       4 * B * ε := by
   let f (j : J) (i : I) (x : Z i) := (a j i x).re / B
   let g (j : J) (i : I) (x : Z i) := (a j i x).im / B
@@ -96,7 +96,7 @@ theorem erase_complex_tendsto {P D : ℕ → Type} [∀ n, Fintype (P n)] [∀ n
     (hp : Tendsto (fun n => (Fintype.card (P n) : ℝ) / (B n)^3) atTop atTop)
     (hd : ∀ d : ℝ, 0 < d → ∀ᶠ n in atTop,
       (Fintype.card (D n) : ℝ) ≤ Real.exp (d * (Fintype.card (P n) : ℝ) / (B n)^2)) :
-    Tendsto (fun n => (𝔼 z : ∀ i, Y n i, ‖∑ i, a n (pick n z) i (z i)‖) /
+    Tendsto (fun n => (𝔼 z : (∀ i, Y n i), ‖∑ i, a n (pick n z) i (z i)‖) /
       (Fintype.card (P n) : ℝ)) atTop (𝓝 0) := by
   apply Metric.tendsto_nhds.mpr
   intro δ hδ
