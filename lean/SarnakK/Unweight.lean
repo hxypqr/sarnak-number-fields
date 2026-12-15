@@ -135,7 +135,6 @@ theorem periodic_average {A : ℝ → Finset (𝓞 K)} {W : ℝ → ℝ}
       ∀ᶠ R in atTop, |∑ n ∈ A R, (φ (c n) / M) * u n| ≤ η * W R := by
     refine periodic_average_real reg u hu (fun n => φ (c n) / M) ?_ ?_ η hη
     · intro n
-      change |φ (c n) / M| ≤ 1
       rw [abs_div, abs_of_pos hM, div_le_one hM]
       exact (hφ _).trans (hbound n)
     · intro m

@@ -56,3 +56,9 @@ import SarnakK
 #print axioms SarnakK.vertical_von_neumann
 #print axioms SarnakK.slope_von_neumann
 #print axioms SarnakK.eventually_residue_von_neumann
+#print axioms SarnakK.gowersPower_sq_le
+#print axioms SarnakK.le_gowersPower_of_le
+#print axioms SarnakK.gowersPower_twist
+#print axioms SarnakK.twisted_slope_von_neumann
+#print axioms SarnakK.prime_model_bound
+#print axioms SarnakK.shortBoxInput_iff_cubeMoments

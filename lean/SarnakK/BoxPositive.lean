@@ -39,7 +39,7 @@ private lemma vertices {p : B × (Fin (s + 1) → B)} {d : Fin (s + 1) → G}
   have he : (∑ i ∈ ω, ((p.2 i : G) - (p.1 : G))) = ∑ i ∈ ω, d i := by
     refine Finset.sum_congr rfl fun i hi => ?_
     have hi' : i ≠ 0 := fun he => hω (he ▸ hi)
-    simpa only [directions, if_neg hi'] using congrFun h i
+    simpa only [directions, ite_eq_right hi'] using congrFun h i
   unfold cubeVertex
   rw [Finset.sum_insert hω, he]
   exact ⟨rfl, by abel⟩
@@ -100,15 +100,15 @@ private lemma one_fiber (f : G → ℝ) (d : Fin (s + 1) → G) (hd : d 0 = 0) :
         · subst i
           exact he₂
         have hx := congrFun ((Finset.mem_filter.mp hp).2.trans (Finset.mem_filter.mp hq).2.symm) i
-        simpa only [directions, if_neg hi, he₁, sub_left_inj] using hx
+        simpa only [directions, ite_eq_right hi, he₁, sub_left_inj] using hx
       · rintro ⟨x, y⟩ hxy
         obtain ⟨hx, hy⟩ := Finset.mem_product.mp hxy
         have hx' := Finset.mem_filter.mp hx
         let z (i : Fin (s + 1)) : G := if i = 0 then y else x + d i
         have hz (i : Fin (s + 1)) : z i ∈ B := by
           by_cases hi : i = 0
-          · simpa only [z, if_pos hi] using (Finset.mem_filter.mp hy).1
-          · simpa only [z, if_neg hi, Finset.sum_singleton] using
+          · simpa only [z, ite_eq_left hi] using (Finset.mem_filter.mp hy).1
+          · simpa only [z, ite_eq_right hi, Finset.sum_singleton] using
               hx'.2 {i} (by simp [Ne.symm hi])
         let p : B × (Fin (s + 1) → B) := (⟨x, hx'.1⟩, fun i => ⟨z i, hz i⟩)
         have hp : directions B s p = d := by

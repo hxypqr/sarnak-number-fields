@@ -70,7 +70,8 @@ private lemma avg_energy (t : G →+ X) (F : X → ℂ) :
     _ = 𝔼 x, conj (A x) * A x := by
       have h (x : X) : conj (A x) * A x = ((‖A x‖ ^ 2 : ℝ) : ℂ) := by
         rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-      simp only [h, A, Fintype.expect_eq_sum_div_card, Complex.ofReal_div, Complex.ofReal_sum,
+      simp only [h]
+      simp only [A, Fintype.expect_eq_sum_div_card, Complex.ofReal_div, Complex.ofReal_sum,
         Complex.ofReal_natCast]
     _ = 𝔼 x, conj (F x) * A x := he.symm
     _ = 𝔼 x, (𝔼 h, F (x + t h)) * conj (F x) :=
@@ -138,7 +139,7 @@ theorem generalized_von_neumann (s : Finset ι) (hs : s.Nonempty)
       have hv (j : ι) (hj : j ∈ s) (x : G) : ‖v j x‖ ≤ 1 := by
         have hbound := hw j (Finset.mem_insert_of_mem hj)
         simp only [v, multiplicativeDiff, norm_mul, RCLike.norm_conj]
-        exact mul_le_one₀ (hbound _) (norm_nonneg _) (hbound _)
+        exact (mul_le_of_le_one_right (norm_nonneg _) (hbound _)).trans (hbound _)
       have he : C k = 𝔼 x, multiplicativeDiff f k (L x) * ∏ j ∈ s, v j (φ j x) := by
         refine Finset.expect_congr rfl (fun x _ => ?_)
         simp only [F, map_add, htL, map_mul, map_prod, v, multiplicativeDiff,
@@ -146,5 +147,36 @@ theorem generalized_von_neumann (s : Finset ι) (hs : s.Nonempty)
         ring
       rw [he]
       exact ih h (fun j hj => ht j (Finset.mem_insert_of_mem hj)) _ v hv
+
+theorem gowersPower_nonneg (n : ℕ) (f : G → ℂ) : 0 ≤ gowersPower n f := by
+  induction n generalizing f with
+  | zero => rw [gowersPower]; exact sq_nonneg _
+  | succ n ih => rw [gowersPower]; exact Finset.expect_nonneg (fun _ _ => ih _)
+
+/-- Monotonicity with the normalization of the iterated derivatives. -/
+theorem gowersPower_sq_le (n : ℕ) (f : G → ℂ) :
+    (gowersPower n f) ^ 2 ≤ gowersPower (n+1) f := by
+  induction n generalizing f with
+  | zero =>
+    have he := avg_energy (AddMonoidHom.id G) f
+    have hu (x : G) : (𝔼 h, f (x + h)) = 𝔼 y, f y :=
+      Fintype.expect_equiv (Equiv.addLeft x) _ _ (fun _ => rfl)
+    simp only [AddMonoidHom.id_apply, hu, Fintype.expect_const] at he
+    have h := avg_norm (fun h => 𝔼 x, f (x + h) * conj (f x))
+    rw [← he, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] at h
+    simp only [gowersPower, multiplicativeDiff]
+    exact (pow_le_pow_left₀ (sq_nonneg _) h 2).trans (avg_sq _)
+  | succ n ih =>
+    rw [gowersPower (n+1) f, gowersPower (n+1+1) f]
+    exact (avg_sq _).trans (Finset.expect_le_expect (fun _ _ => ih _))
+
+theorem le_gowersPower_of_le {f : G → ℂ} {x : ℝ} (hx : 0 ≤ x) {m n : ℕ}
+    (hmn : m ≤ n) (hm : x ^ (2 ^ (m + 1)) ≤ gowersPower m f) :
+    x ^ (2 ^ (n + 1)) ≤ gowersPower n f := by
+  induction n, hmn using Nat.le_induction with
+  | base => exact hm
+  | succ n _ ih =>
+    rw [pow_succ (2 : ℕ) (n+1), pow_mul]
+    exact (pow_le_pow_left₀ (pow_nonneg hx _) ih 2).trans (gowersPower_sq_le n f)
 
 end SarnakK

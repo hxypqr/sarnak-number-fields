@@ -63,7 +63,7 @@ theorem mixed_of_shifts (hΩ : Bornology.IsBounded Ω)
     refine (mixed_error F s a b c hM hb w P ht).trans_eq ?_
     unfold δ
     field_simp
-    <;> ring
+    ring
   rw [dist_zero_right] at hsmall ⊢
   change ‖A / (V R : ℂ)‖ < ε
   change ‖B / (V R : ℂ)‖ < ε / 2 at hsmall

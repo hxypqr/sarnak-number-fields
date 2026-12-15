@@ -66,6 +66,7 @@ def preimages (S : Finset (𝓞 K)) : Finset (𝓞 K) :=
 def harmonic (S : Finset (𝓞 K)) (F A : 𝓞 K → ℂ) : ℂ :=
   ∑ n ∈ S, F n * A n / normN n
 
+omit [NumberField K] in
 private lemma preimage_mem {p m : 𝓞 K} {S : Finset (𝓞 K)} (hp : p ≠ 0)
     (hP : p ∈ P) (hm : p*m ∈ S) : m ∈ preimages P S :=
   Finset.mem_biUnion.mpr ⟨p, hP, Finset.mem_image.mpr ⟨p*m, hm, quotient_mul hp m⟩⟩
@@ -78,6 +79,7 @@ theorem lower_support (hP : ∀ p ∈ P, Prime (Ideal.span ({p} : Set (𝓞 K)))
   have hn : p*m ∉ S := fun h => hm (preimage_mem P (prime_sign (hP p hp)).1 hp h)
   rw [hA _ hn, neg_zero, zero_div]
 
+omit [NumberField K] in
 private lemma reindex {p : 𝓞 K} (hp : p ≠ 0) (hP : p ∈ P)
     (S : Finset (𝓞 K)) (f : 𝓞 K → ℂ) (hs : ∀ n ∉ S, f n = 0)
     (hd : ∀ n, ¬p ∣ n → f n = 0) :

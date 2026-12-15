@@ -21,3 +21,6 @@ public import SarnakK.PairForms
 public import SarnakK.BoxPositive
 public import SarnakK.VonNeumann
 public import SarnakK.Residue
+public import SarnakK.Twist
+public import SarnakK.Replacement
+public import SarnakK.Moment
