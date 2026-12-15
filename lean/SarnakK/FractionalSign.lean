@@ -105,7 +105,9 @@ theorem exceptional_count (S : Finset (𝓞 K)) (E : Finset K) :
   · intro n hn
     obtain ⟨_, r, hr, he⟩ := Finset.mem_filter.mp hn
     have hh : -(n : K) = r := by linear_combination -he
-    exact hh.symm ▸ hr
+    change -(n : K) ∈ E
+    rw [hh]
+    exact hr
   · exact (neg_injective.comp NumberField.RingOfIntegers.coe_injective).injOn
 
 end SarnakK.OrdinaryLaw

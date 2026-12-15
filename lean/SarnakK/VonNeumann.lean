@@ -24,7 +24,7 @@ def gowersPower : ℕ → (G → ℂ) → ℝ
   | 0, f => ‖𝔼 x, f x‖ ^ 2
   | n+1, f => 𝔼 h : G, gowersPower n (multiplicativeDiff f h)
 
-private lemma avg_norm (f : G → ℂ) : ‖𝔼 x, f x‖ ≤ 𝔼 x, ‖f x‖ := by
+lemma avg_norm (f : G → ℂ) : ‖𝔼 x, f x‖ ≤ 𝔼 x, ‖f x‖ := by
   rw [Fintype.expect_eq_sum_div_card, Fintype.expect_eq_sum_div_card, norm_div,
     Complex.norm_natCast]
   exact div_le_div_of_nonneg_right (norm_sum_le _ _) (by positivity)
@@ -46,7 +46,7 @@ private lemma translate_avg (f : G → ℂ) (h : G) :
     (𝔼 x, f (x + h)) = 𝔼 x, f x :=
   Fintype.expect_equiv (Equiv.addRight h) _ _ (fun _ => rfl)
 
-private lemma average_insert (t : G →+ X) (F B : X → ℂ)
+lemma average_insert (t : G →+ X) (F B : X → ℂ)
     (hB : ∀ x h, B (x + t h) = B x) :
     (𝔼 x, F x * B x) = 𝔼 x, (𝔼 h, F (x + t h)) * B x := by
   simp only [Finset.expect_mul]
@@ -78,7 +78,7 @@ private lemma avg_energy (t : G →+ X) (F : X → ℂ) :
       Finset.expect_congr rfl (fun _ _ => mul_comm _ _)
     _ = _ := by simp only [Finset.expect_mul]; rw [Finset.expect_comm]
 
-private lemma cs_step (t : G →+ X) (F B : X → ℂ)
+lemma cs_step (t : G →+ X) (F B : X → ℂ)
     (hB : ∀ x h, B (x + t h) = B x) (hb : ∀ x, ‖B x‖ ≤ 1) :
     ‖𝔼 x, F x * B x‖ ^ 2 ≤ 𝔼 h, ‖𝔼 x, F (x + t h) * conj (F x)‖ := by
   let A (x : X) := 𝔼 h, F (x + t h)

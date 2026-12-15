@@ -93,3 +93,11 @@ public import SarnakK.IdealErase
 public import SarnakK.PairClass
 public import SarnakK.HarmonicDilation
 public import SarnakK.CylinderRecovery
+public import SarnakK.AnnulusSlide
+public import SarnakK.CubeSlide
+public import SarnakK.GlobalDual
+public import SarnakK.DualCube
+public import SarnakK.DualKernel
+public import SarnakK.SparseVN
+public import SarnakK.IdealEraseTime
+public import SarnakK.RealPairing

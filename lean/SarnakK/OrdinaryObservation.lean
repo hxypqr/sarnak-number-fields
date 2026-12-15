@@ -116,8 +116,8 @@ theorem dyadic_observation (e : Coordinates K) :
     apply dyadic_prime_coprime l (hprime i)
     exact_mod_cast hlarge.trans_le (hlo i)
   have : Finite (ModRing K H) := modRing_finite K hH
-  letI := Fintype.ofFinite (ModRing K H)
-  letI : ∀ i, Fintype (𝓞 K ⧸ p i) := fun i =>
+  let _ := Fintype.ofFinite (ModRing K H)
+  let _ : ∀ i, Fintype (𝓞 K ⧸ p i) := fun i =>
     @Fintype.ofFinite _ ((Ideal.absNorm_ne_zero_iff _).mp
       (Ideal.absNorm_eq_zero_iff.not.mpr (hp0 i)))
   have : Nonempty ↥(cube e H) := ⟨(cube_transversal e hH).symm 0⟩
@@ -135,7 +135,7 @@ theorem dyadic_observation (e : Coordinates K) :
     change B * (2 * P) * (1 + c * N / P) / N ≤ 2 * (1+c) * B
     rw [div_le_iff₀ hN]
     calc
-      _ = 2 * B * (P + c * N) := by field_simp; ring
+      _ = 2 * B * (P + c * N) := by field_simp
       _ ≤ 2 * B * (N + c * N) :=
         mul_le_mul_of_nonneg_left (add_le_add hPN le_rfl) (by positivity)
       _ = _ := by ring

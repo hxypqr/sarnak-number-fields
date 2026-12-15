@@ -52,9 +52,14 @@ private theorem pair_mean_sq {X : Type} [Fintype X] (f : X → ℝ) :
 theorem pairFactor_sq (w : ℕ) (v : Finset (Fin m)) (b : CubeSpace (𝓞 K) m) (p : ℕ) :
     pairFactor K w v b p = latticeFactor K w {v} b p ^ 2 := by
   by_cases hp : p.Prime
-  · rw [pairFactor, dite_eq_left hp, latticeFactor, dite_eq_left hp]
+  · let _ : Fintype (ModRing K p) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
+    rw [pairFactor, dite_eq_left hp, latticeFactor, dite_eq_left hp]
     simp only [classBeta, Finset.prod_singleton]
-    exact pair_mean_sq _
+    let a : CubeSpace (ModRing K p) m :=
+      (reduceMod K p b.1, fun i => reduceMod K p (b.2 i))
+    exact pair_mean_sq (fun z : CubeSpace (ModRing K p) m =>
+      (1 - bad (form v (a + (classModulus w : ModRing K p) • z))) /
+      (1 - density (ModRing K p)))
   · simp [pairFactor, latticeFactor, hp]
 
 theorem pairFactor_product (w : ℕ) (v : Finset (Fin m)) (b : CubeSpace (𝓞 K) m) :
