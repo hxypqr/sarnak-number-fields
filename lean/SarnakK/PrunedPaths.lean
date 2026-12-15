@@ -42,7 +42,7 @@ theorem step_l1 {m : ℝ} (hm : 0 ≤ m) (T : V → V → ℝ)
   refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun x _ => ?_) hm
   exact mul_le_of_le_one_left (hf x) (by simpa [step] using hr x)
 
-theorem step_loss {m : ℝ} (hm : 0 ≤ m) (T T' : V → V → ℝ)
+theorem step_loss {m : ℝ} (T T' : V → V → ℝ)
     (hle : ∀ x y, T' x y ≤ T x y) (f g : V → ℝ)
     (hf : ∀ x, f x ∈ Set.Icc (0:ℝ) 1) (hg : ∀ x, g x ∈ Set.Icc (0:ℝ) 1) :
     (m * ∑ x, f x * step m T g x) - (m * ∑ x, f x * step m T' g x) ≤
@@ -127,6 +127,7 @@ theorem path_telescoping (m : ℝ) (T T' : V → V → ℝ)
   rw [adjoint m hs f g, adjoint m hs f g']
   ring
 
+omit [Fintype V] in
 theorem path_iter_loss (P : (V → ℝ) → Prop) (A B : (V → ℝ) → (V → ℝ))
     (Q : (V → ℝ) → (V → ℝ) → ℝ) (e : ℝ)
     (ha : ∀ f, P f → P (A f)) (hb : ∀ f, P f → P (B f))
@@ -168,7 +169,7 @@ theorem four_step_loss {m : ℝ} (hm : 0 ≤ m) (T T' : V → V → ℝ)
     (fun f hf => step_interval hm T (fun x y => (hp x y).trans (hle x y)) hr f hf)
     (fun f hf => step_interval hm T' hp hr' f hf)
     (fun f g => congrArg (m * ·) (adjoint m hs f g))
-    (step_loss hm T T' hle) 4 (ind S) (ind S') (hS S) (hS S')
+    (step_loss T T' hle) 4 (ind S) (ind S') (hS S) (hS S')
   have q (g : V → ℝ) : Q (ind S) g = m * ∑ x ∈ S, g x := by
     simp [Q, ind, ite_mul]
   rw [q, q] at h

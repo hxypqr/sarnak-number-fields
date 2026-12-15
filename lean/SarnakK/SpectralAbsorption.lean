@@ -37,7 +37,7 @@ theorem g_energy {m a : ℝ} (hm : 0 ≤ m) (T : V → V → ℝ) (G : V → ℝ
   apply mul_le_mul_of_nonneg_left _ hm
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun x _ => ?_
-  rw [sq, mul_left_comm]
+  rw [sq (G x), mul_left_comm]
   exact mul_le_mul_of_nonneg_left (hr x) (hp x)
 
 theorem bounded_pair {m C : ℝ} (hm : 0 ≤ m) (B : V → V → ℝ)

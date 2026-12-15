@@ -143,7 +143,8 @@ theorem trace_error (m ε : ℝ) (E : V → V → ℝ)
     (u : I → V → ℝ) (l : I → ℝ) :
     (m * ∑ x, m * ∑ y, E x y * (∑ i, l i * (u i x * u i y)) ^ 2) ≤
       ε * (m * ∑ x, (∑ i, |l i| * u i x ^ 2) ^ 2) := by
-  rw [tensor_exchange m E _ l (fun i j x => u i x * u j x) (trace_tensor u l),
+  rw [tensor_exchange m E (fun x y => ∑ i, l i * (u i x * u i y)) l
+      (fun i j x => u i x * u j x) (trace_tensor u l),
     ← g_tensor m u l]
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun i _ => ?_
@@ -224,6 +225,7 @@ theorem paths_of_majorant {m d a κ σ h C ε : ℝ}
   refine le_trans ?_ hden
   exact mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (add_nonneg (mul_nonneg hm.le hV.le)
-      (Finset.sum_nonneg fun _ _ => sq_nonneg _)) (add_le_add hcap hb) 2) (by positivity)
+      (Finset.sum_nonneg (s := (Finset.univ : Finset ↥K)) fun i _ => sq_nonneg (l i.val)))
+      (add_le_add hcap hb) 2) (by positivity)
 
 end SarnakK.RobustSet

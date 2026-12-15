@@ -643,3 +643,14 @@ import SarnakK
 #print axioms SarnakK.RobustSet.path_telescoping
 #print axioms SarnakK.RobustSet.path_iter_loss
 #print axioms SarnakK.RobustSet.four_step_loss
+#print axioms SarnakK.RobustSet.coreMass_pos
+#print axioms SarnakK.RobustSet.pathFloor_pos
+#print axioms SarnakK.RobustSet.degree_mass
+#print axioms SarnakK.RobustSet.core_density
+#print axioms SarnakK.RobustSet.floor_le
+#print axioms SarnakK.RobustSet.robust_core
+#print axioms SarnakK.RobustSet.inside_flux
+#print axioms SarnakK.RobustSet.exit_layer
+#print axioms SarnakK.RobustSet.first_exit
+#print axioms SarnakK.RobustSet.four_after_exit
+#print axioms SarnakK.RobustSet.prune_uniform

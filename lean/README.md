@@ -596,10 +596,27 @@ The estimate is useful when the expression inside the maximum is positive.
 edges of mass $e$ by $4e$ for a four-step pairing, with the same
 measure before and after deletion.
 
+[QuantitativeCore](SarnakK/QuantitativeCore.lean) makes the choice
+$\kappa=d^6/(80C^2(1+2C)^2)$ and $\beta=(\kappa^2\sigma^4/400)^2$
+explicit. In addition to the cutoff conditions above, assume
+$2\epsilon\le d$, $2a^2\le d^3/(2C)$ and
+$a^2\le\kappa^2\sigma^4/200$ with positive $C,d,\sigma$.
+Then `robust_core` gives one set of mass at least $\kappa$ on which
+the four-step pairing for all test sets of mass at least $\sigma$
+remains at least $3\beta/4$ after any deletion of edge mass at most
+$\beta/16$. The core can depend on $\sigma$ but its mass bound cannot.
+
+[FirstExit](SarnakK/FirstExit.lean) also handles restriction to expanding
+neighbourhoods without charging all deleted edges. If the subkernel
+agrees with the original kernel between successive layers and every
+vertex outside the next layer receives mass at most $t$ from the current
+one, the loss after $n$ steps is at most $nt$. Thus `four_after_exit`
+preserves $3\beta/4$ when $16t\le\beta$.
+
 The prime-labelled graph still needs the concrete majorant and error
-estimate, the parameter choices and the construction of the successive
-pruned sets with the required edge losses. These finite estimates
-alone do not prove short-box cancellation.
+estimate, verification of the scale restrictions and the construction of
+the successive pruned sets. These finite estimates alone do not prove
+short-box cancellation.
 
 ### The two-prime exchange
 

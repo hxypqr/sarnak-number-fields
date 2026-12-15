@@ -178,3 +178,5 @@ public import SarnakK.SpectralTruncation
 public import SarnakK.SpectralAbsorption
 public import SarnakK.SpectralTrace
 public import SarnakK.PrunedPaths
+public import SarnakK.QuantitativeCore
+public import SarnakK.FirstExit
