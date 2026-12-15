@@ -2,7 +2,7 @@ name: Lean proofs
 on:
   push:
     branches: [lean-sarnak-k]
-    paths: ['**.lean', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain', '.github/workflows/lean.yml']
+    paths: ['**.lean', 'lean/audit.py', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain', '.github/workflows/lean.yml']
 permissions:
   contents: read
 concurrency:
@@ -32,7 +32,4 @@ jobs:
       - name: Compile
         run: lake build
       - name: Check trust dependencies
-        run: |
-          set -eo pipefail
-          lake env lean Audit.lean | tee audit.log
-          if grep -Eq 'sorryAx|declaration uses .sorry.' audit.log; then exit 1; fi
+        run: python3 audit.py
