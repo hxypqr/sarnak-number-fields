@@ -49,7 +49,7 @@ theorem finite_max_mgf {X J : Type} [Fintype X] [Nonempty X] [Fintype J] [Nonemp
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.exp_add,
       Real.exp_log (by positivity)]
     exact le_of_eq (by push_cast; ring)
-  have hcenter : (𝔼 x, g x - L + 1) ≤ 1 := by
+  have hcenter : (𝔼 x, (g x - L + 1)) ≤ 1 := by
     refine (Finset.expect_le_expect (s := Finset.univ)
       (fun x _ => Real.add_one_le_exp (g x - L))).trans ?_
     simp only [Real.exp_sub, div_eq_mul_inv, ← Finset.expect_mul]
