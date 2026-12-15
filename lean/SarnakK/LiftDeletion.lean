@@ -235,7 +235,7 @@ theorem weak_storage {C : V → ℕ → Finset α → Prop} {q a u : ℝ}
       rcases hx with hx | ⟨y,hy,hxy⟩
       · obtain ⟨j,hj,S,hS,hs⟩ := ih (by omega) x hx
         exact ⟨j,by omega,S,hS,(mul_le_of_le_one_right (by positivity) ha').trans hs⟩
-      · refine stored_advance ha (by omega) ?_ (ih (by omega) y hy) (hm _ _ hxy)
+      · refine stored_advance (n := 4 + i) ha (by omega) ?_ (ih (by omega) y hy) (hm _ _ hxy)
         exact hq.trans (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one ha ha' (by omega)) hu)
   exact h 6 le_rfl
 

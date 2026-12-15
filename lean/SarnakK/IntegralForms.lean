@@ -36,13 +36,14 @@ theorem homogeneous_of_integral (h : Integral d f) : Homogeneous d f := by
   | const c => intro n x; simp
   | linear u =>
     intro n x
+    dsimp only
     rw [← nsmul_eq_mul, map_nsmul, nsmul_eq_mul, Int.cast_mul, Int.cast_natCast, pow_one]
   | plus _ _ ih ig =>
     intro n x
-    rw [ih n x, ig n x, mul_add]
+    simp only [ih n x, ig n x, mul_add]
   | times _ _ ih ig =>
     intro n x
-    rw [ih n x, ig n x, pow_add]
+    simp only [ih n x, ig n x, pow_add]
     ring
 
 theorem integral_values (h : Integral d f) (x : R) : ∃ z : ℤ, f x = (z : ℝ) := by
@@ -52,11 +53,11 @@ theorem integral_values (h : Integral d f) (x : R) : ∃ z : ℤ, f x = (z : ℝ
   | plus _ _ ih ig =>
     obtain ⟨u,hu⟩ := ih
     obtain ⟨v,hv⟩ := ig
-    exact ⟨u+v, by rw [Int.cast_add, hu, hv]⟩
+    exact ⟨u+v, by simp only [Int.cast_add, hu, hv]⟩
   | times _ _ ih ig =>
     obtain ⟨u,hu⟩ := ih
     obtain ⟨v,hv⟩ := ig
-    exact ⟨u*v, by rw [Int.cast_mul, hu, hv]⟩
+    exact ⟨u*v, by simp only [Int.cast_mul, hu, hv]⟩
 
 theorem substitute (a : R) (h : Integral d f) : Integral d (fun x => f (a * x)) := by
   induction h with
@@ -94,20 +95,21 @@ theorem level_integral (hf : Level d M f) : Integral d f := by
 theorem level_substitute (a : R) (hf : Level d M f) : Level d M (fun x => f (a * x)) := by
   obtain ⟨p,hp,he⟩ := hf
   refine ⟨_,substitute a hp,fun x => ?_⟩
+  dsimp only
   rw [he, mul_left_comm M a]
 
 theorem raise_level (a : R) (hf : Level d M f) : Level d (M * a) (fun x => f (a * x)) := by
   obtain ⟨p,hp,he⟩ := hf
-  exact ⟨p,hp,fun x => by rw [he, mul_assoc]⟩
+  exact ⟨p,hp,fun x => by simp only [he, mul_assoc]⟩
 
 theorem level_plus (hf : Level d M f) (hg : Level d M g) : Level d M (fun x => f x + g x) := by
   obtain ⟨p,hp,he⟩ := hf
   obtain ⟨q,hq,he'⟩ := hg
-  exact ⟨_,.plus hp hq,fun x => by rw [he,he']⟩
+  exact ⟨_,.plus hp hq,fun x => by simp only [he,he']⟩
 
 theorem level_scale (c : ℤ) (hf : Level d M f) : Level d M (fun x => (c : ℝ) * f x) := by
   obtain ⟨p,hp,he⟩ := hf
-  exact ⟨_,combine c hp,fun x => by rw [he]⟩
+  exact ⟨_,combine c hp,fun x => by simp only [he]⟩
 
 theorem level_sub (hf : Level d M f) (hg : Level d M g) : Level d M (fun x => f x - g x) := by
   simpa only [Int.cast_neg, Int.cast_one, neg_one_mul, sub_eq_add_neg] using

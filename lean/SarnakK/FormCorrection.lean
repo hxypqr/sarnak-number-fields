@@ -31,6 +31,7 @@ theorem form_correction (a : I → R) (D : I → R → ℝ) (j : I) {r s : ℕ}
   refine level_congr (level_plus (level_scale u (level_substitute b (hcompat i)))
     (level_scale v hP)) ?_
   intro x
+  try dsimp only
   rw [← mul_assoc (a j) b x, ← hb, hhom r x, mul_left_comm (a i) b, Int.cast_neg]
   linear_combination D i x * he
 
@@ -52,6 +53,7 @@ theorem corrected_edge {a p q : R} {r s : ℕ}
     (level_sub (level_plus hd (level_substitute q ht)) (level_substitute p hu)) ?_
   refine level_congr (level_sub (level_plus he (level_substitute q hx)) (level_substitute p hy)) ?_
   intro x
+  try dsimp only
   rw [mul_left_comm a q, mul_left_comm a p]
   ring
 

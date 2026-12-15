@@ -34,14 +34,14 @@ theorem line_polynomial (hf : Integral d f) (z x : R) :
   | plus _ _ ih ig =>
     obtain ⟨P,hP,he,hf⟩ := ih
     obtain ⟨Q,hQ,he',hg⟩ := ig
-    exact ⟨P + Q, natDegree_add_le_of_degree_le hP hQ, by rw [coeff_add,he,he'],
-      fun n => by rw [eval_add,hf,hg]⟩
+    exact ⟨P + Q, natDegree_add_le_of_degree_le hP hQ, by simp only [coeff_add,he,he'],
+      fun n => by simp only [eval_add,hf,hg]⟩
   | times _ _ ih ig =>
     obtain ⟨P,hP,he,hf⟩ := ih
     obtain ⟨Q,hQ,he',hg⟩ := ig
     exact ⟨P * Q, natDegree_mul_le.trans (Nat.add_le_add hP hQ),
-      by rw [coeff_mul_add_eq_of_natDegree_le hP hQ,he,he'],
-      fun n => by rw [eval_mul,hf,hg]⟩
+      by simp only [coeff_mul_add_eq_of_natDegree_le hP hQ,he,he'],
+      fun n => by simp only [eval_mul,hf,hg]⟩
 
 theorem difference_bound (g : ℝ → ℝ) (d : ℕ) (z H : ℝ)
     (h : ∀ n : ℕ, n ≤ d → |g (z + n)| ≤ H) :
