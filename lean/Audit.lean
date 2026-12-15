@@ -597,3 +597,13 @@ import SarnakK
 #print axioms SarnakK.RobustSet.mode_pairing
 #print axioms SarnakK.RobustSet.eigen_equation
 #print axioms SarnakK.RobustSet.retained_mass
+#print axioms SarnakK.RobustSet.mode_test
+#print axioms SarnakK.RobustSet.projection_bessel
+#print axioms SarnakK.RobustSet.square_expansion
+#print axioms SarnakK.RobustSet.split_square
+#print axioms SarnakK.RobustSet.square_mass
+#print axioms SarnakK.RobustSet.weighted_cs
+#print axioms SarnakK.RobustSet.spectral_row
+#print axioms SarnakK.RobustSet.gram_mass_lower
+#print axioms SarnakK.RobustSet.restrict_orthogonality
+#print axioms SarnakK.RobustSet.paths_of_truncation

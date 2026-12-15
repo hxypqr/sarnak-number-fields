@@ -174,3 +174,4 @@ public import SarnakK.RobustComparison
 public import SarnakK.RobustGram
 public import SarnakK.SpectralTail
 public import SarnakK.WeightedSpectrum
+public import SarnakK.SpectralTruncation

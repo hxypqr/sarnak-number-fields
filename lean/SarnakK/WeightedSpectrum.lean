@@ -37,7 +37,6 @@ theorem weighted_spectrum {m : ℝ} (hm : 0 < m) (T : V → V → ℝ)
   have he (x y : V) : m * T x y =
       ∑ i, hA.eigenvalues i * (v i x * v i y) := by
     have h := congrArg (fun B : Matrix V V ℝ => B x y) hA.spectral_theorem
-    dsimp only at h
     rw [Unitary.conjStarAlgAut_apply, Matrix.mul_apply] at h
     simp only [Matrix.mul_diagonal, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply,
       star_trivial, Function.comp_apply, RCLike.ofReal_real_eq_id, id_eq] at h
