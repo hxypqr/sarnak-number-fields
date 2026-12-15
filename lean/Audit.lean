@@ -19,3 +19,8 @@ import SarnakK
 #print axioms SarnakK.subpower_iff_logRatio
 #print axioms SarnakK.annulus_finite
 #print axioms SarnakK.boxUniformity_one
+#print axioms SarnakK.liouville_affine_of_shifts
+#print axioms SarnakK.sieve_error
+#print axioms SarnakK.sieve_periodic
+#print axioms SarnakK.mixed_error
+#print axioms SarnakK.ideal_packing
