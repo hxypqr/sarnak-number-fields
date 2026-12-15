@@ -187,3 +187,12 @@ public import SarnakK.LabelKernel
 public import SarnakK.BipartitePrune
 public import SarnakK.ExpansionLayers
 public import SarnakK.LabelledWalks
+public import SarnakK.LiftRegion
+public import SarnakK.PrimeRegion
+public import SarnakK.ChooseCutoff
+public import SarnakK.PeelingProcess
+public import SarnakK.DeletionRounds
+public import SarnakK.LiftSurvival
+public import SarnakK.WalkExceptions
+public import SarnakK.LiftRounds
+public import SarnakK.PrimeWalk

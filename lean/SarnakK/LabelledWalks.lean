@@ -41,7 +41,7 @@ theorem iterate_walks {L N : ℝ} (hL : 0 < L) (hN : 0 < N)
     rw [Function.iterate_succ_apply', step, walks, Nat.cast_sum, Finset.mul_sum, Finset.sum_div]
     refine Finset.sum_congr rfl fun y _ => ?_
     rw [ih, walkKernel, Nat.cast_mul, Nat.mul_succ, pow_add]
-    field_simp <;> ring
+    field_simp
 
 /-- A length-n labelled walk has mass 1 / (L N^(2n)). -/
 theorem iterate_walkCount {L N : ℝ} (hL : 0 < L) (hN : 0 < N)
@@ -49,7 +49,7 @@ theorem iterate_walkCount {L N : ℝ} (hL : 0 < L) (hN : 0 < N)
     (1 / L) * (∑ x ∈ A, (step (1 / L) (walkKernel L N c))^[n] (ind B) x) =
       (walkCount c A B n : ℝ) / (L * N ^ (2 * n)) := by
   simp only [iterate_walks hL hN c B n, walkCount, Nat.cast_sum, ← Finset.sum_div]
-  field_simp <;> ring
+  field_simp
 
 theorem four_walk_count {L N b : ℝ} (hL : 0 < L) (hN : 0 < N)
     (c : V → V → ℕ) (A B : Finset V)

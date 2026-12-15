@@ -80,7 +80,7 @@ theorem row_pair_bound {v : I × J → X → ℂ}
   have hac : a = c := Prod.ext (hz (ha.trans hc.symm)) (congrArg Prod.fst heq)
   subst c
   exact Prod.ext rfl (ht a b d (he (Finset.mem_filter.mp hab').1)
-    (he (Finset.mem_filter.mp hcd').1) (congrArg Prod.snd heq))
+    (he (Finset.mem_filter.mp hcd').1) (congrArg (fun e : J × J => e.2) heq))
 
 variable {K : Type} [Field K] [NumberField K] {A P : Finset (𝓞 K)}
     (v : ↥A × ↥P → X → ℂ)
@@ -102,6 +102,7 @@ theorem prime_row_bound (m : X → 𝓞 K) {Q h r : ℝ} {H : ℕ}
   have ht' : UniqueTargets v Prod.snd := fun a b c hb hc he =>
     ht a b c hb hc (congrArg Subtype.val he)
   simpa only [Fintype.card_coe] using row_pair_bound ht' (primeEdges v τ)
-    (fun _ he => (Finset.mem_filter.mp he).1) (fun i => i.val) Subtype.val_injective S x
+    (fun e he => ((graph_spec (v := v) (lab := fun a => rationalBelow a.2.val)
+      (τ := τ) (e := e)).mp he).1) (fun i => i.val) Subtype.val_injective S x
 
 end SarnakK.Overlap
