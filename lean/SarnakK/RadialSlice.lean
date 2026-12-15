@@ -24,26 +24,11 @@ def radialSlice (W : C(V, ℂ)) (r : ℝ) : C(↥(normOne K), ℂ) where
     have hv : Continuous (fun u : ↥(normOne K) => u.val.val) :=
       Units.continuous_val.comp continuous_subtype_val
     have hs : Continuous (fun u : ↥(normOne K) =>
-        r ^ (Module.finrank ℚ K : ℝ)⁻¹ • u.val.val) := continuous_const.smul hv
+        r ^ (Module.finrank ℚ K : ℝ)⁻¹ • u.val.val) := (continuous_const (y := r ^ (Module.finrank ℚ K : ℝ)⁻¹)).smul hv
     exact W.continuous.comp hs
 
 theorem radialSlice_apply (W : C(V, ℂ)) (r : ℝ) (u : ↥(normOne K)) :
     radialSlice W r u = W (r ^ (Module.finrank ℚ K : ℝ)⁻¹ • u.val.val) := rfl
-
-theorem normOne_closedEmbedding (K : Type) [Field K] [NumberField K] :
-    IsClosedEmbedding (fun u : ↥(normOne K) => u.val.val) := by
-  have hr : Set.range (fun u : ↥(normOne K) => u.val.val) =
-      {x : mixedEmbedding.mixedSpace K | mixedEmbedding.norm x = 1} := by
-    ext x
-    constructor
-    · rintro ⟨u,rfl⟩
-      exact u.property
-    · intro h
-      change mixedEmbedding.norm x = 1 at h
-      exact ⟨⟨mixedUnit x (ne_of_eq_of_ne h one_ne_zero),h⟩, rfl⟩
-  refine ⟨Units.isOpenEmbedding_val.isEmbedding.comp IsEmbedding.subtypeVal, ?_⟩
-  rw [hr]
-  exact isClosed_eq (mixedEmbedding.continuous_norm K) continuous_const
 
 theorem radialSlice_compact (W : C(V, ℂ)) (hW : HasCompactSupport W)
     {r : ℝ} (hr : 0 < r) : HasCompactSupport (radialSlice W r) := by
@@ -54,8 +39,8 @@ theorem radialSlice_compact (W : C(V, ℂ)) (hW : HasCompactSupport W)
       invFun := fun x => a⁻¹ • x
       left_inv := fun x => inv_smul_smul₀ ha x
       right_inv := fun x => smul_inv_smul₀ ha x
-      continuous_toFun := continuous_const.smul continuous_id
-      continuous_invFun := continuous_const.smul continuous_id }
+      continuous_toFun := (continuous_const (y := a)).smul (show Continuous (fun v : V => v) from continuous_id)
+      continuous_invFun := (continuous_const (y := a⁻¹)).smul (show Continuous (fun v : V => v) from continuous_id) }
   exact (hW.comp_homeomorph d).comp_isClosedEmbedding (normOne_closedEmbedding K)
 
 theorem norm_arch (p : 𝓞 K) :

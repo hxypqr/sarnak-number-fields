@@ -2,7 +2,6 @@ module
 
 public import SarnakK.AngularHeight
 public import SarnakK.CompactNet
-public import SarnakK.RadialSlice
 
 /-!
 # A polynomial lower bound on the mass of an angular ball
@@ -20,24 +19,6 @@ open NumberField.mixedEmbedding NumberField.mixedEmbedding.fundamentalCone
 open scoped Classical
 
 variable (K : Type) [Field K] [NumberField K]
-
-theorem angular_representatives :
-    ∃ A : Set ↥(normOne K), IsCompact A ∧ ∀ z : AngQuot K,
-      ∃ u ∈ A, QuotientGroup.mk' (normUnits K).range u = z := by
-  let A := (fun u : ↥(normOne K) => u.val.val) ⁻¹' closure (normLeOne K)
-  have ha : IsCompact A := (normOne_closedEmbedding K).isCompact_preimage
-    (isBounded_normLeOne K).isCompact_closure
-  refine ⟨A,ha,fun z => ?_⟩
-  obtain ⟨x,hx⟩ := QuotientGroup.mk'_surjective (normUnits K).range z
-  have hn : mixedEmbedding.norm x.val.val = 1 := x.property
-  obtain ⟨e,he⟩ := exists_unit_smul_mem (ne_of_eq_of_ne hn one_ne_zero)
-  let u := normUnits K e * x
-  have hu : mixedEmbedding.norm u.val.val = 1 := u.property
-  have hcone : u.val.val ∈ fundamentalCone K := he
-  have hq : QuotientGroup.mk' (normUnits K).range (normUnits K e) = 1 :=
-    (QuotientGroup.eq_one_iff (N := (normUnits K).range) _).mpr ⟨e,rfl⟩
-  refine ⟨u, subset_closure (mem_normLeOne.mpr ⟨hcone,hu.le⟩), ?_⟩
-  rw [show u = normUnits K e * x from rfl, map_mul, hq, one_mul, hx]
 
 theorem angBall_cover :
     ∃ B : ℝ, 0 < B ∧ ∀ n : ℕ, ∃ F : Finset (AngQuot K),

@@ -85,7 +85,11 @@ extensions with the required principal coefficients from compatible
 finite and angular data. [smooth_residue](./lean/SarnakK/SmoothResidue.lean)
 derives the expansion for compactly supported weights by Fourier inversion
 on the norm-one group modulo the integral units. It still requires
-quantitative growth and Fourier bounds. The [open obligations](./lean/README.md#open-obligations)
+quantitative growth and Fourier bounds.
+The [profile estimate](./lean/SarnakK/ProfileEstimate.lean) replaces the
+Fourier bounds by translation estimates on the periodized weight and its
+fourth radial derivative. The [untwisted estimate](./lean/SarnakK/UntwistedMain.lean)
+retains the Mellin mass of its constant mode. The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
 
 ### What remains open in Lean

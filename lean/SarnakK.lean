@@ -341,3 +341,11 @@ public import SarnakK.CompactBessel
 public import SarnakK.CompactNet
 public import SarnakK.AngularVolume
 public import SarnakK.AngularCount
+public import SarnakK.MellinSup
+public import SarnakK.FourierRadial
+public import SarnakK.ProfileBounds
+public import SarnakK.ProfileEstimate
+public import SarnakK.PrincipalModes
+public import SarnakK.UntwistedMain
+public import SarnakK.PrimeSamples
+public import SarnakK.SampleTwists

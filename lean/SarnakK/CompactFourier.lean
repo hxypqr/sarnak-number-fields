@@ -126,6 +126,7 @@ theorem integral_wave (χ : G →ₜ* Circle) :
   by_contra hn
   exact hy (Circle.coe_eq_one.mp (mul_right_cancel₀ hn (ht.trans (one_mul _).symm)))
 
+omit [CompactSpace G] in
 theorem coeff_wave (χ ψ : G →ₜ* Circle) :
     coeff μ (wave ψ) χ = if ψ = χ then 1 else 0 := by
   have he (x : G) : conj (χ x : ℂ) * wave ψ x = wave (ψ * χ⁻¹) x := by

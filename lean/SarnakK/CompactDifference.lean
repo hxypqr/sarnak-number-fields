@@ -67,7 +67,7 @@ theorem coeff_difference (h : G) (F : C(G, ℂ)) (χ : G →ₜ* Circle) :
     simp
   have he (x : G) : conj (χ x : ℂ) * F (h * x) =
       (χ h : ℂ) * (conj (χ (h * x) : ℂ) * F (h * x)) := by
-    rw [map_mul χ, Circle.coe_mul, map_mul, ← mul_assoc, ← mul_assoc, hu, one_mul]
+    rw [map_mul χ, Circle.coe_mul, map_mul (starRingEnd ℂ), ← mul_assoc, ← mul_assoc, hu, one_mul]
   have ht := integral_mul_left_eq_self (μ := μ) (fun x => conj (χ x : ℂ) * F x) h
   unfold coeff
   simp_rw [difference_apply, mul_sub]

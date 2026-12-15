@@ -13,7 +13,7 @@ this slice, and its inclusion into the unit group is continuous.
 @[expose] public section
 noncomputable section
 namespace SarnakK.Hecke
-open NumberField SarnakK.Frequency
+open NumberField SarnakK.Frequency Topology
 open NumberField.mixedEmbedding
 open NumberField.mixedEmbedding.fundamentalCone
 
@@ -71,38 +71,48 @@ def normUnits : (𝓞 K)ˣ →* ↥(normOne K) where
 
 abbrev AngQuot := ↥(normOne K) ⧸ (normUnits K).range
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
-instance angQuotCompact : CompactSpace (AngQuot K) := by
-  let S := closure (normLeOne K) ∩ {x : mixedSpace K | mixedEmbedding.norm x = 1}
-  have hc : IsCompact S := (isBounded_normLeOne K).isCompact_closure.inter_right
-    (isClosed_eq (mixedEmbedding.continuous_norm K) continuous_const)
-  letI : CompactSpace ↥S := isCompact_iff_compactSpace.mp hc
-  let L (x : S) : ↥(normOne K) :=
-    ⟨mixedUnit x.val (ne_of_eq_of_ne x.property.2 one_ne_zero), x.property.2⟩
-  have hL : Continuous L := by
-    have he : Topology.IsEmbedding (Units.val : (mixedSpace K)ˣ → mixedSpace K) :=
-      Units.isOpenEmbedding_val.isEmbedding
-    have h : Continuous (fun x : S => (L x).val) :=
-      he.continuous_iff.mpr continuous_subtype_val
-    exact h.subtype_mk (fun x => (L x).property)
-  let q := QuotientGroup.mk' (normUnits K).range
-  have hq : Continuous q := QuotientGroup.continuous_mk
-  refine Function.Surjective.compactSpace (hq.comp hL) ?_
-  intro y
-  obtain ⟨x,hx⟩ := QuotientGroup.mk'_surjective (normUnits K).range y
+theorem normOne_closedEmbedding (K : Type) [Field K] [NumberField K] :
+    IsClosedEmbedding (fun u : ↥(normOne K) => u.val.val) := by
+  have hr : Set.range (fun u : ↥(normOne K) => u.val.val) =
+      {x : mixedEmbedding.mixedSpace K | mixedEmbedding.norm x = 1} := by
+    ext x
+    constructor
+    · rintro ⟨u,rfl⟩
+      exact u.property
+    · intro h
+      change mixedEmbedding.norm x = 1 at h
+      exact ⟨⟨mixedUnit x (ne_of_eq_of_ne h one_ne_zero),h⟩, rfl⟩
+  have he : IsEmbedding (Units.val : (mixedSpace K)ˣ → mixedSpace K) :=
+    Units.isOpenEmbedding_val.isEmbedding
+  refine ⟨he.comp IsEmbedding.subtypeVal, ?_⟩
+  rw [hr]
+  exact isClosed_eq (mixedEmbedding.continuous_norm K) continuous_const
+
+set_option maxHeartbeats 1000000 in
+theorem angular_representatives :
+    ∃ A : Set ↥(normOne K), IsCompact A ∧ ∀ z : AngQuot K,
+      ∃ u ∈ A, QuotientGroup.mk' (normUnits K).range u = z := by
+  let A := (fun u : ↥(normOne K) => u.val.val) ⁻¹' closure (normLeOne K)
+  have hb : Bornology.IsBounded (normLeOne K) := isBounded_normLeOne (K := K)
+  have hc : IsCompact (closure (normLeOne K)) := hb.isCompact_closure
+  have ha : IsCompact A := (normOne_closedEmbedding K).isCompact_preimage hc
+  refine ⟨A,ha,fun z => ?_⟩
+  obtain ⟨x,hx⟩ := QuotientGroup.mk'_surjective (normUnits K).range z
   have hn : mixedEmbedding.norm x.val.val = 1 := x.property
   obtain ⟨e,he⟩ := exists_unit_smul_mem (ne_of_eq_of_ne hn one_ne_zero)
-  let a := normUnits K e * x
-  have ha : a.val.val ∈ S := by
-    have h1 : mixedEmbedding.norm a.val.val = 1 := a.property
-    have h2 : a.val.val ∈ fundamentalCone K := he
-    exact ⟨subset_closure (mem_normLeOne.mpr ⟨h2,h1.le⟩),h1⟩
-  have hrep : L ⟨a.val.val,ha⟩ = a := Subtype.ext (Units.ext rfl)
-  have heq : q (normUnits K e) = 1 :=
+  let u := normUnits K e * x
+  have hu : mixedEmbedding.norm u.val.val = 1 := u.property
+  have hcone : u.val.val ∈ fundamentalCone K := he
+  have hq : QuotientGroup.mk' (normUnits K).range (normUnits K e) = 1 :=
     (QuotientGroup.eq_one_iff (N := (normUnits K).range) _).mpr ⟨e,rfl⟩
-  refine ⟨⟨a.val.val,ha⟩,?_⟩
-  rw [Function.comp_apply, hrep, show a = normUnits K e * x from rfl, map_mul, heq, one_mul]
-  exact hx
+  refine ⟨u, subset_closure (mem_normLeOne.mpr ⟨hcone,hu.le⟩), ?_⟩
+  rw [show u = normUnits K e * x from rfl, map_mul, hq, one_mul, hx]
+
+instance angQuotCompact : CompactSpace (AngQuot K) := by
+  obtain ⟨A,hA,hs⟩ := angular_representatives K
+  let q := QuotientGroup.mk' (normUnits K).range
+  have hq : Continuous q := QuotientGroup.continuous_mk
+  have hu : q '' A = Set.univ := Set.eq_univ_of_forall fun z => hs z
+  exact ⟨by rw [← hu]; exact hA.image hq⟩
 
 end SarnakK.Hecke

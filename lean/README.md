@@ -648,9 +648,29 @@ of one. The [compact net](SarnakK/CompactNet.lean) yields a
 [bound on the number of characters](SarnakK/AngularCount.lean) of
 each height. [CompactDifference](SarnakK/CompactDifference.lean) and
 [AngularDecay](SarnakK/AngularDecay.lean) convert quantitative differences
-under small translations into coefficient decay. Establishing the
-difference, radial derivative and growth bounds for the manuscript
-weights remains open.
+under small translations into coefficient decay. [FourierRadial](SarnakK/FourierRadial.lean) commutes radial
+differentiation with the coefficient functional. [MellinSup](SarnakK/MellinSup.lean)
+controls the Mellin cost by two uniform bounds, one on the function
+itself and one on its fourth radial derivative.
+[ProfileBounds](SarnakK/ProfileBounds.lean) and
+[profile_estimate](SarnakK/ProfileEstimate.lean) thus require translation
+bounds on the periodized function and its fourth radial derivative,
+together with smooth dependence on the radius. The order of differencing
+is the real dimension of the mixed space plus five. No choice of
+Fourier basis, shell counts or coefficient bounds remains as an input
+to this estimate. Establishing the profile and conductor bounds for
+the manuscript weights remains open.
+
+[PrincipalModes](SarnakK/PrincipalModes.lean) selects the trivial Hecke
+extension for the constant mode, and rules out poles on the other
+modes. For the untwisted sum, [untwisted_main](SarnakK/UntwistedMain.lean)
+then identifies the main term as the Mellin mass of the constant
+coefficient times $Q^D/h_K$. [PrimeSamples](SarnakK/PrimeSamples.lean)
+passes from the sum over elements to an exact finite sample.
+[SampleTwists](SarnakK/SampleTwists.lean) applies the resulting pair
+of estimates to the quotient tests, conditional on the sample and
+the weight agreeing and the errors fitting their budgets. This
+step still needs the chosen weights and a bound on the main term.
 Outside the cutoff regime one must also account for primes omitted at
 the modulus.
 

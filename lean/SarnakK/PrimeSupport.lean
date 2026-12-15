@@ -27,7 +27,7 @@ theorem prime_finite_support (W : C(mixedEmbedding.mixedSpace K, ℂ)) (hW : Has
     exact Subtype.ext (IsFractionRing.injective (𝓞 K) K (mixedEmbedding_injective K hpq))
   have hc : IsCompact (tsupport W) := hW
   have hs := hc.image (show Continuous (fun x : mixedEmbedding.mixedSpace K => Q • x) from
-    continuous_const.smul continuous_id)
+    (continuous_const (y := Q)).smul (show Continuous (fun v : mixedEmbedding.mixedSpace K => v) from continuous_id))
   have hf := ZSpan.setFinite_inter (mixedEmbedding.latticeBasis K) hs.isBounded
   refine (Set.Finite.preimage hi.injOn hf).subset ?_
   intro p hp
