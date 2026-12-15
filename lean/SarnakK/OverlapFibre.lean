@@ -16,8 +16,14 @@ noncomputable section
 namespace SarnakK.Overlap
 open scoped Classical BigOperators
 
-variable {α X L R : Type} [Fintype α] [Fintype X] [DecidableEq R]
+variable {α X L R : Type} [Fintype α] [Fintype X]
     {v : α → X → ℂ} {p : α → L} {P : Finset L} {D : ℕ}
+
+theorem graph_spec {lab : α → L} {τ : ℝ} {e : α × α} :
+    e ∈ graph v lab τ ↔ e ∈ active v ∧ lab e.1 ≠ lab e.2 ∧ τ ≤ ‖plain v e‖ :=
+  Finset.mem_filter
+
+variable [DecidableEq R]
 
 theorem fibre_count (ht : UniqueTargets v p) (hp : ∀ a, p a ∈ P)
     (l : L → R) (hf : ∀ q ∈ P, (P.filter fun r => l r = l q).card ≤ D) :
@@ -71,7 +77,7 @@ theorem fibre_energy (ht : UniqueTargets v p) (hp : ∀ a, p a ∈ P)
   have hc : ((active v).card : ℝ) ≤ (Fintype.card α : ℝ) * P.card := by
     exact_mod_cast target_count ht P hp
   refine (edge_bound v (l ∘ p) ν u hν hu hτ
-    (fun e he => hbound e (Finset.mem_filter.mp he).1)).trans ?_
+    (fun e he => hbound e (graph_spec.mp he).1)).trans ?_
   exact mul_le_mul_of_nonneg_left
     (add_le_add (add_le_add (add_le_add le_rfl (fibre_cost ht hp l hf hM hbound))
       (mul_le_mul_of_nonneg_right hc hτ)) le_rfl) (Finset.sum_nonneg fun i _ => hν i)

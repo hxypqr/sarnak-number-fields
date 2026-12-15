@@ -535,6 +535,32 @@ large-centre condition in `primeEdges_geometry` rules out loops.
 The required error estimate for nilsequence products, expansion and
 arithmetic propagation along these edges remain open.
 
+### Four-step paths
+
+The path argument in the manuscript uses a symmetric nonnegative
+matrix $T$ on a finite set with equal point mass $m$ and total mass at
+most one. Matrix products include the factor $m$ at each summation.
+Suppose $0\le F\le1$, its double integral is at least $4\kappa+h$,
+and on every rectangle $S\times Z$ its integral is at most
+$\langle 1_Z,T^2 1_S\rangle+\varepsilon$.
+[RobustThreshold](SarnakK/RobustThreshold.lean) gives a set of mass
+at least $\kappa$ in which every two subsets $S,S'$ of mass at least
+$\sigma$ satisfy
+
+$$
+\langle 1_S,T^4 1_{S'}\rangle\ \ge\
+\big(\max(0,h\kappa\sigma^4/200-2\varepsilon)\big)^2.
+$$
+
+[RobustSet](SarnakK/RobustSet.lean) selects a column neighbourhood
+with few pairs of low codegree by double counting. [RobustPaths](SarnakK/RobustPaths.lean)
+uses the two rectangles cut out by comparing $T^2 1_S$ with $T^2 1_{S'}$.
+[RobustComparison](SarnakK/RobustComparison.lean) derives the rectangle
+inequality for a factored kernel from bounds on tests of the two-step
+error, with a loss equal to the sum of the squared feature norms.
+Constructing the spectral truncation for the actual graph, proving
+the requisite bounds and then iterating along paths remain open.
+
 ### The two-prime exchange
 
 Choose a finite set of queries $J$ avoiding zero, then choose the

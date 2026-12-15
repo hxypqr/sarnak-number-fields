@@ -45,7 +45,7 @@ variable {p : D.Row → X → ℝ}
 
 theorem Marginal.integrable [IsFiniteMeasure μ] (W : Marginal D u μ p) (g : ℝ → ℝ) :
     Integrable (fun x => g (∑ i, p i x)) μ := by
-  letI := W.finiteQ
+  let _ := W.finiteQ
   let f := fun z : 𝓞 K ⧸ W.L => g (∑ i, D.normalized u W.factors i z)
   have he : (fun x => g (∑ i, p i x)) =
       fun x => ∑ z, ({y | W.Z y = z} : Set X).indicator (fun _ => f z) x := by
@@ -63,7 +63,7 @@ theorem Marginal.variance (W : Marginal D false μ p)
     {V η : ℝ} (hη : 0 < η) (hV : μ.real Set.univ ≤ V ^ 2)
     (hR : max 1 (V ^ 2 / η ^ 2) ≤ R) :
     (∫ x, ((∑ i, p i x) - 1) ^ 2 ∂μ) ≤ η ^ 2 := by
-  letI := W.finiteQ
+  let _ := W.finiteQ
   have hm := hR.trans D.mass_le_left
   have hpos : 0 < D.leftMass := zero_lt_one.trans_le ((le_max_left _ _).trans hm)
   have hv := D.left_variance hpos W.factors W.Z measureReal_nonneg W.law
@@ -74,7 +74,7 @@ theorem Marginal.variance (W : Marginal D false μ p)
 
 theorem Marginal.second (W : Marginal D true μ p) (hR : 1 ≤ R) :
     (∫ x, (∑ i, p i x) ^ 2 ∂μ) ≤ μ.real Set.univ * 2 := by
-  letI := W.finiteQ
+  let _ := W.finiteQ
   have hm := hR.trans D.mass_le_left
   have hpos : 0 < D.leftMass := zero_lt_one.trans_le hm
   have hv := D.right_second hpos W.factors W.Z measureReal_nonneg W.law

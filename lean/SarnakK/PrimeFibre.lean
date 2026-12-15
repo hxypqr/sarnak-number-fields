@@ -34,7 +34,7 @@ omit [NumberField K] in
 private theorem over_of_nat_mem {J : Ideal (𝓞 K)} (hJ : J.IsPrime)
     {r : ℕ} (hr : r.Prime) (hm : (r : 𝓞 K) ∈ J) :
     J.LiesOver (Ideal.span {(r : ℤ)}) := by
-  letI : Fact r.Prime := ⟨hr⟩
+  let _ : Fact r.Prime := ⟨hr⟩
   refine ⟨(Int.ideal_span_isMaximal_of_prime r).eq_of_le
     (hJ.comap (algebraMap ℤ (𝓞 K))).ne_top ((Ideal.span_singleton_le_iff_mem _).mpr ?_)⟩
   rw [Ideal.mem_comap, map_natCast]
@@ -49,9 +49,9 @@ theorem prime_fibre_bound (P : Finset (𝓞 K)) (l : 𝓞 K → ℕ)
     (hmem : ∀ q ∈ P, (l q : 𝓞 K) ∈ Ideal.span {q})
     {p : 𝓞 K} (h : p ∈ P) :
     (P.filter (fun q => l q = l p)).card ≤ Module.finrank ℚ K := by
-  letI : Fact (l p).Prime := ⟨hl p h⟩
+  let _ : Fact (l p).Prime := ⟨hl p h⟩
   let I : Ideal ℤ := Ideal.span {(l p : ℤ)}
-  letI : I.IsMaximal := Int.ideal_span_isMaximal_of_prime (l p)
+  let _ : I.IsMaximal := Int.ideal_span_isMaximal_of_prime (l p)
   let F := P.filter fun q => l q = l p
   have hP (q : ↥F) : q.val ∈ P := (Finset.mem_filter.mp q.property).1
   have hI (q : ↥F) : (Ideal.span {q.val}).LiesOver I := by
@@ -72,8 +72,8 @@ def rationalBelow (q : 𝓞 K) : ℕ :=
 
 theorem rationalBelow_spec {q : 𝓞 K} (hq : Prime (Ideal.span {q})) :
     Nat.Prime (rationalBelow q) ∧ (rationalBelow q : 𝓞 K) ∈ Ideal.span {q} := by
-  letI : (Ideal.span {q}).IsPrime := Ideal.isPrime_of_prime hq
-  letI : NeZero (Ideal.span {q}) := ⟨hq.ne_zero⟩
+  let _ : (Ideal.span {q}).IsPrime := Ideal.isPrime_of_prime hq
+  let _ : NeZero (Ideal.span {q}) := ⟨hq.ne_zero⟩
   exact ⟨Nat.absNorm_under_prime (Ideal.span {q}), Int.absNorm_under_mem (Ideal.span {q})⟩
 
 theorem rational_fibre_bound (P : Finset (𝓞 K))

@@ -40,10 +40,11 @@ theorem primeEdges_geometry (m : X → 𝓞 K) {Q h τ : ℝ}
     i.val ≠ k.val ∧ q.val ≠ p.val ∧ rationalBelow q.val ≠ rationalBelow p.val ∧
       τ ≤ ‖plain v ((i,q),(k,p))‖ ∧ ∀ φ : K →+* ℂ,
       ‖φ ((p.val * i.val : 𝓞 K) : K) - φ ((q.val * k.val : 𝓞 K) : K)‖ ≤ 2 * Q * h := by
-  have hne : rationalBelow q.val ≠ rationalBelow p.val := (Finset.mem_filter.mp he).2.1
+  have hed := (graph_spec (v := v) (lab := fun a => rationalBelow a.2.val)
+    (τ := τ) (e := ((i,q),(k,p)))).mp he
+  have hne : rationalBelow q.val ≠ rationalBelow p.val := hed.2.1
   have he' : ((i,q),(k,p)) ∈ graph v (fun a => a.2.val) τ :=
-    Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp he).1,
-      fun hqp => hne (congrArg rationalBelow hqp), (Finset.mem_filter.mp he).2.2⟩
+    graph_spec.mpr ⟨hed.1, fun hqp => hne (congrArg rationalBelow hqp), hed.2.2⟩
   obtain ⟨h₁,h₂,h₃,h₄⟩ := edge_geometry v (fun a => a.2.val) (fun a => a.1.val) m
     (fun a => hp _ a.2.property) (fun a => hz _ a.1.property) hs he'
   exact ⟨h₁,h₂,hne,h₃,h₄⟩

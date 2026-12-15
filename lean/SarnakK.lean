@@ -167,3 +167,7 @@ public import SarnakK.OverlapFibre
 public import SarnakK.OverlapExtract
 public import SarnakK.PrimeGraph
 public import SarnakK.SliceTransfer
+public import SarnakK.RobustSet
+public import SarnakK.RobustPaths
+public import SarnakK.RobustThreshold
+public import SarnakK.RobustComparison
