@@ -37,13 +37,13 @@ def extendZero (B : Finset G) (ρ : G →+ H) (f : G → ℂ) (t : H) : ℂ :=
 theorem extendZero_apply (hB : PreservesDiff B ρ) (f : G → ℂ) {x : G} (hx : x ∈ B) :
     extendZero B ρ f (ρ x) = f x := by
   have h : ∃ u ∈ B, ρ u = ρ x := ⟨x,hx,rfl⟩
-  rw [extendZero, dif_pos h]
+  rw [extendZero, dite_eq_left h]
   exact congrArg f (hB.injOn h.choose_spec.1 hx h.choose_spec.2)
 
 theorem extendZero_support {f : G → ℂ} {t : H} (ht : extendZero B ρ f t ≠ 0) :
     ∃ x ∈ B, ρ x = t := by
   by_contra h
-  exact ht (by rw [extendZero, dif_neg h])
+  exact ht (by rw [extendZero, dite_eq_right h])
 
 theorem extendZero_norm_le (f : G → ℂ) (hf : ∀ x ∈ B, ‖f x‖ ≤ 1) (t : H) :
     ‖extendZero B ρ f t‖ ≤ 1 := by

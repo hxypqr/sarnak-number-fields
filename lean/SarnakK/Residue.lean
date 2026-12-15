@@ -99,7 +99,7 @@ theorem eventually_residue_von_neumann (s : Finset ι) (hs : s.Nonempty) (a : ι
             gowersPower ((s.erase j).card - 1) f) := by
   filter_upwards [eventually_pair_forms s a ha] with q hq
   intro hp
-  letI : Fintype (ModRing K q) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
+  let _ : Fintype (ModRing K q) := @Fintype.ofFinite _ (modRing_finite K hp.pos)
   refine ⟨vertical_von_neumann s hs (fun i => reduceMod K q (a i)), ?_⟩
   intro j hj hj'
   refine slope_von_neumann (s.erase j) hj' (reduceMod K q (a j)) (fun i => reduceMod K q (a i)) ?_

@@ -27,3 +27,9 @@ public import SarnakK.Moment
 public import SarnakK.CubeCount
 public import SarnakK.Distinct
 public import SarnakK.Embedding
+public import SarnakK.AnnulusTail
+public import SarnakK.Cutoff
+public import SarnakK.CubeExpansion
+public import SarnakK.BoxEmbedding
+public import SarnakK.LatticeMean
+public import SarnakK.BoxReplacement

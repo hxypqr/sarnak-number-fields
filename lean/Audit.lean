@@ -70,3 +70,14 @@ import SarnakK
 #print axioms SarnakK.shortBoxInput_iff_distinctMoments
 #print axioms SarnakK.preservesDiff_cube
 #print axioms SarnakK.gowersPower_extendZero
+#print axioms SarnakK.annulus_tail
+#print axioms SarnakK.harmonicSlice_eq
+#print axioms SarnakK.ordinary_of_harmonicSlices
+#print axioms SarnakK.recovery_of_sliced
+#print axioms SarnakK.gowersPower_real
+#print axioms SarnakK.gowersPower_extendZero_eq
+#print axioms SarnakK.gowersPower_extendZero_le_boxUniformity
+#print axioms SarnakK.card_modRing
+#print axioms SarnakK.residueMean_lattice
+#print axioms SarnakK.phased_box_bound
+#print axioms SarnakK.box_prime_model_bound

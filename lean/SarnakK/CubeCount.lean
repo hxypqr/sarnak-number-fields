@@ -27,7 +27,7 @@ lemma mem_cube_coords (h : ℕ) (x : G) :
     change 0 ≤ e (e.symm (fun j => (v j : ℕ))) i ∧
       e (e.symm (fun j => (v j : ℕ))) i < (h : ℤ)
     rw [e.apply_symm_apply]
-    exact ⟨Int.ofNat_nonneg _, Int.ofNat_lt.mpr (v i).isLt⟩
+    exact ⟨Int.natCast_nonneg _, Int.ofNat_lt.mpr (v i).isLt⟩
   · intro hx
     let v : Fin D → Fin h := fun i => ⟨(e x i).toNat, by have := hx i; omega⟩
     refine ⟨v, Finset.mem_univ _, ?_⟩
@@ -61,7 +61,7 @@ private theorem cubeCount_aux (s h q : ℕ)
           unfold m
           omega
         _ = (ω.card : ℤ) * m := by rw [Finset.sum_const, nsmul_eq_mul]
-        _ ≤ _ := mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr hω) (Int.ofNat_nonneg _)
+        _ ≤ _ := mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr hω) (Int.natCast_nonneg _)
     linarith only [hx', hsum, hh]
   let place (p : cube e q × (Fin s → cube e q)) : cubesIn (cube e h) s :=
     ⟨(⟨p.1.val, by simpa using hbox p.1 p.2 ∅⟩,
@@ -100,10 +100,9 @@ theorem cubesIn_scale_le (s h : ℕ) (hh : 0 < h) :
     exact ((Nat.mul_le_mul_left (s+1) hle).trans (Nat.mul_div_le (h-1) (s+1))).trans_lt
       (by omega)
   have hscale : h ≤ (s+1) * q := by
-    have hmod := Nat.mod_lt (h-1) (Nat.succ_pos s)
-    have heq := Nat.mod_add_div (h-1) (s+1)
-    unfold q
-    rw [Nat.mul_add, Nat.mul_one]
+    have hlt : h - 1 < q * (s+1) :=
+      (Nat.div_lt_iff_lt_mul (Nat.succ_pos s)).mp (Nat.lt_succ_self _)
+    rw [Nat.mul_comm]
     omega
   refine (Nat.pow_le_pow_left hscale (D * (s+1))).trans ?_
   rw [mul_pow, pow_mul q]

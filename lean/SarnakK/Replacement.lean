@@ -40,7 +40,7 @@ lemma residueMean_l1 (s : Finset ι) (a : ι → R) (w : ι → R → ℂ)
         (fun _ _ => norm_nonneg _) (fun i hi => hw i hi _))
     _ = _ := by
       rw [← Finset.univ_product_univ, Finset.expect_product]
-      exact Fintype.expect_const _
+      exact Fintype.expect_const (ι := R) (𝔼 x, ‖P x‖)
 
 lemma residueMean_fourier (s : Finset ι) (a : ι → R) (w : ι → R → ℂ)
     (T : Finset J) (c : J → ℂ) (χ : J → R → ℂ) :
@@ -66,7 +66,8 @@ theorem prime_model_bound (s : Finset ι) (j : ι) (hj : j ∈ s) (hs : (s.erase
   let A (x : R) := ∑ l ∈ T, c l * χ l x
   have h₁ : ‖residueMean s a w P - residueMean s a w M‖ ≤ ε := by
     rw [residueMean_sub]
-    exact le_of_pow_le_pow_left₀ hε (by positivity : (2 : ℕ) ^ s.card ≠ 0)
+    by_contra! h
+    exact (pow_lt_pow_left₀ h hε (by positivity : (2 : ℕ) ^ s.card ≠ 0)).not_ge
       ((vertical_von_neumann s ⟨j, hj⟩ a _ w hw).trans hP)
   have h₂ : ‖residueMean s a w M - residueMean s a w A‖ ≤ η := by
     rw [residueMean_sub]
@@ -77,9 +78,10 @@ theorem prime_model_bound (s : Finset ι) (j : ι) (hj : j ∈ s) (hs : (s.erase
     have he (z : R × R) :
         χ l z.2 * w j (slopeForm (a j) z) * (∏ i ∈ s.erase j, w i (slopeForm (a i) z)) =
           χ l z.2 * ∏ i ∈ s, w i (slopeForm (a i) z) := by
-      rw [mul_assoc, Finset.mul_prod_erase _ _ hj]
+      rw [mul_assoc, Finset.mul_prod_erase s (fun i => w i (slopeForm (a i) z)) hj]
     simp only [he] at ht
-    exact le_of_pow_le_pow_left₀ hδ (by positivity : (2 : ℕ) ^ (n+2) ≠ 0) (ht.trans hword)
+    by_contra! h
+    exact (pow_lt_pow_left₀ h hδ (by positivity : (2 : ℕ) ^ (n+2) ≠ 0)).not_ge (ht.trans hword)
   have h₃ : ‖residueMean s a w A‖ ≤ (∑ l ∈ T, ‖c l‖) * δ := by
     unfold A
     rw [residueMean_fourier, Finset.sum_mul]
