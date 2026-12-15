@@ -47,7 +47,7 @@ noncomputable def cube (e : G ≃+ (Fin D → ℤ)) (H : ℕ) : Finset G :=
 
 @[simp] theorem card_cube (e : G ≃+ (Fin D → ℤ)) (H : ℕ) :
     (cube e H).card = H ^ D := by
-  simp [cube, Fintype.card_fun]
+  simp [cube]
 
 theorem card_cube_tendsto (e : G ≃+ (Fin D → ℤ)) (hd : 0 < D) :
     Tendsto (fun H => (cube e H).card) atTop atTop := by

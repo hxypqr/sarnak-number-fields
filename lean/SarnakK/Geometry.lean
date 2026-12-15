@@ -73,7 +73,7 @@ theorem mem_region (hΩ : IsBounded Ω) {R : ℝ} (hR : 0 < R) (n : G) :
     n ∈ region e Ω R ↔ (fun j => (e n j : ℝ) / R) ∈ Ω := by
   classical
   unfold region
-  rw [dif_pos (And.intro hΩ hR), Set.Finite.mem_toFinset]
+  rw [dite_eq_left (And.intro hΩ hR), Set.Finite.mem_toFinset]
   rfl
 
 private lemma pack_count {R : ℝ} (hR : 0 < R) (S : Finset G) {U : Set (Fin D → ℝ)}
@@ -87,7 +87,8 @@ private lemma pack_count {R : ℝ} (hR : 0 < R) (S : Finset G) {U : Set (Fin D �
     (fun n _ => by rw [cell_volume e hR]; exact ENNReal.ofReal_ne_top)] at h
   simp only [measureReal_def, cell_volume e hR,
     ENNReal.toReal_ofReal (by positivity : 0 ≤ (1 / R) ^ D), Finset.sum_const,
-    nsmul_eq_mul, one_div, inv_pow, ← div_eq_mul_inv] at h
+    nsmul_eq_mul] at h
+  rw [one_div, inv_pow, ← div_eq_mul_inv] at h
   exact (div_le_iff₀ (by positivity : 0 < R ^ D)).mp h
 
 theorem region_card_bound (hΩ : IsBounded Ω) :

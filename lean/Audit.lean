@@ -15,3 +15,7 @@ import SarnakK
 #print axioms SarnakK.localUniformity_of_shortBoxInput
 #print axioms SarnakK.theorem12_of_inputs
 #print axioms SarnakK.theorem11_of_inputs
+#print axioms SarnakK.sarnak_of_even
+#print axioms SarnakK.subpower_iff_logRatio
+#print axioms SarnakK.annulus_finite
+#print axioms SarnakK.boxUniformity_one

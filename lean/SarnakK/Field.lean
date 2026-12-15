@@ -35,6 +35,20 @@ lemma regular_region (hΩ : Bornology.IsBounded Ω) (hboundary : volume (frontie
   mass := region_card_bound e Ω hΩ
   shift := region_shift e Ω hΩ hboundary
 
+/-- A shorter arithmetic target for disjointness alone. There is no
+periodic multiplier, no mixing of weights and no odd-order condition. -/
+theorem sarnak_of_even (hΩ : Bornology.IsBounded Ω) (hboundary : volume (frontier Ω) = 0)
+    (w : Weight)
+    (hc : EvenCorrelations (region e Ω) (fun R => R ^ Module.finrank ℚ K) (weight w))
+    {X : Type} [MetricSpace X] [CompactSpace X]
+    {T : 𝓞 K → X → X} (hT : IsContinuousAction T) (ht : ZeroEntropy (cube e) T)
+    (f : X → ℂ) (hf : Continuous f) :
+    Tendsto (fun R : ℝ => ⨆ x : X,
+      ‖(∑ n ∈ region e Ω R, (weight w n : ℂ) * f (T n x)) /
+        ((R ^ Module.finrank ℚ K : ℝ) : ℂ)‖) atTop (𝓝 0) :=
+  disjoint_of_even (regular_region e Ω hΩ hboundary) (abs_weight_le_one w) hc
+    (card_cube_tendsto e (Module.finrank_pos : 0 < Module.finrank ℚ K)) hT ht f hf
+
 /-- Theorem 1.1 for this region and this weight, with the arithmetic input exposed. -/
 theorem sarnak_of_affine (hΩ : Bornology.IsBounded Ω) (hboundary : volume (frontier Ω) = 0)
     (hc : AffineChowla (region e Ω) (fun R => R ^ Module.finrank ℚ K))
@@ -44,8 +58,7 @@ theorem sarnak_of_affine (hΩ : Bornology.IsBounded Ω) (hboundary : volume (fro
     Tendsto (fun R : ℝ => ⨆ x : X,
       ‖(∑ n ∈ region e Ω R, (weight w n : ℂ) * f (T n x)) /
         ((R ^ Module.finrank ℚ K : ℝ) : ℂ)‖) atTop (𝓝 0) :=
-  disjoint_of_affine (regular_region e Ω hΩ hboundary) hc w e
-    (Module.finrank_pos : 0 < Module.finrank ℚ K) hT ht f hf
+  sarnak_of_even e Ω hΩ hboundary w (hc.even_correlations w) hT ht f hf
 
 /-- Arithmetic conclusion in Theorem 1.2, for all Jordan regions. -/
 def OrdinaryChowla (e : Coordinates K) : Prop :=
