@@ -51,7 +51,7 @@ theorem line_zero (hf : Integral d f) (z x : R)
       have hw : w + (r + i.val) • x = z + n • x := by
         have hh := congrArg (fun a : ℤ => a • x) hn
         simp only [add_smul, natCast_zsmul] at hh
-        rw [hh, ← add_assoc]
+        rw [hh, ← add_assoc, add_smul]
       rw [hw]
       exact hzero n
     · rw [Fintype.card_fin]

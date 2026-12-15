@@ -18,7 +18,7 @@ namespace SarnakK.Frequency
 open MeasureTheory
 open scoped BigOperators Classical
 
-variable {Ω V J I : Type} [MeasurableSpace Ω] [Fintype I] [Fintype J]
+variable {Ω V J I : Type} [MeasurableSpace Ω] [Fintype I]
     {A : Finset V} {μ : Measure Ω}
 
 def pairWeight (μ : Measure Ω) (z : Ω → ↥A → ℂ) (χ : Ω → I → ℂ)

@@ -57,14 +57,14 @@ theorem greedy_packing (F : Finset (Finset α)) (k : ℕ) (h : ∀ S ∈ F, k �
         · exact hT
         · exact hj (hG.subset hS)
       · intro A hA B hB hne
-        rcases Finset.mem_insert.mp hA with rfl | hA
+        rcases Finset.mem_insert.mp hA with rfl | hAG
         · rcases Finset.mem_insert.mp hB with rfl | hB
           · exact (hne rfl).elim
           · exact hb B hB
         · rcases Finset.mem_insert.mp hB with rfl | hB
           · rw [Finset.inter_comm]
-            exact hb A hA
-          · exact hG.sparse A hA B hB hne
+            exact hb A hAG
+          · exact hG.sparse A hAG B hB hne
       · intro S hS
         by_cases hst : k ≤ (T ∩ S).card
         · exact ⟨T,Finset.mem_insert_self _ _,hmax _ hS,hst⟩
@@ -202,7 +202,7 @@ theorem thinOverlap_iff {G : Finset (Finset α)} {E : Finset α → Finset α} {
       exact ⟨T,hT,S,hS,h,Finset.mem_inter.mp hx⟩
     · simp at hx
   · rintro ⟨T,hT,S,hS,h,hx,hy⟩
-    exact ⟨T,hT,S,hS,by rw [if_pos h]; exact Finset.mem_inter.mpr ⟨hx,hy⟩⟩
+    exact ⟨T,hT,S,hS,by rw [ite_eq_left h]; exact Finset.mem_inter.mpr ⟨hx,hy⟩⟩
 
 theorem thinOverlap_card (G : Finset (Finset α)) (E : Finset α → Finset α) (k : ℕ) :
     (thinOverlap G E k).card ≤ G.card * (G.card * k) := by

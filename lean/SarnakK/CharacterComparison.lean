@@ -21,6 +21,7 @@ variable {Ω V : Type} [MeasurableSpace Ω] {μ : Measure Ω} [Fintype V]
 def phase (z : Ω → V → ℂ) (ξ : Ω) (x y : V) : ℝ :=
   (z ξ x * conj (z ξ y)).re
 
+omit [MeasurableSpace Ω] in
 theorem phase_quad (z : Ω → V → ℂ) (ξ : Ω) (f : V → ℝ) :
     quad (phase z ξ) f =
       (∑ x, f x * (z ξ x).re) ^ 2 + (∑ x, f x * (z ξ x).im) ^ 2 := by
@@ -46,6 +47,7 @@ theorem phase_system (μ : Measure Ω) (z : Ω → V → ℂ)
     rw [phase_quad]
     exact add_nonneg (sq_nonneg _) (sq_nonneg _)
 
+omit [Fintype V] in
 theorem phase_diagonal (μ : Measure Ω) (z : Ω → V → ℂ) (hu : ∀ ξ x, ‖z ξ x‖ = 1)
     (w : Ω → ℝ) (x : V) :
     kernel μ (phase z) w x x = ∫ ξ, w ξ ∂μ := by

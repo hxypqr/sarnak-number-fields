@@ -24,6 +24,7 @@ def pairPhase (z : Ω → V → ℂ) (χ : Ω → J → ℂ) (x y : V) (p q : J)
 def primeDensity (w : Ω → ℝ) (χ : Ω → J → ℂ) (ξ : Ω) : ℝ :=
   w ξ * ‖∑ p, χ ξ p‖ ^ 2
 
+omit [MeasurableSpace Ω] in
 theorem pair_sum (z : Ω → V → ℂ) (χ : Ω → J → ℂ) (x y : V) (ξ : Ω) :
     (∑ p, ∑ q, pairPhase z χ x y p q ξ) = ‖∑ p, χ ξ p‖ ^ 2 * phase z ξ x y := by
   have he : (∑ p, ∑ q, (z ξ x * χ ξ p * conj (z ξ y * χ ξ q))) =
@@ -52,6 +53,7 @@ theorem pair_integral (z : Ω → V → ℂ) (χ : Ω → J → ℂ) (w : Ω →
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [integral_finsetSum _ (fun q _ => hi p q)]
 
+omit [MeasurableSpace Ω] in
 theorem prime_density_bound (χ : Ω → J → ℂ) (w b : Ω → ℝ)
     {e : ℝ} (hw : ∀ ξ, 0 ≤ w ξ) (h : ∀ ξ, ‖∑ p, χ ξ p‖ ≤ b ξ + e) (ξ : Ω) :
     primeDensity w χ ξ ≤ 2 * w ξ * b ξ ^ 2 + 2 * e ^ 2 * w ξ := by

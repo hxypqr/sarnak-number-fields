@@ -654,8 +654,54 @@ two degree thresholds and the path floor are halved just once.
 missed after four strong steps and six weak ones. Its first weak
 step uses polarization with the arithmetic mean of the two masses.
 
-The analytic estimates on the actual prime family and the scale
-restrictions remain obligations in the deduction of short-box cancellation.
+[FrequencyRegion](SarnakK/FrequencyRegion.lean) gives a route starting
+one step earlier. [EdgeComparison](SarnakK/EdgeComparison.lean)
+specifies the frequency space, position characters, weighted prime
+amplitudes, smoothing functions and pointwise bounds. Opening the two
+labels gives a squared prime sum. Taking the minimum of its spectral
+density with the main envelope gives the bounded contribution.
+Orthogonality of the larger smoothing weight at distinct centres
+controls the remaining quadratic form. If its integral is at most $W$
+and the prime error is $\eta$, the operator error with mass $1/Y$
+is at most $2\eta^2 W/Y$. Constructing these weights for the actual
+archimedean group and proving the prime estimate from the Hecke data
+remain open.
+
+### Lattices and simultaneous correction
+
+[ColourMatrix](SarnakK/ColourMatrix.lean) uses two identities for a
+matrix family $A$, multiplicativity and $A(n)=n^d I$ for natural $n$.
+For $p$ above the rational prime $r$ write $r=ps$. Then
+$\det A(p)$ divides a power of $r$. This proves the coprimality
+required by [LiftCRT](SarnakK/LiftCRT.lean) for disjoint sets of
+colours. [MatrixLift](SarnakK/MatrixLift.lean) constructs vertex
+corrections across degrees from compatible local comparisons and
+transported edges, and composes them on descending edge sets.
+
+[IntegralForms](SarnakK/IntegralForms.lean) provides a second, direct
+model on the integer lattice. Integral additive coordinates generate
+the forms under addition and multiplication. Two disjoint substitutions
+are inverted together by a scalar Bézout identity in each degree.
+[FormRigidity](SarnakK/FormRigidity.lean) extracts a top term by
+forward differences on translated progressions. Integrality and a
+strict size gap make it vanish. [CommonForm](SarnakK/CommonForm.lean)
+then reconstructs the common positive part. [MarkForms](SarnakK/MarkForms.lean)
+uses integer rounding and one-variable interpolation to pass from
+a fit on a principal sublattice to the inner box. The statement
+specifies the radius, multiplication bounds, degree and unscaled
+exclusion required for the marking argument.
+
+[TwoStepComparison](SarnakK/TwoStepComparison.lean) treats the order of the
+right factors, the central difference formula and uniqueness on an
+integral grid. [MiddleWalks](SarnakK/MiddleWalks.lean) counts actual
+two-step walks with distinct endpoint colours.
+[ClusterCover](SarnakK/ClusterCover.lean) and
+[CoverMultiplicity](SarnakK/CoverMultiplicity.lean) bound total
+covering size using pair intersections. [LiftDeletion](SarnakK/LiftDeletion.lean)
+and [ClusterColours](SarnakK/ClusterColours.lean) control propagation
+and the mass lost during a lift. The geometric incidence estimates,
+compatible comparisons and choices of the lifting primes still have
+to be supplied for the manuscript's polynomial trajectories.
 
 ### The two-prime exchange
 

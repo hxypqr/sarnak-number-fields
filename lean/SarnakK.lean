@@ -224,3 +224,12 @@ public import SarnakK.PrimeFrequencies
 public import SarnakK.BundleFourier
 public import SarnakK.EdgeComparison
 public import SarnakK.FrequencyRegion
+public import SarnakK.ClosedWalkCount
+public import SarnakK.ClosedMatrix
+public import SarnakK.OrbitOrders
+public import SarnakK.NormColumns
+public import SarnakK.ColumnMultiplicity
+public import SarnakK.EmbeddingPowers
+public import SarnakK.ClosedComparison
+public import SarnakK.PrimeWalkRows
+public import SarnakK.TerminalMatrix
