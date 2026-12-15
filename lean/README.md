@@ -613,10 +613,19 @@ vertex outside the next layer receives mass at most $t$ from the current
 one, the loss after $n$ steps is at most $nt$. Thus `four_after_exit`
 preserves $3\beta/4$ when $16t\le\beta$.
 
+[PruningBudget](SarnakK/PruningBudget.lean) accounts for all deletion
+rounds together. Each newly removed vertex must have lost at least
+$t/2$ of its required degree to external deletions or previously
+removed vertices. With cumulative external loss $e$, the small-root
+and single-vertex increment conditions in `pruned_mass` imply
+$t\mu(R)\le 4e$. The resulting four-step loss is at most
+$4(e+2\mu(R))$. Under the explicit error condition in
+`pruned_path_floor`, a bound of $3\beta/4$ survives as $\beta/2$.
+
 The prime-labelled graph still needs the concrete majorant and error
 estimate, verification of the scale restrictions and the construction of
-the successive pruned sets. These finite estimates alone do not prove
-short-box cancellation.
+the successive pruned sets satisfying those local degree conditions.
+These finite estimates alone do not prove short-box cancellation.
 
 ### The two-prime exchange
 

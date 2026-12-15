@@ -654,3 +654,8 @@ import SarnakK
 #print axioms SarnakK.RobustSet.first_exit
 #print axioms SarnakK.RobustSet.four_after_exit
 #print axioms SarnakK.RobustSet.prune_uniform
+#print axioms SarnakK.RobustSet.internal_edge_mass
+#print axioms SarnakK.RobustSet.pruning_charges
+#print axioms SarnakK.RobustSet.pruned_mass
+#print axioms SarnakK.RobustSet.pruned_edge_loss
+#print axioms SarnakK.RobustSet.pruned_path_floor

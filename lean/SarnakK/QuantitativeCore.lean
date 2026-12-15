@@ -69,7 +69,7 @@ theorem core_density {m₀ C d a : ℝ} (hc : 0 < C) (hd : 0 < d)
     unfold coreMass
     have hp : 0 < 1 + 2 * C := by positivity
     field_simp
-    <;> ring
+    ring
 
 theorem floor_le {κ σ a : ℝ} (ha : a ^ 2 ≤ κ ^ 2 * σ ^ 4 / 200) :
     pathFloor κ σ ≤ (max 0 (κ * ((κ * σ ^ 2 / 100) * σ ^ 2 / 2) - a ^ 2 / 2)) ^ 2 := by

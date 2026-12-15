@@ -71,6 +71,7 @@ theorem trace_hs (m : ℝ) (u : I → V → ℝ) (l : I → ℝ)
   simp only [h]
   exact lambda_energy m u l hn
 
+omit [Fintype V] in
 theorem trace_tensor (u : I → V → ℝ) (l : I → ℝ) (x y : V) :
     (∑ i, l i * (u i x * u i y)) ^ 2 =
       ∑ i, ∑ j, (l i * l j) * ((u i x * u j x) * (u i y * u j y)) := by
