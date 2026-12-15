@@ -257,3 +257,7 @@ public import SarnakK.CommonDenominator
 public import SarnakK.ComponentOrbit
 public import SarnakK.QuotientExpansion
 public import SarnakK.TerminalExpansion
+public import SarnakK.NonunitCost
+public import SarnakK.QuotientCharacter
+public import SarnakK.TwistSeparation
+public import SarnakK.ResidueTwists

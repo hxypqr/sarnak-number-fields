@@ -1078,3 +1078,14 @@ import SarnakK
 #print axioms SarnakK.Frequency.quotient_expansion
 #print axioms SarnakK.Frequency.order_of_expansion
 #print axioms SarnakK.Frequency.terminal_expansion
+#print axioms SarnakK.Frequency.nonunit_count
+#print axioms SarnakK.Frequency.zero_extension_cost
+#print axioms SarnakK.Frequency.quotientCharacter_unit
+#print axioms SarnakK.Frequency.quotientCharacter_nonunit
+#print axioms SarnakK.Frequency.quotientCharacter_eq_one_iff
+#print axioms SarnakK.Frequency.quotientCharacter_label
+#print axioms SarnakK.Frequency.twist_separated
+#print axioms SarnakK.Frequency.twist_pairInt
+#print axioms SarnakK.Frequency.twist_densityInt
+#print axioms SarnakK.Frequency.twistInput_of_bounds
+#print axioms SarnakK.Frequency.residue_twists
