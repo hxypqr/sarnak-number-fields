@@ -53,7 +53,11 @@ theorem smooth_prime_ideals (H : Hypothesis K) {θ : ℝ} (hθ : 1 / 2 < θ) :
     funext (primeTest_eq χ f X)]
   refine ⟨hi.comp_injective (i := fun p => (p,0)) (fun _ _ e => congrArg Prod.fst e),?_⟩
   rw [norm_sub_rev] at he
-  exact (norm_sub_le _ (∑' q, smoothTerm χ f X q) _).trans
-    ((add_le_add he h).trans_eq (add_comm _ _))
+  let S := ∑' q, smoothTerm χ f X q
+  let P := ∑' p : HeightOneSpectrum (𝓞 K), smoothTerm χ f X (p,0)
+  let m := poleMain D.pole (scaleWeight X (mellin f))
+  have ht := norm_add_le (P - S) (S - m)
+  rw [sub_add_sub_cancel] at ht
+  exact ht.trans ((add_le_add he h).trans_eq (add_comm _ _))
 
 end SarnakK.Hecke
