@@ -135,3 +135,8 @@ public import SarnakK.KaiVolume
 public import SarnakK.MitsuiScale
 public import SarnakK.OrdinaryRows
 public import SarnakK.CitedInputs
+public import SarnakK.DenseTests
+public import SarnakK.SelectSample
+public import SarnakK.SwapPairs
+public import SarnakK.SwapAvoidance
+public import SarnakK.ExteriorSwap
