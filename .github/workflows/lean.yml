@@ -1,0 +1,38 @@
+name: Lean proofs
+on:
+  push:
+    branches: [lean-sarnak-k]
+    paths: ['**.lean', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain', '.github/workflows/lean.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lean-sarnak-k
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: lean
+    env:
+      LEAN_NUM_THREADS: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib cache
+        run: |
+          lean --version
+          lake exe cache get
+      - name: Compile
+        run: lake build
+      - name: Check trust dependencies
+        run: |
+          set -eo pipefail
+          lake env lean Audit.lean | tee audit.log
+          if grep -Eq 'sorryAx|declaration uses .sorry.' audit.log; then exit 1; fi
