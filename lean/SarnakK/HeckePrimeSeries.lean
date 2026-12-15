@@ -33,11 +33,11 @@ private theorem column_sum (D : Regularized χ) (s : ℂ) (hs : 1 < s.re) (q : P
     have hnd : ¬ powerIdeal q ∣ J := by
       rintro ⟨L,hL⟩
       exact hJ ⟨L,hL.symm⟩
-    rw [divisorLog, if_neg hnd, Complex.ofReal_zero, zero_mul]
+    rw [divisorLog, ite_eq_right hnd, Complex.ofReal_zero, zero_mul]
   · have h : HasSum (idealTerm χ s) (D.f s) := D.series s hs
     refine (h.mul_left (powerTerm χ s q)).congr_fun ?_
     intro L
-    rw [Function.comp_apply, divisorLog, if_pos (dvd_mul_right _ _),
+    rw [Function.comp_apply, divisorLog, ite_eq_left (dvd_mul_right _ _),
       idealTerm_mul, powerTerm, mul_assoc]
 
 theorem Regularized.prime_power_series (D : Regularized χ) (s : ℂ) (hs : 1 < s.re) :

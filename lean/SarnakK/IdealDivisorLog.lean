@@ -46,7 +46,7 @@ theorem sum_divisorLog {J : Ideal (𝓞 K)} (hJ : J ≠ ⊥) :
       (k := n+1)
   have hs (p) (hp : 0 < m p) : p ∈ S := by
     have h := (hd p 0).mpr hp
-    apply Set.Finite.mem_toFinset.mpr
+    apply (Ideal.finite_factors (show J ≠ 0 from hJ)).mem_toFinset.mpr
     change p.asIdeal ∣ J
     simpa only [powerIdeal, zero_add, pow_one] using h
   have supp : Function.mulSupport (fun p : HeightOneSpectrum (𝓞 K) =>
@@ -83,6 +83,6 @@ theorem sum_divisorLog {J : Ideal (𝓞 K)} (hJ : J ≠ ⊥) :
     have hlt := (hd p n).mp hdiv
     have hp := hs p (lt_of_le_of_lt (Nat.zero_le _) hlt)
     exact h (Finset.mem_product.mpr ⟨hp,Finset.mem_range.mpr (hlt.trans_le (hm p hp))⟩)
-  exact if_neg hnd
+  exact ite_eq_right hnd
 
 end SarnakK.Hecke

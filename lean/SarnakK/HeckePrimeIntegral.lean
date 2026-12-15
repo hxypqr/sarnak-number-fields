@@ -14,9 +14,9 @@ variable {K : Type} [Field K] [NumberField K] {χ : HeckeCharacter K}
 
 theorem coeff_prime (χ : HeckeCharacter K) (p : HeightOneSpectrum (𝓞 K)) :
     coeff χ p.asIdeal = primeValue χ p := by
-  rw [coeff, if_neg p.ne_bot, normalizedFactors_irreducible p.irreducible,
+  rw [coeff, ite_eq_right p.ne_bot, normalizedFactors_irreducible p.irreducible,
     normalize_eq p.asIdeal, Multiset.map_singleton, Multiset.prod_singleton,
-    dif_pos (show p.asIdeal.IsPrime ∧ p.asIdeal ≠ ⊥ from ⟨p.isPrime,p.ne_bot⟩)]
+    dite_eq_left (show p.asIdeal.IsPrime ∧ p.asIdeal ≠ ⊥ from ⟨p.isPrime,p.ne_bot⟩)]
 
 theorem coeff_power (χ : HeckeCharacter K) (q : PrimeIndex K) :
     coeff χ (powerIdeal q) = (primeValue χ q.1) ^ (q.2 + 1) := by

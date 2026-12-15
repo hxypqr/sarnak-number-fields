@@ -451,6 +451,26 @@ negative logarithmic derivative as a series over prime ideal powers.
 [HeckePrimeIntegral](SarnakK/HeckePrimeIntegral.lean) gives the
 termwise integral on any vertical line of real part greater than one.
 
+[HeckeMellin](SarnakK/HeckeMellin.lean) applies Mellin inversion to
+that integral. [PoleBound](SarnakK/PoleBound.lean) supplies convergence
+and the error estimate for the polar term uniformly in the height of
+the pole. [HeckeSmoothed](SarnakK/HeckeSmoothed.lean) combines this
+with the regular part. [MellinRadial](SarnakK/MellinRadial.lean) and
+[MellinDecay](SarnakK/MellinDecay.lean) derive fourth-order decay from
+a smooth weight supported in a compact subinterval of the positive
+axis. The cost uses endpoint integrals for the weight and its fourth
+radial derivative.
+
+[HeckeHigher](SarnakK/HeckeHigher.lean) compares each higher power
+to a power of roughly half the exponent for the trivial character.
+[HeckeRemovePowers](SarnakK/HeckeRemovePowers.lean) sums the comparison,
+using the parity of the exponent to make the index map injective.
+This gives an error $O_{K,θ}(M(RX)^θ)$ for any fixed $θ>1/2$,
+where $M$ bounds the weight and $R$ bounds its support from above.
+[SmoothedPrimeIdeals](SarnakK/SmoothedPrimeIdeals.lean) combines these
+steps into a conditional prime ideal estimate at the exponent
+$7/8+1/100$. The local partial fraction bounds remain hypotheses.
+
 [NormPowerTest](SarnakK/NormPowerTest.lean) tests a putative norm power
 on $1+bn$. [ResidueRays](SarnakK/ResidueRays.lean) rounds in the
 mixed archimedean space using the integral lattice of the field.
@@ -459,7 +479,8 @@ a norm power on all nonzero integral elements prime to the modulus
 forces the frequency to vanish and both the angular and finite
 characters to be trivial. These arguments address the principal-ideal
 test. The Hecke extension, the pole classification, the completed
-function estimates and the Mellin inversion for primes remain open.
+function estimates, the class average and the unit lattice expansion
+needed for the sum over elements remain open.
 
 ### Conditions that still need checking on concrete data
 

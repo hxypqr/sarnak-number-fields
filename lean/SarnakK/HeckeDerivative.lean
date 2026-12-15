@@ -32,8 +32,8 @@ theorem coeff_mul (χ : HeckeCharacter K) (J L : Ideal (𝓞 K)) :
   by_cases hL : L = 0
   · rw [hL, mul_zero, hz, mul_zero]
   have hJL := mul_ne_zero hJ hL
-  rw [coeff, if_neg (show J * L ≠ ⊥ from hJL), coeff, if_neg (show J ≠ ⊥ from hJ),
-    coeff, if_neg (show L ≠ ⊥ from hL), normalizedFactors_mul hJ hL,
+  rw [coeff, ite_eq_right (show J * L ≠ ⊥ from hJL), coeff, ite_eq_right (show J ≠ ⊥ from hJ),
+    coeff, ite_eq_right (show L ≠ ⊥ from hL), normalizedFactors_mul hJ hL,
     Multiset.map_add, Multiset.prod_add]
 
 theorem idealTerm_mul (χ : HeckeCharacter K) (s : ℂ) (J L : Ideal (𝓞 K)) :
@@ -68,7 +68,8 @@ theorem Regularized.deriv_series (D : Regularized χ) (s : ℂ) (hs : 1 < s.re) 
     fun z _ => (idealTerm_deriv χ z J).differentiableAt.differentiableWithinAt
   have h₂ (J) (z : ℂ) (hz : z ∈ U) : ‖idealTerm χ z J‖ ≤ ‖idealTerm χ (x : ℂ) J‖ := by
     rw [idealTerm_eq, idealTerm_eq]
-    exact LSeries.norm_term_le_of_re_le_re _ (le_of_lt hz) _
+    exact LSeries.norm_term_le_of_re_le_re (fun _ => coeff χ J) (s := (x : ℂ)) (s' := z)
+      (show x ≤ z.re from (show x < z.re from hz).le) (Ideal.absNorm J)
   have he : (fun z => ∑' J, idealTerm χ z J) =ᶠ[𝓝 s] D.f := by
     filter_upwards [hU.mem_nhds (show s ∈ U from hxs)] with z hz
     exact (D.series z (hx.trans hz)).tsum_eq

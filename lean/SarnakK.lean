@@ -276,3 +276,12 @@ public import SarnakK.IdealDivisorLog
 public import SarnakK.ShiftPole
 public import SarnakK.HeckePrimeSeries
 public import SarnakK.HeckePrimeIntegral
+public import SarnakK.HeckeMellin
+public import SarnakK.PoleBound
+public import SarnakK.HeckeSmoothed
+public import SarnakK.MellinRadial
+public import SarnakK.MellinDecay
+public import SarnakK.HeckeHigher
+public import SarnakK.HeckeRemovePowers
+public import SarnakK.SmoothedPrimeIdeals
+public import SarnakK.HeckeDisk

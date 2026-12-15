@@ -18,6 +18,9 @@ namespace SarnakK.Frequency
 open MeasureTheory SarnakK.ColourMatrix
 open scoped NumberField BigOperators Classical ComplexConjugate
 
+private theorem residue_norm {G : Type} [CommGroup G] [Fintype G] (ψ : DualLabels G) (g : G) :
+    ‖ψ (Additive.ofMul g)‖ = 1 := ψ.norm_apply (Additive.ofMul g)
+
 variable {K Ω I : Type} [Field K] [NumberField K] [MeasurableSpace Ω] [Fintype I]
     {μ : Measure Ω} {A P : Finset (𝓞 K)}
     {E : Finset ((↥A × ↥P) × (↥A × ↥P))} {Y N C W e : ℝ} {b : ℕ}
@@ -45,7 +48,7 @@ theorem residue_twists (hb : 0 < b) (D : EdgeData μ I E Y N C W e)
   refine twistInput_of_bounds D a g hw hχ hbound ho ?_
   intro ψ ξ
   let v := fun p => ψ (Additive.ofMul (g p)⁻¹)
-  have hv (p : I) : ‖v p‖ = 1 := ψ.norm_apply _
+  have hv (p : I) : ‖v p‖ = 1 := residue_norm ψ ((g p)⁻¹)
   have he (p : I) (hp : IsUnit (reduceLabel K b (l p))) :
       quotientCharacter H ψ (reduceLabel K b (l p)) = v p := by
     have h := quotientCharacter_unit H ψ (labelUnit b (l p))

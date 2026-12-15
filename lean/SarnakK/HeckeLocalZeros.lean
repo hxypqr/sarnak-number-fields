@@ -72,7 +72,7 @@ theorem conductor_weight {B T : ℝ} (hB : 1 ≤ B) (hT : 1 ≤ T) (y : ℝ) :
     Real.log_nonneg (one_le_mul_of_one_le_of_one_le hB
       (hT.trans (le_add_of_nonneg_right (abs_nonneg y))))
   have he : B * (T + |y|) = B * T * (1 + |y| / T) := by
-    field_simp <;> ring
+    field_simp
   have hu : Real.log (B * (T + |y|)) ≤ Real.log (B * T) + |y| := by
     rw [he, Real.log_mul (by positivity) (by positivity)]
     refine add_le_add le_rfl ?_

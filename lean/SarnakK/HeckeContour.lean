@@ -57,7 +57,7 @@ theorem shift_regular (g : ℂ → ℂ) {a b : ℝ}
   have rv := intervalIntegral_tendsto_integral (a := fun T : ℝ => -T) (b := fun T => T)
     hr tendsto_neg_atTop_atBot tendsto_id
   have lim := (((hlo.sub hup).add (rv.const_mul I)).sub (lv.const_mul I))
-  have hzero := tendsto_nhds_unique lim (tendsto_const_nhds.congr
+  have hzero := tendsto_nhds_unique lim (tendsto_const_nhds.congr'
     (Filter.Eventually.of_forall fun T => (hrect T).symm))
   rw [sub_self, zero_add, sub_eq_zero] at hzero
   exact mul_left_cancel₀ Complex.I_ne_zero hzero
