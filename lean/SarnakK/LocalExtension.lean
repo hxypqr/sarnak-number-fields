@@ -38,7 +38,6 @@ theorem primeValue_uniformizer (ψ : HeckeCharacter K) (v : HeightOneSpectrum (�
       Classical.choose_spec h.2
     have hu : b / a ∈ (v.adicCompletionIntegers K).units := by
       apply HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one.mpr
-      change Valued.v ((b / a : (v.adicCompletion K)ˣ) : v.adicCompletion K) = 1
       rw [Units.val_div_eq_div_val, Valuation.map_div, hb.trans ha.symm]
       exact div_self ((Valuation.ne_zero_iff _).mpr a.ne_zero)
     have he := hψ _ hu
@@ -84,10 +83,10 @@ theorem primeValue_of_extension {U : Subgroup (IdeleGroup (𝓞 K) K)} (χ : U �
     change ψ (q (IdeleGroup.ofAdicCompletion (𝓞 K) K v z)) = 1
     rw [← hw]
     exact (he w).trans hw'
-  have hq : q (IdeleGroup.ofAdicCompletion (𝓞 K) K v a) = q u := by
-    apply div_eq_one.mp
-    rw [← map_div]
-    exact (QuotientGroup.eq_one_iff (N := P) _).mpr hr
+  have hq : q (IdeleGroup.ofAdicCompletion (𝓞 K) K v a) = q u :=
+    (QuotientGroup.eq_iff_div_mem (N := P)
+      (x := IdeleGroup.ofAdicCompletion (𝓞 K) K v a)
+      (y := (u : IdeleGroup (𝓞 K) K))).mpr hr
   rw [primeValue_uniformizer ψ v hn a ha]
   change (ψ (q (IdeleGroup.ofAdicCompletion (𝓞 K) K v a)) : ℂ) = _
   rw [hq]

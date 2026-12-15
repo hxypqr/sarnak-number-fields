@@ -64,6 +64,24 @@ The [source map](./lean/README.md#porting-the-ordinary-chowla-argument) links th
 
 [WindowRecovery](./lean/SarnakK/WindowRecovery.lean) gives a second all-orders reduction. The ordinary law can keep its time and auxiliary randomness alongside the uniform residue. [SamplePath](./lean/SarnakK/SamplePath.lean) selects one path with simultaneous control of countably many losses. [ExteriorLimit](./lean/SarnakK/ExteriorLimit.lean) proves the weighted product identity from conditional expectations and exterior approximation. The short-box step can be tested on [separated centres](./lean/SarnakK/SeparatedTests.lean).
 
+### Hecke characters and prime sums
+
+The [analytic proof guide](./lean/README.md#hecke-hypothesis) follows the
+Dirichlet series, Mellin inversion, contour shift and removal of higher
+prime powers. The [class group calculation](./lean/README.md#class-twists-and-prime-generators)
+constructs the finite divisor map on idèle classes and projects onto
+a specified ideal class. For a smooth weight supported inside the
+positive axis, [smooth_count_class](./lean/SarnakK/ClassPrimeEstimate.lean)
+has main term $X\mathcal M f(1)/h_K$ for the sum weighted by
+$\log N\mathfrak p$. This theorem uses the norm-character alternative and
+a disk growth bound in addition to $(H_K)$.
+
+The [generator estimate](./lean/SarnakK/UnitMain.lean) groups associates
+by their ideal, with a separate contribution from the constant mode.
+The proof takes the unit-group Fourier expansion and a summable error
+bound as inputs. The [open obligations](./lean/README.md#open-obligations)
+explain where these estimates fit in the arithmetic argument.
+
 ### What remains open in Lean
 
 The [deterministic reduction](./lean/SarnakK/RecordRecovery.lean) takes two inputs.

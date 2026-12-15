@@ -2,6 +2,7 @@ module
 
 public import SarnakK.ClassPole
 public import SarnakK.IdeleClassMap
+public import SarnakK.LocalExtension
 
 /-!
 # The class-filtered prime estimate with an explicit main term

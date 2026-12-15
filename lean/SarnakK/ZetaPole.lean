@@ -1,6 +1,6 @@
 module
 
-public import SarnakK.LocalExtension
+public import SarnakK.HeckeDistant
 
 /-!
 # The pole of the trivial ideal coefficients
