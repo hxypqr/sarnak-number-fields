@@ -64,3 +64,4 @@ public import SarnakK.CommonObservation
 public import SarnakK.ResidueObservation
 public import SarnakK.ProductAverage
 public import SarnakK.PrimeClasses
+public import SarnakK.ObservationBudget

@@ -103,7 +103,7 @@ theorem independent_row_tail (g : ∀ i, Z i → ℝ) {C b : ℝ} (hb : 0 < b)
   congr 1
   unfold t
   field_simp
-  <;> ring
+  ring
 
 variable [Fintype V] [Nonempty V]
 

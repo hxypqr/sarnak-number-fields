@@ -3,6 +3,7 @@ module
 public import SarnakK.PrimeModel
 public import SarnakK.KaiForms
 public import SarnakK.ProductAverage
+public import SarnakK.LatticeMean
 
 /-!
 # Recover mixed cube moments from the prime theorem in fixed residue classes
@@ -39,6 +40,16 @@ local instance finiteRing (p : Small w) : Fintype (ModRing K p.val) :=
   @Fintype.ofFinite _ (modRing_finite K (small_prime p).pos)
 
 abbrev Residues (w m : ℕ) := ∀ p : Small w, CubeSpace (ModRing K p.val) m
+
+/-- The class count is q to the number of integral coordinates. -/
+theorem card_residues (w m : ℕ) :
+    Fintype.card (Residues K w m) =
+      (∏ p : Small w, p.val) ^ (Module.finrank ℚ K * (m+1)) := by
+  unfold Residues
+  rw [Fintype.card_pi, Finset.prod_pow]
+  refine Finset.prod_congr rfl fun p _ => ?_
+  rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, card_modRing,
+    pow_mul, pow_succ']
 
 def residueOf (w : ℕ) (B : Finset (𝓞 K)) (m : ℕ) (x : B × (Fin m → B)) :
     Residues K w m := fun p =>

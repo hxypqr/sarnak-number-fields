@@ -202,3 +202,5 @@ import SarnakK
 #print axioms SarnakK.PrimeClasses.decompose
 #print axioms SarnakK.PrimeClasses.mixed_of_classes
 #print axioms SarnakK.PrimeClasses.prime_boxes_of_classes
+#print axioms SarnakK.RecordFit.observation_budget
+#print axioms SarnakK.PrimeClasses.card_residues

@@ -32,6 +32,7 @@ def pairScore (W : V → ℝ) (k : ∀ i, Z i → V → ℝ) (A : V → I → �
     (z : ∀ i, Z i) : ℝ :=
   sites W (fun v => pairs (markVector k z v) (A v))
 
+omit [Nonempty V] [∀ i, Fintype (Z i)] [∀ i, Nonempty (Z i)] in
 /-- The deterministic cap outside the good event. -/
 theorem incident_cap (W : V → ℝ) (k : ∀ i, Z i → V → ℝ) {H : ℝ}
     (hH : 0 ≤ H)
@@ -48,6 +49,7 @@ theorem incident_cap (W : V → ℝ) (k : ∀ i, Z i → V → ℝ) {H : ℝ}
   · simp only [ite_eq_right h]
     exact hp i j h _ _
 
+omit [Nonempty I] [Nonempty V] in
 theorem pairBias_identify (W : V → ℝ) (k : ∀ i, Z i → V → ℝ) (A : V → I → ℝ)
     (hmean : ∀ i v, (𝔼 x, k i x v) = 1) (z : ∀ i, Z i) :
     |sites W (fun v => pairBias (markVector k z v) (A v))| =
@@ -89,6 +91,7 @@ theorem adaptive_pair_bias (W : V → ℝ) (k : ∀ i, Z i → V → ℝ)
   refine hsamp.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ (by positivity)))
   exact row_bad_probability W k hC hb hW hk hmean hs hp
 
+omit [Nonempty V] in
 theorem adaptive_single_bias (W : V → ℝ) (k : ∀ i, Z i → V → ℝ)
     (A : J → V → I → ℝ) (pick : (∀ i, Z i) → J)
     {C t : ℝ} (hC : 0 ≤ C) (ht : 0 < t) (ht' : t * (8 * C / Fintype.card I) ≤ 1/2)

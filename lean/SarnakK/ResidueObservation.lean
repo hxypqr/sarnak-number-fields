@@ -27,10 +27,9 @@ theorem residueHit_mean (r : ∀ i, V → Z i) (i : I) (v : V) :
     (𝔼 x, residueHit r i x v) = 1 := by
   rw [Fintype.expect_eq_sum_div_card]
   have h : (Fintype.card (Z i) : ℝ) ≠ 0 := by positivity
-  simp only [residueHit, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  exact div_self h
+  simp [residueHit, h]
 
-private theorem cap_by_count (W a : V → ℝ) (p : V → Prop)
+private theorem cap_by_count (W a : V → ℝ) (p : V → Prop) [DecidablePred p]
     {B L H : ℝ} (hW : ∀ v, 0 ≤ W v) (hw : ∀ v, W v ≤ B) (hL : 0 ≤ L)
     (ha : ∀ v, p v → a v ≤ L) (hz : ∀ v, ¬p v → a v = 0)
     (hn : ((Finset.univ.filter p).card : ℝ) ≤ H) :
@@ -89,7 +88,7 @@ theorem common_residue_observation (W : V → ℝ) (r : ∀ i, V → Z i)
   · intro i j hij x y
     have hn : ((Finset.univ.filter (fun v => x = r i v ∧ y = r j v)).card : ℝ) ≤ 1 := by
       exact_mod_cast hoverlap i j hij x y
-    refine (cap_by_count W _ (fun v => x = r i v ∧ y = r j v) hW hw (mul_nonneg hL hL)
+    refine (cap_by_count W _ (fun v => x = r i v ∧ y = r j v) (H := 1) hW hw (mul_nonneg hL hL)
       (fun v _ => mul_le_mul (hl i x v) (hl j y v) (hk j y v) hL) ?_ hn).trans ?_
     · intro v hv
       by_cases hx : x = r i v

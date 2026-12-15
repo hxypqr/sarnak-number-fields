@@ -234,6 +234,17 @@ of the records, the row bounds, the estimates for the fitted rows and the
 asymptotic parameter choices. [ResidueObservation](SarnakK/ResidueObservation.lean)
 specializes the bound to divisibility indicators with a row-length bound
 and at most one common site per pair of rows.
+[ObservationBudget](SarnakK/ObservationBudget.lean) eliminates the
+exponential-moment parameter. With $M$ independent residues, $J$ possible
+records, $\log(2J)\le M\varepsilon^2$ and $0<\varepsilon\le 1/2$, the bound is
+
+$$
+F_{\rm common}\le 4F_2+2F_1+384C\varepsilon+
+2(4Mb+16C)M\exp(-C/b).
+$$
+
+Here $C$ bounds the weighted mass of one row, $Mb$ bounds the mass
+of each distinct pair, and $F_1,F_2$ are the two fitted-row errors.
 
 ## Open obligations
 
