@@ -40,18 +40,18 @@ theorem inclusion_moment (hA : A ⊆ V) (θ : ℝ) :
     _ = ∑ M ∈ V.powerset, (∏ _x ∈ M, θ) * ∏ x ∈ V \ M, g x := by
       refine Finset.sum_congr rfl fun M _ => ?_
       by_cases h : A ⊆ M
-      · rw [keep, if_pos h, mul_one, mass]
+      · rw [keep, ite_eq_left h, mul_one, mass]
         apply congrArg ((∏ _x ∈ M, θ) * ·)
         refine Finset.prod_congr rfl fun x hx => ?_
         simp [g, show x ∉ A from fun ha => (Finset.mem_sdiff.mp hx).2 (h ha)]
       · obtain ⟨x, hx, hn⟩ := Finset.not_subset.mp h
         have hz : ∏ y ∈ V \ M, g y = 0 :=
           Finset.prod_eq_zero (Finset.mem_sdiff.mpr ⟨hA hx, hn⟩) (by simp [g, hx])
-        rw [keep, if_neg h, hz, mul_zero, mul_zero]
+        rw [keep, ite_eq_right h, hz, mul_zero, mul_zero]
     _ = ∏ x ∈ V, (θ + g x) := (Finset.prod_add (fun _ => θ) g V).symm
     _ = ∏ x ∈ V, (if x ∈ A then θ else 1) := by
       refine Finset.prod_congr rfl fun x _ => ?_
-      by_cases hx : x ∈ A <;> simp [g, hx] <;> ring
+      by_cases hx : x ∈ A <;> simp [g, hx]
     _ = _ := by
       have he : V.filter (fun x => x ∈ A) = A := by
         ext x
@@ -88,7 +88,7 @@ theorem covariance (hA : A ⊆ V) (hB : B ⊆ V) (hθ : 0 < θ) :
     inclusion_moment (Finset.union_subset hA hB), inclusion_moment hA, inclusion_moment hB,
     total_mass, hp]
   field_simp
-  <;> ring
+  ring
 
 theorem expected_size (V : Finset K) (θ : ℝ) :
     (∑ M ∈ V.powerset, mass V θ M * M.card) = V.card * θ := by
@@ -109,6 +109,51 @@ theorem expected_size (V : Finset K) (θ : ℝ) :
       refine Finset.sum_congr rfl fun x hx => ?_
       simpa using inclusion_moment (Finset.singleton_subset_iff.mpr hx) θ
     _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
+
+/-- A single mask simultaneously controls its size and a nonnegative cost.
+Minimising the sum of the two rescaled costs avoids any strict tail bound. -/
+theorem select_mask (hθ : 0 ≤ θ) (h1 : θ ≤ 1) {S E : ℝ} (hs : 0 < S) (he : 0 < E)
+    (hsize : V.card * θ ≤ S) (cost : Finset K → ℝ) (hc : ∀ M, 0 ≤ cost M)
+    (hcost : (∑ M ∈ V.powerset, mass V θ M * cost M) ≤ E) :
+    ∃ M ⊆ V, (M.card : ℝ) ≤ 2 * S ∧ cost M ≤ 2 * E := by
+  let score (M : Finset K) := (M.card : ℝ) * E + cost M * S
+  have hne : V.powerset.Nonempty := ⟨∅, Finset.mem_powerset.mpr (Finset.empty_subset _)⟩
+  obtain ⟨M, hM, hmin⟩ := Finset.exists_min_image V.powerset score hne
+  have hscore : score M ≤ 2 * S * E := by
+    calc
+      _ = ∑ N ∈ V.powerset, mass V θ N * score M := by
+        rw [← Finset.sum_mul, total_mass, one_mul]
+      _ ≤ ∑ N ∈ V.powerset, mass V θ N * score N :=
+        Finset.sum_le_sum fun N hn => mul_le_mul_of_nonneg_left (hmin N hn)
+          (mass_nonneg hθ h1 V N)
+      _ = (V.card * θ) * E + (∑ N ∈ V.powerset, mass V θ N * cost N) * S := by
+        simp only [score, mul_add, ← mul_assoc, Finset.sum_add_distrib, ← Finset.sum_mul,
+          expected_size]
+      _ ≤ S * E + E * S :=
+        add_le_add (mul_le_mul_of_nonneg_right hsize he.le)
+          (mul_le_mul_of_nonneg_right hcost hs.le)
+      _ = _ := by ring
+  refine ⟨M, Finset.mem_powerset.mp hM, ?_, ?_⟩
+  · apply le_of_mul_le_mul_right _ he
+    exact (le_add_of_nonneg_right (mul_nonneg (hc M) hs.le)).trans hscore
+  · apply le_of_mul_le_mul_right _ hs
+    rw [mul_right_comm (2 : ℝ) E S]
+    exact (le_add_of_nonneg_left (mul_nonneg (Nat.cast_nonneg M.card) he.le)).trans hscore
+
+def clip (x : ℝ) : ℝ := max (-1) (min 1 x)
+
+theorem clip_error {x : ℝ} (hx : |x| ≤ 1) (z : ℝ) :
+    (clip (x + z) - x) ^ 2 ≤ z ^ 2 := by
+  obtain ⟨hL, hR⟩ := abs_le.mp hx
+  rw [sq_le_sq, abs_le, clip]
+  constructor
+  · rw [le_sub_iff_add_le]
+    apply le_max_of_le_right
+    exact le_min (by linarith [abs_nonneg z]) (by linarith [neg_le_abs z])
+  · rw [sub_le_iff_le_add]
+    apply max_le
+    · linarith [abs_nonneg z]
+    · exact min_le_of_right_le (by linarith [le_abs_self z])
 
 variable [Field K] {J D : Finset K} {i d : K}
 
@@ -233,5 +278,69 @@ theorem variance_average (hJ : ∀ s ∈ J, s ≠ 0) (hV : ∀ d ∈ D, sites J 
     _ = ((J.card : ℝ) ^ 2 / θ ^ J.card) / w := by field_simp
     _ ≤ ((J.card : ℝ) ^ 2 / θ ^ J.card) / U := div_le_div_of_nonneg_left hq hU hw
     _ = _ := by rw [div_div, mul_comm (θ ^ J.card) U]
+
+/-- The truncated average retains the original denominator. -/
+def truncated (D : Finset K) (a : K → ℝ) (w : ℝ) : ℝ :=
+  (∑ d ∈ D, a d) / w
+
+/-- The sampled average uses a common reciprocal probability for the rows. -/
+def estimate (J D : Finset K) (i : K) (θ : ℝ) (a : K → ℝ) (w : ℝ) (M : Finset K) : ℝ :=
+  (∑ d ∈ D, a d * (keep (sites J i d) M / θ ^ J.card)) / w
+
+theorem estimate_eq (hd : ∀ d ∈ D, d ≠ 0) (J : Finset K) (i : K) (θ : ℝ)
+    (a : K → ℝ) (w : ℝ) (M : Finset K) :
+    estimate J D i θ a w M = truncated D a w + errorSum J D i θ a M / w := by
+  unfold estimate truncated errorSum
+  rw [← add_div, ← Finset.sum_add_distrib]
+  apply congrArg (· / w)
+  refine Finset.sum_congr rfl fun d h => ?_
+  rw [fluct, card_sites J i (hd d h)]
+  ring
+
+theorem estimate_unbiased (hd : ∀ d ∈ D, d ≠ 0) (hV : ∀ d ∈ D, sites J i d ⊆ V)
+    (hθ : 0 < θ) (a : K → ℝ) (w : ℝ) :
+    (∑ M ∈ V.powerset, mass V θ M * estimate J D i θ a w M) = truncated D a w := by
+  simp only [estimate_eq hd, mul_add, ← mul_div_assoc, Finset.sum_add_distrib,
+    ← Finset.sum_mul, ← Finset.sum_div, total_mass, unbiased a hV hθ, one_mul,
+    zero_div, add_zero]
+
+theorem truncated_bound (a : K → ℝ) (ha : ∀ d ∈ D, |a d| ≤ 1) {w : ℝ}
+    (hD : D.card ≤ w) (hw : 0 < w) : |truncated D a w| ≤ 1 := by
+  rw [truncated, abs_div, abs_of_pos hw, div_le_iff₀ hw, one_mul]
+  calc
+    _ ≤ ∑ d ∈ D, |a d| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _d ∈ D, (1 : ℝ) := Finset.sum_le_sum ha
+    _ ≤ w := by simpa using hD
+
+/-- One mask for all supported positions, with arbitrary nonnegative weights.
+No independence between errors at different positions is required. -/
+theorem weighted_mask (I : Finset K) (D : K → Finset K) (a : K → K → ℝ) (w ρ : K → ℝ)
+    (hJ : ∀ s ∈ J, s ≠ 0) (hV : ∀ i ∈ I, ∀ d ∈ D i, sites J i d ⊆ V)
+    (hd : ∀ i ∈ I, ∀ d ∈ D i, d ≠ 0) (ha : ∀ i ∈ I, ∀ d ∈ D i, |a i d| ≤ 1)
+    (hθ : 0 < θ) (h1 : θ ≤ 1) {U S E : ℝ} (hU : 0 < U) (hs : 0 < S) (he : 0 < E)
+    (hD : ∀ i ∈ I, (D i).card ≤ w i) (hw : ∀ i ∈ I, U ≤ w i) (hρ : ∀ i ∈ I, 0 ≤ ρ i)
+    (hsize : V.card * θ ≤ S)
+    (hE : (∑ i ∈ I, ρ i) * ((J.card : ℝ) ^ 2 / (U * θ ^ J.card)) ≤ E) :
+    ∃ M ⊆ V, (M.card : ℝ) ≤ 2 * S ∧
+      (∑ i ∈ I, ρ i * (clip (estimate J (D i) i θ (a i) (w i) M) -
+        truncated (D i) (a i) (w i)) ^ 2) ≤ 2 * E := by
+  let cost (M : Finset K) :=
+     ∑ i ∈ I, ρ i * (clip (estimate J (D i) i θ (a i) (w i) M) -
+       truncated (D i) (a i) (w i)) ^ 2
+  apply select_mask hθ.le h1 hs he hsize cost
+  · intro M
+    exact Finset.sum_nonneg fun i hi => mul_nonneg (hρ i hi) (sq_nonneg _)
+  refine le_trans ?_ hE
+  simp only [cost, Finset.mul_sum]
+  rw [Finset.sum_comm, Finset.sum_mul]
+  refine Finset.sum_le_sum fun i hi => ?_
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left
+    (variance_average hJ (hV i hi) hθ h1 (a i) (ha i hi) (hD i hi) hU (hw i hi)) (hρ i hi))
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun M _ => ?_
+  rw [estimate_eq (hd i hi), mul_left_comm (mass V θ M) (ρ i)]
+  apply mul_le_mul_of_nonneg_left _ (hρ i hi)
+  apply mul_le_mul_of_nonneg_left _ (mass_nonneg hθ.le h1 V M)
+  exact clip_error (truncated_bound (a i) (ha i hi) (hD i hi) (hU.trans_le (hw i hi))) _
 
 end SarnakK.Sampling

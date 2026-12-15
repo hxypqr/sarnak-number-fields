@@ -25,13 +25,14 @@ private lemma gram_pair_bound {x y : E} {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b
     {δ : ℝ} (hδ : 0 ≤ δ) (hxy : ‖inner ℂ x y‖ ≤ δ) (p q : ℂ) :
     ‖inner ℂ (((a : ℂ) * p) • x) (((b : ℂ) * q) • y)‖ ≤
       δ / 2 * ((a * ‖p‖ ^ 2) * b + a * (b * ‖q‖ ^ 2)) := by
-  simp only [inner_smul_left, inner_smul_right, norm_mul, RCLike.norm_conj,
+  rw [inner_smul_left, inner_smul_right]
+  simp only [norm_mul, RCLike.norm_conj,
     Complex.norm_real, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb]
   calc
     _ ≤ (a * ‖p‖) * ((b * ‖q‖) * δ) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hxy (by positivity))
         (by positivity)
-    _ ≤ _ := by
+    _ ≤ δ / 2 * ((a * ‖p‖ ^ 2) * b + a * (b * ‖q‖ ^ 2)) := by
       have h := mul_nonneg (mul_nonneg (mul_nonneg hδ ha) hb)
         (sq_nonneg (‖p‖ - ‖q‖))
       linarith only [h]
@@ -64,7 +65,7 @@ theorem weighted_gram_bessel (s : Finset ι) (V : ι → ℝ) (v : ι → E) (f 
         δ / 2 * (d i * V j + V i * d j) := by
     by_cases hij : i = j
     · subst j
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have hi0 := hV i hi
       have hdi := hd0 i hi
       refine le_add_of_le_of_nonneg ?_ (by positivity)
@@ -76,7 +77,7 @@ theorem weighted_gram_bessel (s : Finset ι) (V : ι → ℝ) (v : ι → E) (f 
           rw [norm_smul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hi0]
           ring
         _ ≤ C * d i := mul_le_mul_of_nonneg_right (hd i hi) hdi
-    · rw [if_neg (Ne.symm hij), zero_add]
+    · rw [ite_eq_right (Ne.symm hij), zero_add]
       exact gram_pair_bound (hV i hi) (hV j hj) hδ (ho i hi j hj hij) (b i) (b j)
   have hrow (i : ι) (hi : i ∈ s) :
       ‖inner ℂ (u i) (∑ j ∈ s, u j)‖ ≤
@@ -88,8 +89,8 @@ theorem weighted_gram_bessel (s : Finset ι) (V : ι → ℝ) (v : ι → E) (f 
     simp [hi, M, A]
   have hsum : ‖∑ i ∈ s, u i‖ ^ 2 ≤ (C + δ * M) * A := by
     have hn (x : E) : ‖inner ℂ x x‖ = ‖x‖ ^ 2 := by
-      rw [inner_self_eq_norm_sq_to_K, norm_pow, Complex.norm_real,
-        Real.norm_of_nonneg (norm_nonneg _)]
+      rw [inner_self_eq_norm_sq_to_K, norm_pow, RCLike.norm_ofReal,
+        abs_of_nonneg (norm_nonneg _)]
     rw [← hn, sum_inner]
     refine (norm_sum_le _ _).trans ((Finset.sum_le_sum hrow).trans ?_)
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,

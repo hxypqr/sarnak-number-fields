@@ -56,7 +56,7 @@ theorem pairs_le (k A : I → ℝ) (y : ℝ) (hk : ∀ p, 0 ≤ k p) :
     rw [Finset.mul_expect, Finset.expect_mul]
   unfold pairs
   calc
-    _ ≤ 𝔼 p, 𝔼 q, 2 * f p q + 2 * f q p := by
+    _ ≤ 𝔼 p, 𝔼 q, (2 * f p q + 2 * f q p) := by
       refine Finset.expect_le_expect fun p _ => Finset.expect_le_expect fun q _ => ?_
       by_cases h : p = q
       · subst q
@@ -70,6 +70,7 @@ theorem pairs_le (k A : I → ℝ) (y : ℝ) (hk : ∀ p, 0 ≤ k p) :
       rw [Finset.expect_comm _ _ (fun p q => f q p), hf]
       ring
 
+section
 variable [Nonempty I]
 
 /-- Unmarked pair distance is twice the variance of the row values. -/
@@ -140,5 +141,93 @@ theorem adaptive_observation_bound {R : Type} (W Y : V → ℝ) (k fitted : V �
   have h := observation_bound W Y k (A σ) hW hk
   simp only [hf, hd] at h
   linarith only [h, h₂ σ, h₁ σ]
+
+end
+
+/-- Weighted squared distance on a row, or on the product of rows and sites. -/
+def loss (w a b : V → ℝ) : ℝ := sites w (fun v => (a v - b v) ^ 2)
+
+private lemma loss_via (w a b z : V → ℝ) (hw : ∀ v, 0 ≤ w v) :
+    loss w a b ≤ 2 * loss w a z + 2 * loss w b z := by
+  unfold loss sites
+  simp only [Finset.mul_expect, ← Finset.expect_add_distrib]
+  refine Finset.expect_le_expect fun v _ => ?_
+  exact (mul_le_mul_of_nonneg_left (through (a v) (z v) (b v)) (hw v)).trans_eq (by ring)
+
+/-- Fit f to an anchor A using a as a competitor. Only the dictionary
+pair (f,a) needs a one-sided change of weights. This applies first to
+the composite rows (c = 1), then to the prime rows (c = 2), with the
+composite row index included in the latter site space. -/
+theorem fit_transfer (u w f a A Y : V → ℝ) (c δ : ℝ)
+    (hu : ∀ v, 0 ≤ u v) (hw : ∀ v, 0 ≤ w v) (hc : 0 ≤ c)
+    (hmin : loss u f A ≤ loss u a A)
+    (hchange : loss w f a ≤ c * loss u f a + δ) :
+    loss w f Y ≤ 16 * c * (loss u a Y + loss u A Y) + 2 * δ + 2 * loss w a Y := by
+  have h : loss u f a ≤ 8 * (loss u a Y + loss u A Y) := by
+    linarith only [loss_via u f a A hu, hmin, loss_via u a A Y hu]
+  have h' := loss_via w f Y a hw
+  have he : loss w Y a = loss w a Y := by
+    unfold loss sites
+    refine Finset.expect_congr rfl fun v _ => ?_
+    ring
+  rw [he] at h'
+  have h'' : c * loss u f a ≤ 8 * (c * (loss u a Y + loss u A Y)) :=
+    (mul_le_mul_of_nonneg_left h hc).trans_eq (by ring)
+  rw [mul_assoc (16 : ℝ) c]
+  linarith only [h', h'', hchange]
+
+/-- Prefix removal. Supply the signed, dilated row values as A and the
+prefix weights as w. Missing mass is placed at zero. -/
+def prefixValue (w A : I → ℝ) : ℝ := sites w A / max 1 (common w)
+
+theorem abs_prefixValue_le (w A : I → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hA : ∀ i, |A i| ≤ 1) : |prefixValue w A| ≤ 1 := by
+  have hm : 0 < max 1 (common w) := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  unfold prefixValue
+  rw [abs_div, abs_of_pos hm, div_le_iff₀ hm, one_mul]
+  refine le_trans ?_ (le_max_right _ _)
+  unfold sites common
+  rw [abs_le]
+  constructor
+  · rw [← Finset.expect_neg_distrib]
+    refine Finset.expect_le_expect fun i _ => ?_
+    simpa only [mul_neg_one] using mul_le_mul_of_nonneg_left (abs_le.mp (hA i)).1 (hw i)
+  · exact Finset.expect_le_expect fun i _ => mul_le_of_le_one_right (hw i) (abs_le.mp (hA i)).2
+
+/-- Jensen's estimate with the explicit cost of missing mass. No lower
+bound on the total weight is needed, including when every weight is zero. -/
+theorem prefixValue_error (w A : I → ℝ) (y : ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hy : |y| ≤ 1) :
+    (prefixValue w A - y) ^ 2 ≤ fit w A y + |1 - common w| := by
+  let m := max 1 (common w)
+  let c := prefixValue w A
+  have hm : 1 ≤ m := le_max_left _ _
+  have hm' : 0 < m := lt_of_lt_of_le zero_lt_one hm
+  have hgap : 0 ≤ m - common w := sub_nonneg.mpr (le_max_right _ _)
+  have hcost : m - common w ≤ |1 - common w| := by
+    unfold m
+    rcases le_total (common w) 1 with h | h
+    · rw [max_eq_left h]
+      exact le_abs_self _
+    · rw [max_eq_right h, sub_self]
+      exact abs_nonneg _
+  have hc : c * m = sites w A := (eq_div_iff hm'.ne').mp rfl
+  have hd : fit w A y - fit w A c =
+      2 * (c - y) * sites w A + (y ^ 2 - c ^ 2) * common w := by
+    unfold fit sites common
+    simp only [← Finset.expect_sub_distrib, Finset.mul_expect, ← Finset.expect_add_distrib]
+    refine Finset.expect_congr rfl fun i _ => ?_
+    ring
+  rw [← hc] at hd
+  have he : m * (c - y) ^ 2 + fit w A c + (m - common w) * c ^ 2 =
+      fit w A y + (m - common w) * y ^ 2 := by
+    linear_combination -hd
+  have hpos : 0 ≤ fit w A c :=
+    Finset.expect_nonneg fun i _ => mul_nonneg (hw i) (sq_nonneg _)
+  have hy' : y ^ 2 ≤ 1 := by nlinarith only [sq_abs y, hy, abs_nonneg y]
+  change (c - y) ^ 2 ≤ _
+  linarith only [he, hpos, mul_nonneg hgap (sq_nonneg c),
+    le_mul_of_one_le_left (sq_nonneg (c - y)) hm,
+    (mul_le_of_le_one_right hgap hy').trans hcost]
 
 end SarnakK.RecordFit

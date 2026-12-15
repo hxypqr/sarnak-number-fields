@@ -41,3 +41,8 @@ public import SarnakK.ExtraSquares
 public import SarnakK.Sampling
 public import SarnakK.RecordFit
 public import SarnakK.GramSelection
+public import SarnakK.ComplexErase
+public import SarnakK.LiftCRT
+public import SarnakK.TwoLabels
+public import SarnakK.LocalFactor
+public import SarnakK.Hellinger
