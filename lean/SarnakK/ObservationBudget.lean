@@ -49,12 +49,12 @@ theorem observation_budget (W : V → ℝ) (r : ∀ i, V → Z i)
     change t * (16 * (4*C) / M) = ε
     unfold t
     field_simp
-    <;> ring
+    ring
   have hu : t * (8 * C / Fintype.card I) = ε / 8 := by
     change t * (8 * C / M) = ε / 8
     unfold t
     field_simp
-    <;> ring
+    ring
   have hx : (Real.log (2 * Fintype.card J) + M * ε^2) / t ≤ 128 * C * ε := by
     rw [div_le_iff₀ ht]
     refine le_trans (add_le_add hlog le_rfl) ?_

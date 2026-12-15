@@ -23,6 +23,7 @@ variable {I V J : Type} [Fintype I] [Nonempty I] [DecidableEq I]
 def residueHit (r : ∀ i, V → Z i) (i : I) (x : Z i) (v : V) : ℝ :=
   if x = r i v then Fintype.card (Z i) else 0
 
+omit [Fintype I] [Nonempty I] [DecidableEq I] [Fintype V] [Nonempty V] in
 theorem residueHit_mean (r : ∀ i, V → Z i) (i : I) (v : V) :
     (𝔼 x, residueHit r i x v) = 1 := by
   rw [Fintype.expect_eq_sum_div_card]

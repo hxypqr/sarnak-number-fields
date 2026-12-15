@@ -46,8 +46,9 @@ theorem card_residues (w m : ℕ) :
     Fintype.card (Residues K w m) =
       (∏ p : Small w, p.val) ^ (Module.finrank ℚ K * (m+1)) := by
   unfold Residues
-  rw [Fintype.card_pi, Finset.prod_pow]
+  rw [Fintype.card_pi, ← Finset.prod_pow]
   refine Finset.prod_congr rfl fun p _ => ?_
+  unfold CubeSpace
   rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, card_modRing,
     pow_mul, pow_succ']
 
