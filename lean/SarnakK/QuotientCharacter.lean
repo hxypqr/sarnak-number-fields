@@ -34,10 +34,10 @@ def quotientUnitHom : Rˣ →* ℂˣ where
         ψ (Additive.ofMul ((QuotientGroup.mk' H y)⁻¹))
     rw [map_mul]
     refine Eq.trans (congrArg (fun t : Rˣ ⧸ H => ψ (Additive.ofMul t))
-      ((mul_inv_rev (QuotientGroup.mk' H x) (QuotientGroup.mk' H y)).trans
-        (mul_comm _ _))) ?_
-    exact ψ.map_add_eq_mul (Additive.ofMul ((QuotientGroup.mk' H x)⁻¹))
-      (Additive.ofMul ((QuotientGroup.mk' H y)⁻¹))
+      (mul_inv_rev (QuotientGroup.mk' H x) (QuotientGroup.mk' H y))) ?_
+    rw [mul_comm (ψ (Additive.ofMul ((QuotientGroup.mk' H x)⁻¹)))]
+    exact ψ.map_add_eq_mul (Additive.ofMul ((QuotientGroup.mk' H y)⁻¹))
+      (Additive.ofMul ((QuotientGroup.mk' H x)⁻¹))
 
 def quotientCharacter : MulChar R ℂ := MulChar.ofUnitHom (quotientUnitHom H ψ)
 

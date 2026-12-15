@@ -49,7 +49,8 @@ theorem progression_trivial (hb : 0 < b) (χ : MulChar (labelRing K b) ℂ)
   have hφ : φ (arch K (m : 𝓞 K)) = 1 := by
     rw [he, hhom _ (Nat.cast_pos.mpr hm) 1 one_ne_zero, map_one, h1]
   have ht := hp (m : 𝓞 K) (Nat.cast_ne_zero.mpr hm.ne') hu
-  rw [hr, χ.map_one, hφ, one_mul, Ideal.absNorm_span_natCast, Nat.cast_pow, Real.log_pow] at ht
+  rw [hr, χ.map_one, hφ, one_mul, Ideal.absNorm_span_natCast,
+    NumberField.RingOfIntegers.rank K, Nat.cast_pow, Real.log_pow] at ht
   have hm' : (m : ℝ) = (n : ℝ) * b + 1 := by simp [m]
   rw [← hm', mul_assoc]
   exact ht.symm

@@ -425,6 +425,32 @@ from the shifted line. [HeckeContour](SarnakK/HeckeContour.lean)
 shifts the regular part from $2$ to $7/8+1/100$ with explicit
 vertical integrability and horizontal decay hypotheses.
 
+[HeckeLocalZeros](SarnakK/HeckeLocalZeros.lean) bounds the number of
+nearby zeros, with multiplicities, by five times the sum of the real
+parts of their reciprocal differences at real part two. Under explicit
+bounds for this sum and the remainder of the partial fraction formula,
+[HeckeShiftBound](SarnakK/HeckeShiftBound.lean) derives the regular
+integral estimate from four powers of decay of the weight. In particular,
+[HeckeDecay](SarnakK/HeckeDecay.lean) supplies vertical integrability,
+decay on the horizontal sides and the exponent of the shifted line.
+
+[PoleRectangle](SarnakK/PoleRectangle.lean) computes the contribution
+of a pole by integrating logarithm branches along four sides.
+[WeightedPole](SarnakK/WeightedPole.lean) removes the singularity in the
+difference quotient of the weight. [ShiftPole](SarnakK/ShiftPole.lean)
+then computes the residue term in the vertical parametrization under
+explicit convergence conditions.
+
+[HeckeDerivative](SarnakK/HeckeDerivative.lean) differentiates the
+Dirichlet series on the index set of integral ideals using absolute
+convergence on a line to the left. [IdealDivisorLog](SarnakK/IdealDivisorLog.lean)
+expresses the logarithm of the norm of a nonzero integral ideal as a sum
+over positive powers of prime ideals dividing it. [HeckePrimeSeries](SarnakK/HeckePrimeSeries.lean)
+uses absolute convergence to exchange these sums, expressing the
+negative logarithmic derivative as a series over prime ideal powers.
+[HeckePrimeIntegral](SarnakK/HeckePrimeIntegral.lean) gives the
+termwise integral on any vertical line of real part greater than one.
+
 [NormPowerTest](SarnakK/NormPowerTest.lean) tests a putative norm power
 on $1+bn$. [ResidueRays](SarnakK/ResidueRays.lean) rounds in the
 mixed archimedean space using the integral lattice of the field.

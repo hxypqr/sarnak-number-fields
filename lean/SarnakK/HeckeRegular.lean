@@ -28,6 +28,7 @@ structure Regularized {K : Type} [Field K] [NumberField K] (χ : HeckeCharacter 
   pole_re : ∀ p, pole = some p → p.re = 1
   series : ∀ s : ℂ, 1 < s.re →
     HasSum (fun I : Ideal (𝓞 K) => coeff χ I * (Ideal.absNorm I : ℂ) ^ (-s)) (f s)
+  nonzero : ∀ s : ℂ, 1 < s.re → f s ≠ 0
   entire : Differentiable ℂ F
   free : ∀ s : ℂ, 7 / 8 < s.re → F s ≠ 0
   split : ∀ s : ℂ, 7 / 8 < s.re → pole ≠ some s →
@@ -40,9 +41,11 @@ theorem regularize (h : Hypothesis K) (χ : HeckeCharacter K) :
   obtain ⟨f,P,hP,hf,hpole,hseries,hfree⟩ := h χ
   have hd (s : ℂ) (hs : s ∉ P) : DifferentiableAt ℂ f s :=
     hf.differentiableAt (hP.finite.isClosed.isOpen_compl.mem_nhds hs)
+  have hn (s : ℂ) (hs : 1 < s.re) : f s ≠ 0 :=
+    hfree s (by linarith) (fun ht => hs.ne (hpole s ht).1.symm)
   rcases P.eq_empty_or_nonempty with he | ⟨p,hp⟩
   · subst P
-    exact ⟨⟨f,none,f,by simp,hseries,fun s => hd s (by simp),
+    exact ⟨⟨f,none,f,by simp,hseries,hn,fun s => hd s (by simp),
       fun s hs => hfree s hs (by simp),fun s _ _ => by simp [polar]⟩⟩
   obtain ⟨hp₁,g,hg,hg₀,he⟩ := hpole p hp
   let L : ℂ → ℂ := fun z => z - p
@@ -53,7 +56,7 @@ theorem regularize (h : Hypothesis K) (χ : HeckeCharacter K) :
     filter_upwards [hn] with z hz
     change (if z = p then g p else f z * L z) = f z * L z
     exact ite_eq_right hz
-  refine ⟨⟨f,some p,F,?_,hseries,?_,?_,?_⟩⟩
+  refine ⟨⟨f,some p,F,?_,hseries,hn,?_,?_,?_⟩⟩
   · intro q hq
     cases hq
     exact hp₁
@@ -83,7 +86,6 @@ theorem regularize (h : Hypothesis K) (χ : HeckeCharacter K) :
     have hL : HasDerivAt L 1 s := (hasDerivAt_id' s).sub_const p
     have hlog : logDeriv L s = (s - p)⁻¹ := by
       rw [logDeriv_apply, hL.deriv, one_div]
-      rfl
     rw [(logDeriv_congr_nhds (heq s hsp)).eq_of_nhds, logDeriv_mul s
       (hfree s hs (hne s hsp)) (show L s ≠ 0 from sub_ne_zero.mpr hsp)
       (hd s (hne s hsp)) hL.differentiableAt, hlog, polar]

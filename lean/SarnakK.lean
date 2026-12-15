@@ -266,3 +266,13 @@ public import SarnakK.ResidueRays
 public import SarnakK.PrincipalPole
 public import SarnakK.HeckeRegular
 public import SarnakK.HeckeContour
+public import SarnakK.HeckeDecay
+public import SarnakK.HeckeLocalZeros
+public import SarnakK.HeckeShiftBound
+public import SarnakK.PoleRectangle
+public import SarnakK.HeckeDerivative
+public import SarnakK.WeightedPole
+public import SarnakK.IdealDivisorLog
+public import SarnakK.ShiftPole
+public import SarnakK.HeckePrimeSeries
+public import SarnakK.HeckePrimeIntegral
