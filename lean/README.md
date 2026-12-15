@@ -508,14 +508,67 @@ the zero-free input. These results are cited as an explicit hypothesis.
 The Lean proof applies the identity theorem to the normalized
 continuation, then checks the restriction on principal ideals.
 
-[CircleExtension](SarnakK/CircleExtension.lean) proves the algebraic
-extension step for an injective homomorphism of commutative groups.
-It constructs all integral roots in the circle and uses the extension
-property of divisible abelian groups. The passage from that algebraic
-extension to an idèle class character with the specified coefficients,
-the growth
-estimate in the conductor aspect, the class average and the unit
-lattice expansion needed for the sum over elements remain open.
+### Class twists and prime generators
+
+[CircleExtension](SarnakK/CircleExtension.lean) constructs integral roots
+in the circle and uses divisibility to extend an algebraic character.
+[OpenExtension](SarnakK/OpenExtension.lean) proves continuity for an
+extension from an open subgroup and descends modulo principal idèles.
+[LocalExtension](SarnakK/LocalExtension.lean) proves independence of the
+uniformizer at unramified places. [IdeleOpen](SarnakK/IdeleOpen.lean)
+and [PrincipalExtension](SarnakK/PrincipalExtension.lean) identify an
+open subgroup with arbitrary infinite components and units at all finite
+places. Compatibility with the diagonal on this subgroup reduces to
+global units. [IdealExtension](SarnakK/IdealExtension.lean) constructs a
+representative for each nonzero integral ideal and computes the value
+on a principal ideal whenever its prime factors are unramified.
+
+[IdealClass](SarnakK/IdealClass.lean) characterizes the class of a prime
+ideal. [IdeleProduct](SarnakK/IdeleProduct.lean) takes the product of
+these classes with exponents given by the negative logarithms of the
+finite valuations. [PrincipalClass](SarnakK/PrincipalClass.lean) uses
+fractional ideal factorization to kill principal idèles. This gives
+the map with open kernel in [IdeleClassMap](SarnakK/IdeleClassMap.lean).
+[UnramifiedTwist](SarnakK/UnramifiedTwist.lean) and
+[TwistCoefficient](SarnakK/TwistCoefficient.lean) pull the class
+characters back along this map. Twisting preserves the ramification
+test and all principal ideal coefficients.
+
+[ClassAverage](SarnakK/ClassAverage.lean) and
+[SmoothClass](SarnakK/SmoothClass.lean) project onto any ideal class.
+The normalized average preserves a common absolute error bound.
+[ZetaPole](SarnakK/ZetaPole.lean) groups the series by absolute norm and
+uses the nonzero Dedekind zeta residue to locate the trivial pole.
+[ClassPole](SarnakK/ClassPole.lean) uses the norm-character alternative
+and the prescribed values on principal ideals to show that at most one
+class twist contributes a pole. A nontrivial finite or angular character
+rules out that pole.
+
+In [ClassPrimeEstimate](SarnakK/ClassPrimeEstimate.lean),
+`smooth_count_class` gives, with $h_K$ the order of the ideal class group,
+
+$$
+\left|\sum_{[\mathfrak p]=c} \log N\mathfrak p\,
+ f(N\mathfrak p/X) - \frac{X\,\mathcal M f(1)}{h_K}\right|
+ \le \mathrm{classError}.
+$$
+
+Here $f$ is smooth with support in a compact subinterval of the positive
+axis. The displayed result assumes `Hypothesis K`, `NormAlternative K`
+and `DiskGrowth` for the chosen continuations of all class twists.
+The two powers of $X$ in the error are $7/8+1/100$ and any fixed
+$\theta>1/2$. The accompanying factors are explicit in `classError`.
+
+[GeneratorSum](SarnakK/GeneratorSum.lean) groups prime elements by their
+principal ideals. A common radial support makes the ideal sum finite,
+even for an infinite family of angular modes.
+[GeneratorEstimate](SarnakK/GeneratorEstimate.lean) sums the nontrivial
+mode estimates under a fibrewise expansion and a summable error budget.
+To apply this to the manuscript's prime-element weights one still needs
+the concrete continuous character on the open subgroup with the required
+residue and angular values, the growth estimate in the conductor aspect,
+the unit-lattice expansion and the bounds for its coefficients.
+The argument also needs to account for primes omitted at the modulus.
 
 ### Conditions that still need checking on concrete data
 

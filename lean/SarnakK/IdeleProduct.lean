@@ -55,7 +55,7 @@ theorem ideleClassProd_apply (a : IdeleGroup (𝓞 K) K) :
 theorem ideleClassProd_local (v : HeightOneSpectrum (𝓞 K)) (u : (v.adicCompletion K)ˣ) :
     ideleClassProd K (IdeleGroup.ofAdicCompletion (𝓞 K) K v u) =
       primeClass K v ^ (-(WithZero.log (Valued.v (u : v.adicCompletion K)) : ℤ)) := by
-  letI := Classical.decEq (HeightOneSpectrum (𝓞 K))
+  let := Classical.decEq (HeightOneSpectrum (𝓞 K))
   have h (w : HeightOneSpectrum (𝓞 K)) :
       (IdeleGroup.ofAdicCompletion (𝓞 K) K v u).val.2 w =
         Pi.mulSingle (M := fun t : HeightOneSpectrum (𝓞 K) => t.adicCompletion K)

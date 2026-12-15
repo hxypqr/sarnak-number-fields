@@ -29,7 +29,7 @@ structure ClassMap (K : Type) [Field K] [NumberField K] where
 namespace ClassMap
 variable {K : Type} [Field K] [NumberField K] (C : ClassMap K)
 
-private def asCircle {G : Type} [CommGroup G] [Fintype G]
+def asCircle {G : Type} [CommGroup G] [Fintype G]
     (ψ : AddChar (Additive G) ℂ) : G →* Circle where
   toFun x := ⟨ψ (Additive.ofMul x), mem_sphere_zero_iff_norm.mpr (ψ.norm_apply (Additive.ofMul x))⟩
   map_one' := by
@@ -39,7 +39,7 @@ private def asCircle {G : Type} [CommGroup G] [Fintype G]
     apply Circle.ext
     exact ψ.map_add_eq_mul (Additive.ofMul x) (Additive.ofMul y)
 
-def pull (ψ : AddChar (Additive (ClassGroup (𝓞 K))) ℂ) : HeckeCharacter K := by
+def pull (C : ClassMap K) (ψ : AddChar (Additive (ClassGroup (𝓞 K))) ℂ) : HeckeCharacter K := by
   let w := (asCircle ψ).comp C.toClass
   refine ⟨w, continuous_of_tendsto_nhds_one w ?_⟩
   refine tendsto_const_nhds.congr' ?_
@@ -48,7 +48,7 @@ def pull (ψ : AddChar (Additive (ClassGroup (𝓞 K))) ℂ) : HeckeCharacter K 
   change 1 = asCircle ψ (C.toClass x)
   rw [hx, map_one]
 
-def twist (χ : HeckeCharacter K) (ψ : AddChar (Additive (ClassGroup (𝓞 K))) ℂ) :
+def twist (C : ClassMap K) (χ : HeckeCharacter K) (ψ : AddChar (Additive (ClassGroup (𝓞 K))) ℂ) :
     HeckeCharacter K := χ * C.pull ψ
 
 variable (χ : HeckeCharacter K) (ψ : AddChar (Additive (ClassGroup (𝓞 K))) ℂ)

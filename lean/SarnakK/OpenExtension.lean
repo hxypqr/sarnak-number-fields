@@ -68,8 +68,11 @@ theorem extend_idele {K : Type} [Field K] [NumberField K]
       ψ (QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 K) K) u) = χ u := by
   let P := IdeleGroup.principalSubgroup (𝓞 K) K
   have hq : IsOpenMap (QuotientGroup.mk' P) := QuotientGroup.isOpenMap_coe (N := P)
-  refine extend_open_map ((QuotientGroup.mk' P).comp U.subtype)
-    (hq.comp hU.isOpenMap_subtype_val) χ ?_
+  let i : U →* IdeleClassGroup (𝓞 K) K := (QuotientGroup.mk' P).comp U.subtype
+  have hi : IsOpenMap i := by
+    change IsOpenMap ((QuotientGroup.mk' P) ∘ (Subtype.val : U → IdeleGroup (𝓞 K) K))
+    exact hq.comp hU.isOpenMap_subtype_val
+  refine extend_open_map i hi χ ?_
   intro u hu
   exact hk u ((QuotientGroup.eq_one_iff (N := P) (u : IdeleGroup (𝓞 K) K)).mp hu)
 

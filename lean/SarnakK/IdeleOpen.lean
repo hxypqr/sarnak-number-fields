@@ -37,7 +37,7 @@ theorem idele_units_open (K : Type) [Field K] [NumberField K] :
     rw [he]
     exact ho
   ext a
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
   let u (v : HeightOneSpectrum (𝓞 K)) : (v.adicCompletion K)ˣ :=
     ⟨a.val.2 v, a.inv.2 v,
       congrArg (fun x : AdeleRing (𝓞 K) K => x.2 v) a.val_inv,

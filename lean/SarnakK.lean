@@ -301,3 +301,10 @@ public import SarnakK.UnramifiedTwist
 public import SarnakK.TwistCoefficient
 public import SarnakK.IdeleClassMap
 public import SarnakK.SmoothClass
+public import SarnakK.PrincipalExtension
+public import SarnakK.IdealExtension
+public import SarnakK.ZetaPole
+public import SarnakK.ClassPole
+public import SarnakK.ClassPrimeEstimate
+public import SarnakK.GeneratorSum
+public import SarnakK.GeneratorEstimate
