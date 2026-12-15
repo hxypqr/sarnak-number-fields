@@ -54,3 +54,10 @@ public import SarnakK.Resample
 public import SarnakK.FiniteMax
 public import SarnakK.RecordExtension
 public import SarnakK.BoundedDifferences
+public import SarnakK.KaiForms
+public import SarnakK.EulerTail
+public import SarnakK.PrimeModel
+public import SarnakK.MarkAverage
+public import SarnakK.PairLipschitz
+public import SarnakK.RowTail
+public import SarnakK.CommonObservation

@@ -206,6 +206,30 @@ have to be established for the constructions in the manuscript.
 | [ComplexErase](SarnakK/ComplexErase.lean) | Complex test words, growing row bounds and adaptive selection. The row estimate uses the unmarked and marked site masses. |
 | [BoundedDifferences](SarnakK/BoundedDifferences.lean) | Uniform concentration for records selected after drawing the independent residues. Combines [resampling](SarnakK/Resample.lean), a [two-sided exponential bound](SarnakK/FiniteMax.lean) and [extension from a common good set](SarnakK/RecordExtension.lean). |
 
+### From local factors to the prime model
+
+[KaiForms](SarnakK/KaiForms.lean) checks the finite-index condition for
+scaled cube vertices and the use of two separate copies for a single
+form. [EulerTail](SarnakK/EulerTail.lean) gives convergence of the
+Euler product with a uniform tail error of order $1/w$ at fixed order.
+[PrimeModel](SarnakK/PrimeModel.lean) defines the principal von Mangoldt
+weight and the normalized small-prime model. Under the explicit
+mixed-moment formula `PrimeMixedInput`, it proves `primeModel_iterated_limit`
+by expanding the product over cube vertices. Establishing the mixed-moment
+formula for the actual prime boxes still requires the linear forms theorem
+and the lattice count.
+
+### From independent marks to a common observation
+
+[CommonObservation](SarnakK/CommonObservation.lean) uses
+[MarkAverage](SarnakK/MarkAverage.lean), [PairLipschitz](SarnakK/PairLipschitz.lean)
+and [RowTail](SarnakK/RowTail.lean). Its theorem `RecordFit.common_observation`
+starts with one- and two-row mass bounds and fits that agree at hits. It
+controls the common observation even when the record is selected from the
+entire residue vector. To apply it one still needs the arithmetic construction
+of the records, the row bounds, the estimates for the fitted rows and the
+asymptotic parameter choices.
+
 ## Open obligations
 
 `recovery_iff_multi_shift` reduces fixed-order recovery to periodic

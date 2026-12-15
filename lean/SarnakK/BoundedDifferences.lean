@@ -33,7 +33,7 @@ private lemma mean_diff {X : Type} [Fintype X] [Nonempty X] (f g : X → ℝ)
 /-- The resampling induction. The function already includes the Laplace parameter. -/
 theorem resampling_mgf (s : Finset I) (f : (∀ i, Z i) → ℝ)
     (hs : ∀ z y, (∀ i ∈ s, z i = y i) → f z = f y)
-    {c : ℝ} (hc : 0 ≤ c) (hsmall : c ≤ 1/2)
+    {c : ℝ} (_hc : 0 ≤ c) (hsmall : c ≤ 1/2)
     (hl : ∀ i ∈ s, ∀ z y, (∀ j, j ≠ i → z j = y j) → |f z - f y| ≤ c) :
     (𝔼 z, Real.exp (f z)) ≤ Real.exp ((𝔼 z, f z) + s.card * c^2) := by
   induction s using Finset.induction_on generalizing f with
