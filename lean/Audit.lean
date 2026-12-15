@@ -447,3 +447,6 @@ import SarnakK
 #print axioms SarnakK.OrdinaryRows.forms_of_volume
 #print axioms SarnakK.OrdinaryRows.cancellation
 #print axioms SarnakK.both_of_interval_and_records
+#print axioms SarnakK.OrdinaryRows.count
+#print axioms SarnakK.records_of_rows
+#print axioms SarnakK.both_of_interval_and_rows

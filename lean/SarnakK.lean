@@ -134,3 +134,4 @@ public import SarnakK.DigitInverse
 public import SarnakK.KaiVolume
 public import SarnakK.MitsuiScale
 public import SarnakK.OrdinaryRows
+public import SarnakK.CitedInputs

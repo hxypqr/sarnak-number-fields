@@ -51,7 +51,7 @@ private theorem code_count (e : Coordinates K) (s : ℕ) {H : ℕ} (hH : 0 < H) 
   let N := (4 * H) ^ d
   have hcard : (cubesIn (intSegment N) s).card ≤ N ^ (s+1) := by
     refine (Finset.card_le_univ _).trans ?_
-    simp [Fintype.card_fun, card_intSegment, pow_succ, mul_comm]
+    simp [card_intSegment, pow_succ, mul_comm]
   refine hcard.trans ?_
   unfold N
   rw [← pow_mul, mul_pow, mul_pow (4 : ℕ) (s+1), mul_assoc]
