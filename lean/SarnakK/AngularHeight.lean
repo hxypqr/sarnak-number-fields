@@ -46,8 +46,7 @@ theorem exists_angHeight (χ : AngQuot K →ₜ* Circle) :
     ∃ n : ℕ, ∀ x ∈ angBall K n, ‖(χ x : ℂ) - 1‖ ≤ 1/2 := by
   let q := QuotientGroup.mk' (normUnits K).range
   let F : ↥(normOne K) → mixedEmbedding.mixedSpace K := fun u => u.val.val
-  have hi : IsEmbedding F :=
-    Units.isOpenEmbedding_val.isEmbedding.comp IsEmbedding.subtypeVal
+  have hi : IsEmbedding F := (normOne_closedEmbedding K).isEmbedding
   have hq : Continuous q := QuotientGroup.continuous_mk
   have hc : Continuous (fun u => (χ (q u) : ℂ)) :=
     continuous_subtype_val.comp (χ.continuous.comp hq)

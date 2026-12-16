@@ -56,7 +56,8 @@ theorem coordinate_phase (p : mixedSpace K →+* ℂ) (hp : Continuous p) :
   have hz : Continuous z := hp.comp (hv.comp continuous_subtype_val)
   let f (x : ↥(normOne K)) := z x / (‖z x‖ : ℂ)
   have hf (x : ↥(normOne K)) : ‖f x‖ = 1 := by
-    rw [f, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
+    unfold f
+    rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
     exact div_self (norm_ne_zero_iff.mpr (hne x))
   have hc : Continuous f := hz.div (Complex.continuous_ofReal.comp hz.norm)
     (fun x => Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (hne x)))

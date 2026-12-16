@@ -350,3 +350,7 @@ public import SarnakK.UntwistedMain
 public import SarnakK.PrimeSamples
 public import SarnakK.SampleTwists
 public import SarnakK.ModeSaving
+public import SarnakK.CompactCurves
+public import SarnakK.ProfileWindow
+public import SarnakK.SmoothSlice
+public import SarnakK.ProfileSmooth

@@ -631,9 +631,9 @@ associates of each prime generator and recover the same radial support.
 [RayBudget](SarnakK/RayBudget.lean) gives both summability statements.
 The resulting [smooth_residue](SarnakK/SmoothResidue.lean) estimates
 
-$
+$$
 \sum_{(p)\ {\rm prime}}\log N(p)\,\eta(p)\,W(p/Q)
-$
+$$
 
 for a nontrivial residue character and a compactly supported continuous
 weight in a positive norm annulus. The sum counts elements. Its bound
@@ -656,7 +656,14 @@ itself and one on its fourth radial derivative.
 [profile_estimate](SarnakK/ProfileEstimate.lean) thus require translation
 bounds on the periodized function and its fourth radial derivative,
 together with smooth dependence on the radius. The order of differencing
-is the real dimension of the mixed space plus five. No choice of
+is the real dimension of the mixed space plus five.
+[ProfileWindow](SarnakK/ProfileWindow.lean) finds a finite set of units
+that works for all radii on a compact set of representatives.
+[SmoothSlice](SarnakK/SmoothSlice.lean) gives joint continuity of the
+radial derivatives, including across zero. [CompactCurves](SarnakK/CompactCurves.lean)
+and [ProfileSmooth](SarnakK/ProfileSmooth.lean) deduce smoothness in the
+supremum norm from smoothness of the original weight supported away
+from norm zero. No choice of
 Fourier basis, shell counts or coefficient bounds remains as an input
 to this estimate. Establishing the profile and conductor bounds for
 the manuscript weights remains open.

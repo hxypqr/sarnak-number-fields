@@ -1361,3 +1361,15 @@ import SarnakK
 #print axioms SarnakK.Hecke.prime_samples
 #print axioms SarnakK.Frequency.residue_twists_of_weights
 #print axioms SarnakK.Hecke.mode_saving
+#print axioms SarnakK.Hecke.compactCurve_hasDerivAt
+#print axioms SarnakK.Hecke.compactCurve_iteratedDeriv
+#print axioms SarnakK.Hecke.compactCurve_smooth
+#print axioms SarnakK.Hecke.compact_direction_support
+#print axioms SarnakK.Hecke.radialSlice_window
+#print axioms SarnakK.Hecke.radialProfile_window
+#print axioms SarnakK.Hecke.radialProfile_zero_of_lt
+#print axioms SarnakK.Hecke.sliceValue_smooth
+#print axioms SarnakK.Hecke.sliceValue_continuous
+#print axioms SarnakK.Hecke.profile_pointwise
+#print axioms SarnakK.Hecke.profile_deriv_continuous
+#print axioms SarnakK.Hecke.profile_smooth

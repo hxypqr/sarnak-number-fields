@@ -109,7 +109,8 @@ theorem angular_representatives :
   have hq : QuotientGroup.mk' (normUnits K).range (normUnits K e) = 1 :=
     (QuotientGroup.eq_one_iff (N := (normUnits K).range) _).mpr ⟨e,rfl⟩
   refine ⟨u, subset_closure (mem_normLeOne.mpr ⟨hcone,hu.le⟩), ?_⟩
-  rw [show u = normUnits K e * x from rfl, map_mul, hq, one_mul, hx]
+  rw [show u = normUnits K e * x from rfl, map_mul, hq]
+  exact (one_mul (QuotientGroup.mk' (normUnits K).range x)).trans hx
 
 instance angQuotCompact : CompactSpace (AngQuot K) := by
   obtain ⟨A,hA,hs⟩ := angular_representatives K
