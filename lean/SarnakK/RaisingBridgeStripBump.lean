@@ -67,7 +67,7 @@ theorem smooth_rim_le (A : BallSupply K) (u : ℕ) :
     have hd : radialDistance u q ≤ A.r-stripWidth u :=
       le_of_not_gt (fun h => hn (Finset.mem_filter.mpr ⟨hq,h⟩))
     have he : smoothWeight w u q = 1 :=
-      w.one_of_mem_closedBall (Metric.mem_closedBall.mpr (hd.trans (le_max_right _ _)))
+      windowBump_inner w (hd.trans (le_max_right _ _))
     unfold a
     rw [he,sub_self]
   unfold realMass smoothMass

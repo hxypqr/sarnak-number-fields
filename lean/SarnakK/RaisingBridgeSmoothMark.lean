@@ -1,12 +1,13 @@
 module
 
 public import SarnakK.HeckeBridgeProfiles
+public import SarnakK.CharBridgeBump
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
 # A smooth second prime mark
 
-The smooth weight is fixed before the dyadic index. Its two radii
+The two radii determine an explicit smooth product cutoff. They
 are coordinates in the archimedean space divided by the prime
 radius. It equals one on the entire smaller closed ball.
 -/
@@ -24,7 +25,7 @@ open Hecke Frequency
 local notation "V" => mixedEmbedding.mixedSpace K
 
 def smoothWeight (w : ContDiffBump (1 : V)) (u : ℕ) (q : 𝓞 K) : ℝ :=
-  w (((2^u : ℕ) : ℝ)⁻¹ • arch K q)
+  windowBump w (((2^u : ℕ) : ℝ)⁻¹ • arch K q)
 
 def smoothMass (A : BallSupply K) (w : ContDiffBump (1 : V)) (u : ℕ) : ℝ :=
   ∑ q ∈ A.T (2^u), smoothWeight w u q / ‖normN q‖
@@ -33,13 +34,12 @@ def smoothMark (A : BallSupply K) (w : ContDiffBump (1 : V)) (u : ℕ) (n : 𝓞
   weightedMark (A.T (2^u)) (fun q => smoothWeight w u q / smoothMass A w u) n
 
 theorem smoothWeight_bounds (w : ContDiffBump (1 : V)) (u : ℕ) (q : 𝓞 K) :
-    0 ≤ smoothWeight w u q ∧ smoothWeight w u q ≤ 1 := ⟨w.nonneg,w.le_one⟩
+    0 ≤ smoothWeight w u q ∧ smoothWeight w u q ≤ 1 := ⟨windowBump_nonneg w _,windowBump_le_one w _⟩
 
 theorem smoothWeight_inner {A : BallSupply K} {w : ContDiffBump (1 : V)}
     (ha : A.r ≤ w.rIn) {u : ℕ} {q : 𝓞 K} (hq : q ∈ A.T (2^u)) :
     smoothWeight w u q = 1 := by
-  exact w.one_of_mem_closedBall (Metric.ball_subset_closedBall
-    (Metric.ball_subset_ball ha ((A.full _ q).mp hq).2.2))
+  exact windowBump_inner w ((Metric.mem_ball.mp ((A.full _ q).mp hq).2.2).le.trans ha)
 
 theorem smoothMass_bounds (A : BallSupply K) (w : ContDiffBump (1 : V)) (u : ℕ) :
     0 ≤ smoothMass A w u ∧ smoothMass A w u ≤ realMass (A.T (2^u)) := by

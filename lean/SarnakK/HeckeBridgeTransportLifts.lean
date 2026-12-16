@@ -40,7 +40,7 @@ local orbit. The smooth discrepancy is lifted with inverse sign, since
 it appears on the right of the local smooth term. -/
 structure Bounds (a : Alternative S) (e : Coordinates K) (P : Finset (𝓞 K)) (N : ℕ)
     (s : Sizes (𝓞 K → G)) (p q w : Sizes (𝓞 K → B)) : Prop where
-  ambient : ∃ U, HasGrades e U ∧ S.image ≤ U
+  unique_projection : S.UniqueProjection
   graded : HasGrades e S.paths
   denominator : 0 < a.q
   laws : Laws a.D a.degree a.X
@@ -85,13 +85,12 @@ theorem realize_table (c : a.Bounds e P N s p q w)
   obtain ⟨R,hR,hD,hq⟩ := c.global_rat _ (z.good i).rat
   obtain ⟨u,ha,ha',hs⟩ := c.lift_smooth _ hi.left hi.small
   obtain ⟨y,hy,hy',hy''⟩ := c.lift_rat _ hi.right hi.rat
-  obtain ⟨U,hU,hU'⟩ := c.ambient
   simp only [Pair.error,Pi.mul_apply,Pi.inv_apply,Function.comp_apply,mul_inv_rev,inv_inv] at ha' hy'
   have ht : Transported (a.T.rebase ((z.value i).modify S.base)) S d.val
       (origin e N P d r) ε γ (z.value i).left (z.value i).right :=
     ⟨fun n => congrFun ((z.value i).reconstruct S.base) n,c.smooth_image _ (z.good i).small,
       ⟨R,hR,hD⟩,⟨u,ha,ha'⟩,⟨y,hy,hy'⟩⟩
-  exact ⟨i,a.realizes_of_lifts ht hd c.graded hU hU' he hr hf h hl hR hD ha ha' hy hy'
+  exact ⟨i,a.realizes_of_lifts ht hd c.graded c.unique_projection he hr hf h hl hR hD ha ha' hy hy'
     (hs ε he hε d r hd) ⟨c.denominator,c.laws,c.map,c.zero,hq,c.rat_bound _ hr hγ,hy''⟩⟩
 
 end Alternative
