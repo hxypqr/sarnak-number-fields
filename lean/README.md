@@ -1691,3 +1691,27 @@ of presentations, with coordinate degrees set by their group weights.
   uniform prime ball estimate are also explicit premises.
   A successful axiom audit checks the proofs of these implications.
   It does not discharge their premises.
+
+## Conditional conclusion with fixed probe orders
+
+[Hecke.both_of_ordered_models](SarnakK/TowerOrderedConclusion.lean)
+proves the conjunction of Theorems 1.2 and 1.1 from the following data.
+
+* `InverseOrders` and `KaiLinear` are quantitative external inputs.
+  The order restriction in [TowerOrders.lean](SarnakK/TowerOrders.lean)
+  is fixed before the accuracy varies. The prime ball estimates used in
+  this implication follow from the linear prime input.
+* `Realizes` and `Sized` must connect the inverse theorem presentations
+  to the required integral graded models. `Starts` still requires the
+  product descent for those models.
+* Under the Hecke hypothesis one must establish `LowConductor` and
+  `FinalComparisons`. The latter includes the common nilmanifold
+  reduction and the high frequency prime estimate.
+
+[GraphTable.lean](SarnakK/GraphTable.lean) bounds the number of
+automorphisms arising from a full rank bounded matrix equation.
+[SignBridgeGraphHorizontal.lean](SarnakK/SignBridgeGraphHorizontal.lean)
+extracts a network after the horizontal exclusions.
+[EdgeParseval.lean](SarnakK/EdgeParseval.lean) proves the two-point
+Fourier identity used in the expansion estimate. These are intermediate
+steps. The full implication from the Hecke hypothesis remains open here.

@@ -24,10 +24,10 @@ variable {G : Type} [Group G] {r : ℕ} (M : GradedGroup G r)
 def Highest (x : G) : Prop :=
   ∀ j, M.coord x j ≠ 0 → ∀ i, M.weight i ≤ M.weight j
 
-theorem mul_highest (h₀ : M.coord 1 = 0) {x y : G}
-    (h : M.Highest x ∨ M.Highest y) :
-    M.coord (x*y) = M.coord x + M.coord y := by
-  funext i
+theorem mul_coordinate (h₀ : M.coord 1 = 0) {x y : G} {i : Fin r}
+    (h : (∀ j, M.coord x j ≠ 0 → M.weight i ≤ M.weight j) ∨
+      (∀ j, M.coord y j ≠ 0 → M.weight i ≤ M.weight j)) :
+    M.coord (x*y) i = M.coord x i + M.coord y i := by
   let w := Sum.elim M.weight M.weight
   have hw : ∀ j, 0 < w j := by rintro (j|j) <;> exact M.positive j
   let a := Sum.elim (M.coord x) (0 : Space r)
@@ -54,15 +54,21 @@ theorem mul_highest (h₀ : M.coord 1 = 0) {x y : G}
     · rw [add_comm a b,add_comm (f a)]
       apply eval_split hw (M.mulDegree i)
       rintro (j|j) hj
-      · exact ⟨h j hj i,rfl⟩
+      · exact ⟨h j hj,rfl⟩
       exact (hj rfl).elim
     apply eval_split hw (M.mulDegree i)
     rintro (j|j) hj
     · exact (hj rfl).elim
-    exact ⟨h j hj i,rfl⟩
+    exact ⟨h j hj,rfl⟩
   rw [ha',hz,add_zero,ha,hb] at hh
   rw [M.mulLaw]
   exact hh
+
+theorem mul_highest (h₀ : M.coord 1 = 0) {x y : G}
+    (h : M.Highest x ∨ M.Highest y) :
+    M.coord (x*y) = M.coord x + M.coord y := by
+  funext i
+  exact M.mul_coordinate h₀ (h.imp (fun a j hj => a j hj i) (fun a j hj => a j hj i))
 
 def axis (j : Fin r) (t : ℝ) := M.coord.symm (Pi.single j t)
 
