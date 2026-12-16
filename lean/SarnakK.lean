@@ -427,3 +427,8 @@ public import SarnakK.BoundedExchange
 public import SarnakK.TimedExchange
 public import SarnakK.TimedApproximation
 public import SarnakK.PrimeRecovery
+public import SarnakK.ScoreFactor
+public import SarnakK.TestEnergy
+public import SarnakK.LevelScore
+public import SarnakK.ScoreStep
+public import SarnakK.LevelBound

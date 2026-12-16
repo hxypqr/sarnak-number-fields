@@ -1,6 +1,7 @@
 module
 
 public import SarnakK.TimedDilation
+public import SarnakK.UndoDilation
 
 /-!
 # The measurable base of the timed law
@@ -18,8 +19,7 @@ open scoped NumberField Classical MeasureTheory
 
 variable (K : Type) [Field K] [NumberField K]
 local notation "Y" => TimedOrbit K
-local notation "D" => ((Fin (Module.finrank ℚ K) → ℝ) ×
-  (∀ m : ℕ+, Fin (Module.finrank ℚ K) → ZMod (m : ℕ)))
+local notation "D" => ((Fin (Module.finrank ℚ K) → ℝ) × ResidueTower K)
 
 def timedData (x : Y) : D := (x.1, x.2.2)
 
