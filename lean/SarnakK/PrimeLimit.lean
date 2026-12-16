@@ -20,7 +20,7 @@ theorem normalized_prime_limit (hx : Tendsto X l atTop) {c δ : ℝ} (hd : 0 < �
     (h : ∀ᶠ i in l, Real.log (X i) / X i * ‖F i - (X i : ℂ) * m‖ ≤ c * (X i) ^ (-δ)) :
     Tendsto (fun i => F i / (X i : ℂ)) l (𝓝 m) := by
   have hz : Tendsto (fun i => c * (X i) ^ (-δ)) l (𝓝 0) := by
-    simpa only [mul_zero] using ((tendsto_rpow_neg_atTop hd).comp hx).const_mul c
+    simpa only [Function.comp_apply, mul_zero] using ((tendsto_rpow_neg_atTop hd).comp hx).const_mul c
   apply Metric.tendsto_nhds.mpr
   intro ε hε
   filter_upwards [h, hx.eventually (eventually_gt_atTop 0),

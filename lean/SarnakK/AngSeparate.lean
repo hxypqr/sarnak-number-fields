@@ -85,7 +85,7 @@ theorem torsion_separate (x : ↥(normOne K)) (hz : logMap x.val.val = 0)
   obtain ⟨g,hg⟩ := exists_zpow_surjective ↥(torsion K)
   let a := g.val
   have ha : IsOfFinOrder a := g.property
-  letI : NeZero (orderOf a) := ⟨(orderOf_pos_iff.mpr ha).ne'⟩
+  let : NeZero (orderOf a) := ⟨(orderOf_pos_iff.mpr ha).ne'⟩
   have hprim : IsPrimitiveRoot (φ (a : K)) (orderOf a) :=
     (IsPrimitiveRoot.coe_coe_iff.mpr (IsPrimitiveRoot.orderOf a)).map_of_injective φ.injective
   have hroot : IsPrimitiveRoot (α (normUnits K a) : ℂ) (orderOf a) := by

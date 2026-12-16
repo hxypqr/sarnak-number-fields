@@ -100,6 +100,15 @@ this rate from the Hecke hypothesis, the norm-character alternative and
 a disk growth bound. The translation and radial bounds are proved for
 the weight. Their constants may depend on the weight and character.
 
+[The angular estimate](./lean/SarnakK/UniformAngular.lean) is uniform
+in a nontrivial residue character and the angular frequency under
+explicit modulus and growth restrictions. [Prime exchanges](./lean/SarnakK/PrimeExchanges.lean)
+uses positivity of the untwisted main term to choose prime generators
+with distinct ideals near the identity. The [short-box argument](./lean/SarnakK/HarmonicMarkTransfer.lean)
+selects a group of prime marks assuming two mean-square estimates.
+[The window construction](./lean/SarnakK/WindowConstruction.lean) propagates
+an exterior approximation at the origin in a stationary law.
+
 The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
 

@@ -65,7 +65,7 @@ theorem twistedPeriod_sum {η : MulChar (labelRing K b) ℂ}
   have he : η (reduceLabel K b e.val) = (τ (normUnits K e) : ℂ)⁻¹ :=
     mul_right_cancel₀ hu ((hτ e).trans (inv_mul_cancel₀ hu).symm)
   change (τ x : ℂ) * ((((τ (x * normUnits K e))⁻¹ : Circle) : ℂ) * F (x * normUnits K e)) = _
-  rw [he,map_mul,Circle.coe_inv,Circle.coe_mul,mul_inv_rev]
+  rw [he,map_mul τ,Circle.coe_inv,Circle.coe_mul,mul_inv_rev]
   have hx : (τ x : ℂ) ≠ 0 := Circle.coe_ne_zero _
   rw [← mul_assoc,mul_left_comm (τ x : ℂ),mul_inv_cancel₀ hx,mul_one]
 

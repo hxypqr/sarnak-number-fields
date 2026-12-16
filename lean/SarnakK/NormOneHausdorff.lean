@@ -27,7 +27,7 @@ theorem normUnits_isDiscrete :
   have hc : Continuous F := Units.continuous_val.comp continuous_subtype_val
   have hi : Function.Injective F := fun _ _ h => Subtype.ext (Units.ext h)
   have hd : IsDiscrete (mixedEmbedding.integerLattice K : Set (mixedEmbedding.mixedSpace K)) := by
-    letI : DiscreteTopology ↥(mixedEmbedding.integerLattice K : Set (mixedEmbedding.mixedSpace K)) :=
+    let : DiscreteTopology ↥(mixedEmbedding.integerLattice K : Set (mixedEmbedding.mixedSpace K)) :=
       inferInstanceAs (DiscreteTopology ↥(mixedEmbedding.integerLattice K))
     exact DiscreteTopology.isDiscrete
   refine (hd.preimage hc.continuousOn hi).mono ?_
@@ -36,11 +36,11 @@ theorem normUnits_isDiscrete :
 
 theorem normUnits_isClosed :
     IsClosed ((normUnits K).range : Set ↥(normOne K)) := by
-  letI : DiscreteTopology (normUnits K).range := (normUnits_isDiscrete K).to_subtype
+  let : DiscreteTopology (normUnits K).range := (normUnits_isDiscrete K).to_subtype
   exact Subgroup.isClosed_of_discreteTopology
 
 instance angQuot_t2 : T2Space (AngQuot K) := by
-  letI : IsClosed ((normUnits K).range : Set ↥(normOne K)) := normUnits_isClosed K
+  let : IsClosed ((normUnits K).range : Set ↥(normOne K)) := normUnits_isClosed K
   unfold AngQuot
   infer_instance
 

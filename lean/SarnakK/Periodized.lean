@@ -54,7 +54,7 @@ theorem unit_sum_rel (F : C(↥(normOne K), ℂ)) (x y : ↥(normOne K))
   refine ((Equiv.mulLeft u).tsum_eq (fun e => F (x * normUnits K e))).symm.trans ?_
   refine tsum_congr fun e => ?_
   change F (x * normUnits K (u * e)) = F (x * normUnits K u * normUnits K e)
-  rw [map_mul, mul_assoc]
+  rw [map_mul (normUnits K), mul_assoc]
 
 def periodize (F : C(↥(normOne K), ℂ)) (hF : HasCompactSupport F) : C(AngQuot K, ℂ) where
   toFun q := Quotient.liftOn' q

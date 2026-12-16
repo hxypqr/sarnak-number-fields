@@ -678,8 +678,31 @@ smooth compactly supported weight on the mixed space whose nonzero
 values have absolute norm in a fixed positive interval. The two estimates
 use the Hecke hypothesis, the norm-character alternative and a disk
 growth bound for the corresponding family. The constants can depend on
-the weight and the residue character. Uniform estimates for varying
-weights and conductor parameters are still needed in the manuscript.
+the weight and the residue character. The following two results specialize
+these estimates in different directions.
+
+* [UniformAngular](SarnakK/UniformAngular.lean) handles a nontrivial
+  residue character and arbitrary angular modulation. With $X=Q^D$,
+  the constant in the bound for the logarithmically weighted prime
+  sum after multiplication by $\log(X)/X$ is independent of both
+  characters for $b^D < rX$ and $BT_0 \le X^m$. Here $r$ is the
+  lower support threshold. The disk growth exponent and $m$ are fixed.
+  [UnitCompact](SarnakK/UnitCompact.lean) interpolates the restriction to
+  the units inside a compact family. [UniformTwist](SarnakK/UniformTwist.lean)
+  bounds its variation, while [ShiftedExpansion](SarnakK/ShiftedExpansion.lean)
+  places the remaining frequency in the Hecke family.
+* [PrimeExchanges](SarnakK/PrimeExchanges.lean) constructs a sequence of
+  windows of prime elements near the identity. A [smooth bump](SarnakK/PrimeBump.lean)
+  yields a strictly positive [angular coefficient](SarnakK/PositiveAngular.lean)
+  at radius one and hence a positive [Mellin mass](SarnakK/PositiveMellin.lean).
+  [PrimeLimit](SarnakK/PrimeLimit.lean) turns the error bound into a lower
+  bound for the sum and [PrimeLower](SarnakK/PrimeLower.lean) retains the
+  order of the count after selecting distinct ideals. The resulting
+  exchange can avoid any prescribed finite set of sites.
+
+The full prime-sum lemma in the paper also needs the radial modulation,
+the larger range of moduli, removal of the logarithmic weight, uniform
+control of shrinking boxes and the principal-mode decay.
 
 [ModeSaving](SarnakK/ModeSaving.lean) converts the error budget at
 $\theta=3/4$ into $O(X^{-1/10})$ after multiplication by $\log(X)/X$.
@@ -1102,6 +1125,27 @@ window and smaller-window mass at most $V^2$, reciprocal mass at least
 $\max(1,V^2/\eta^2)$ suffices. The theorem `approx_of_exchange` still
 requires actual dilation slices, measurable cylinder fits and mixed
 integrability for the process.
+
+### From separated boxes to prime marks
+
+[SeparatedPacking](SarnakK/SeparatedPacking.lean) phases each of the
+separated local tests so their correlations contribute with the same
+sign to one harmonic pairing. On a small box the new test is either
+zero or part of a single original test.
+[HarmonicMarkTransfer](SarnakK/HarmonicMarkTransfer.lean) inserts two
+prime marks and selects a group of primes that retains the correlation.
+The two harmonic mean-square bounds on the marks remain inputs.
+
+### Stationarity and the exterior observations
+
+[OrdinaryStationarity](SarnakK/OrdinaryStationarity.lean) proves the
+translation identity for limiting cylinder integrals and the time-weighted
+residue calculation. [WindowConstruction](SarnakK/WindowConstruction.lean)
+pulls back exterior conditional expectations under reindexing and under
+a weighted restriction to a visible slice. Its construction
+`ExteriorWindow.ofStationary` propagates the approximation at the
+origin to the other sites. Existence of the limit law with the required
+slice maps and the joint resampling estimate are still open.
 
 ## Open obligations
 

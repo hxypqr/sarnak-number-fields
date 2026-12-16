@@ -41,7 +41,7 @@ theorem direction_translate (p : PrimeElement K) (e : (𝓞 K)ˣ) :
     exact Nat.cast_ne_zero.mpr (mt Ideal.absNorm_eq_zero_iff.mp p.property.ne_zero)
   have he : mixedEmbedding.norm (normUnits K e).val.val = 1 := (normUnits K e).property
   change direction (arch K (p.val * (e : 𝓞 K))) = _
-  rw [map_mul,← normUnits_val K e,direction_mul hp (ne_of_eq_of_ne he one_ne_zero),
+  rw [map_mul (arch K),← normUnits_val K e,direction_mul hp (ne_of_eq_of_ne he one_ne_zero),
     direction_normOne]
 
 theorem prime_radial (W : C(V, ℂ)) {Q : ℝ} (hQ : 0 < Q) (p : PrimeElement K)

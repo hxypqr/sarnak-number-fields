@@ -86,7 +86,7 @@ theorem angBall_volume [MeasurableSpace (AngQuot K)] [BorelSpace (AngQuot K)]
   have hm (g : AngQuot K) : μ.real (f g) = μ.real (angBall K n) := by
     unfold f Measure.real
     rw [measure_preimage_mul]
-  have h := (measureReal_mono (μ := μ) hu).trans (measureReal_biUnion_finset_le F f)
+  have h := (measureReal_mono (μ := μ) hu (measure_ne_top μ _)).trans (measureReal_biUnion_finset_le F f)
   simp only [probReal_univ, hm, Finset.sum_const, nsmul_eq_mul] at h
   have ht := h.trans (mul_le_mul_of_nonneg_right hF measureReal_nonneg)
   rw [div_le_iff₀ (by positivity), ← one_div, div_le_iff₀ hB]

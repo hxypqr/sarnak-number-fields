@@ -366,3 +366,13 @@ public import SarnakK.PrimeLower
 public import SarnakK.PrimeLimit
 public import SarnakK.PositiveAngular
 public import SarnakK.PositiveMellin
+public import SarnakK.WindowConstruction
+public import SarnakK.OrdinaryStationarity
+public import SarnakK.SeparatedPacking
+public import SarnakK.HarmonicMarkTransfer
+public import SarnakK.UnitCompact
+public import SarnakK.PrimeBump
+public import SarnakK.PrimeExchanges
+public import SarnakK.ShiftedExpansion
+public import SarnakK.UniformTwist
+public import SarnakK.UniformAngular

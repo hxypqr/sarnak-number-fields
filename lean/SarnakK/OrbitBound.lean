@@ -55,23 +55,24 @@ private theorem iter_difference_zero (a : AngQuot K) (k : ℕ) :
     simp [difference_apply]
 
 set_option maxHeartbeats 1000000 in
-theorem profile_difference_bound (τ : ↥(normOne K) →ₜ* Circle)
+theorem profile_difference_bound {C : ℝ} (hC : 1 ≤ C)
     (W : C(V, ℂ)) (hW : HasCompactSupport W) (hw : ContDiff ℝ ∞ W)
     {r R : ℝ} (hr : 0 < r) (hs : ∀ z, W z ≠ 0 → mixedEmbedding.norm z ∈ Icc r R)
     (k : ℕ) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ t : ℝ, 0 < t → ∀ n : ℕ, ∀ y ∈ angBall K n,
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ τ : ↥(normOne K) →ₜ* Circle,
+      (∀ u : ↥(normOne K), ‖((τ⁻¹) u : ℂ) - 1‖ ≤ C * ‖u.val.val - 1‖) →
+      ∀ t : ℝ, 0 < t → ∀ n : ℕ, ∀ y ∈ angBall K n,
       ‖(difference y)^[k] (radialProfile τ W hW t)‖ ≤ L / (1 + (n : ℝ)) ^ k := by
   obtain ⟨A,hA,hrep⟩ := angular_representatives K
   obtain ⟨E,hE⟩ := orbit_window W hW hr (fun z hz => (hs z hz).1) hA k
   obtain ⟨B,hB,hx⟩ := orbit_unit_bound hA E
-  obtain ⟨C,hC,hphase⟩ := phase_lipschitz (τ⁻¹)
   have hC' := zero_lt_one.trans_le hC
   let b := max 1 (R ^ (Module.finrank ℚ K : ℝ)⁻¹ * B)
   have hb : 0 ≤ b := zero_le_one.trans (le_max_left _ _)
   have hf : ContDiff ℝ ∞ (orbitWeight W) := contDiff_fst.mul (hw.comp contDiff_snd)
   obtain ⟨D,hD,hd⟩ := mulStep_bound (orbitWeight W) hf hb k
   refine ⟨(E.card : ℝ) * (D * C ^ k),by positivity,?_⟩
-  intro t ht n y hy
+  intro τ hphase t ht n y hy
   by_cases htR : t ≤ R
   swap
   · rw [radialProfile_zero_of_gt W hW (fun z hz => (hs z hz).2) τ (lt_of_not_ge htR),
@@ -106,18 +107,29 @@ theorem profile_difference_bound (τ : ↥(normOne K) →ₜ* Circle)
           (hac.trans (mul_le_mul_of_nonneg_left ha.le hC'.le)) k) hD)
     _ = _ := by rw [Finset.sum_const,nsmul_eq_mul,mul_pow C,div_pow,one_pow]; ring
 
+theorem uniform_translation {C : ℝ} (hC : 1 ≤ C)
+    (W : C(V, ℂ)) (hW : HasCompactSupport W) (hw : ContDiff ℝ ∞ W)
+    {r R : ℝ} (hr : 0 < r) (hs : ∀ z, W z ≠ 0 → mixedEmbedding.norm z ∈ Icc r R)
+    (k : ℕ) :
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ τ : ↥(normOne K) →ₜ* Circle,
+      (∀ u : ↥(normOne K), ‖((τ⁻¹) u : ℂ) - 1‖ ≤ C * ‖u.val.val - 1‖) →
+      translationBound (radialProfile τ W hW) k L := by
+  obtain ⟨M,hM,hm⟩ := profile_difference_bound hC W hW hw hr hs 0
+  obtain ⟨L,hL,hl⟩ := profile_difference_bound hC W hW hw hr hs k
+  refine ⟨max M L,le_max_of_le_left hM,fun τ hphase t ht => ⟨?_,?_⟩⟩
+  · have h := hm τ hphase t ht 0 1 (one_mem_angBall K 0)
+    have hub : ‖radialProfile τ W hW t‖ ≤ M := by simpa only [Function.iterate_zero_apply, pow_zero, div_one] using h
+    exact hub.trans (le_max_left M L)
+  · intro n y hy
+    exact (hl τ hphase t ht n y hy).trans (div_le_div_of_nonneg_right (le_max_right _ _) (by positivity))
+
 theorem profile_translation (τ : ↥(normOne K) →ₜ* Circle)
     (W : C(V, ℂ)) (hW : HasCompactSupport W) (hw : ContDiff ℝ ∞ W)
     {r R : ℝ} (hr : 0 < r) (hs : ∀ z, W z ≠ 0 → mixedEmbedding.norm z ∈ Icc r R)
     (k : ℕ) :
     ∃ L : ℝ, 0 ≤ L ∧ translationBound (radialProfile τ W hW) k L := by
-  obtain ⟨M,hM,hm⟩ := profile_difference_bound τ W hW hw hr hs 0
-  obtain ⟨L,hL,hl⟩ := profile_difference_bound τ W hW hw hr hs k
-  refine ⟨max M L,le_max_of_le_left hM,fun t ht => ⟨?_,?_⟩⟩
-  · have h := hm t ht 0 1 (one_mem_angBall K 0)
-    have hub : ‖radialProfile τ W hW t‖ ≤ M := by simpa only [Function.iterate_zero_apply, pow_zero, div_one] using h
-    exact hub.trans (le_max_left M L)
-  · intro n y hy
-    exact (hl t ht n y hy).trans (div_le_div_of_nonneg_right (le_max_right _ _) (by positivity))
+  obtain ⟨C,hC,hphase⟩ := phase_lipschitz (τ⁻¹)
+  obtain ⟨L,hL,h⟩ := uniform_translation hC W hW hw hr hs k
+  exact ⟨L,hL,h τ hphase⟩
 
 end SarnakK.Hecke
