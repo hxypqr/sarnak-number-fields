@@ -1,14 +1,12 @@
 module
 
-public import SarnakK.RadialSlice
-public import SarnakK.TimedBalance
+public import SarnakK.SeedBalance
 
 /-!
 # Balancing prefix generators and selecting the two window sizes
 
-Integral units move every direction into one compact set. After
-extending time multiplication to mixed space, this bounds its
-operator norm uniformly in terms of the ideal norm. The lower
+The seed balancing estimate controls the operator norm uniformly
+in terms of the absolute norm of the generated ideal. The lower
 window is chosen once per cell tuple, before the top scale. The
 upper cube then has a dyadic side at that scale.
 -/
@@ -25,37 +23,17 @@ local notation "dK" => Module.finrank ℚ K
 theorem prefix_balancing (e : Coordinates K) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ x : 𝓞 K, x ≠ 0 → ∃ η : (𝓞 K)ˣ,
       (3 * ‖timeMul e ((η : 𝓞 K) * x)‖)^dK ≤ C * Ideal.absNorm (Ideal.span {x}) := by
-  obtain ⟨A,hA,hrep⟩ := angular_representatives K
-  obtain ⟨T,hT⟩ := timeMul_extension e
-  have ht : Continuous (fun a : ↥(normOne K) => T a.val.val) :=
-    T.continuous.comp (normOne_closedEmbedding K).continuous
-  obtain ⟨B,hB,hb⟩ := (hA.image ht).isBounded.exists_pos_norm_le
+  obtain ⟨B,_,h⟩ := seed_balancing e
   refine ⟨max 1 ((3*B)^dK),le_max_left _ _,?_⟩
   intro x hx
-  have hp : mixedEmbedding.norm (arch K x) ≠ 0 := by
-    rw [norm_arch]
-    exact Nat.cast_ne_zero.mpr (mt Ideal.absNorm_eq_zero_iff.mp
-      (mt Ideal.span_singleton_eq_bot.mp hx))
-  have hr := radius_pos hp
-  obtain ⟨a,ha,he⟩ := hrep (QuotientGroup.mk' (normUnits K).range (direction (arch K x)))
-  have hm : (direction (arch K x))⁻¹ * a ∈ (normUnits K).range :=
-    QuotientGroup.eq.mp he.symm
-  obtain ⟨η,hη⟩ := hm
-  have hh : a = direction (arch K x) * normUnits K η := by rw [hη,mul_inv_cancel_left]
-  have hz : arch K ((η : 𝓞 K) * x) = radius (arch K x) • a.val.val := by
-    rw [hh,map_mul,mul_comm]
-    change arch K x * arch K (η : 𝓞 K) =
-      radius (arch K x) • ((direction (arch K x)).val.val * (normUnits K η).val.val)
-    rw [direction_val hp,normUnits_val,smul_mul_assoc,smul_inv_smul₀ hr.ne']
-  have hle : ‖T a.val.val‖ ≤ B := hb _ ⟨a,ha,rfl⟩
+  obtain ⟨η,r,_,hr,hb,_⟩ := h x hx
   refine ⟨η,?_⟩
-  rw [← hT,hz,map_smul,norm_smul,Real.norm_of_nonneg hr.le]
   calc
-    _ ≤ ((3*B)*radius (arch K x))^dK :=
+    _ ≤ ((3*B)*r)^dK :=
       pow_le_pow_left₀ (by positivity) (by
-        linarith only [mul_le_mul_of_nonneg_left hle hr.le]) _
-    _ = (3*B)^dK * (Ideal.absNorm (Ideal.span {x}) : ℝ) := by
-      rw [mul_pow,radius_pow,norm_arch]
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_left hb (by norm_num)) _
+    _ = (3*B)^dK * (Ideal.absNorm (Ideal.span {x}) : ℝ) := by rw [mul_pow,hr]
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (Nat.cast_nonneg _)
 
 theorem prefix_dyadic_volume {D : ℕ} (hd : 0 < D) {X : ℝ} (hx : 1 ≤ X) :

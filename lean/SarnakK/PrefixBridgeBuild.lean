@@ -23,6 +23,7 @@ open scoped Classical BigOperators
 
 variable {K : Type} [Field K] [NumberField K]
 local notation "dK" => Module.finrank ℚ K
+local notation "Y" => TimedOrbit K
 variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)}
     {R : ℕ → ℝ} {U : Ultrafilter ℕ} {A₀ : BallSupply K} {L : UpperBox e Ω R U A₀}
 
