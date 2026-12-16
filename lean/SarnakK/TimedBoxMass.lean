@@ -29,9 +29,10 @@ theorem region_closedBox (e : Coordinates K) {a r : ℝ} (ha : 0 ≤ a) (hr : 0 
     mem_centredBox]
   · rw [pi_norm_le_iff_of_nonneg ha]
     refine forall_congr' fun i => ?_
-    rw [pt,Real.norm_eq_abs,abs_div,abs_of_pos hr,div_le_iff₀ hr]
-    exact (Nat.le_floor_iff (mul_nonneg ha hr.le) |>.trans
-      (by simp : ((e x i).natAbs : ℝ) ≤ a*r ↔ |(e x i : ℝ)| ≤ a*r)).symm
+    change ‖(e x i : ℝ) / r‖ ≤ a ↔ _
+    rw [Real.norm_eq_abs,abs_div,abs_of_pos hr,div_le_iff₀ hr]
+    rw [Nat.le_floor_iff (mul_nonneg ha hr.le)]
+    simp
 
 theorem centredBox_card (e : Coordinates K) (x : ℝ) :
     (centredBox e x).card = (2 * ⌊x⌋₊ + 1) ^ dK := by
@@ -49,15 +50,14 @@ theorem centred_side_limit {a : ℝ} (ha : 0 < a) :
   simp only [Function.comp_apply,id_eq]
   push_cast
   field_simp
-  <;> ring
 
 theorem TimedSamples.closedBox_mass {e : Coordinates K} {a : ℝ} (ha : 0 < a)
     {R : ℕ → ℝ} {l : Filter ℕ} [l.NeBot] {μ : Measure Y} [IsFiniteMeasure μ]
     (h : TimedSamples e (closedBall (0 : V) a) R l μ) (hR : Tendsto R l atTop) :
     μ.real Set.univ = (2*a)^dK := by
   have h1 := h (1 : Y →ᵇ ℝ)
-  simp only [BoundedContinuousFunction.one_apply,Finset.sum_const,nsmul_eq_mul,
-    mul_one,integral_const,smul_eq_mul] at h1
+  have he (y : Y) : (1 : Y →ᵇ ℝ) y = 1 := rfl
+  simp only [he,Finset.sum_const,nsmul_eq_mul,mul_one,integral_const,smul_eq_mul] at h1
   refine tendsto_nhds_unique h1 (((centred_side_limit ha).pow dK).comp hR |>.congr' ?_)
   filter_upwards [hR.eventually (eventually_gt_atTop 0)] with j hj
   simp only [Function.comp_apply,region_closedBox e ha.le hj,centredBox_card,div_pow,Nat.cast_pow]

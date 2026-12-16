@@ -30,11 +30,11 @@ theorem timeMask_measurable (e : Coordinates K) (Ω : Set V) (p : 𝓞 K) :
     Measurable (timeMask e Ω p) := by
   unfold timeMask
   by_cases hp : p ≠ 0
-  · simp only [dif_pos hp]
+  · simp only [dite_eq_left hp]
     have hm : Measurable ((closure Ω).indicator (fun _ => (1:ℝ))) :=
       measurable_const.indicator isClosed_closure.measurableSet
     exact hm.comp (timeMulEquiv e hp).symm.continuous.measurable
-  · simp only [dif_neg hp]
+  · simp only [dite_eq_right hp]
     exact measurable_const
 
 theorem timeMask_bound (e : Coordinates K) (Ω : Set V) (p : 𝓞 K) (t : V) :
@@ -49,7 +49,7 @@ theorem timeMask_mul (e : Coordinates K) (Ω : Set V) {p : 𝓞 K} (hp : p ≠ 0
     (x : Y) (F : Y → ℝ) :
     timeMask e Ω p (timedDilate e p x).1 * F x =
       {y : Y | y.1 ∈ closure Ω}.indicator F x := by
-  rw [timeMask,dif_pos hp]
+  rw [timeMask,dite_eq_left hp]
   change (closure Ω).indicator (fun _ => (1:ℝ))
     ((timeMulEquiv e hp).symm (timeMulEquiv e hp x.1)) * _ = _
   rw [ContinuousLinearEquiv.symm_apply_apply]
@@ -70,8 +70,9 @@ theorem TimedSamples.masked_map (h : TimedSamples e Ω R (U : Filter ℕ) μ)
   obtain ⟨ρ,hρ,_⟩ := timed_limit e _ ht R U hR
   have eq := hν.marked_integral hΨ hR hp hρ (fun x => timeMask e Ω p x.1 * g x)
     (((timeMask_measurable e Ω p).comp measurable_fst).mul hg)
-  rw [eq,← h.restrict ht hs hb hR hρ,
-    ← integral_indicator (measurable_fst (isClosed_closure (s := Ω)).measurableSet)]
+  have hA : MeasurableSet {x : Y | x.1 ∈ closure Ω} :=
+    measurable_fst isClosed_closure.measurableSet
+  rw [eq,← h.restrict ht hs hb hR hρ,← integral_indicator hA]
   exact integral_congr_ae (Eventually.of_forall fun x =>
     timeMask_mul e Ω hp x (fun y => g (timedDilate e p y)))
 

@@ -477,3 +477,8 @@ public import SarnakK.TimeMask
 public import SarnakK.LiftPredictions
 public import SarnakK.TimedBoxMass
 public import SarnakK.UpperBox
+public import SarnakK.PinResidue
+public import SarnakK.PinnedMarks
+public import SarnakK.RowPrediction
+public import SarnakK.PinnedRow
+public import SarnakK.FiniteMixture

@@ -48,7 +48,7 @@ theorem parameters_mesh (n : ℕ) (hn : 0 < n) (z : CubeSpace (𝓞 K) m) :
       meshPoint (flatten e m) n z ∈ cubeBody dK m := by
   rw [parameter_image]
   unfold cubeBody
-  simp only [Set.mem_setOf_eq,mem_centredBox,Nat.floor_natCast,corner_mesh]
+  simp only [Set.mem_ofPred_eq,mem_centredBox,Nat.floor_natCast,corner_mesh]
   refine forall_congr' fun s => forall_congr' fun i => ?_
   have h : (0:ℝ) < n := Nat.cast_pos.mpr hn
   rw [abs_div,abs_of_pos h,div_le_iff₀ h,one_mul]
@@ -74,6 +74,7 @@ theorem centred_count (m : ℕ) :
   have he : centredBox e (⌊R⌋₊ : ℝ) = centredBox e R := by
     ext x
     simp only [mem_centredBox,Nat.floor_natCast]
-  simp only [Function.comp_apply,he]
+  simp only [Function.comp_apply]
+  rw [he]
 
 end SarnakK.KaiForms
