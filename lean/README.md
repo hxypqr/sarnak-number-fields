@@ -1767,3 +1767,22 @@ the updated conditional implication. It separates pointwise detection,
 vector quotient models, scalar recurrence and the remaining window
 reduction. These hypotheses are still explicit. A proof of the complete
 window reduction and the realization and analytic inputs is still needed.
+
+## Scalar recurrence and the surviving graph
+
+[TowerScreenedConclusion.lean](SarnakK/TowerScreenedConclusion.lean)
+proves `Hecke.both_of_screened`. Scalar recurrence now follows from
+the linear prime input by
+[CharBridgeRecFinal.lean](SarnakK/CharBridgeRecFinal.lean).
+[EdgeModelDrop.lean](SarnakK/EdgeModelDrop.lean) supplies the
+graph and uses [WalkGraph.lean](SarnakK/WalkGraph.lean) to obtain
+the denominator, counting and rounding estimates for all eligible
+subgraphs. The threshold on the modulus exponent is fixed before
+the large ambient scale is chosen.
+
+The remaining screened-window implication must derive a common
+Archimedean correlation or a lower-dimensional family from these
+data. In particular, it still needs the mixed central obstruction.
+The theorem also retains the inverse and linear-forms inputs,
+bounded-order realization, graph detection, vector quotient models,
+non-norm continuation and the conductor estimate.
