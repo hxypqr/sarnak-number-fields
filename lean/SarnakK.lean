@@ -432,3 +432,13 @@ public import SarnakK.TestEnergy
 public import SarnakK.LevelScore
 public import SarnakK.ScoreStep
 public import SarnakK.LevelBound
+public import SarnakK.InteriorDescent
+public import SarnakK.LevelParameters
+public import SarnakK.MarkedEndpoints
+public import SarnakK.MarkedAmplification
+public import SarnakK.DyadicLevels
+public import SarnakK.LevelRecovery
+public import SarnakK.PrimeAdjoint
+public import SarnakK.AveragedAdjoint
+public import SarnakK.MarkedJensen
+public import SarnakK.RaisingError

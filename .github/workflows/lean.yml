@@ -16,7 +16,7 @@ jobs:
       run:
         working-directory: lean
     env:
-      LEAN_NUM_THREADS: 3
+      LEAN_NUM_THREADS: 4
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,7 +29,24 @@ jobs:
         run: |
           lean --version
           lake exe cache get
+      - name: Restore previously compiled project modules
+        uses: actions/cache/restore@v4
+        id: project-cache
+        continue-on-error: true
+        with:
+          path: lean/.lake/build
+          key: lean-project-v1-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            lean-project-v1-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml') }}-
       - name: Compile
+        id: compile
         run: lake build
+      - name: Save reusable project modules even after partial compilation
+        if: ${{ !cancelled() && steps.compile.outcome != 'skipped' && steps.project-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: lean/.lake/build
+          key: ${{ steps.project-cache.outputs.cache-primary-key }}
       - name: Check trust dependencies
         run: python3 audit.py

@@ -84,9 +84,11 @@ theorem TimedSamples.restrict (h : TimedSamples e Ω R (U : Filter ℕ) μ)
     apply hx'
     rw [frontier_eq_closure_inter_closure]
     exact ⟨hx₀,closure_mono (show Ψ \ Ω ⊆ Ωᶜ from fun _ hy => hy.2) hx⟩
-  rw [h.decompose hΨ hs hR hν hw,Measure.restrict_add,
-    Measure.restrict_eq_self_of_ae_mem (h.supported (hΨ.subset hs) hR),
-    Measure.restrict_eq_zero.mpr hz,add_zero]
+  have hself : μ.restrict {x | x.1 ∈ closure Ω} = μ :=
+    Measure.restrict_eq_self_of_ae_mem (h.supported (hΨ.subset hs) hR)
+  have hzero : (w : Measure Y).restrict {x | x.1 ∈ closure Ω} = 0 :=
+    Measure.restrict_eq_zero.mpr hz
+  rw [h.decompose hΨ hs hR hν hw, Measure.restrict_add, hself, hzero, add_zero]
 
 theorem TimedSamples.predict_restrict (h : TimedSamples e Ω R (U : Filter ℕ) μ)
     (hΨ : Bornology.IsBounded Ψ) (hs : Ω ⊆ Ψ) (hb : volume (frontier Ω) = 0)
@@ -94,8 +96,9 @@ theorem TimedSamples.predict_restrict (h : TimedSamples e Ω R (U : Filter ℕ) 
     (hν : TimedSamples e Ψ R (U : Filter ℕ) ν) (r : K) :
     prediction ν r =ᵐ[μ] prediction μ r := by
   let A : Set Y := {x | x.1 ∈ closure Ω}
+  have htime := (timedData_visible K).fst
   have hA : MeasurableSet[timedBase K] A :=
-    isClosed_closure.measurableSet.preimage (measurable_fst.comp (timedData_visible K))
+    htime (isClosed_closure (s := Ω)).measurableSet
   have hd := omitting_le (timedBase_le K) timedSign_measurable r
   have ha : MeasurableSet[omitting (timedBase K) timedSign r] A :=
     (show timedBase K ≤ omitting (timedBase K) timedSign r from le_sup_left) A hA

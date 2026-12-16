@@ -27,16 +27,14 @@ theorem prediction_measurable (μ : Measure Y) (r : K) : Measurable (prediction 
 
 theorem prediction_bound (μ : Measure Y) [IsFiniteMeasure μ] (r : K) :
     ∀ᵐ x ∂μ, |prediction μ r x| ≤ 1 := by
-  let M := omitting (timedBase K) timedSign r
   have hm := omitting_le (timedBase_le K) timedSign_measurable r
   have hi := timedSign_integrable μ r
   have hx (x : Y) : |timedSign r x| ≤ 1 := abs_readSign_le r x.2
-  have hl := condExp_mono (m := M) (integrable_const (-1 : ℝ)) hi
+  have hl := condExp_mono (m := omitting (timedBase K) timedSign r) (integrable_const (-1 : ℝ)) hi
     (Eventually.of_forall fun x => (abs_le.mp (hx x)).1)
-  have hu := condExp_mono (m := M) hi (integrable_const (1 : ℝ))
+  have hu := condExp_mono (m := omitting (timedBase K) timedSign r) hi (integrable_const (1 : ℝ))
     (Eventually.of_forall fun x => (abs_le.mp (hx x)).2)
-  have hm' : M ≤ (inferInstance : MeasurableSpace Y) := hm
-  rw [condExp_const hm'] at hl hu
+  rw [condExp_const hm] at hl hu
   filter_upwards [hl,hu] with x h₁ h₂
   exact abs_le.mpr ⟨h₁,h₂⟩
 

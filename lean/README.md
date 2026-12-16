@@ -1180,6 +1180,59 @@ inverse statement and the ordinary window construction. Proving the
 bound, including the remaining propagation and terminal estimates,
 and constructing the windows remain open.
 
+### Finite levels and the raising estimate
+
+[LevelRecovery](SarnakK/LevelRecovery.lean) gives a conditional route
+to both conclusions. Its arithmetic step keeps both prime marks in
+the correlation from [DyadicTransfer](SarnakK/DyadicTransfer.lean).
+The theorem `sparse_of_levels` in [DyadicLevels](SarnakK/DyadicLevels.lean)
+derives sparsity on separated centres from the prime supply and the
+construction of test families. The powers of two and the two ranges
+of prime indices can depend on the accuracy and the original side
+sequence. The ranges must work uniformly over local tests.
+
+For the harmonic pairing define $E(A)=\sum_n |A(n)|^2/\mathrm N(n)$,
+with zero contribution at the origin. Let $U$ be the signed lowering
+operator. [TestEnergy](SarnakK/TestEnergy.lean) expands $E(A-tUC)$
+using the real inner product. [ScoreStep](SarnakK/ScoreStep.lean)
+uses exact changes of the normalized pairing at the three candidate
+tests. [InteriorDescent](SarnakK/InteriorDescent.lean) derives
+
+$$
+E(UA)\le E(A)+2\varepsilon^2
+$$
+
+from the raising inequality and the nonnegativity of $E(A-UC)$.
+At unit energy, dividing the lowered test by two allows another descent.
+At most $J$ extra budget steps therefore give a bound $2^j B$ at level
+$j<J$ from the level-zero bound $B$. [MarkedEndpoints](SarnakK/MarkedEndpoints.lean)
+derives $B=2(M+1)$ when the bottom window has harmonic mass at most
+$M^2$ and the second mark has centered squared norm at most one.
+[LevelParameters](SarnakK/LevelParameters.lean) chooses the score
+parameters for any fixed $J\ge 2$, input norm bound and target.
+[MarkedAmplification](SarnakK/MarkedAmplification.lean) selects a first
+prime piece before iterating and a second piece at the top endpoint.
+
+For distinct generated prime ideals, [PrimeAdjoint](SarnakK/PrimeAdjoint.lean)
+identifies the real inner product of two prime pushes with the inner
+product of the opposite pullbacks. [AveragedAdjoint](SarnakK/AveragedAdjoint.lean)
+computes the diagonal discrepancy of the two squares exactly.
+[MarkedJensen](SarnakK/MarkedJensen.lean) bounds $E(UC)$ by the
+pairing of $C$ with its divisor-marked version. After subtracting the
+full push diagonal, [RaisingError](SarnakK/RaisingError.lean) bounds
+the residual diagonal by the largest prime weight times the largest
+pullback energy.
+
+**Remaining inputs.** `DyadicLevels` asks for a direct construction
+at the original scale. It is a sufficient condition. The manuscript
+also changes scales before the last finite iteration. No equivalence
+between these constructions has been proved here. One still needs
+admissible approximants with the two first moment estimates, the
+off-diagonal energy estimate and the required support and cost bounds,
+as well as cancellation on each terminal box. The interval inverse
+theorem, the analytic prime supply and the joint prediction comparison
+remain hypotheses of `both_of_levels_and_rows`.
+
 ### Stationarity and the exterior observations
 
 [OrdinaryStationarity](SarnakK/OrdinaryStationarity.lean) proves the
