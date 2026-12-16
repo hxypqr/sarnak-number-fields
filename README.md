@@ -1,8 +1,32 @@
 # Sarnak’s conjecture over number fields
 
-[**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [TeX source](Sarnak_Number_Fields_AMS.tex) · [**Lean 4 code**](./lean) · [Proof status](#lean-4-formalization) · [Build and audit](#build-and-audit) · [Main statements](#main-statements) · [Credits](#sources-and-contributions)
+[**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [TeX source](Sarnak_Number_Fields_AMS.tex) · [**Lean 4 code**](./lean) · [External inputs](#external-inputs) · [Main statements](#main-statements) · [Proof status](#lean-4-formalization) · [Build and audit](#build-and-audit) · [Credits](#sources-and-contributions)
 
-**Conditional Lean proof · 16 December 2026.** The [joint theorem](./extensions/analytic-bridge/Detected.lean) derives ordinary affine Chowla and uniform Sarnak disjointness over every number field from the Hecke zero-free hypothesis $(H_K)$ and [two additional inputs](#what-remains-open-in-lean). A joint local audit checked **12,181 distinct declarations**.
+**The internal argument has been fully formalized in Lean 4.** It is self-contained given the [Hecke hypothesis](#hecke-hypothesis) and [two estimates from the literature](#two-estimates-from-the-literature). From these inputs, the [joint theorem](./extensions/analytic-bridge/Detected.lean#L35-L38) derives ordinary affine Chowla correlations and uniform Möbius disjointness over every number field. The [joint local audit](#build-and-audit) checked **12,181 distinct declarations**.
+
+**Author’s note.** I have not yet had time to check whether the Lean statement of each major intermediate result matches the intended mathematical claim.
+
+## External inputs
+
+In the 16 December 2026 code, the Hecke hypothesis appears in both [theorem statements](./lean/SarnakK/Field.lean#L84-L90). For the two additional estimates, we state the precise hypotheses in Lean and cite the original papers. We have not formalized the proofs of these two estimates in this version.
+
+### Hecke hypothesis
+
+**Boyang Hu, [*A seven-eighths zero-free half-plane for unitary Weil L-functions*, Theorem 1.2](https://hexagonmath.org/2610.00216v2).** For every unitary Hecke character $\chi$ of $K$, including those of infinite order, $L(s,\chi)$ has no zeros in $\mathrm{Re}(s)>7/8$. Our [hypothesis $(H_K)$](./lean/SarnakK/Hecke.lean#L53) also specifies the analytic continuation and the possible simple pole on $\mathrm{Re}(s)=1$.
+
+Hu’s [Lean project](https://github.com/Rogerhu12/hecke-seven-eighths) proves [`heckeL_zeroFree`](https://github.com/Rogerhu12/hecke-seven-eighths/blob/c77efa9237c4635ed61933fbca98722c359c984a/src/Solution/HeckeSevenEighthsSolution.lean#L53-L85). Our [analytic extension](./extensions/analytic-bridge/README.md) uses the upstream work on functional equations. The zero-free theorem itself remains an explicit hypothesis here.
+
+### Two estimates from the literature
+
+**1. The quantitative Gowers inverse theorem on integer intervals.** We use [Theorem 1.2](https://arxiv.org/pdf/2402.17994v3#page=1) of James Leng, Ashwin Sah and Mehtaab Sawhney, *Quasipolynomial bounds on the inverse theorem for the Gowers $U^{s+1}[N]$-norm*. This quantitative version of the [Green–Tao–Ziegler theorem](https://arxiv.org/abs/1009.3998) gives a correlation between a 1-bounded function with large Gowers norm and a nilsequence of controlled complexity. We prove in Lean that our [coordinate formulation](./lean/SarnakK/PlaneKLieInverseTheorem.lean#L60) yields the common family of models required by [`InverseModels`](./lean/SarnakK/TowerKModels.lean#L27-L32).
+
+Related Lean proofs include [OpenAI’s interval inverse theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Progressions/Lattices/NativeIntegerIntervalInverse.lean#L15) and Vlado Vojdanovski’s [interval formulation](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Direct/Inverse.lean#L24) and [common family of models](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Direct/Models.lean#L38). These proofs use different definitions and are not imported here.
+
+**2. Gowers uniformity of the prime weight over a number field.** We use the full-box case of [Corollary 9.2](https://arxiv.org/pdf/2306.16983v5#page=37) in Wataru Kai’s *Linear patterns of prime elements in number fields*, also stated as [Theorem 2.2](https://arxiv.org/pdf/2306.16983v5#page=7). For each fixed Gowers order, the norm of the difference between the von Mangoldt weight and its Cramér model decays faster than any fixed inverse power of the logarithm of the box size.
+
+Our input [`Kai.OneBox K`](./lean/SarnakK/MixedKKaiOne.lean#L56-L58) asks for this [full-box estimate](./lean/SarnakK/MixedKKaiCorollary.lean#L26-L29) in just one integral basis. From this input, we [derive the required estimates in every integral basis](./lean/SarnakK/MixedKKaiOne.lean#L60-L62) in Lean.
+
+## The Gaussian integers
 
 Can a dynamical system of zero entropy correlate with the Möbius function on the Gaussian integers?
 
@@ -21,12 +45,10 @@ The entropy condition applies to the whole plane. A single row can still carry a
 
 ## Main statements
 
-The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Number Fields* proposes the following two results for every fixed number field $K$. Both use the zero-free estimate below.
+The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Number Fields* proposes the following two results for every fixed number field $K$. Both assume the [Hecke hypothesis](#hecke-hypothesis) above.
 
 - **Möbius disjointness (Theorem 1.1).** The uniform cancellation above extends to continuous zero-entropy actions of the additive group of $\mathcal O_K$ and to either the Möbius or the Liouville function of the principal ideal $(n)$. The averaging regions are dilates of a fixed bounded Jordan measurable set. In the Gaussian case this includes squares and discs.
 - **Ordinary Chowla correlations (Theorem 1.2).** Fix $k\ge 1$ nonconstant affine forms $a_j n+b_j$ over $\mathcal O_K$ with pairwise distinct roots. Choose $w_j$ to be Möbius or Liouville independently for each form. The proposed result is that the ordinary average of $\prod_{j=1}^k w_j(a_j n+b_j)$ tends to zero, even with a fixed weight factoring through a finite additive quotient.
-
-**Analytic input.** For every unitary Hecke character $\chi$ of $K$, including those of infinite order, $L(s,\chi)$ has no zeros in $\operatorname{Re}(s)>7/8$. The manuscript takes this as [hypothesis $(H_K)$](./lean/SarnakK/Hecke.lean), citing [Boyang Hu, Theorem 1.2](https://hexagonmath.org/2610.00216v2). The [Lean formalization of this input](https://github.com/Rogerhu12/hecke-seven-eighths) is a separate project.
 
 ## Lean 4 formalization
 
@@ -36,16 +58,11 @@ The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Numbe
 
 For a number field $K$, [`ordinary_and_uniform_of_two_estimates`](./extensions/analytic-bridge/Detected.lean) takes `InverseModels`, `Kai.OneBox K` and `Hecke.Hypothesis K`. It returns ordinary Chowla and uniform Sarnak for **every** choice of integral coordinates. In particular, it suffices to control the prime weight in one basis.
 
-The companion theorem `both_of_two_estimates` allows the prime estimate itself to depend on $(H_K)$. Its conclusion is `Theorem12 K ∧ Theorem11 K`. Both [statements](./lean/SarnakK/Field.lean) include $(H_K)$ as an antecedent.
+The companion theorem [`both_of_two_estimates`](./extensions/analytic-bridge/Detected.lean#L22-L25) allows the prime estimate itself to depend on $(H_K)$. Its conclusion is `Theorem12 K ∧ Theorem11 K`. Both [statements](./lean/SarnakK/Field.lean) include $(H_K)$ as an antecedent.
 
 ### What remains open in Lean
 
-The two additional inputs are explicit theorem parameters. The derivation from $(H_K)$ alone remains open in this project.
-
-| Input | What the proof needs |
-| --- | --- |
-| [`InverseModels`](./lean/SarnakK/TowerKModels.lean) | A quantitative interval inverse theorem with a common family of models and bounds on size and order. |
-| [`Kai.OneBox K`](./lean/SarnakK/MixedKKaiOne.lean) | In one integral basis, a [Gowers uniformity estimate](./lean/SarnakK/MixedKKaiCorollary.lean) on full boxes for the difference between the principal von Mangoldt weight and its Cramér model. |
+Lean checks every step from the stated inputs to the two conclusions. This version leaves the correspondence between the [two cited estimates](#two-estimates-from-the-literature) and their precise Lean formulations to mathematical review. The deduction from $(H_K)$ alone is outside the scope of this check.
 
 ### What changed in the proof
 
@@ -104,7 +121,7 @@ To check the joint theorem with Lean 4.35.0, return to the repository root and r
 
 ## Sources and contributions
 
-[Wenbo Sun](https://arxiv.org/abs/1902.09712v2) formulated a broader question for multiplicative functions over number fields. This project focuses on Möbius and Liouville weights and adapts [Vlado Vojdanovski’s work on ordinary Chowla correlations](https://github.com/Vlado-V/ordinary-chowla). For the classical integer case, see [Norm90732’s Sarnak project](https://github.com/Norm90732/sarnak-lean).
+[Wenbo Sun](https://arxiv.org/abs/1902.09712v2) formulated a broader question for multiplicative functions over number fields. This project focuses on Möbius and Liouville weights and adapts the argument in Vlado Vojdanovski’s [*Ordinary Chowla correlations of all orders*](https://hexagonmath.org/2612.02033v2) ([Lean project](https://github.com/Vlado-V/ordinary-chowla)). For the classical integer case, see [Norm90732’s Sarnak project](https://github.com/Norm90732/sarnak-lean).
 
 Xiyu Hu proposed the number-field problem and suggested connections with short integer relations, arithmetic tensor geometry and Kakeya sets. ChatGPT developed the proposed extension of Vojdanovski’s argument, carried out the derivations and drafted the manuscript.
 
