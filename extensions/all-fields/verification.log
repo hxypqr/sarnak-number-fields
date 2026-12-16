@@ -1,0 +1,5 @@
+'NumberField.exists_completedDedekindZeta_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.dedekindEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.NonNormEquation.all_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.both_of_comparisons_nonNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.uniform_of_comparisons_nonNorm' depends on axioms: [propext, Classical.choice, Quot.sound]

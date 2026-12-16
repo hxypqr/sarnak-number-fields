@@ -1,0 +1,14 @@
+'NumberField.exists_completedDedekindZeta_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeSkeleton.ExplicitHeckeFunctionalEquation.exists_completed_functionalEquation_explicitScale_of_nonNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SarnakK.Hecke.nonNormCompletedEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.nonNormEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.completedHecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.unconditional_conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.unconditional_disk_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.zeroFree_iff_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.both_of_comparisons_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.uniform_of_comparisons_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.both_of_arithmetic_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SarnakK.Hecke.chowla_sarnak_of_arithmetic_sources' depends on axioms: [propext, Classical.choice, Quot.sound]

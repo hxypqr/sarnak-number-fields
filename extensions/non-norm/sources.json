@@ -1,0 +1,4387 @@
+[
+  {
+    "module": "HeckeGeneral.Arithmetic.IdealCoefficients",
+    "path": "src/HeckeGeneral/Arithmetic/IdealCoefficients.lean",
+    "blob": "eb84873bdcdf708d8b2e8990fb22bcd2ecdd1881",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "HeckeGeneral.Arithmetic.IdealFactorization",
+    "path": "src/HeckeGeneral/Arithmetic/IdealFactorization.lean",
+    "blob": "98141bf5574c4cd2060e226751c5d07bee6fa848",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "HeckeGeneral.Analysis.IdealSummability",
+    "path": "src/HeckeGeneral/Analysis/IdealSummability.lean",
+    "blob": "1af717f00e5d52959ce166aab95987287b657828",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "HeckeGeneral.Analysis.DirichletNormShift",
+    "path": "src/HeckeGeneral/Analysis/DirichletNormShift.lean",
+    "blob": "5918527fd5a99bfbe6245fc83e847cd60ef9dd7a",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "HeckeGeneral.Analysis.MeromorphicDescent",
+    "path": "src/HeckeGeneral/Analysis/MeromorphicDescent.lean",
+    "blob": "145552914e7692fceafe5feec65ac715206de0a9",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M1868db956c866c8d",
+    "path": "vendor/flt/FLTReuse/M1868db956c866c8d.lean",
+    "blob": "842ce8a91e6431279bb17d91b69c4319a1d5d0f3",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "HeckeGeneral.Characters.SmallSubgroups",
+    "path": "src/HeckeGeneral/Characters/SmallSubgroups.lean",
+    "blob": "4b9df964b809fc8bb46e11cd76c84f96efff7fe9",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Me1ad2f4bf19c4ff0",
+    "path": "vendor/flt/FLTReuse/Me1ad2f4bf19c4ff0.lean",
+    "blob": "1b1be57690c55a8562fd0a36aba432d384874e2b",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M55164c2a16500130",
+    "path": "vendor/flt/FLTReuse/M55164c2a16500130.lean",
+    "blob": "d5009ca754ab0b1f546d3a03b0c508b3743410c5",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Ma972a145b8dd993f",
+    "path": "vendor/flt/FLTReuse/Ma972a145b8dd993f.lean",
+    "blob": "69370fabe41245366afe085bf3ad4b2fa54f10b5",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Mbdc64641c777ca04",
+    "path": "vendor/flt/FLTReuse/Mbdc64641c777ca04.lean",
+    "blob": "df6f40b2ad693f36d50e5450f5969bc2dc95d8ee",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Mc4dd375116d61c53",
+    "path": "vendor/flt/FLTReuse/Mc4dd375116d61c53.lean",
+    "blob": "4a7dd104a334a9169d40572dc49de75f241d82df",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Maed67046d5e36daa",
+    "path": "vendor/flt/FLTReuse/Maed67046d5e36daa.lean",
+    "blob": "c03848a10f387527d53e41de2308be8d4ee301b5",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Mcdddca05c08534b0",
+    "path": "vendor/flt/FLTReuse/Mcdddca05c08534b0.lean",
+    "blob": "bba736f93c97d7c35df9ee1be654d9d7bc6216c6",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Mb160b7190bc2968b",
+    "path": "vendor/flt/FLTReuse/Mb160b7190bc2968b.lean",
+    "blob": "3bf0e6c0f70f3add93c105f1bf793c004a08ade4",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M53da03588cc195e1",
+    "path": "vendor/flt/FLTReuse/M53da03588cc195e1.lean",
+    "blob": "97d33608a0c3c3e1dbeeedf08729240f2c9fee01",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M81477154c83a610e",
+    "path": "vendor/flt/FLTReuse/M81477154c83a610e.lean",
+    "blob": "457e937413a57a04d6c317dd995932f42b23a435",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "HeckeGeneral.Characters.Packet",
+    "path": "src/HeckeGeneral/Characters/Packet.lean",
+    "blob": "9fafb39f800aee92a4785f054b3077c812ebf51b",
+    "crlf": true,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Mf8db75e12acc0642",
+    "path": "vendor/flt/FLTReuse/Mf8db75e12acc0642.lean",
+    "blob": "e8d069e9f91b61aa9c97a8206a6b3881c49f61b2",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M0525ca355036d686",
+    "path": "vendor/flt/FLTReuse/M0525ca355036d686.lean",
+    "blob": "4c7663824b8c0b44e257d34cb3a34ff8771a2a72",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M99bb1ed9f1046d27",
+    "path": "vendor/flt/FLTReuse/M99bb1ed9f1046d27.lean",
+    "blob": "bab631dac1db2101662b2082038c898d1c3af18a",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M80d3d6b9857c4a98",
+    "path": "vendor/flt/FLTReuse/M80d3d6b9857c4a98.lean",
+    "blob": "3d7ca809784749b5674f0dbbe6dba80539f7d6c9",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M387d45cde57b612d",
+    "path": "vendor/flt/FLTReuse/M387d45cde57b612d.lean",
+    "blob": "7b58c593d10fb4a78faea16a70603dbd9852a7f9",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Me57e152eb5fec045",
+    "path": "vendor/flt/FLTReuse/Me57e152eb5fec045.lean",
+    "blob": "cb6250dfdd8d7e3a88c95a1f977892966c42f971",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M4d7e07f961601242",
+    "path": "vendor/flt/FLTReuse/M4d7e07f961601242.lean",
+    "blob": "b3742ea719e7db807086a215f6e0d619b09cd46b",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Mceaf851096604c8a",
+    "path": "vendor/flt/FLTReuse/Mceaf851096604c8a.lean",
+    "blob": "5e7ecc91b925f13689a556dee75975122b4b78ff",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M1d838ff8bf72f37a",
+    "path": "vendor/flt/FLTReuse/M1d838ff8bf72f37a.lean",
+    "blob": "22465ab026c6902621d7c1d8a78c0c9c6874e06c",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M3dc69d582d3e4757",
+    "path": "vendor/flt/FLTReuse/M3dc69d582d3e4757.lean",
+    "blob": "395710d2e133f83016afbdebebc844195082e58a",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.Mca976093a3e9d9d7",
+    "path": "vendor/flt/FLTReuse/Mca976093a3e9d9d7.lean",
+    "blob": "7f0dc1d981bf112cdd3a4516b97ac1ce12b6524a",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "FLTReuse.M2f636d1aec478e2e",
+    "path": "vendor/flt/FLTReuse/M2f636d1aec478e2e.lean",
+    "blob": "b713603fb05cf111ddae616cf2f52b1432f24e73",
+    "crlf": false,
+    "deps": [],
+    "level": 1
+  },
+  {
+    "module": "HeckeGeneral.Analysis.IdealDirichlet",
+    "path": "src/HeckeGeneral/Analysis/IdealDirichlet.lean",
+    "blob": "54434d2d66726114a9a8a2426ed6bf4647602241",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Analysis.IdealSummability",
+      "HeckeGeneral.Analysis.DirichletNormShift"
+    ],
+    "level": 2
+  },
+  {
+    "module": "HeckeGeneral.Analysis.EulerFactors",
+    "path": "src/HeckeGeneral/Analysis/EulerFactors.lean",
+    "blob": "78e9972f6a2e045568aceaa4de3a8be1a19e1261",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Analysis.MeromorphicDescent"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M946c4029202117bd",
+    "path": "vendor/flt/FLTReuse/M946c4029202117bd.lean",
+    "blob": "fffea037f12b0117882232269c3a16c0080f82a1",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Me1ad2f4bf19c4ff0"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M18c3f30cb8384583",
+    "path": "vendor/flt/FLTReuse/M18c3f30cb8384583.lean",
+    "blob": "cf81370c99b64de05db4a4bf8abbc957cdf9e32e",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Mde9e34094198147a",
+    "path": "vendor/flt/FLTReuse/Mde9e34094198147a.lean",
+    "blob": "f79078d788d26439c3ab6ad666b05279ca7a317f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.Me1ad2f4bf19c4ff0"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M9d41298c0e4654c9",
+    "path": "vendor/flt/FLTReuse/M9d41298c0e4654c9.lean",
+    "blob": "e7f45adbea8e17a663bad230abeaabe931f5a347",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M53da03588cc195e1"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Mb6282c858b643e13",
+    "path": "vendor/flt/FLTReuse/Mb6282c858b643e13.lean",
+    "blob": "a8e7e93d7af91da030e34a2c82449a8dbcf1ee34",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Md2cadaa4525e04a6",
+    "path": "vendor/flt/FLTReuse/Md2cadaa4525e04a6.lean",
+    "blob": "dd5d8fe4616303161604869492c1754dc2d2c012",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Mb8f476785919d863",
+    "path": "vendor/flt/FLTReuse/Mb8f476785919d863.lean",
+    "blob": "120b6a132929e6b74425ee7b4f5c82c3dbee3732",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e"
+    ],
+    "level": 2
+  },
+  {
+    "module": "HeckeGeneral.Characters.HeckeCharacter",
+    "path": "src/HeckeGeneral/Characters/HeckeCharacter.lean",
+    "blob": "0698a152f3594e29e12994efae423a9080588a79",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.Packet"
+    ],
+    "level": 2
+  },
+  {
+    "module": "HeckeGeneral.Characters.RealAdditiveCharacter",
+    "path": "src/HeckeGeneral/Characters/RealAdditiveCharacter.lean",
+    "blob": "96c7f6af6a77856247b98e5b41071988ae00795f",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.Packet"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M2aad6443a6d88bc3",
+    "path": "vendor/flt/FLTReuse/M2aad6443a6d88bc3.lean",
+    "blob": "6df14ac884948075774da4291a1b09a6a8a5b9bd",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M84a19a4b46484342",
+    "path": "vendor/flt/FLTReuse/M84a19a4b46484342.lean",
+    "blob": "c1168fbaf85f39b11c3d6d649da8e844d5440425",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M942f00edb0fab8b3",
+    "path": "vendor/flt/FLTReuse/M942f00edb0fab8b3.lean",
+    "blob": "a4a002c112eed1abf8b1e95379f594e00d92f89e",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M396e2ffde8dbe95f",
+    "path": "vendor/flt/FLTReuse/M396e2ffde8dbe95f.lean",
+    "blob": "00a69a2b84efa260b1909925cbf4d985774a1a20",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M895bd822f90010c8",
+    "path": "vendor/flt/FLTReuse/M895bd822f90010c8.lean",
+    "blob": "8507803a577ecf351f1d3722cbccc1a49d00c9e9",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M4d7e07f961601242"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M7e675384a44aa1b9",
+    "path": "vendor/flt/FLTReuse/M7e675384a44aa1b9.lean",
+    "blob": "7d360b3037f0bd37f66c577dfc78260f33f20fc1",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Ma972a145b8dd993f"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Md41ce34d0c15dbc0",
+    "path": "vendor/flt/FLTReuse/Md41ce34d0c15dbc0.lean",
+    "blob": "3e72c82c3065f0ee0f10110a6f7f9d58ff722f54",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M80d3d6b9857c4a98"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Md136db2ac3c0205e",
+    "path": "vendor/flt/FLTReuse/Md136db2ac3c0205e.lean",
+    "blob": "3f8c7b22c826ce1617baa2aecdd6a4a764781c64",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M06b1cdb6f87adf15",
+    "path": "vendor/flt/FLTReuse/M06b1cdb6f87adf15.lean",
+    "blob": "30b1848d8b7ffb01b055be617d25c1c971b73475",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.Mb160b7190bc2968b",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M15e51be4a1978e6b",
+    "path": "vendor/flt/FLTReuse/M15e51be4a1978e6b.lean",
+    "blob": "5a8e8cb8c2ef95653309df4eec1b6dd0d43f459c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Mae9e3eb0ac36ea6a",
+    "path": "vendor/flt/FLTReuse/Mae9e3eb0ac36ea6a.lean",
+    "blob": "b83b0e91270e0c2cc7423cd3cb1e66063ab24454",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M3dc69d582d3e4757"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M50bf67059948bbed",
+    "path": "vendor/flt/FLTReuse/M50bf67059948bbed.lean",
+    "blob": "dc58102b4f5fd9c7bb51aabac5d1d2b69bba6011",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mbdc64641c777ca04"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M09acf99a2e80b735",
+    "path": "vendor/flt/FLTReuse/M09acf99a2e80b735.lean",
+    "blob": "5f03798898d154e254ee5e27265458c1b534edf0",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M5960be08a50663ff",
+    "path": "vendor/flt/FLTReuse/M5960be08a50663ff.lean",
+    "blob": "f194250dd81a274b1da9b8a77465009f7b5aeb0e",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mca976093a3e9d9d7"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M255459499690ff8e",
+    "path": "vendor/flt/FLTReuse/M255459499690ff8e.lean",
+    "blob": "7d2889641788bb6ff86fd4bfe5c76118f819cd88",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M2f636d1aec478e2e"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M6136ad15adda1c11",
+    "path": "vendor/flt/FLTReuse/M6136ad15adda1c11.lean",
+    "blob": "08aecdddc5662d074d42fa14d07f679c97126d31",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M56acd511dcd309e0",
+    "path": "vendor/flt/FLTReuse/M56acd511dcd309e0.lean",
+    "blob": "b30b819e3c681a7be1163e958f4dad1e29e281ae",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M20bb09e32372f4f8",
+    "path": "vendor/flt/FLTReuse/M20bb09e32372f4f8.lean",
+    "blob": "d7ae7f98276420010ffb4b87e1844f6de1b164bd",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.Mb160b7190bc2968b",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M813a306f2a412faa",
+    "path": "vendor/flt/FLTReuse/M813a306f2a412faa.lean",
+    "blob": "7172fc0a0ed600227e8d8832e209f0aa97e3a0ee",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M42b654a46b7e80fd",
+    "path": "vendor/flt/FLTReuse/M42b654a46b7e80fd.lean",
+    "blob": "f612385d4e10544ff4f37989aaff6893040603b2",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M835a33e455dbc910",
+    "path": "vendor/flt/FLTReuse/M835a33e455dbc910.lean",
+    "blob": "dd7670057de8bc588a04141a8d6f6ef943d5f6f4",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M15b85c30652f1961",
+    "path": "vendor/flt/FLTReuse/M15b85c30652f1961.lean",
+    "blob": "25cd420b71b958ebd83366f61a0279f455e09ef2",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M0c5733ba71e6969b",
+    "path": "vendor/flt/FLTReuse/M0c5733ba71e6969b.lean",
+    "blob": "ad803e9014d21b95a6d0c9eee4ae1f05dac6f133",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.Mb439933898408e1e",
+    "path": "vendor/flt/FLTReuse/Mb439933898408e1e.lean",
+    "blob": "489163b67c2b29a5e8d04727c3a2236761f321c1",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 2
+  },
+  {
+    "module": "FLTReuse.M0a341b9f001ae4d1",
+    "path": "vendor/flt/FLTReuse/M0a341b9f001ae4d1.lean",
+    "blob": "a5ddaf4999ad87861faa1ea83fa405b55d8d4f01",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mde9e34094198147a",
+      "FLTReuse.Ma972a145b8dd993f",
+      "FLTReuse.M18c3f30cb8384583",
+      "FLTReuse.Mbdc64641c777ca04"
+    ],
+    "level": 3
+  },
+  {
+    "module": "HeckeGeneral.Analysis.IdealEulerProduct",
+    "path": "src/HeckeGeneral/Analysis/IdealEulerProduct.lean",
+    "blob": "033d10d9f25ef0b82e7464f641ce3e362b361fdc",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Arithmetic.IdealCoefficients",
+      "HeckeGeneral.Analysis.IdealDirichlet"
+    ],
+    "level": 3
+  },
+  {
+    "module": "HeckeGeneral.Characters.IdeleNorm",
+    "path": "src/HeckeGeneral/Characters/IdeleNorm.lean",
+    "blob": "96728ff84581e0e70e9229f362b31c885bde5c2a",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.HeckeCharacter"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M3c68c1555d4fc687",
+    "path": "vendor/flt/FLTReuse/M3c68c1555d4fc687.lean",
+    "blob": "aa0fe269df44b57a38be23ead54da8e7bb05e957",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M18c3f30cb8384583"
+    ],
+    "level": 3
+  },
+  {
+    "module": "HeckeGeneral.Characters.CircleCharacter",
+    "path": "src/HeckeGeneral/Characters/CircleCharacter.lean",
+    "blob": "2ebab5ac04583908333ff25cc85d952ace5b5ca0",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.RealAdditiveCharacter"
+    ],
+    "level": 3
+  },
+  {
+    "module": "HeckeGeneral.Characters.RealCharacterFrequency",
+    "path": "src/HeckeGeneral/Characters/RealCharacterFrequency.lean",
+    "blob": "de16d7077b34cb522338128e6662ef1481b25add",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.RealAdditiveCharacter"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M1c860cdb615a74be",
+    "path": "vendor/flt/FLTReuse/M1c860cdb615a74be.lean",
+    "blob": "bd6a2df55c9e1cd2a48dbf2c023e4f5b45fd8a0d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mde9e34094198147a",
+      "FLTReuse.M18c3f30cb8384583"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mfbd03b0511a8bca3",
+    "path": "vendor/flt/FLTReuse/Mfbd03b0511a8bca3.lean",
+    "blob": "e338c7681eeada0b831bbf9effd277952e7dee9d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M2aad6443a6d88bc3"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mb863247be1ef9c3e",
+    "path": "vendor/flt/FLTReuse/Mb863247be1ef9c3e.lean",
+    "blob": "d5daa7308d4c96a580be56cf8d71aac3067697be",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M84a19a4b46484342"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M20a4b4a0de18ada8",
+    "path": "vendor/flt/FLTReuse/M20a4b4a0de18ada8.lean",
+    "blob": "ca2e1d1bab915df444f47dc9001824f251616f93",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb160b7190bc2968b",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mb3f264e57a104e90",
+    "path": "vendor/flt/FLTReuse/Mb3f264e57a104e90.lean",
+    "blob": "f8387933d24bb9364361553e464c615eb82124c2",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Me240d100ced8d69a",
+    "path": "vendor/flt/FLTReuse/Me240d100ced8d69a.lean",
+    "blob": "92b479965da657104e2da51dcb767b82f2a8550a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M942f00edb0fab8b3"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M44cfbe8ad8db471e",
+    "path": "vendor/flt/FLTReuse/M44cfbe8ad8db471e.lean",
+    "blob": "5a6fbd57a7761c407f8a1081675c3480078709ba",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M396e2ffde8dbe95f"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mee5b9e2e24204f48",
+    "path": "vendor/flt/FLTReuse/Mee5b9e2e24204f48.lean",
+    "blob": "2236e9b0cd0a24d48142b779333a00ed5b95532d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M18c3f30cb8384583",
+      "FLTReuse.Mf8db75e12acc0642"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mb875502fbb65df3e",
+    "path": "vendor/flt/FLTReuse/Mb875502fbb65df3e.lean",
+    "blob": "4009f98d6c106a41d7d501000d07c6966f75a3b0",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mde9e34094198147a",
+      "FLTReuse.M0525ca355036d686"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M60f757409a1b169c",
+    "path": "vendor/flt/FLTReuse/M60f757409a1b169c.lean",
+    "blob": "3557bf6da346714ddf8401739cf447ed5cfcfe5a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M9d41298c0e4654c9",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mf74e27240c099b10",
+    "path": "vendor/flt/FLTReuse/Mf74e27240c099b10.lean",
+    "blob": "c6d40f7077fb80a5951763153a1426c4ff319733",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M0aa9f96ff88bb1fb",
+    "path": "vendor/flt/FLTReuse/M0aa9f96ff88bb1fb.lean",
+    "blob": "3196e042510a89b96d419a15dc869230f0d9c5e7",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M53da03588cc195e1",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M9d41298c0e4654c9",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Me5ea551fa3e45226",
+    "path": "vendor/flt/FLTReuse/Me5ea551fa3e45226.lean",
+    "blob": "bcce6d24af8bec9d12ad3cf7e57d09a51c10df1c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M972ec44a948d2b38",
+    "path": "vendor/flt/FLTReuse/M972ec44a948d2b38.lean",
+    "blob": "48128ca0b0d8e72281ba35d908d1d05e791b1290",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M4483977df89d59a8",
+    "path": "vendor/flt/FLTReuse/M4483977df89d59a8.lean",
+    "blob": "7cf7ed94bb843fbb4cab14751ce619163c6625e3",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M83e11820d2aa8da5",
+    "path": "vendor/flt/FLTReuse/M83e11820d2aa8da5.lean",
+    "blob": "9493f09edadec633d6a965eb07053687c63ddc9b",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M7c74d34e26b915e3",
+    "path": "vendor/flt/FLTReuse/M7c74d34e26b915e3.lean",
+    "blob": "35fe1d2461d0390aee2cc6a52920d3835ba84d15",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M387d45cde57b612d",
+      "FLTReuse.Md41ce34d0c15dbc0",
+      "FLTReuse.Mb160b7190bc2968b"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M55886f866855a4cc",
+    "path": "vendor/flt/FLTReuse/M55886f866855a4cc.lean",
+    "blob": "cd553a630ebe9f4b19302384ea7c9bf90da0969f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Md136db2ac3c0205e"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mf2dfd7238df4aea9",
+    "path": "vendor/flt/FLTReuse/Mf2dfd7238df4aea9.lean",
+    "blob": "c0d7dcabecfdf84e112355d2adb92cee1a30c55b",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M06b1cdb6f87adf15"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mf26cffa02c54d3d0",
+    "path": "vendor/flt/FLTReuse/Mf26cffa02c54d3d0.lean",
+    "blob": "0894fe239a858475d1583c9bd72e348802e463cb",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M15e51be4a1978e6b"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Me61a03e991a0ecf9",
+    "path": "vendor/flt/FLTReuse/Me61a03e991a0ecf9.lean",
+    "blob": "f70df1b940375cf340ea178c42f879d776339f36",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mae9e3eb0ac36ea6a"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M3f7bf7c71c50ae27",
+    "path": "vendor/flt/FLTReuse/M3f7bf7c71c50ae27.lean",
+    "blob": "1c0b112804917613939f21d2e7ade30c3d4febf4",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mde9e34094198147a",
+      "FLTReuse.M0525ca355036d686"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Me97977439c9a42c8",
+    "path": "vendor/flt/FLTReuse/Me97977439c9a42c8.lean",
+    "blob": "64cea845e446d2ef56a3ba906d5d0ffc64b45e4e",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M50bf67059948bbed"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mfdd944592cac5200",
+    "path": "vendor/flt/FLTReuse/Mfdd944592cac5200.lean",
+    "blob": "3705fdc278de2a7a6f3de73369358610110b03f2",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M09acf99a2e80b735"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M64b5af5f2d606c04",
+    "path": "vendor/flt/FLTReuse/M64b5af5f2d606c04.lean",
+    "blob": "ef240e4a56eb93cb62326300c498379244704396",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mb5025d5f3a58a2d9",
+    "path": "vendor/flt/FLTReuse/Mb5025d5f3a58a2d9.lean",
+    "blob": "d537e940f7e8a12e8f4eb31a0941b272dce03b01",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M18c3f30cb8384583",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Ma6dd0c4d713fb96a",
+    "path": "vendor/flt/FLTReuse/Ma6dd0c4d713fb96a.lean",
+    "blob": "1e605e12675982d1926e2fa7576c9f885a222e69",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M387d45cde57b612d",
+      "FLTReuse.M5960be08a50663ff",
+      "FLTReuse.Mceaf851096604c8a",
+      "FLTReuse.M255459499690ff8e",
+      "FLTReuse.M1d838ff8bf72f37a"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Md699b19e5ddb3a74",
+    "path": "vendor/flt/FLTReuse/Md699b19e5ddb3a74.lean",
+    "blob": "53e688b14c5acf5faa9625e70cb48a31e2189dca",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M9d41298c0e4654c9",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Med9d273c42d6dfb0",
+    "path": "vendor/flt/FLTReuse/Med9d273c42d6dfb0.lean",
+    "blob": "b6e9e01b2fa1ff962f28d95a7df08386f9336457",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M9d41298c0e4654c9",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M0285b85ba35ce97c",
+    "path": "vendor/flt/FLTReuse/M0285b85ba35ce97c.lean",
+    "blob": "21e47ebe72f37f49e1ddec070a124b69dff4036a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M6136ad15adda1c11"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mdcc0a5ef61985ce3",
+    "path": "vendor/flt/FLTReuse/Mdcc0a5ef61985ce3.lean",
+    "blob": "38aa976111149ed4c40c6701edc4157402e2d654",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M56acd511dcd309e0"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Md3913f88f09e1543",
+    "path": "vendor/flt/FLTReuse/Md3913f88f09e1543.lean",
+    "blob": "0258693cf8e8fcf182a6c455d18a267811953881",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M20bb09e32372f4f8"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M436eaa679b5c9606",
+    "path": "vendor/flt/FLTReuse/M436eaa679b5c9606.lean",
+    "blob": "af9fafe9f93e8f4cd0005fca2e253d8571581ba6",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M813a306f2a412faa"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mb3871423409cfcad",
+    "path": "vendor/flt/FLTReuse/Mb3871423409cfcad.lean",
+    "blob": "2df21063f67aca1576ada04c10eb464c948f1791",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mbf6c512043c88c6e",
+    "path": "vendor/flt/FLTReuse/Mbf6c512043c88c6e.lean",
+    "blob": "e91ad6ba0a2b051f4b59f216b67eb8850f70bc14",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M650f9cd8632cb8c3",
+    "path": "vendor/flt/FLTReuse/M650f9cd8632cb8c3.lean",
+    "blob": "2d44bf19c2e421e356ed68f6a53ce33aa55a029d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M412ff6ca68136441",
+    "path": "vendor/flt/FLTReuse/M412ff6ca68136441.lean",
+    "blob": "c53d3b6641aa94f5afd28b04d86250f685e62d38",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M0d10c8b6e7b3321f",
+    "path": "vendor/flt/FLTReuse/M0d10c8b6e7b3321f.lean",
+    "blob": "d0ca1c10cb82ab1a73fea90933573756336c19a2",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M0800fec7d1d8e589",
+    "path": "vendor/flt/FLTReuse/M0800fec7d1d8e589.lean",
+    "blob": "97994e96098744ef25af635c188a073879ae53ca",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mc8c6887fbe144bce",
+    "path": "vendor/flt/FLTReuse/Mc8c6887fbe144bce.lean",
+    "blob": "be1aea8bb79d60f9baff0aa6cc133b35987a8593",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M73a9a640258e5c6b",
+    "path": "vendor/flt/FLTReuse/M73a9a640258e5c6b.lean",
+    "blob": "478a3103f46ee80b556200e54c6dcfb2543ff5a4",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M835a33e455dbc910"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M0e757d684cb89758",
+    "path": "vendor/flt/FLTReuse/M0e757d684cb89758.lean",
+    "blob": "01077fbd49f13b1ea5ebe36ce2dc25fa5a01f1cc",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M15b85c30652f1961"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mcd63fa730a2af38c",
+    "path": "vendor/flt/FLTReuse/Mcd63fa730a2af38c.lean",
+    "blob": "ad2af30d87e1b532efa90fb5e68134ecd5190292",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.Mba69aab159734979",
+    "path": "vendor/flt/FLTReuse/Mba69aab159734979.lean",
+    "blob": "2b79a8b24d6cdb2690ac10a4040c226ef2751e2f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M1eebb5a7f18d0122",
+    "path": "vendor/flt/FLTReuse/M1eebb5a7f18d0122.lean",
+    "blob": "7fc6a43002fbeda0e677baa837497d74c6c23bde",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M97ab326ae282a7f9",
+    "path": "vendor/flt/FLTReuse/M97ab326ae282a7f9.lean",
+    "blob": "95b666e8abc30130a791cf8bcdc7e28aa5a1907c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0c5733ba71e6969b"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M7a7bddfecc03fc3e",
+    "path": "vendor/flt/FLTReuse/M7a7bddfecc03fc3e.lean",
+    "blob": "594aebde97808bce96bb0e89cf241b51f52c521f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mb439933898408e1e"
+    ],
+    "level": 3
+  },
+  {
+    "module": "FLTReuse.M3023cf61fe2bb5e2",
+    "path": "vendor/flt/FLTReuse/M3023cf61fe2bb5e2.lean",
+    "blob": "e9ac4a115e8bc30f9f5dc0d7db28e3d4682f0143",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 3
+  },
+  {
+    "module": "HeckeGeneral.Analysis.IdealEulerIdentity",
+    "path": "src/HeckeGeneral/Analysis/IdealEulerIdentity.lean",
+    "blob": "98c966fc97a65becd3365403bbf56658b3fcac2f",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Analysis.IdealEulerProduct",
+      "HeckeGeneral.Arithmetic.IdealFactorization"
+    ],
+    "level": 4
+  },
+  {
+    "module": "HeckeGeneral.Characters.IdeleNormContinuity",
+    "path": "src/HeckeGeneral/Characters/IdeleNormContinuity.lean",
+    "blob": "79442e62ccf60f5dd9fae8959ef864e27ef3f05a",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.IdeleNorm"
+    ],
+    "level": 4
+  },
+  {
+    "module": "HeckeGeneral.Characters.ComplexCharacter",
+    "path": "src/HeckeGeneral/Characters/ComplexCharacter.lean",
+    "blob": "d41478f0d0669f7a7f2b21a0032e8bc1e64c2876",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.CircleCharacter",
+      "HeckeGeneral.Characters.RealCharacterFrequency"
+    ],
+    "level": 4
+  },
+  {
+    "module": "HeckeGeneral.Characters.RealUnitCharacter",
+    "path": "src/HeckeGeneral/Characters/RealUnitCharacter.lean",
+    "blob": "401f74dd469312f640424b071ba2ab6c94ee297a",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.RealCharacterFrequency"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M2f66b532162ce9d3",
+    "path": "vendor/flt/FLTReuse/M2f66b532162ce9d3.lean",
+    "blob": "568d72250b754a4b9b4824922336eefa03e03aec",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1c860cdb615a74be"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Me926dea7d5102659",
+    "path": "vendor/flt/FLTReuse/Me926dea7d5102659.lean",
+    "blob": "31d0cd45d8f9f6a977335219a935e4e88b97a106",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M20a4b4a0de18ada8"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Ma35508d60a11197a",
+    "path": "vendor/flt/FLTReuse/Ma35508d60a11197a.lean",
+    "blob": "21dc046b960f4bcc2904b246d08987e3fe5f50b6",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M60f757409a1b169c"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M0b122d04a4cec3ab",
+    "path": "vendor/flt/FLTReuse/M0b122d04a4cec3ab.lean",
+    "blob": "38eb17c0cfa397d3533ed013d7ec2786217843df",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mf74e27240c099b10"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Me84559a9affc55ee",
+    "path": "vendor/flt/FLTReuse/Me84559a9affc55ee.lean",
+    "blob": "f8df33ab0db4a12d2dd535eb5b69e3cbb72864f6",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M53da03588cc195e1",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0aa9f96ff88bb1fb"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Maad24315e49d9aac",
+    "path": "vendor/flt/FLTReuse/Maad24315e49d9aac.lean",
+    "blob": "95b7f081d970fb3ab225f713d08da485c6349f52",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me5ea551fa3e45226"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M69a2db2effcd05b3",
+    "path": "vendor/flt/FLTReuse/M69a2db2effcd05b3.lean",
+    "blob": "ad1c5864d1d174646633ab1bd689f8c4e7ad3664",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M972ec44a948d2b38"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mc542b3ae7fb41e15",
+    "path": "vendor/flt/FLTReuse/Mc542b3ae7fb41e15.lean",
+    "blob": "6bc7e5b5ee324f8970907f268155603b0c849310",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M4483977df89d59a8"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M463c05dbcfa69a34",
+    "path": "vendor/flt/FLTReuse/M463c05dbcfa69a34.lean",
+    "blob": "bcf23832d98dee2da21604350c79c4ae41c2a8cb",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M83e11820d2aa8da5"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mb9913efb11345d99",
+    "path": "vendor/flt/FLTReuse/Mb9913efb11345d99.lean",
+    "blob": "e30f81f48da5ac2ae43db656fed4a4900ca9f54a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1c860cdb615a74be"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mb78c1b414844e2bd",
+    "path": "vendor/flt/FLTReuse/Mb78c1b414844e2bd.lean",
+    "blob": "c9c231703c67e29cae663c9710931906786eac77",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M3f7bf7c71c50ae27",
+      "FLTReuse.M895bd822f90010c8",
+      "FLTReuse.M18c3f30cb8384583"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M5a592845f6938e8f",
+    "path": "vendor/flt/FLTReuse/M5a592845f6938e8f.lean",
+    "blob": "2ffb2ba7b877895755941c3d0a58258e773a42dd",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M6eebde23e658d090",
+    "path": "vendor/flt/FLTReuse/M6eebde23e658d090.lean",
+    "blob": "1d6140c5f590cc9d380333201f7259cb4e74157c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb863247be1ef9c3e",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M288314d062abd3e9",
+    "path": "vendor/flt/FLTReuse/M288314d062abd3e9.lean",
+    "blob": "5f1370fce80261c357aae553cce7442815f78573",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M64b5af5f2d606c04"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mbb4ca29c119a4960",
+    "path": "vendor/flt/FLTReuse/Mbb4ca29c119a4960.lean",
+    "blob": "a5aa24d94e75451f90f31e94fb83d8415267da79",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mb5025d5f3a58a2d9"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mf948b7c2b0161741",
+    "path": "vendor/flt/FLTReuse/Mf948b7c2b0161741.lean",
+    "blob": "045d299de39ef1a07a9fcfe34324128f980dbf01",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb875502fbb65df3e"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M3ef53a9f958296ca",
+    "path": "vendor/flt/FLTReuse/M3ef53a9f958296ca.lean",
+    "blob": "caefa4d3e67c6e5e447cf5277126cd3f580f6460",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Md699b19e5ddb3a74"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M8a0b016b9444c64a",
+    "path": "vendor/flt/FLTReuse/M8a0b016b9444c64a.lean",
+    "blob": "a820977bd18d8e904e7450d77d8474df0da3fb46",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Med9d273c42d6dfb0"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mad485600b7b9a141",
+    "path": "vendor/flt/FLTReuse/Mad485600b7b9a141.lean",
+    "blob": "24b093c0ce1be36171b6d43f8db5212c463f137f",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Md3913f88f09e1543",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M9cf8e930b5af67a7",
+    "path": "vendor/flt/FLTReuse/M9cf8e930b5af67a7.lean",
+    "blob": "d22768696c62bbd96297200e7efedc59e9ca3fe2",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mb3871423409cfcad"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Md9bb0dc096ff8cbe",
+    "path": "vendor/flt/FLTReuse/Md9bb0dc096ff8cbe.lean",
+    "blob": "385c5ea9f247830417aed35ce73ff49d183b4423",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mbf6c512043c88c6e"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Me1935f2db6cb5a96",
+    "path": "vendor/flt/FLTReuse/Me1935f2db6cb5a96.lean",
+    "blob": "67ea800cf18f3927527f0273cdf4feb699e17f19",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M650f9cd8632cb8c3"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M7061c16014292de9",
+    "path": "vendor/flt/FLTReuse/M7061c16014292de9.lean",
+    "blob": "18677c6dd9058d5e226656f3f0f3e3c7456f353f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M412ff6ca68136441"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mec2d1a8675896606",
+    "path": "vendor/flt/FLTReuse/Mec2d1a8675896606.lean",
+    "blob": "c066735a191f254e01c9250723cc2934998f5dce",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M436eaa679b5c9606",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M43f9debe4e1524cd",
+    "path": "vendor/flt/FLTReuse/M43f9debe4e1524cd.lean",
+    "blob": "23282f1a86a9d16f73daa470ae35aa345475dd12",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M42b654a46b7e80fd"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M8eb5fc1edd894331",
+    "path": "vendor/flt/FLTReuse/M8eb5fc1edd894331.lean",
+    "blob": "ba29aaf7ea7045bfb14dd3e3b6240880e6792df4",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0d10c8b6e7b3321f"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Mcaac7c2d6d568644",
+    "path": "vendor/flt/FLTReuse/Mcaac7c2d6d568644.lean",
+    "blob": "b296d07f7b74bcb21edd6f4da1d6b1d91c5303f9",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0800fec7d1d8e589"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M3bf8e30844acd054",
+    "path": "vendor/flt/FLTReuse/M3bf8e30844acd054.lean",
+    "blob": "3e98c3cab350d37963849cc1801d5cf84e61e629",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mc8c6887fbe144bce"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M2f8449dfe5e9c43f",
+    "path": "vendor/flt/FLTReuse/M2f8449dfe5e9c43f.lean",
+    "blob": "d98dd6f05dc471ab0c85828e4bac89a9fc075c6b",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M436eaa679b5c9606",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Meb14a06c3bdf56f2",
+    "path": "vendor/flt/FLTReuse/Meb14a06c3bdf56f2.lean",
+    "blob": "9c32a753f2767ea5ee1fb9094ca1f00d62d74bc5",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mcd63fa730a2af38c"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M886f6dfd7ac55d2e",
+    "path": "vendor/flt/FLTReuse/M886f6dfd7ac55d2e.lean",
+    "blob": "ea727551b76e296b6d8cd0c67654b1fe0f96dcde",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mba69aab159734979"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M1f3cfb3430c55860",
+    "path": "vendor/flt/FLTReuse/M1f3cfb3430c55860.lean",
+    "blob": "421ab05990b86c488164dc18481efc3659e06979",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M1eebb5a7f18d0122"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.Ma4144f17f8ef8cd5",
+    "path": "vendor/flt/FLTReuse/Ma4144f17f8ef8cd5.lean",
+    "blob": "5680bd3faf8814b58ac4d564b2f3bc97c4cf4a7e",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M27754042c1227d92",
+    "path": "vendor/flt/FLTReuse/M27754042c1227d92.lean",
+    "blob": "733c587c7d14905f2342606c38ff83d4190afee7",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M97ab326ae282a7f9",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 4
+  },
+  {
+    "module": "FLTReuse.M44303bc0be75b4ca",
+    "path": "vendor/flt/FLTReuse/M44303bc0be75b4ca.lean",
+    "blob": "6f5f429cc841b03196047832e16e1200a22b5999",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M3023cf61fe2bb5e2"
+    ],
+    "level": 4
+  },
+  {
+    "module": "HeckeGeneral.Characters.LocalComponent",
+    "path": "src/HeckeGeneral/Characters/LocalComponent.lean",
+    "blob": "7e1575a52be65a269fa13dc18a5f44be4d35edfa",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.IdeleNormContinuity"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.Mf1ff95f379a0ba0a",
+    "path": "vendor/flt/FLTReuse/Mf1ff95f379a0ba0a.lean",
+    "blob": "9c8011f8944767ccfee60d2e45958d164d5f6bae",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mcdddca05c08534b0",
+      "FLTReuse.M2f66b532162ce9d3",
+      "FLTReuse.Mb6282c858b643e13"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M019e33ff0c031ad2",
+    "path": "vendor/flt/FLTReuse/M019e33ff0c031ad2.lean",
+    "blob": "2676c27d7f63d01fb408663d21ed7e656cd16c38",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb9913efb11345d99"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M7f86edea65d586c8",
+    "path": "vendor/flt/FLTReuse/M7f86edea65d586c8.lean",
+    "blob": "abe7ce8a08af38d569e273c5636239f85dbf52eb",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M5a592845f6938e8f"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M5808d10d83f2fccd",
+    "path": "vendor/flt/FLTReuse/M5808d10d83f2fccd.lean",
+    "blob": "3905134955c0032ac2d80bb6d0cc9e920ab31b89",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M6eebde23e658d090"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.Mcab7f5d3272e0825",
+    "path": "vendor/flt/FLTReuse/Mcab7f5d3272e0825.lean",
+    "blob": "2cb82f8e38563afd5bc1dba25fc365acedb1e88b",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mf948b7c2b0161741"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.Md72630487ff97374",
+    "path": "vendor/flt/FLTReuse/Md72630487ff97374.lean",
+    "blob": "673cf589dd2a917ff523ea3888aaf6340cc48680",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb78c1b414844e2bd",
+      "FLTReuse.M7e675384a44aa1b9",
+      "FLTReuse.Me97977439c9a42c8"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.Me8a7b146727e6c97",
+    "path": "vendor/flt/FLTReuse/Me8a7b146727e6c97.lean",
+    "blob": "2a4356ac828857cec156bac4aeae00452d4313d8",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M3ef53a9f958296ca",
+      "FLTReuse.M8a0b016b9444c64a",
+      "FLTReuse.Mfdd944592cac5200",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M1a34c7e500ef7608",
+    "path": "vendor/flt/FLTReuse/M1a34c7e500ef7608.lean",
+    "blob": "f48e2da0402e02c9ec33489ec7b145a8bde48d31",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mad485600b7b9a141"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M28b935b9dc7f139e",
+    "path": "vendor/flt/FLTReuse/M28b935b9dc7f139e.lean",
+    "blob": "5160855dc464fe73ab6b5760eda2088e277e28bc",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mee5b9e2e24204f48",
+      "FLTReuse.M9cf8e930b5af67a7",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.Me066ce250184ef32",
+    "path": "vendor/flt/FLTReuse/Me066ce250184ef32.lean",
+    "blob": "db445f0ede04dba20334f206ef99b657f6b751f5",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mec2d1a8675896606"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M5bb7284c992035ad",
+    "path": "vendor/flt/FLTReuse/M5bb7284c992035ad.lean",
+    "blob": "945c45ebff9d350a72b3cdba359bff5d12e91cce",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M8eb5fc1edd894331",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M65cb97bf9eaf069f",
+    "path": "vendor/flt/FLTReuse/M65cb97bf9eaf069f.lean",
+    "blob": "7cf1e6f3c7c3750a881044e86be632bc73f240bb",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M2f8449dfe5e9c43f"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.Mbbeae30c8850e096",
+    "path": "vendor/flt/FLTReuse/Mbbeae30c8850e096.lean",
+    "blob": "cb8aea29735eeccc27299a1cc60b4cdb388ae947",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Ma4144f17f8ef8cd5"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.M433c6f5f4b033d27",
+    "path": "vendor/flt/FLTReuse/M433c6f5f4b033d27.lean",
+    "blob": "75103a493fd037bd6923c9cacad043b8c100ed81",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M27754042c1227d92"
+    ],
+    "level": 5
+  },
+  {
+    "module": "FLTReuse.Me5d31dbf5ef01f93",
+    "path": "vendor/flt/FLTReuse/Me5d31dbf5ef01f93.lean",
+    "blob": "473bcf926fea1626195321680e066c71ed17336c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M44303bc0be75b4ca",
+      "FLTReuse.M7a7bddfecc03fc3e",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 5
+  },
+  {
+    "module": "HeckeGeneral.Characters.LocalUniformizer",
+    "path": "src/HeckeGeneral/Characters/LocalUniformizer.lean",
+    "blob": "59651c7e05e2b67f10eb3e1933039dfc0968576c",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.LocalComponent"
+    ],
+    "level": 6
+  },
+  {
+    "module": "HeckeGeneral.Characters.Unramified",
+    "path": "src/HeckeGeneral/Characters/Unramified.lean",
+    "blob": "00c88a6e728ea6e6b24c0bccd0f4ad6d5cf2a6aa",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.LocalComponent"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.M157b087506702f5d",
+    "path": "vendor/flt/FLTReuse/M157b087506702f5d.lean",
+    "blob": "62cc3f8b9ad6a7f101feaddf8a3e51b3396739dc",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mf1ff95f379a0ba0a"
+    ],
+    "level": 6
+  },
+  {
+    "module": "HeckeGeneral.Characters.InfiniteComponent",
+    "path": "src/HeckeGeneral/Characters/InfiniteComponent.lean",
+    "blob": "ba57effaadf937729f4883271f6df22de6749ab4",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.LocalComponent"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.M971f920e85ac7cd4",
+    "path": "vendor/flt/FLTReuse/M971f920e85ac7cd4.lean",
+    "blob": "0c01877521e2b8819b6da53c127f4424273ad0b6",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M019e33ff0c031ad2"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.M6412b964ed6f2b23",
+    "path": "vendor/flt/FLTReuse/M6412b964ed6f2b23.lean",
+    "blob": "568bd9e3e8692acad77ec1d697201388e5d89e4d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mcab7f5d3272e0825"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.M02f514ac90ea781a",
+    "path": "vendor/flt/FLTReuse/M02f514ac90ea781a.lean",
+    "blob": "4388aea4ebb9c68012a0b7461b2951941ded7714",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md72630487ff97374"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.Me5dd7488ea476467",
+    "path": "vendor/flt/FLTReuse/Me5dd7488ea476467.lean",
+    "blob": "a06273367fa543ba41bc7da5aa6243f7a33287f6",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me8a7b146727e6c97"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.M03caed6eb03298ae",
+    "path": "vendor/flt/FLTReuse/M03caed6eb03298ae.lean",
+    "blob": "493b94eb652dfe325421d7c6c49f022a3a3f1ddf",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mf1ff95f379a0ba0a"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.Mf1523d07e287ea2a",
+    "path": "vendor/flt/FLTReuse/Mf1523d07e287ea2a.lean",
+    "blob": "bab0135bbf974b1d11668c983c45057aa00a3755",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1a34c7e500ef7608",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.Mdd4e907a696a6974",
+    "path": "vendor/flt/FLTReuse/Mdd4e907a696a6974.lean",
+    "blob": "19f39469ad1cb454ad376de5c53c149664a21a6a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M28b935b9dc7f139e"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.M309e9be61702aef5",
+    "path": "vendor/flt/FLTReuse/M309e9be61702aef5.lean",
+    "blob": "982bb23cc8ae827c11107f241f3fe877bfab6458",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mcab7f5d3272e0825",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M436eaa679b5c9606",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.Mf97a7f60c5ec2ad4",
+    "path": "vendor/flt/FLTReuse/Mf97a7f60c5ec2ad4.lean",
+    "blob": "51aa394ff453c7d357844c01868188a1ba6d510c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M5bb7284c992035ad"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.Ma22e2a591f23459f",
+    "path": "vendor/flt/FLTReuse/Ma22e2a591f23459f.lean",
+    "blob": "2225a52942518a998fd008a3d2ae177b2efb00ab",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M65cb97bf9eaf069f",
+      "FLTReuse.M3bf8e30844acd054",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.Mfb32afbc5436addd",
+    "path": "vendor/flt/FLTReuse/Mfb32afbc5436addd.lean",
+    "blob": "df23a620c5d25bd7dc4956a7df42658c1bd35f7a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M436eaa679b5c9606",
+      "FLTReuse.Me066ce250184ef32",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 6
+  },
+  {
+    "module": "FLTReuse.M0c8fe1e24b28af5e",
+    "path": "vendor/flt/FLTReuse/M0c8fe1e24b28af5e.lean",
+    "blob": "3707dd6ed4002cf74ba191ff48f7e7f2c566b3e9",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me5d31dbf5ef01f93"
+    ],
+    "level": 6
+  },
+  {
+    "module": "HeckeGeneral.Characters.PrimeCoefficients",
+    "path": "src/HeckeGeneral/Characters/PrimeCoefficients.lean",
+    "blob": "b81634991fe3c218e18e256a7cc8bc512d1700e5",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.Unramified",
+      "HeckeGeneral.Characters.LocalUniformizer"
+    ],
+    "level": 7
+  },
+  {
+    "module": "HeckeGeneral.Characters.FiniteRamification",
+    "path": "src/HeckeGeneral/Characters/FiniteRamification.lean",
+    "blob": "f5779abddfb7b87385a05aaef2201c79c19e1f48",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.Unramified",
+      "HeckeGeneral.Characters.SmallSubgroups"
+    ],
+    "level": 7
+  },
+  {
+    "module": "HeckeGeneral.Characters.PrincipalUnitFiltration",
+    "path": "src/HeckeGeneral/Characters/PrincipalUnitFiltration.lean",
+    "blob": "2d5c25d3680fa457ac6f776c56d02f9f71bbb392",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.LocalUniformizer",
+      "HeckeGeneral.Characters.Unramified"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M40aeee35a98f067b",
+    "path": "vendor/flt/FLTReuse/M40aeee35a98f067b.lean",
+    "blob": "fc9ec5f8094633e56dab91768f393d8c42be0209",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "HeckeGeneral.Characters.InfinityType",
+    "path": "src/HeckeGeneral/Characters/InfinityType.lean",
+    "blob": "0367c6e686db8ec3f4901237a2ff96c54525e490",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.InfiniteComponent",
+      "HeckeGeneral.Characters.ComplexCharacter",
+      "HeckeGeneral.Characters.RealUnitCharacter"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M9997a08e2e613141",
+    "path": "vendor/flt/FLTReuse/M9997a08e2e613141.lean",
+    "blob": "202d5b02793be536da5e7ccec0c5993e3275255a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.Me926dea7d5102659",
+      "FLTReuse.M971f920e85ac7cd4",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb160b7190bc2968b",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.Mbfe19ea9534a55ec",
+    "path": "vendor/flt/FLTReuse/Mbfe19ea9534a55ec.lean",
+    "blob": "9f22e86fea82df16d91b0b869666447be752d3a4",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M6412b964ed6f2b23",
+      "FLTReuse.Mb3f264e57a104e90",
+      "FLTReuse.Md2cadaa4525e04a6"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.Maeacc31f39c2b895",
+    "path": "vendor/flt/FLTReuse/Maeacc31f39c2b895.lean",
+    "blob": "9e0afd661a8c4dc55920fd13a46cf7ec1c7170df",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M03caed6eb03298ae",
+      "FLTReuse.M019e33ff0c031ad2"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M18c509625f9eb716",
+    "path": "vendor/flt/FLTReuse/M18c509625f9eb716.lean",
+    "blob": "18e86407958a36ef63163ef78be2ba27f5f1a615",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mf1523d07e287ea2a"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M61ddadf120d0f00e",
+    "path": "vendor/flt/FLTReuse/M61ddadf120d0f00e.lean",
+    "blob": "34fb7660d6c342452fdeb7ad52e7a80e9ece003c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M4a7019b5ddf741a1",
+    "path": "vendor/flt/FLTReuse/M4a7019b5ddf741a1.lean",
+    "blob": "8536f06320bb4295d11eaa6389dc9739836a5d38",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M9685560aae711685",
+    "path": "vendor/flt/FLTReuse/M9685560aae711685.lean",
+    "blob": "9b66ffa10c5db4f0146b57c4649c8d3d71e4caa0",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M7c74d34e26b915e3",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M272bf36758382bf9",
+    "path": "vendor/flt/FLTReuse/M272bf36758382bf9.lean",
+    "blob": "d3a2fc0247743536fd58199f471d7057b322ccae",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mee5b9e2e24204f48",
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.Me61a03e991a0ecf9"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M687823f343186df1",
+    "path": "vendor/flt/FLTReuse/M687823f343186df1.lean",
+    "blob": "1ae354c9d2f87dfa036751f8e81c3bd81dbbc895",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M03caed6eb03298ae",
+      "FLTReuse.Me57e152eb5fec045",
+      "FLTReuse.Mb9913efb11345d99"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.Md546eaac50eccd9f",
+    "path": "vendor/flt/FLTReuse/Md546eaac50eccd9f.lean",
+    "blob": "30b464b6dde85df9f790fa5038d97df9928e53be",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mcab7f5d3272e0825",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M309e9be61702aef5"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.Md6adbc1b97b373ce",
+    "path": "vendor/flt/FLTReuse/Md6adbc1b97b373ce.lean",
+    "blob": "333cd8885bc752281f28f7dc60c3cfac13c1a507",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M00c7be4ee0b6591d",
+    "path": "vendor/flt/FLTReuse/M00c7be4ee0b6591d.lean",
+    "blob": "63946151d6a7552a5431a676bff9820799b747de",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mf1ff95f379a0ba0a",
+      "FLTReuse.M18c3f30cb8384583",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.M7c74d34e26b915e3",
+      "FLTReuse.M387d45cde57b612d",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.Me1ad2f4bf19c4ff0",
+      "FLTReuse.Mb160b7190bc2968b",
+      "FLTReuse.M80d3d6b9857c4a98",
+      "FLTReuse.Md41ce34d0c15dbc0",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M7d583a600b2721d1",
+    "path": "vendor/flt/FLTReuse/M7d583a600b2721d1.lean",
+    "blob": "3dac882c9636040e183682672ec2ccf51af84685",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mf97a7f60c5ec2ad4",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M76dc382b7c5a77fb",
+    "path": "vendor/flt/FLTReuse/M76dc382b7c5a77fb.lean",
+    "blob": "a55792cec0dcfef27512068f4195f36d2aa2d543",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Ma22e2a591f23459f"
+    ],
+    "level": 7
+  },
+  {
+    "module": "FLTReuse.M9057cd329fb068d5",
+    "path": "vendor/flt/FLTReuse/M9057cd329fb068d5.lean",
+    "blob": "b6e30018ce9084ffedf7c0c8ea1e18a7db69596f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mfb32afbc5436addd"
+    ],
+    "level": 7
+  },
+  {
+    "module": "HeckeGeneral.Analysis.HeckeSeries",
+    "path": "src/HeckeGeneral/Analysis/HeckeSeries.lean",
+    "blob": "7475d37c071348cad9ad3c642c084c1c33bef241",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.PrimeCoefficients",
+      "HeckeGeneral.Arithmetic.IdealCoefficients",
+      "HeckeGeneral.Analysis.IdealDirichlet",
+      "HeckeGeneral.Analysis.EulerFactors"
+    ],
+    "level": 8
+  },
+  {
+    "module": "HeckeGeneral.Characters.LocalConductor",
+    "path": "src/HeckeGeneral/Characters/LocalConductor.lean",
+    "blob": "cb69f92c42e2c61ec287f213bda972b214be4faa",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.FiniteRamification",
+      "HeckeGeneral.Characters.LocalUniformizer",
+      "HeckeGeneral.Characters.PrincipalUnitFiltration",
+      "HeckeGeneral.Arithmetic.IdealFactorization"
+    ],
+    "level": 8
+  },
+  {
+    "module": "HeckeGeneral.Characters.InfinityPacket",
+    "path": "src/HeckeGeneral/Characters/InfinityPacket.lean",
+    "blob": "5560e7ca2f305d275d54b67ed2faa1e9765742da",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.InfinityType"
+    ],
+    "level": 8
+  },
+  {
+    "module": "HeckeGeneral.Bridge.FLTCharacter",
+    "path": "src/HeckeGeneral/Bridge/FLTCharacter.lean",
+    "blob": "3a30be17a340a8b0ad2a18378cfee1268d81c62d",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Characters.PrimeCoefficients"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M07acf709d74d501a",
+    "path": "vendor/flt/FLTReuse/M07acf709d74d501a.lean",
+    "blob": "199fd9ae720e0c6ffebabf4ce10fb677bf4db2af",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M9997a08e2e613141"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M1d4e501986eb161a",
+    "path": "vendor/flt/FLTReuse/M1d4e501986eb161a.lean",
+    "blob": "5b5fd3abb0718b5fbf83fb6530df8bacc434c114",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M3c68c1555d4fc687"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M8db503a09004146a",
+    "path": "vendor/flt/FLTReuse/M8db503a09004146a.lean",
+    "blob": "d04a0915d3eb73f75ebc3f80f3b3d4fb6bd31bfe",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M61ddadf120d0f00e"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.Mfa16ee9aa60c0bfe",
+    "path": "vendor/flt/FLTReuse/Mfa16ee9aa60c0bfe.lean",
+    "blob": "26568a02a897b083ae585783a92405d909fc8296",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M4a7019b5ddf741a1"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M667f856d48d30da6",
+    "path": "vendor/flt/FLTReuse/M667f856d48d30da6.lean",
+    "blob": "978ddb3b48603a414f4bfd95eaf43d1721326474",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M9685560aae711685"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M0158ea73a44739c2",
+    "path": "vendor/flt/FLTReuse/M0158ea73a44739c2.lean",
+    "blob": "1d1e5e8be349854c2146ce72122ee9f553340008",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M272bf36758382bf9"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M566e7a30e94322a3",
+    "path": "vendor/flt/FLTReuse/M566e7a30e94322a3.lean",
+    "blob": "81ab46d79be5eea3dbcbfc4d9444dc368c63d1a0",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M687823f343186df1"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M66717b69324139ac",
+    "path": "vendor/flt/FLTReuse/M66717b69324139ac.lean",
+    "blob": "bd86cbb0710095b7dff1812435dc0f39863dfdf4",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.Md546eaac50eccd9f",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.Mff82fa6a210654a3",
+    "path": "vendor/flt/FLTReuse/Mff82fa6a210654a3.lean",
+    "blob": "95df0fc77fa700e9d2df7e28db99223baa1c2d28",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Md6adbc1b97b373ce"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.Ma3023950fa6a7f23",
+    "path": "vendor/flt/FLTReuse/Ma3023950fa6a7f23.lean",
+    "blob": "228030db313d8a9dc0b749173f0cf953cc8bb751",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M00c7be4ee0b6591d"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.Mb9d32851d695ca9a",
+    "path": "vendor/flt/FLTReuse/Mb9d32851d695ca9a.lean",
+    "blob": "9efef928c58b034fb4395655d0483b3658327d78",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M7d583a600b2721d1"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.Mfb85e2158da4c6bb",
+    "path": "vendor/flt/FLTReuse/Mfb85e2158da4c6bb.lean",
+    "blob": "1f7f1f90d4800857e150097b788d7d43c67c3cf0",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.Me3c5b58d1cdd8b1c",
+    "path": "vendor/flt/FLTReuse/Me3c5b58d1cdd8b1c.lean",
+    "blob": "fa9c9dde09d8128c99d85ee3b9b9311466481f3f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M76dc382b7c5a77fb",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M9b55ef088d481fef",
+    "path": "vendor/flt/FLTReuse/M9b55ef088d481fef.lean",
+    "blob": "d7f5c6e30b9319e856ae974208ae2845a2b77071",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mdcc0a5ef61985ce3",
+      "FLTReuse.Me066ce250184ef32",
+      "FLTReuse.M9057cd329fb068d5",
+      "FLTReuse.M7f86edea65d586c8",
+      "FLTReuse.Mc542b3ae7fb41e15",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.Mb546e54f85059c34",
+    "path": "vendor/flt/FLTReuse/Mb546e54f85059c34.lean",
+    "blob": "6032a7afc4cf94e11f50269d4f4030462381a51c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Ma6dd0c4d713fb96a",
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 8
+  },
+  {
+    "module": "FLTReuse.M86e8e5e3e7492ec9",
+    "path": "vendor/flt/FLTReuse/M86e8e5e3e7492ec9.lean",
+    "blob": "0ffbfcf44a3a8341adf09cf088b4455944d6c178",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Me1935f2db6cb5a96",
+      "FLTReuse.Mbbeae30c8850e096",
+      "FLTReuse.M65cb97bf9eaf069f",
+      "FLTReuse.M76dc382b7c5a77fb",
+      "FLTReuse.M9057cd329fb068d5",
+      "FLTReuse.M436eaa679b5c9606",
+      "FLTReuse.Me066ce250184ef32",
+      "FLTReuse.Meb14a06c3bdf56f2",
+      "FLTReuse.M886f6dfd7ac55d2e",
+      "FLTReuse.Mcaac7c2d6d568644",
+      "FLTReuse.M1f3cfb3430c55860",
+      "FLTReuse.M0e757d684cb89758",
+      "FLTReuse.M433c6f5f4b033d27",
+      "FLTReuse.M0c8fe1e24b28af5e",
+      "FLTReuse.M7061c16014292de9",
+      "FLTReuse.M7f86edea65d586c8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 8
+  },
+  {
+    "module": "HeckeGeneral.Bridge.ChallengeCoefficients",
+    "path": "src/HeckeGeneral/Bridge/ChallengeCoefficients.lean",
+    "blob": "0ef390161c71ec314dce9c473c13d8ee781f23b9",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Analysis.HeckeSeries"
+    ],
+    "level": 9
+  },
+  {
+    "module": "HeckeGeneral.Bridge.FLTDefinitions",
+    "path": "src/HeckeGeneral/Bridge/FLTDefinitions.lean",
+    "blob": "12c998aed6030bdcf41e62b46307c56216046311",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Bridge.FLTCharacter",
+      "HeckeGeneral.Analysis.HeckeSeries",
+      "HeckeGeneral.Analysis.IdealEulerIdentity",
+      "FLTReuse.Me1ad2f4bf19c4ff0",
+      "FLTReuse.M18c3f30cb8384583",
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M07acf709d74d501a"
+    ],
+    "level": 9
+  },
+  {
+    "module": "HeckeGeneral.Analysis.HeckeEulerProduct",
+    "path": "src/HeckeGeneral/Analysis/HeckeEulerProduct.lean",
+    "blob": "883d2f6df20f2679bb305588f7750d45636e9eea",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Analysis.HeckeSeries",
+      "HeckeGeneral.Analysis.IdealEulerIdentity"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.Mb34f70d821d13751",
+    "path": "vendor/flt/FLTReuse/Mb34f70d821d13751.lean",
+    "blob": "c558f5ed24e567e00e6cde0db03706e19690e435",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M9d41298c0e4654c9",
+      "FLTReuse.Maed67046d5e36daa",
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M94ac100b1083ec30",
+    "path": "vendor/flt/FLTReuse/M94ac100b1083ec30.lean",
+    "blob": "5ace6e53af436d9b59fc9c16441b35b88e22a468",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M566e7a30e94322a3",
+      "FLTReuse.Mb78c1b414844e2bd"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M843899312a51c0f5",
+    "path": "vendor/flt/FLTReuse/M843899312a51c0f5.lean",
+    "blob": "36ef177f7bd5e6c4cdd1009926d0dc2eb6218fe6",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M66717b69324139ac"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M2d8ef25f4322f358",
+    "path": "vendor/flt/FLTReuse/M2d8ef25f4322f358.lean",
+    "blob": "1cf8f4a61216e672611c2719338cccd691798141",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.Mea34a23e4d889544",
+    "path": "vendor/flt/FLTReuse/Mea34a23e4d889544.lean",
+    "blob": "ab9d6871dd060fc85761682302af42270e44ce7b",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M07acf709d74d501a",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M8a18b6fa749851ee",
+    "path": "vendor/flt/FLTReuse/M8a18b6fa749851ee.lean",
+    "blob": "fb76a1c82b622085a2b1ed16f93a22af1a90883a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mfb85e2158da4c6bb"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M57a508b951c7aa28",
+    "path": "vendor/flt/FLTReuse/M57a508b951c7aa28.lean",
+    "blob": "a11551314ddbe3c5dfdbd808ba1c9899a96f636f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me3c5b58d1cdd8b1c"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.Mfa51b18746f896ac",
+    "path": "vendor/flt/FLTReuse/Mfa51b18746f896ac.lean",
+    "blob": "fe06631d088681b86c659a5c1e203390e2b5a185",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M9b55ef088d481fef"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M9862099cb94033d5",
+    "path": "vendor/flt/FLTReuse/M9862099cb94033d5.lean",
+    "blob": "e5f962d824d861d1f6405c215be2adcdb9c462a9",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M3e65066309eb12af",
+    "path": "vendor/flt/FLTReuse/M3e65066309eb12af.lean",
+    "blob": "9102118e25413244ef8c1f88a65ebc68173f25f3",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M7c74d34e26b915e3",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M572014a34a80e8de",
+    "path": "vendor/flt/FLTReuse/M572014a34a80e8de.lean",
+    "blob": "43b3c72393f836ed2644c58387c693adcef0a8e3",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M0178bf39c5ada6d0",
+    "path": "vendor/flt/FLTReuse/M0178bf39c5ada6d0.lean",
+    "blob": "f37fe19174d745647a0ef35f31475d8ff8e69ac9",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M07acf709d74d501a",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M45de1ff36de7179d",
+    "path": "vendor/flt/FLTReuse/M45de1ff36de7179d.lean",
+    "blob": "f48b24b800d81d0e3d8f9c79bd7d7133f8797b51",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Me61a03e991a0ecf9",
+      "FLTReuse.M07acf709d74d501a",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M0f59c07e866ef0ca",
+    "path": "vendor/flt/FLTReuse/M0f59c07e866ef0ca.lean",
+    "blob": "9119a0a9170f52520badb85d140c34064290b0a7",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Ma6dd0c4d713fb96a",
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mb546e54f85059c34"
+    ],
+    "level": 9
+  },
+  {
+    "module": "FLTReuse.M497e83937b5c7540",
+    "path": "vendor/flt/FLTReuse/M497e83937b5c7540.lean",
+    "blob": "2898640f6b6c419dcc4bf5430dd08e5d8951640a",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M86e8e5e3e7492ec9"
+    ],
+    "level": 9
+  },
+  {
+    "module": "HeckeGeneral.Bridge.FLTDuality",
+    "path": "src/HeckeGeneral/Bridge/FLTDuality.lean",
+    "blob": "049e91e3e696356b833245ad85bea1ed2db32206",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Bridge.FLTDefinitions",
+      "HeckeGeneral.Characters.FiniteRamification"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M60d046533e7ae927",
+    "path": "vendor/flt/FLTReuse/M60d046533e7ae927.lean",
+    "blob": "82e9cc5312e68881538efa9d0a5bb57dfbe06db8",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M36478ea94b3f2c22",
+    "path": "vendor/flt/FLTReuse/M36478ea94b3f2c22.lean",
+    "blob": "4fa3053ec4921bd9831f3198e0d8b9abad3d7c79",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M44ba7812b62b73d2",
+    "path": "vendor/flt/FLTReuse/M44ba7812b62b73d2.lean",
+    "blob": "02071c521ebeab8d6a33867d3a030c54bda9d81d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M94ac100b1083ec30",
+      "FLTReuse.M02f514ac90ea781a",
+      "FLTReuse.Maeacc31f39c2b895"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Mb5793b158a4a29cd",
+    "path": "vendor/flt/FLTReuse/Mb5793b158a4a29cd.lean",
+    "blob": "5322126cbf53cc0ba4af0c86f660706cc73e8664",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Mdfdfd9c07e31f9bd",
+    "path": "vendor/flt/FLTReuse/Mdfdfd9c07e31f9bd.lean",
+    "blob": "db7f6f01b59d552dfbd01abd791e6a7e043b6373",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M2d8ef25f4322f358"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M31acea2888666fb8",
+    "path": "vendor/flt/FLTReuse/M31acea2888666fb8.lean",
+    "blob": "33b73a29dba007b18c799e067ffac1e4bef8c125",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mea34a23e4d889544"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Ma727aa4a1d9866a7",
+    "path": "vendor/flt/FLTReuse/Ma727aa4a1d9866a7.lean",
+    "blob": "bd08549e3dce84d0821de1cea88e8457630dd289",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M57a508b951c7aa28",
+      "FLTReuse.M8a18b6fa749851ee",
+      "FLTReuse.M843899312a51c0f5",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Mbf2dc8f64b4c2f58",
+    "path": "vendor/flt/FLTReuse/Mbf2dc8f64b4c2f58.lean",
+    "blob": "8074e51dd046e11abcfbd149a8aa6269bb0595bc",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M57a508b951c7aa28",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Mcd898a60de22b19f",
+    "path": "vendor/flt/FLTReuse/Mcd898a60de22b19f.lean",
+    "blob": "cf70d26daf867cbc8fa19feae38e1e6fc7f8e618",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M9862099cb94033d5"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M2a2f532b3e0b3dc8",
+    "path": "vendor/flt/FLTReuse/M2a2f532b3e0b3dc8.lean",
+    "blob": "ed6509a3ccf7adc52a73ff2956fbc22792938a61",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M3e65066309eb12af"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M254fea41d68176b5",
+    "path": "vendor/flt/FLTReuse/M254fea41d68176b5.lean",
+    "blob": "7da7f19453e6c2e76c00e2fc2c4b8596ded8294d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M572014a34a80e8de"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Md8a9304a6214c1b9",
+    "path": "vendor/flt/FLTReuse/Md8a9304a6214c1b9.lean",
+    "blob": "3d5c63b536feb8edd5f44796b8c02f8e8ce152d4",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0178bf39c5ada6d0"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Mf9b71f9cef81b397",
+    "path": "vendor/flt/FLTReuse/Mf9b71f9cef81b397.lean",
+    "blob": "392b91f6846b0a1605f2b681b5ffce67764958a4",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Me61a03e991a0ecf9",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M45de1ff36de7179d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M7675cad47f16755c",
+    "path": "vendor/flt/FLTReuse/M7675cad47f16755c.lean",
+    "blob": "c03d5984b9bbbd1239d99f1710fd4b763f3ed642",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M6dcd247431824626",
+    "path": "vendor/flt/FLTReuse/M6dcd247431824626.lean",
+    "blob": "4a82e5de8a363a403bbb0688bd7d2377a2e34980",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Ma6dd0c4d713fb96a",
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M0f59c07e866ef0ca",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.Me84d369204802442",
+    "path": "vendor/flt/FLTReuse/Me84d369204802442.lean",
+    "blob": "9c7bcb3523e8bb73cfa4490f17cac9d42e78059b",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M0a79e3ec464cf39b",
+    "path": "vendor/flt/FLTReuse/M0a79e3ec464cf39b.lean",
+    "blob": "8ac76658b9cc8cd9c9994be9477e5b44183445d9",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Mfa51b18746f896ac",
+      "FLTReuse.M497e83937b5c7540",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 10
+  },
+  {
+    "module": "FLTReuse.M52d3a4fbd0bd912a",
+    "path": "vendor/flt/FLTReuse/M52d3a4fbd0bd912a.lean",
+    "blob": "3426f245edd33266ab8e4d33dc6ba7943ef8c646",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M60d046533e7ae927"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.Me46dfea87677d63c",
+    "path": "vendor/flt/FLTReuse/Me46dfea87677d63c.lean",
+    "blob": "e1c8f0ab5287ff41b3ded8bc5f0c7e2b468d7d5e",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M36478ea94b3f2c22"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.Me934ccc2fb442bbe",
+    "path": "vendor/flt/FLTReuse/Me934ccc2fb442bbe.lean",
+    "blob": "df48dbab7467174d5f98fd3ef8be51ef2ab98fed",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M44ba7812b62b73d2",
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Mf1ff95f379a0ba0a",
+      "FLTReuse.M31acea2888666fb8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.Ma9ad8acc40984aa2",
+    "path": "vendor/flt/FLTReuse/Ma9ad8acc40984aa2.lean",
+    "blob": "b29759b438f44a73afda3f7f47968bfc41ac42ba",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Ma727aa4a1d9866a7"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M3154a73e21781886",
+    "path": "vendor/flt/FLTReuse/M3154a73e21781886.lean",
+    "blob": "12ac12af1dd084ffd5150bcaec1bb86d920f4552",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mbf2dc8f64b4c2f58"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M0da9a4a2a3715e8f",
+    "path": "vendor/flt/FLTReuse/M0da9a4a2a3715e8f.lean",
+    "blob": "6ef30e22317c4b92ecadd3bbd0d4f76539fa7e51",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.Mbb4ca29c119a4960",
+      "FLTReuse.Mcd898a60de22b19f",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M0693cf42892760e8",
+    "path": "vendor/flt/FLTReuse/M0693cf42892760e8.lean",
+    "blob": "09bb8ef7c713eed058691bebee34116b64941646",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.Me61a03e991a0ecf9",
+      "FLTReuse.Md8a9304a6214c1b9",
+      "FLTReuse.Mf9b71f9cef81b397",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.Md02bd5b7bd5ecd46",
+    "path": "vendor/flt/FLTReuse/Md02bd5b7bd5ecd46.lean",
+    "blob": "dd4c84cf8322a1e84ce4f21edf5c497052ec5f66",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M17baaab09296e132",
+    "path": "vendor/flt/FLTReuse/M17baaab09296e132.lean",
+    "blob": "c218daf241407c92bc7b4d6b0a62a8108a647afc",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.Mbc9d4338a4e2d269",
+    "path": "vendor/flt/FLTReuse/Mbc9d4338a4e2d269.lean",
+    "blob": "be2085fdca8799052b14f416f2cbe0ac2662d86a",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M56faf049ecdcdb5a",
+    "path": "vendor/flt/FLTReuse/M56faf049ecdcdb5a.lean",
+    "blob": "e01fad21e22887b599b3cdf8d480e3553d746f4d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M7675cad47f16755c"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.Mee8f17f44a5cc910",
+    "path": "vendor/flt/FLTReuse/Mee8f17f44a5cc910.lean",
+    "blob": "e4cb07c931fa44207d7563b95cac270e341540da",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Ma6dd0c4d713fb96a",
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M6dcd247431824626"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M4c7dfb2970ffed39",
+    "path": "vendor/flt/FLTReuse/M4c7dfb2970ffed39.lean",
+    "blob": "39dfd93a65f5e7d4444d923f2ebd2e88e2da5602",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me84d369204802442"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M21c6e4c58058e8ac",
+    "path": "vendor/flt/FLTReuse/M21c6e4c58058e8ac.lean",
+    "blob": "679f0881d360beeb10d529b07e2fc153effcd893",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.Mea80d55d1b0cbec3",
+    "path": "vendor/flt/FLTReuse/Mea80d55d1b0cbec3.lean",
+    "blob": "82e2c5a93b3190ddf9df490a706f1086377792e9",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0a79e3ec464cf39b"
+    ],
+    "level": 11
+  },
+  {
+    "module": "FLTReuse.M583a0b5cb8bcd265",
+    "path": "vendor/flt/FLTReuse/M583a0b5cb8bcd265.lean",
+    "blob": "2fe5b933d21a5dba9bf28e6dc4f52676d3c1abf0",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M44ba7812b62b73d2",
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me934ccc2fb442bbe"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.Mb1f2d858c215c142",
+    "path": "vendor/flt/FLTReuse/Mb1f2d858c215c142.lean",
+    "blob": "7538249dc836602396baf95523a2943795c6c87e",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0da9a4a2a3715e8f"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.Ma9157e14fb8004d5",
+    "path": "vendor/flt/FLTReuse/Ma9157e14fb8004d5.lean",
+    "blob": "2ab5e7685f7c21a6f997d218c20221594dba52a7",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0693cf42892760e8"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.M1c722af550c2b699",
+    "path": "vendor/flt/FLTReuse/M1c722af550c2b699.lean",
+    "blob": "ef0222f3bd88c5b7382f18302536c8d231f1b646",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Md02bd5b7bd5ecd46"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.Mee434e33adc3d77e",
+    "path": "vendor/flt/FLTReuse/Mee434e33adc3d77e.lean",
+    "blob": "56d5cf0f046b5a7d74420c3aaf0de3cc6a7fcd0e",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M17baaab09296e132"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.Mad950c02a4314b2a",
+    "path": "vendor/flt/FLTReuse/Mad950c02a4314b2a.lean",
+    "blob": "3a44eaa1c6007324fe79daa9870db04be2c8a923",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mbc9d4338a4e2d269"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.M583c5fc5d9d34279",
+    "path": "vendor/flt/FLTReuse/M583c5fc5d9d34279.lean",
+    "blob": "d8e9f2da167d457ba8600ea6255e07e1fa01a3df",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.Mee8f17f44a5cc910",
+      "FLTReuse.M254fea41d68176b5",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.M6ef5f15320041325",
+    "path": "vendor/flt/FLTReuse/M6ef5f15320041325.lean",
+    "blob": "4c8f367496114b61cd12d926750e11c3c86ebfb9",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M4c7dfb2970ffed39",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.M8b1d7aa14f2cc110",
+    "path": "vendor/flt/FLTReuse/M8b1d7aa14f2cc110.lean",
+    "blob": "020bb4d40d77bf0ae1422af354d147eda324b9d6",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M21c6e4c58058e8ac"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.Mb4e2036d159d5980",
+    "path": "vendor/flt/FLTReuse/Mb4e2036d159d5980.lean",
+    "blob": "136a285b222b4652fd235b4403ec90cc1ae2dba0",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.Mfa16ee9aa60c0bfe",
+      "FLTReuse.Ma9ad8acc40984aa2",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.Me87ef7fba73fa1da",
+    "path": "vendor/flt/FLTReuse/Me87ef7fba73fa1da.lean",
+    "blob": "4a71acaa926307f45cda73ab99f6ba0f6c2ceac7",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Mcaac7c2d6d568644",
+      "FLTReuse.M57a508b951c7aa28",
+      "FLTReuse.M3154a73e21781886",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.M6bf879b06a8cb0c9",
+    "path": "vendor/flt/FLTReuse/M6bf879b06a8cb0c9.lean",
+    "blob": "19d565f7c8fc617bc959d2e8095a333dcf1e7aaf",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Mea80d55d1b0cbec3",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 12
+  },
+  {
+    "module": "FLTReuse.M16f0c537cbe0634a",
+    "path": "vendor/flt/FLTReuse/M16f0c537cbe0634a.lean",
+    "blob": "1ca394569959e67097e7e4dfb48b53f296aeba1e",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M52d3a4fbd0bd912a",
+      "FLTReuse.Me46dfea87677d63c",
+      "FLTReuse.M583a0b5cb8bcd265",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.Mb730f0198259656a",
+    "path": "vendor/flt/FLTReuse/Mb730f0198259656a.lean",
+    "blob": "df0c42a71a1bb46ae2eda80305e07e9c7613de3a",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.Ma9157e14fb8004d5",
+      "FLTReuse.Mfbd03b0511a8bca3",
+      "FLTReuse.M5808d10d83f2fccd",
+      "FLTReuse.Mb863247be1ef9c3e",
+      "FLTReuse.M583a0b5cb8bcd265",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.Mb4072e15f985c10c",
+    "path": "vendor/flt/FLTReuse/Mb4072e15f985c10c.lean",
+    "blob": "dfc40e800833f2edf5dc6b770f01b7999ac472ff",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M583c5fc5d9d34279"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.M3b2f159784ef230a",
+    "path": "vendor/flt/FLTReuse/M3b2f159784ef230a.lean",
+    "blob": "92c3fb6c010bafac84334f22ee4d2d979c6917fd",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M6ef5f15320041325"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.M2ba01902ed132663",
+    "path": "vendor/flt/FLTReuse/M2ba01902ed132663.lean",
+    "blob": "4918a10bf710664fd4713f0f4a9b43e8e9edce30",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M8b1d7aa14f2cc110",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.M8c02cd87427fd145",
+    "path": "vendor/flt/FLTReuse/M8c02cd87427fd145.lean",
+    "blob": "0f511b468544f28f25307e16f0f7bc794c0c8fdd",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mb4e2036d159d5980"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.M21078e945a9009ec",
+    "path": "vendor/flt/FLTReuse/M21078e945a9009ec.lean",
+    "blob": "36425f30a2f6be1a7509fcf56801d8875a7fb174",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1c722af550c2b699",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.Mc01727b1b0b9bfc1",
+    "path": "vendor/flt/FLTReuse/Mc01727b1b0b9bfc1.lean",
+    "blob": "4b3c94484d1a3bb43b419545f1c57d9a4f908dd3",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1c722af550c2b699",
+      "FLTReuse.Mad950c02a4314b2a",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.M88e60ad1fc5ea3de",
+    "path": "vendor/flt/FLTReuse/M88e60ad1fc5ea3de.lean",
+    "blob": "660a62fc5b1cc9bc9090a32aed71e2a87348a94d",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me87ef7fba73fa1da"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.Ma50593c61082c6fc",
+    "path": "vendor/flt/FLTReuse/Ma50593c61082c6fc.lean",
+    "blob": "097ed492efc7b3d03c82da2dac5c8f94f6f1f066",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.Mbb4ca29c119a4960",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.M8b1d7aa14f2cc110",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.M432f472acf4e7e20",
+    "path": "vendor/flt/FLTReuse/M432f472acf4e7e20.lean",
+    "blob": "099621c03600bbced81a4599b9def8d7a7d731e1",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M8b1d7aa14f2cc110",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.Ma8a630470416c571",
+    "path": "vendor/flt/FLTReuse/Ma8a630470416c571.lean",
+    "blob": "f1e5366d5e6b9e3c31f549dc503ca8b97e73c0dc",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M6bf879b06a8cb0c9"
+    ],
+    "level": 13
+  },
+  {
+    "module": "FLTReuse.M974319314547c0e9",
+    "path": "vendor/flt/FLTReuse/M974319314547c0e9.lean",
+    "blob": "cd83f2677a134bff227e2c5696d621c7c4e3380c",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M16f0c537cbe0634a"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.M5b5981d733d01289",
+    "path": "vendor/flt/FLTReuse/M5b5981d733d01289.lean",
+    "blob": "5f04b355e8c1811501a5b24f76c46bd90ed77161",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mb730f0198259656a"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.Mdaa35b61595067a2",
+    "path": "vendor/flt/FLTReuse/Mdaa35b61595067a2.lean",
+    "blob": "a6e80b1264dabaab3be5bd992e249d2a20e9135d",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M2ba01902ed132663"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.Md54a214d9c9f2103",
+    "path": "vendor/flt/FLTReuse/Md54a214d9c9f2103.lean",
+    "blob": "b9f239ecc8b0227b3c4db3be6cf5aec5b0f52c35",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1c722af550c2b699",
+      "FLTReuse.Mb4072e15f985c10c",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.Mb7d8fcabdb78d9cd",
+    "path": "vendor/flt/FLTReuse/Mb7d8fcabdb78d9cd.lean",
+    "blob": "3ff2d63b54420a9b8d079f1f2fc319064086b834",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M21078e945a9009ec"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.M2644c593dbd5452f",
+    "path": "vendor/flt/FLTReuse/M2644c593dbd5452f.lean",
+    "blob": "1bb1b44fbc6e26b1673a2b0fcab9aa2ade84768e",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mc01727b1b0b9bfc1"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.M7a9fd322ab91e73b",
+    "path": "vendor/flt/FLTReuse/M7a9fd322ab91e73b.lean",
+    "blob": "fd2f0bff2ba7c4a8d9335b0a604005386ead477f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Me1935f2db6cb5a96",
+      "FLTReuse.M0285b85ba35ce97c",
+      "FLTReuse.Me066ce250184ef32",
+      "FLTReuse.M88e60ad1fc5ea3de",
+      "FLTReuse.M7061c16014292de9",
+      "FLTReuse.M7f86edea65d586c8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.Mdda9c62e43de8bcf",
+    "path": "vendor/flt/FLTReuse/Mdda9c62e43de8bcf.lean",
+    "blob": "9fb42049a4f856e65875aaa094548ace1467ee25",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Ma50593c61082c6fc"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.M22900968d1511beb",
+    "path": "vendor/flt/FLTReuse/M22900968d1511beb.lean",
+    "blob": "68841a2bb09ee4fc65d32d40ef47169ce04ae8f6",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M432f472acf4e7e20"
+    ],
+    "level": 14
+  },
+  {
+    "module": "FLTReuse.M57d0c029832fef58",
+    "path": "vendor/flt/FLTReuse/M57d0c029832fef58.lean",
+    "blob": "cdc1a0d9261587dcf914fdd1ccee090897f63cb6",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.Mbb4ca29c119a4960",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.Mcd898a60de22b19f",
+      "FLTReuse.Mdfdfd9c07e31f9bd",
+      "FLTReuse.Mb4072e15f985c10c",
+      "FLTReuse.M8b1d7aa14f2cc110",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 14
+  },
+  {
+    "module": "HeckeGeneral.Bridge.FLTInfinityParameters",
+    "path": "src/HeckeGeneral/Bridge/FLTInfinityParameters.lean",
+    "blob": "698819cfd70104032a7bc4354b72cb119d6d808d",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Bridge.FLTDuality",
+      "HeckeGeneral.Characters.InfinityPacket",
+      "FLTReuse.M974319314547c0e9"
+    ],
+    "level": 15
+  },
+  {
+    "module": "FLTReuse.Md7ff8415c1bca42b",
+    "path": "vendor/flt/FLTReuse/Md7ff8415c1bca42b.lean",
+    "blob": "aaeb27b259aa5250b109f39333582bdc0f4511e3",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Md54a214d9c9f2103"
+    ],
+    "level": 15
+  },
+  {
+    "module": "FLTReuse.M16c2d3f15661e1fd",
+    "path": "vendor/flt/FLTReuse/M16c2d3f15661e1fd.lean",
+    "blob": "1617c78081eee0ad8fc2ba3817b9a21eafc38e7c",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M8c02cd87427fd145",
+      "FLTReuse.Mfa16ee9aa60c0bfe",
+      "FLTReuse.Mff82fa6a210654a3",
+      "FLTReuse.Ma9ad8acc40984aa2",
+      "FLTReuse.Mb4072e15f985c10c",
+      "FLTReuse.Mb7d8fcabdb78d9cd",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 15
+  },
+  {
+    "module": "FLTReuse.M07ee1a66041804a3",
+    "path": "vendor/flt/FLTReuse/M07ee1a66041804a3.lean",
+    "blob": "ad5d2661cdd7a3adbb0ec793cb5b84a1d4e8508f",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M7a9fd322ab91e73b"
+    ],
+    "level": 15
+  },
+  {
+    "module": "FLTReuse.M06307bee7976e6f8",
+    "path": "vendor/flt/FLTReuse/M06307bee7976e6f8.lean",
+    "blob": "7c871a17af01ef72c8323c9273d68c8cec487aa7",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.Mdda9c62e43de8bcf",
+      "FLTReuse.Mcd898a60de22b19f",
+      "FLTReuse.Mdfdfd9c07e31f9bd",
+      "FLTReuse.Mb4072e15f985c10c",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 15
+  },
+  {
+    "module": "FLTReuse.M4b575d767e5427fc",
+    "path": "vendor/flt/FLTReuse/M4b575d767e5427fc.lean",
+    "blob": "5fe3095ee8c08e6f1dcec169eba529729fcc020f",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M57d0c029832fef58"
+    ],
+    "level": 15
+  },
+  {
+    "module": "FLTReuse.M958fe81c00dd8fdd",
+    "path": "vendor/flt/FLTReuse/M958fe81c00dd8fdd.lean",
+    "blob": "f05751c54bd7191e650bc494622e212d3ad3dae7",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M16c2d3f15661e1fd"
+    ],
+    "level": 16
+  },
+  {
+    "module": "FLTReuse.Mf24367cc1643fc6f",
+    "path": "vendor/flt/FLTReuse/Mf24367cc1643fc6f.lean",
+    "blob": "ccb20125e1ad99e28208c30d4a2583546de7fba6",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M06307bee7976e6f8"
+    ],
+    "level": 16
+  },
+  {
+    "module": "FLTReuse.Me81399e7f86b24e0",
+    "path": "vendor/flt/FLTReuse/Me81399e7f86b24e0.lean",
+    "blob": "257086eb4db54b84e148a9003d97848e946a3d44",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Mfa51b18746f896ac",
+      "FLTReuse.M07ee1a66041804a3",
+      "FLTReuse.M43f9debe4e1524cd",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 16
+  },
+  {
+    "module": "FLTReuse.M9ebd837fa006897f",
+    "path": "vendor/flt/FLTReuse/M9ebd837fa006897f.lean",
+    "blob": "718455bc997b134b71810c844e3ba7424ea362d6",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.Mf24367cc1643fc6f",
+      "FLTReuse.Mee434e33adc3d77e",
+      "FLTReuse.Mdaa35b61595067a2",
+      "FLTReuse.M4b575d767e5427fc",
+      "FLTReuse.Mcd898a60de22b19f",
+      "FLTReuse.Mdfdfd9c07e31f9bd",
+      "FLTReuse.Mb4072e15f985c10c",
+      "FLTReuse.M22900968d1511beb",
+      "FLTReuse.M8b1d7aa14f2cc110",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 17
+  },
+  {
+    "module": "FLTReuse.M8531b1869d254748",
+    "path": "vendor/flt/FLTReuse/M8531b1869d254748.lean",
+    "blob": "72e7b3198fede8d5603840a2b2a335fb8a4c0a8b",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me81399e7f86b24e0"
+    ],
+    "level": 17
+  },
+  {
+    "module": "FLTReuse.M63cc6e50095ad3b8",
+    "path": "vendor/flt/FLTReuse/M63cc6e50095ad3b8.lean",
+    "blob": "7547ee5fddcbff00fdca4642cb67d0941c50d1ae",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M9ebd837fa006897f"
+    ],
+    "level": 18
+  },
+  {
+    "module": "FLTReuse.M2fcbe64c9aec0e44",
+    "path": "vendor/flt/FLTReuse/M2fcbe64c9aec0e44.lean",
+    "blob": "88217ce92ce08ecd37e72fcc72f1406e0ef6b778",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Ma8a630470416c571",
+      "FLTReuse.M8531b1869d254748",
+      "FLTReuse.M73a9a640258e5c6b",
+      "FLTReuse.Md9bb0dc096ff8cbe",
+      "FLTReuse.M7061c16014292de9",
+      "FLTReuse.M7f86edea65d586c8",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 18
+  },
+  {
+    "module": "FLTReuse.M98352a675e5b7c20",
+    "path": "vendor/flt/FLTReuse/M98352a675e5b7c20.lean",
+    "blob": "c4e8cef401fbf5c22d9408f0625dcd8a877dc8f0",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M63cc6e50095ad3b8",
+      "FLTReuse.Mf24367cc1643fc6f",
+      "FLTReuse.Mee434e33adc3d77e",
+      "FLTReuse.Mdaa35b61595067a2",
+      "FLTReuse.M7f86edea65d586c8",
+      "FLTReuse.M8a18b6fa749851ee",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 19
+  },
+  {
+    "module": "FLTReuse.M8dfb4dc6e898564b",
+    "path": "vendor/flt/FLTReuse/M8dfb4dc6e898564b.lean",
+    "blob": "2e64b6df01d3f8303817031578566924c3e81fe8",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M2fcbe64c9aec0e44"
+    ],
+    "level": 19
+  },
+  {
+    "module": "FLTReuse.M75851f7147d71765",
+    "path": "vendor/flt/FLTReuse/M75851f7147d71765.lean",
+    "blob": "de6621cf636531504eb2bf7630e2b7875267df32",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M98352a675e5b7c20"
+    ],
+    "level": 20
+  },
+  {
+    "module": "FLTReuse.M92ded25f906eeb97",
+    "path": "vendor/flt/FLTReuse/M92ded25f906eeb97.lean",
+    "blob": "eaeede86689669daec13a45359aa8fe92e0e7099",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M8dfb4dc6e898564b",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 20
+  },
+  {
+    "module": "FLTReuse.M791e48edf6c15dd6",
+    "path": "vendor/flt/FLTReuse/M791e48edf6c15dd6.lean",
+    "blob": "907e985a045ccb32ccbad42d7beb9267e1790418",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M92ded25f906eeb97"
+    ],
+    "level": 21
+  },
+  {
+    "module": "FLTReuse.Me9b4c2e3c7462250",
+    "path": "vendor/flt/FLTReuse/Me9b4c2e3c7462250.lean",
+    "blob": "60b03e34cc3762ba6d885c1393914831d9764204",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M791e48edf6c15dd6",
+      "FLTReuse.Md9bb0dc096ff8cbe",
+      "FLTReuse.M8531b1869d254748",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 22
+  },
+  {
+    "module": "FLTReuse.M29d0733d9aaf5d27",
+    "path": "vendor/flt/FLTReuse/M29d0733d9aaf5d27.lean",
+    "blob": "ca3cd7905ac0ba55a16a8c12f53aae91aadb09b0",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Me9b4c2e3c7462250"
+    ],
+    "level": 23
+  },
+  {
+    "module": "FLTReuse.Mbbd20d45a2a367d5",
+    "path": "vendor/flt/FLTReuse/Mbbd20d45a2a367d5.lean",
+    "blob": "b06e811a296d92a4252a20bb4a2675b92566d16b",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M99bb1ed9f1046d27",
+      "FLTReuse.M7c74d34e26b915e3",
+      "FLTReuse.M80d3d6b9857c4a98",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M55886f866855a4cc",
+      "FLTReuse.M29d0733d9aaf5d27",
+      "FLTReuse.Mf2dfd7238df4aea9",
+      "FLTReuse.Ma3023950fa6a7f23",
+      "FLTReuse.Mb9d32851d695ca9a",
+      "FLTReuse.M07ee1a66041804a3",
+      "FLTReuse.Mf26cffa02c54d3d0",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 24
+  },
+  {
+    "module": "FLTReuse.M30522dff17530fac",
+    "path": "vendor/flt/FLTReuse/M30522dff17530fac.lean",
+    "blob": "c92fb611f24961e105c05a391fa02aaffd6bd715",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M99bb1ed9f1046d27",
+      "FLTReuse.M7c74d34e26b915e3",
+      "FLTReuse.M80d3d6b9857c4a98",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M55886f866855a4cc",
+      "FLTReuse.M29d0733d9aaf5d27",
+      "FLTReuse.Mf2dfd7238df4aea9",
+      "FLTReuse.Ma3023950fa6a7f23",
+      "FLTReuse.Mb9d32851d695ca9a",
+      "FLTReuse.M07ee1a66041804a3",
+      "FLTReuse.Mf26cffa02c54d3d0",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 24
+  },
+  {
+    "module": "FLTReuse.M5f45d95373ba8300",
+    "path": "vendor/flt/FLTReuse/M5f45d95373ba8300.lean",
+    "blob": "98299d2ef3d73d4b6338ebe6c1417649610a066c",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M99bb1ed9f1046d27",
+      "FLTReuse.M7c74d34e26b915e3",
+      "FLTReuse.M80d3d6b9857c4a98",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M55886f866855a4cc",
+      "FLTReuse.M29d0733d9aaf5d27",
+      "FLTReuse.Mf2dfd7238df4aea9",
+      "FLTReuse.Ma3023950fa6a7f23",
+      "FLTReuse.Mb9d32851d695ca9a",
+      "FLTReuse.M07ee1a66041804a3",
+      "FLTReuse.Mf26cffa02c54d3d0",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 24
+  },
+  {
+    "module": "FLTReuse.M841e63e1912e8e9b",
+    "path": "vendor/flt/FLTReuse/M841e63e1912e8e9b.lean",
+    "blob": "59f3bf939a35789fbc6548b5441f72a82f3bfc48",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mbbd20d45a2a367d5"
+    ],
+    "level": 25
+  },
+  {
+    "module": "FLTReuse.M6251317ce95e6c0a",
+    "path": "vendor/flt/FLTReuse/M6251317ce95e6c0a.lean",
+    "blob": "1fd885576ae523515e03450171dabbdb43a3775f",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M30522dff17530fac"
+    ],
+    "level": 25
+  },
+  {
+    "module": "FLTReuse.Mebc9933318479bf5",
+    "path": "vendor/flt/FLTReuse/Mebc9933318479bf5.lean",
+    "blob": "5cbff5e13073cad0bde6a3f0b170b74c66f09e25",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M5f45d95373ba8300"
+    ],
+    "level": 25
+  },
+  {
+    "module": "FLTReuse.Mdb8d5743b601b219",
+    "path": "vendor/flt/FLTReuse/Mdb8d5743b601b219.lean",
+    "blob": "185d44cbba01b436035010f1f62efaa3e7e46fa7",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mb5793b158a4a29cd",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M0158ea73a44739c2",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M18c509625f9eb716",
+      "FLTReuse.Mee434e33adc3d77e",
+      "FLTReuse.Mf24367cc1643fc6f",
+      "FLTReuse.Mdfdfd9c07e31f9bd",
+      "FLTReuse.Mdd4e907a696a6974",
+      "FLTReuse.Me5dd7488ea476467",
+      "FLTReuse.M44cfbe8ad8db471e",
+      "FLTReuse.M288314d062abd3e9",
+      "FLTReuse.Mb34f70d821d13751",
+      "FLTReuse.Mbb4ca29c119a4960",
+      "FLTReuse.Mcd898a60de22b19f",
+      "FLTReuse.Mb4072e15f985c10c",
+      "FLTReuse.Mb1f2d858c215c142",
+      "FLTReuse.Md7ff8415c1bca42b",
+      "FLTReuse.Ma9ad8acc40984aa2",
+      "FLTReuse.M2a2f532b3e0b3dc8",
+      "FLTReuse.Mb7d8fcabdb78d9cd",
+      "FLTReuse.Mff82fa6a210654a3",
+      "FLTReuse.M8db503a09004146a",
+      "FLTReuse.M3b2f159784ef230a",
+      "FLTReuse.M56faf049ecdcdb5a",
+      "FLTReuse.M6251317ce95e6c0a",
+      "FLTReuse.M667f856d48d30da6",
+      "FLTReuse.M958fe81c00dd8fdd",
+      "FLTReuse.M8a18b6fa749851ee",
+      "FLTReuse.M843899312a51c0f5",
+      "FLTReuse.Me84559a9affc55ee",
+      "FLTReuse.Ma35508d60a11197a",
+      "FLTReuse.M69a2db2effcd05b3",
+      "FLTReuse.Maad24315e49d9aac",
+      "FLTReuse.M1c722af550c2b699",
+      "FLTReuse.M2644c593dbd5452f",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 26
+  },
+  {
+    "module": "FLTReuse.M24258cdb51c176f1",
+    "path": "vendor/flt/FLTReuse/M24258cdb51c176f1.lean",
+    "blob": "9d49f0f676556dda9b8d01575d1616deb59458e4",
+    "crlf": false,
+    "deps": [
+      "FLTReuse.Mebc9933318479bf5",
+      "FLTReuse.M667f856d48d30da6",
+      "FLTReuse.M69a2db2effcd05b3",
+      "FLTReuse.Maad24315e49d9aac",
+      "FLTReuse.M8a18b6fa749851ee",
+      "FLTReuse.Mfa51b18746f896ac",
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M7c74d34e26b915e3",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.Mcab7f5d3272e0825",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 26
+  },
+  {
+    "module": "FLTReuse.Mae28cdb8a651e732",
+    "path": "vendor/flt/FLTReuse/Mae28cdb8a651e732.lean",
+    "blob": "4921834efa27051b751198375a8d81854e08c3df",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.Mb5793b158a4a29cd",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mdb8d5743b601b219"
+    ],
+    "level": 27
+  },
+  {
+    "module": "FLTReuse.M877387a8b2075049",
+    "path": "vendor/flt/FLTReuse/M877387a8b2075049.lean",
+    "blob": "a2ab2704664118a1c961b24904e99a93f12dbba4",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M24258cdb51c176f1"
+    ],
+    "level": 27
+  },
+  {
+    "module": "FLTReuse.Mbf3d750f6e1abdab",
+    "path": "vendor/flt/FLTReuse/Mbf3d750f6e1abdab.lean",
+    "blob": "fa62897a5f527765b34be4af60c62b5bc03bfa64",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.Mb5793b158a4a29cd",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.M53da03588cc195e1",
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.Mae28cdb8a651e732",
+      "FLTReuse.M75851f7147d71765",
+      "FLTReuse.Mb1f2d858c215c142",
+      "FLTReuse.Md7ff8415c1bca42b",
+      "FLTReuse.Mb4072e15f985c10c",
+      "FLTReuse.M958fe81c00dd8fdd",
+      "FLTReuse.M841e63e1912e8e9b",
+      "FLTReuse.M583a0b5cb8bcd265",
+      "FLTReuse.M3b2f159784ef230a",
+      "FLTReuse.M8db503a09004146a",
+      "FLTReuse.Ma9157e14fb8004d5",
+      "FLTReuse.Mfbd03b0511a8bca3",
+      "FLTReuse.Mb863247be1ef9c3e",
+      "FLTReuse.Ma9ad8acc40984aa2",
+      "FLTReuse.Mdfdfd9c07e31f9bd",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 28
+  },
+  {
+    "module": "FLTReuse.M36e3b065466ec9ce",
+    "path": "vendor/flt/FLTReuse/M36e3b065466ec9ce.lean",
+    "blob": "9288591bb1e37607fded642bc1094be00c3dce30",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M583a0b5cb8bcd265",
+      "FLTReuse.M877387a8b2075049",
+      "FLTReuse.M841e63e1912e8e9b",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M18c509625f9eb716",
+      "FLTReuse.Ma35508d60a11197a",
+      "FLTReuse.M0b122d04a4cec3ab",
+      "FLTReuse.Me5dd7488ea476467",
+      "FLTReuse.Me84559a9affc55ee",
+      "FLTReuse.Maad24315e49d9aac",
+      "FLTReuse.M3b2f159784ef230a",
+      "FLTReuse.M1c722af550c2b699",
+      "FLTReuse.Mee434e33adc3d77e",
+      "FLTReuse.M69a2db2effcd05b3",
+      "FLTReuse.Mdaa35b61595067a2",
+      "FLTReuse.Mad950c02a4314b2a",
+      "FLTReuse.Mc542b3ae7fb41e15",
+      "FLTReuse.M463c05dbcfa69a34",
+      "FLTReuse.M3154a73e21781886",
+      "FLTReuse.M7f86edea65d586c8",
+      "FLTReuse.M843899312a51c0f5",
+      "FLTReuse.M8db503a09004146a",
+      "FLTReuse.Mfa16ee9aa60c0bfe",
+      "FLTReuse.M6251317ce95e6c0a",
+      "FLTReuse.M667f856d48d30da6",
+      "FLTReuse.Me240d100ced8d69a",
+      "FLTReuse.M44cfbe8ad8db471e",
+      "FLTReuse.Mb8f476785919d863",
+      "FLTReuse.Me1ad2f4bf19c4ff0",
+      "FLTReuse.Md2cadaa4525e04a6",
+      "FLTReuse.Mee5b9e2e24204f48",
+      "FLTReuse.M81477154c83a610e",
+      "FLTReuse.M53da03588cc195e1",
+      "FLTReuse.M1d4e501986eb161a",
+      "FLTReuse.M0158ea73a44739c2",
+      "FLTReuse.Mc4dd375116d61c53",
+      "FLTReuse.Mbfe19ea9534a55ec",
+      "FLTReuse.M55164c2a16500130",
+      "FLTReuse.M3c68c1555d4fc687",
+      "FLTReuse.Mb3f264e57a104e90",
+      "FLTReuse.Mb875502fbb65df3e",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 28
+  },
+  {
+    "module": "FLTReuse.M427f43548f1fa44d",
+    "path": "vendor/flt/FLTReuse/M427f43548f1fa44d.lean",
+    "blob": "984f346b78a990eafa2983cc7c08ab0269d33a76",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.Mbf3d750f6e1abdab"
+    ],
+    "level": 29
+  },
+  {
+    "module": "FLTReuse.M014fd32ba0e8d71e",
+    "path": "vendor/flt/FLTReuse/M014fd32ba0e8d71e.lean",
+    "blob": "2390dc926225e70b6308de1c6be02a666c4884cd",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M36e3b065466ec9ce"
+    ],
+    "level": 29
+  },
+  {
+    "module": "FLTReuse.M0b8b452ededf3182",
+    "path": "vendor/flt/FLTReuse/M0b8b452ededf3182.lean",
+    "blob": "643eb8c4e739f496fdf2cc4e05dede7f87af5135",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M427f43548f1fa44d",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 30
+  },
+  {
+    "module": "FLTReuse.M8d1e15b25cf16339",
+    "path": "vendor/flt/FLTReuse/M8d1e15b25cf16339.lean",
+    "blob": "71ee2df44dcf83f0507bc22aaa8f4dc313ae114c",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M014fd32ba0e8d71e",
+      "FLTReuse.M5b5981d733d01289",
+      "FLTReuse.M1868db956c866c8d"
+    ],
+    "level": 30
+  },
+  {
+    "module": "FLTReuse.Mf6cc5d4cb452564c",
+    "path": "vendor/flt/FLTReuse/Mf6cc5d4cb452564c.lean",
+    "blob": "5de08164dc7a9f7fd24688b806a3ef5c07623e08",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M0b8b452ededf3182"
+    ],
+    "level": 31
+  },
+  {
+    "module": "FLTReuse.M2c5e67fdd3cfcc89",
+    "path": "vendor/flt/FLTReuse/M2c5e67fdd3cfcc89.lean",
+    "blob": "18e2ed7daefd6681d6650e252de9aa35ef2c7f6a",
+    "crlf": true,
+    "deps": [
+      "FLTReuse.M157b087506702f5d",
+      "FLTReuse.M0a341b9f001ae4d1",
+      "FLTReuse.M946c4029202117bd",
+      "FLTReuse.M40aeee35a98f067b",
+      "FLTReuse.M1868db956c866c8d",
+      "FLTReuse.M8d1e15b25cf16339"
+    ],
+    "level": 31
+  },
+  {
+    "module": "HeckeGeneral.Analysis.HeckeContinuation",
+    "path": "src/HeckeGeneral/Analysis/HeckeContinuation.lean",
+    "blob": "e20e0382c7ca0d22c1d5984290ab7ab33e2194ba",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Bridge.FLTDefinitions",
+      "HeckeGeneral.Analysis.HeckeEulerProduct",
+      "FLTReuse.M974319314547c0e9",
+      "FLTReuse.M2c5e67fdd3cfcc89"
+    ],
+    "level": 32
+  },
+  {
+    "module": "HeckeGeneral.Analysis.HeckeFunctionalEquation",
+    "path": "src/HeckeGeneral/Analysis/HeckeFunctionalEquation.lean",
+    "blob": "fa568ec06ae9a03c3be816934c5739ee1f201657",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Analysis.HeckeContinuation",
+      "HeckeGeneral.Bridge.FLTDuality",
+      "HeckeGeneral.Bridge.FLTInfinityParameters",
+      "FLTReuse.Mf6cc5d4cb452564c"
+    ],
+    "level": 33
+  },
+  {
+    "module": "HeckeSkeleton.FunctionalEquationConductor",
+    "path": "src/HeckeSkeleton/FunctionalEquationConductor.lean",
+    "blob": "e3db9271429961b055a4e2d75cd8ff5a34f777be",
+    "crlf": false,
+    "deps": [
+      "HeckeGeneral.Analysis.HeckeFunctionalEquation",
+      "HeckeGeneral.Characters.LocalConductor"
+    ],
+    "level": 34
+  },
+  {
+    "module": "HeckeSkeleton.ExplicitHeckeFunctionalEquation",
+    "path": "src/HeckeSkeleton/ExplicitHeckeFunctionalEquation.lean",
+    "blob": "280f1c7c5fdd03f5b96959ddfeb894e79249b187",
+    "crlf": false,
+    "deps": [
+      "HeckeSkeleton.FunctionalEquationConductor"
+    ],
+    "level": 35
+  }
+]

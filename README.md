@@ -2,7 +2,7 @@
 
 [**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [TeX source](Sarnak_Number_Fields_AMS.tex) · [**Lean 4 code**](./lean) · [Proof status](#lean-4-formalization) · [Build and audit](#build-and-audit) · [Main statements](#main-statements) · [Credits](#sources-and-contributions)
 
-**Both manuscript conclusions now have conditional Lean proofs.** For every number field, [`both_of_sources`](./lean/SarnakK/TowerInternal.lean) derives Theorems 1.2 and 1.1 from five explicit inputs. Both statements retain the Hecke zero-free hypothesis $(H_K)$. The proof from $(H_K)$ alone remains incomplete.
+**Both manuscript conclusions now have conditional Lean proofs.** For every number field, [`both_of_sources`](./lean/SarnakK/TowerInternal.lean) derives Theorems 1.2 and 1.1 from five explicit inputs. The [analytic extension](./extensions/README.md) supplies two of them. Three additional inputs remain alongside the Hecke zero-free hypothesis $(H_K)$. The proof from $(H_K)$ alone remains incomplete.
 
 Can a dynamical system of zero entropy correlate with the Möbius function on the Gaussian integers?
 
@@ -30,7 +30,7 @@ The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Numbe
 
 ## Lean 4 formalization
 
-[**Core build · 16 December 2026**](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49832419761) · [Source at `404f840`](https://github.com/hxypqr/sarnak-number-fields/tree/404f84076f60fcb2671b1be4764717ca67528371/lean) · [Detailed proof guide](./lean/README.md)
+[**Core build · 16 December 2026**](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49832419761) · [Source at `404f840`](https://github.com/hxypqr/sarnak-number-fields/tree/404f84076f60fcb2671b1be4764717ca67528371/lean) · [Detailed proof guide](./lean/README.md) · [Analytic extension](./extensions/README.md)
 
 ### What the joint theorem proves
 
@@ -47,6 +47,12 @@ The proof in [TowerInternal.lean](./lean/SarnakK/TowerInternal.lean) supplies th
 | [`DedekindEquation`](./lean/SarnakK/AnalyticKZeta.lean) | The completed Dedekind zeta equation |
 
 The companion theorem [`chowla_sarnak_of_sources`](./lean/SarnakK/TowerInternal.lean) takes the five inputs and [`ZeroFreeGerms K`](./lean/SarnakK/KaiKZeroFree.lean) and returns both conclusions directly. The latter condition expresses nonvanishing in terms of analytic continuation of the Dirichlet series.
+
+### What the analytic extension proves
+
+The [analytic extension](./extensions/README.md) proves both functional equations from pinned sources. Its [`chowla_sarnak_of_arithmetic_sources`](./extensions/non-norm/NonNorm.lean) gives the two conclusions for every integral coordinate system from the first three inputs and `ZeroFreeGerms K`. The extension has [its own build instructions](./extensions/non-norm/README.md) and [audit report](./extensions/non-norm/verification.log).
+
+The extension includes the relevant files from [Rogerhu12/hecke-seven-eighths at `c77efa9`](https://github.com/Rogerhu12/hecke-seven-eighths/tree/c77efa9237c4635ed61933fbca98722c359c984a), the [357-module manifest](./extensions/non-norm/sources.json), the [upstream license](./extensions/non-norm/upstream/LICENSE) and the [FLT attribution](./extensions/non-norm/upstream/vendor/flt/ATTRIBUTION.md). The Hecke zero-free theorem is outside this import graph.
 
 ### What remains open in Lean
 
@@ -75,6 +81,8 @@ See the [porting guide](./lean/README.md#porting-the-ordinary-chowla-argument) f
 
 ### Build and audit
 
+**11,555 distinct declarations passed a joint local axiom check** on 16 December 2026. The two extension reports list 5 and 12 declarations, with one in common. Together they add 16 to the core count.
+
 The local Lean 4.35.0 audit for [`404f840`](https://github.com/hxypqr/sarnak-number-fields/commit/404f84076f60fcb2671b1be4764717ca67528371) passed for **11,539 distinct declarations**. The [GitHub Actions run](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49832419761) checks the same core library on Linux. To reproduce the checks from the repository root with elan, Git and Python 3 installed, run
 
 ```sh
@@ -85,6 +93,13 @@ python3 audit.py
 ```
 
 The [audit script](./lean/audit.py) checks every declaration in [Audit.lean](./lean/Audit.lean) against the allowed axioms `propext`, `Classical.choice` and `Quot.sound`. Explicit mathematical hypotheses are part of each theorem’s type. They remain obligations even when the audit passes.
+
+To check the analytic extension after building the core, run the following from the repository root in PowerShell 7 with Lean 4.35.0 on the path. The second script also compiles the Dedekind modules required by the Hecke argument.
+
+```powershell
+./extensions/all-fields/check.ps1
+./extensions/non-norm/check.ps1
+```
 
 ## Sources and contributions
 

@@ -1,6 +1,6 @@
 # Sarnak over a number field in Lean
 
-[Theorem statements](#what-the-kernel-checks) · [Proof map](#proof-map) · [Build and audit](#reproduction) · [Manuscript](../Sarnak_Number_Fields_AMS.pdf)
+[Theorem statements](#what-the-kernel-checks) · [Proof map](#proof-map) · [Build and audit](#reproduction) · [Analytic extension](../extensions/README.md) · [Manuscript](../Sarnak_Number_Fields_AMS.pdf)
 
 ## Current proof status
 
@@ -21,7 +21,11 @@ the `SarnakK.Hecke` namespace.
    [inputs listed below](#both-manuscript-conclusions). The companion
    `chowla_sarnak_of_sources` also takes [`ZeroFreeGerms K`](SarnakK/KaiKZeroFree.lean)
    and gives ordinary Chowla and uniform Sarnak in every integral coordinate
-   system.
+   system. The [analytic extension](../extensions/non-norm/NonNorm.lean)
+   supplies both functional equations. Its `both_of_arithmetic_sources`
+   retains the inverse theorem, simultaneous prime estimate and central
+   factorization. The corresponding direct conclusion,
+   `chowla_sarnak_of_arithmetic_sources`, also takes `ZeroFreeGerms K`.
 2. [`both_of_models_lines`](SarnakK/TowerKModels.lean) uses
    `InverseModels` and the same two functional equations. It requires a
    proof that under the Hecke hypothesis some **single** choice of integral
@@ -48,8 +52,21 @@ import SarnakK
 ```
 
 The [core audit at `404f840`](https://github.com/hxypqr/sarnak-number-fields/commit/404f84076f60fcb2671b1be4764717ca67528371) covers **11,539 named declarations**.
-An axiom audit checks the dependencies
-of a proof under its stated hypotheses.
+The [separate extension checks](../extensions/README.md) have their own
+build scripts and audit reports. A joint local Lean check on 16 December
+2026 covered **11,555 distinct declarations** across the three lists.
+
+| List | Declarations checked |
+| --- | ---: |
+| [Core](Audit.lean) | 11,539 |
+| [Dedekind](../extensions/all-fields/Audit.lean) | 5 |
+| [Hecke](../extensions/non-norm/Audit.lean) | 12 |
+
+The two extension lists share `NumberField.exists_completedDedekindZeta_package`.
+The union adds 16 distinct names to the core list. The GitHub workflow
+builds and audits the core. The extension scripts check the other two
+lists separately. An axiom audit checks the dependencies of each proof
+under its stated hypotheses.
 
 ### Guide to the intermediate reductions
 
