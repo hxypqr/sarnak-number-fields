@@ -19,20 +19,20 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "dK" => Module.finrank ℚ K
 
 
-theorem shape_grid (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
-    (hR : 0 < R) (hW : 1 ≤ W) :
-    ∀ᶠ Y : ℝ in atTop, ∀ {r : InfinitePlace K → ℝ}, ProfileBound r R →
+theorem shape_grid_at (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
+    (hR : 0 < R) (hW : 1 ≤ W)
+    {B Y : ℝ} (hcap : ∀ h : ℕ, ∀ v ∈ cube e h, ∀ φ : K →+* ℂ, ‖φ (v : K)‖ ≤ B * h)
+    (hy : 0 < Y) (hY : B*(R*W)/(1-1/a) ≤ Y) :
+    ∀ {r : InfinitePlace K → ℝ}, ProfileBound r R →
       ∀ h : ℕ, 0 < h →
       (∀ j : ↥(shapeSet r R W Y), ∀ v : ↥(cube e h),
         WithinProfile r (a*W) (h*Y) ((h : 𝓞 K)*j.val + v.val)) ∧
       (∀ x, WithinProfile r (W/a) (h*Y) x → ∃ j : ↥(shapeSet r R W Y),
         ∃ v : ↥(cube e h), (h : 𝓞 K)*j.val + v.val = x) := by
-  obtain ⟨B,hB,hcap⟩ := cube_embedding_cap e
   have hW' := zero_lt_one.trans_le hW
   have ha' := zero_lt_one.trans ha
   let b := 1 - 1/a
   have hb : 0 < b := sub_pos.mpr ((div_lt_iff₀ ha').mpr (by simpa))
-  filter_upwards [eventually_ge_atTop (B*(R*W)/b),eventually_gt_atTop (0:ℝ)] with Y hY hy
   intro r hr h hh
   have hh' : 0 < (h : ℝ) := by positivity
   have h₁ : B ≤ b*(R⁻¹*Y/W) := by
@@ -69,5 +69,18 @@ theorem shape_grid (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
   have h := hx φ
   simp only [map_add] at h
   exact (h₃ j φ).mpr ((hshift j v φ).2 h)
+
+theorem shape_grid (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
+    (hR : 0 < R) (hW : 1 ≤ W) :
+    ∀ᶠ Y : ℝ in atTop, ∀ {r : InfinitePlace K → ℝ}, ProfileBound r R →
+      ∀ h : ℕ, 0 < h →
+      (∀ j : ↥(shapeSet r R W Y), ∀ v : ↥(cube e h),
+        WithinProfile r (a*W) (h*Y) ((h : 𝓞 K)*j.val + v.val)) ∧
+      (∀ x, WithinProfile r (W/a) (h*Y) x → ∃ j : ↥(shapeSet r R W Y),
+        ∃ v : ↥(cube e h), (h : 𝓞 K)*j.val + v.val = x) := by
+  obtain ⟨B,_,hcap⟩ := cube_embedding_cap e
+  filter_upwards [eventually_ge_atTop (B*(R*W)/(1-1/a)),eventually_gt_atTop (0:ℝ)] with Y hY hy
+  exact shape_grid_at e ha hR hW hcap hy hY
+
 
 end SarnakK.PrimeTransfer

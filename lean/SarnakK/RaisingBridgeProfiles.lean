@@ -52,11 +52,10 @@ theorem place_norm_scaled {n : ℕ} (hn : 0 < n) (p : 𝓞 K) (φ : K →+* ℂ)
   rw [mixedEmbedding.normAtPlace_smul,abs_of_pos (inv_pos.mpr hn'),
     mixedEmbedding.normAtPlace_apply,InfinitePlace.apply,div_eq_inv_mul]
 
-theorem profile_of_cell (A : BallSupply K) {a : ℝ} (ha : 1 < a) :
-    ∃ ξ : ℝ, 0 < ξ ∧ ∀ {i : ℕ} {c : ℝ} {P : Finset (𝓞 K)}, A.Cell i ξ c P →
+theorem profile_at_margin (A : BallSupply K) {a : ℝ} (ha : 1 < a) :
+    ∀ {i : ℕ} {c : ℝ} {P : Finset (𝓞 K)}, A.Cell i ((a-1)/2) c P →
       ∃ r : InfinitePlace K → ℝ, ProfileBound r 2 ∧
         ∀ p ∈ P, WithinProfile r a (2^i : ℕ) p := by
-  refine ⟨(a-1)/2,by linarith,?_⟩
   intro i c P hcell
   obtain ⟨z,hz,hclose⟩ := hcell.2.2.2
   let r (v : InfinitePlace K) := mixedEmbedding.normAtPlace v z
@@ -89,5 +88,12 @@ theorem profile_of_cell (A : BallSupply K) {a : ℝ} (ha : 1 < a) :
   rw [div_le_iff₀ (zero_lt_one.trans ha),← mul_assoc a (r v)]
   rw [← mul_div_assoc,le_div_iff₀ hn,mul_comm a] at hs
   exact ⟨hs,(div_le_iff₀ hn).mp ht⟩
+
+theorem profile_of_cell (A : BallSupply K) {a : ℝ} (ha : 1 < a) :
+    ∃ ξ : ℝ, 0 < ξ ∧ ∀ {i : ℕ} {c : ℝ} {P : Finset (𝓞 K)}, A.Cell i ξ c P →
+      ∃ r : InfinitePlace K → ℝ, ProfileBound r 2 ∧
+        ∀ p ∈ P, WithinProfile r a (2^i : ℕ) p :=
+  ⟨(a-1)/2,by linarith,profile_at_margin A ha⟩
+
 
 end SarnakK.PrimeTransfer

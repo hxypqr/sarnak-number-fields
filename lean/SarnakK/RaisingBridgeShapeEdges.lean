@@ -36,14 +36,16 @@ structure ShapeEdges (e : Coordinates K) (a R W Y : ℝ) : Prop where
     WithinProfile r a n p → onMesh e (shapeSet (r*s) R W Y) (n*h) (p*x) →
     onMesh e (shapeSet s R (a^3*W) Y) h x
 
-theorem shape_edges (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
-    (hR : 0 < R) (hW : 1 < W) :
-    ∀ᶠ Y : ℝ in atTop, ShapeEdges e a R W Y := by
+theorem shape_edges_at (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
+    (hR : 0 < R) (hW : 1 < W)
+    {B Y : ℝ} (hcap : ∀ h : ℕ, ∀ v ∈ cube e h, ∀ φ : K →+* ℂ, ‖φ (v : K)‖ ≤ B * h)
+    (hy : 0 < Y) (hY : B*(R*W)/(1-1/a) ≤ Y)
+    (hZ : B*(R*(a^3*W))/(1-1/a) ≤ Y) : ShapeEdges e a R W Y := by
   have ha' := zero_lt_one.trans ha
   have hw := zero_lt_one.trans hW
   have he : a^3*W/a = a*(a*W) := by field_simp
-  filter_upwards [shape_grid e ha hR hW.le,shape_grid e ha hR (width_step hW ha).le]
-    with Y h₁ h₂
+  have h₁ := @shape_grid_at K _ _ e a R W ha hR hW.le B Y hcap hy hY
+  have h₂ := @shape_grid_at K _ _ e a R _ ha hR (width_step hW ha).le B Y hcap hy hZ
   refine ⟨?_,?_,?_⟩
   · rintro h r x hh hr ⟨j,v,rfl⟩
     exact (h₁ hr h hh).1 j v
@@ -57,5 +59,14 @@ theorem shape_edges (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
   refine (h₂ hs h hh).2 _ ?_
   rw [he]
   exact hp.div hx ha' (hr.pos (by norm_num)) (by positivity)
+
+theorem shape_edges (e : Coordinates K) {a R W : ℝ} (ha : 1 < a)
+    (hR : 0 < R) (hW : 1 < W) :
+    ∀ᶠ Y : ℝ in atTop, ShapeEdges e a R W Y := by
+  obtain ⟨B,_,hcap⟩ := cube_embedding_cap e
+  filter_upwards [eventually_ge_atTop (B*(R*W)/(1-1/a)),eventually_gt_atTop (0:ℝ),
+    eventually_ge_atTop (B*(R*(a^3*W))/(1-1/a))] with Y hY hy hZ
+  exact shape_edges_at e ha hR hW hcap hy hY hZ
+
 
 end SarnakK.PrimeTransfer

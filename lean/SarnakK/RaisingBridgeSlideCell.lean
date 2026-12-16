@@ -26,14 +26,15 @@ open Hecke
 variable {e : Coordinates K} {S : Set (𝓞 K → ℂ)}
 
 set_option maxHeartbeats 1400000 in
-theorem CutModel.sliding (model : CutModel e S) {L ε : ℝ} (hL : 1 < L) (hε : 0 < ε)
-    (J : ℕ) :
-    ∃ T δ : ℝ, 0 < δ ∧ ∀ {Y : ℝ} {h k i u : ℕ} {A : BallSupply K}
+theorem CutModel.sliding_rate (model : CutModel e S) {L : ℝ} (hL : 1 < L) (J : ℕ) :
+    ∃ T C B : ℝ, 0 < C ∧ 0 < B ∧ ∀ {ε : ℝ}, 0 < ε →
+    ∀ {Y : ℝ} {h k i u : ℕ} {A : BallSupply K}
       {P : Finset (𝓞 K)} {ξ c : ℝ},
-      T ≤ Y → 0 < h → i < u → A.Cell i ξ c P → (A.T (2^u)).Nonempty →
+      T ≤ Y → C*(1+2^dK*((ε/2)/B^2)⁻¹) ≤ Y → 0 < h → i < u →
+      A.Cell i ξ c P → (A.T (2^u)).Nonempty →
       T ≤ h*Y/((2^i : ℕ) : ℝ)^J/((2^u : ℕ) : ℝ) →
       SlideBound e S (k+2*dK) (level P (orderedMass (A.T (2^u)) 1) J)
-        (2*(4*L)) (h*Y) h δ →
+        (2*(4*L)) (h*Y) h ((ε/2)/(slideLoss e (2*(4*L))+1)) →
       ∀ F ∈ cutMesh e S k L Y h, |totalPair P (A.T (2^u)) J F| ≤ ε := by
   have hl := zero_lt_one.trans hL
   let W := 2*(4*L)
@@ -43,17 +44,18 @@ theorem CutModel.sliding (model : CutModel e S) {L ε : ℝ} (hL : 1 < L) (hε :
       (one_le_pow₀ (n := J) (by norm_num : 1 ≤ (2:ℝ)))
     linarith
   obtain ⟨B,hB,hbottom⟩ := annulus_harmonic_bound e hl'
+  obtain ⟨C,hC,hv⟩ := sliding_variation_rate e (show 1 < 4*L by linarith)
+  obtain ⟨T,hT⟩ := eventually_atTop.1 (hbottom.and ((grid_sites_inside e hL).and
+    (eventually_gt_atTop (0:ℝ))))
+  refine ⟨T,C,B,hC,hB,?_⟩
+  intro ε hε Y h k i u A P ξ c hY hY' hh hi hp hu hx hb F hF
   let r := (ε/2)/B^2
   have hr : 0 < r := by unfold r; positivity
-  have hv := sliding_variation e (show 1 < 4*L by linarith) hr
-  obtain ⟨T,hT⟩ := eventually_atTop.1 (hbottom.and ((grid_sites_inside e hL).and
-    (hv.and (eventually_gt_atTop (0:ℝ)))))
   let δ := (ε/2)/(slideLoss e W+1)
   have hh₀ := slideLoss_nonneg e hw
   have hd : 0 < δ := by unfold δ; positivity
-  refine ⟨T,δ,hd,?_⟩
-  intro Y h k i u A P ξ c hY hh hi hp hu hx hb F hF
-  obtain ⟨hsite,hvar,hy⟩ := (hT _ hY).2
+  obtain ⟨hsite,hy⟩ := (hT _ hY).2
+  have hvar := hv hr hY'
   have hX : 0 < h*Y := by positivity
   have hs (x : 𝓞 K) (hn : F x ≠ 0) : x ∈ annulus K (4*L) (h*Y) := by
     obtain ⟨y,v,rfl⟩ := hF.1 x hn
@@ -89,5 +91,22 @@ theorem CutModel.sliding (model : CutModel e S) {L ε : ℝ} (hL : 1 < L) (hε :
     exact mul_div_cancel₀ _ (by positivity : slideLoss e W+1 ≠ 0)
   change ε/2 + slideLoss e W * δ ≤ ε
   linarith only [he]
+
+theorem CutModel.sliding (model : CutModel e S) {L ε : ℝ} (hL : 1 < L) (hε : 0 < ε)
+    (J : ℕ) :
+    ∃ T δ : ℝ, 0 < δ ∧ ∀ {Y : ℝ} {h k i u : ℕ} {A : BallSupply K}
+      {P : Finset (𝓞 K)} {ξ c : ℝ},
+      T ≤ Y → 0 < h → i < u → A.Cell i ξ c P → (A.T (2^u)).Nonempty →
+      T ≤ h*Y/((2^i : ℕ) : ℝ)^J/((2^u : ℕ) : ℝ) →
+      SlideBound e S (k+2*dK) (level P (orderedMass (A.T (2^u)) 1) J)
+        (2*(4*L)) (h*Y) h δ →
+      ∀ F ∈ cutMesh e S k L Y h, |totalPair P (A.T (2^u)) J F| ≤ ε := by
+  obtain ⟨T,C,B,_,_,hs⟩ := model.sliding_rate hL J
+  let R := C*(1+2^dK*((ε/2)/B^2)⁻¹)
+  have hl := zero_lt_one.trans hL
+  have hn := slideLoss_nonneg e (show 0 < 2*(4*L) by positivity)
+  refine ⟨max T R,(ε/2)/(slideLoss e (2*(4*L))+1),by positivity,?_⟩
+  intro Y h k i u A P ξ c hY hh hi hp hu hx
+  exact hs hε (max_le_iff.mp hY).1 (max_le_iff.mp hY).2 hh hi hp hu (max_le_iff.mp hx).1
 
 end SarnakK.PrimeTransfer
