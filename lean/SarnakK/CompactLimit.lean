@@ -36,8 +36,8 @@ theorem continuous_signProduct (s : Finset (𝓞 K)) : Continuous (signProduct s
   continuous_finsetProd (f := fun (i : 𝓞 K) (x : Y) => readSign (i : K) x) s
     (fun i _ => continuous_readSign _)
 
-variable {e : Coordinates K} {Ω : Set (Fin dK → ℝ)} {R : ℕ → ℝ}
-    {l : Filter ℕ} {μ : Measure Y}
+variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)} {R : ℕ → ℝ}
+    {l : Filter ℕ} {μ : Measure (CompactOrbit K)}
 
 theorem Samples.moment (h : Samples e Ω R l μ) (s : Finset (𝓞 K)) :
     Tendsto (fun j => evenAverage e Ω s (R j)) l (𝓝 (∫ x, signProduct s x ∂μ)) := by
@@ -56,6 +56,7 @@ theorem Samples.stationary [l.NeBot] [IsFiniteMeasure μ] (h : Samples e Ω R l 
   exact stationary_limit e Ω hΩ hb (state e) μ R hR h
     (shiftState e) (continuous_shiftState e) (state_add e) i
 
+set_option maxHeartbeats 1200000 in
 theorem compact_limit (e : Coordinates K) (Ω : Set (Fin dK → ℝ))
     (hΩ : Bornology.IsBounded Ω) (hb : volume (frontier Ω) = 0)
     (R : ℕ → ℝ) (U : Ultrafilter ℕ) (hR : Tendsto R (U : Filter ℕ) atTop) :
@@ -66,6 +67,6 @@ theorem compact_limit (e : Coordinates K) (Ω : Set (Fin dK → ℝ))
   letI := compactOrbit_borel K
   obtain ⟨ν,hν⟩ := empirical_limit e Ω hΩ (state e) R U hR
   have h : Samples e Ω R (U : Filter ℕ) (ν : Measure Y) := hν
-  exact ⟨ν,h,h.stationary hΩ hb hR,h.moment⟩
+  exact ⟨ν,h,Samples.stationary h hΩ hb hR,Samples.moment h⟩
 
 end SarnakK.OrdinaryLaw

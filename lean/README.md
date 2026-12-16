@@ -1250,9 +1250,45 @@ product on a divisibility slice.
 [TimedMoment](SarnakK/TimedMoment.lean) identifies the ordinary moment
 with a product of conditional means assuming the exterior approximation
 at the origin. [TimedRecovery](SarnakK/TimedRecovery.lean) separates
-this remaining approximation (`OriginRecovery`) from the construction
-and fitting of common prime rows (`PredictedRows`). Neither statement
-is proved in this reduction.
+the approximation (`OriginRecovery`) from the construction and fitting
+of common prime rows (`PredictedRows`). The latter remains open.
+
+### Recovering the origin from prime pairs
+
+[PrimeRecovery](SarnakK/PrimeRecovery.lean) proves
+`origin_of_prime_windows`. On the time-resolved model, the same
+prime supply that gives dyadic lowering implies `OriginRecovery K`.
+The hypothesis in `hecke_origin` retains the norm-character alternative
+and a disk growth estimate for the specified angular family.
+
+1. [TimedBalance](SarnakK/TimedBalance.lean) controls multiplication in
+   integral coordinates. A single larger Jordan region works for
+   every pair in the selected neighbourhood at the same scale.
+   [TimedNull](SarnakK/TimedNull.lean) packs disjoint lattice cells
+   next to compact null sets. [TimedRestrict](SarnakK/TimedRestrict.lean)
+   uses this bound to restrict the measure and its conditional means.
+2. [TimedCylinder](SarnakK/TimedCylinder.lean) approximates the origin
+   prediction on the larger region in mean square, using the full
+   time and residue data and finitely many signs away from zero.
+   The paired primes are chosen **after** those sites are known.
+3. [TimedMove](SarnakK/TimedMove.lean) recovers the new time and residues
+   on the left slice. [TimedExchange](SarnakK/TimedExchange.lean)
+   replaces a sign at a site $j$ by the sign at $(p/q)j$. The two
+   Liouville factors agree. Volume normalization gives a comparison
+   of the two error integrals with constant one.
+4. [TimedResidue](SarnakK/TimedResidue.lean) identifies the uniform
+   ideal quotient and proves compatibility of its projections.
+   [TimedVariance](SarnakK/TimedVariance.lean) uses the common product
+   ideal to control both sums of marks. [BoundedExchange](SarnakK/BoundedExchange.lean)
+   and [TimedApproximation](SarnakK/TimedApproximation.lean) use
+   these bounds to construct an exterior approximation avoiding any
+   prescribed nonzero site.
+
+The new reduction `both_of_prime_windows` keeps the prime supply,
+the lowered cancellation estimate, the inverse theorem on intervals
+and the joint dictionary and prime-row comparison as explicit inputs.
+The finite cylinder approximation alone provides no bound on the
+number of words required for the latter comparison.
 
 ## Open obligations
 

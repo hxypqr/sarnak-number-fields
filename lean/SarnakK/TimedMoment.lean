@@ -27,8 +27,8 @@ def TimedApprox (μ : Measure Y) : Prop :=
 def predictedMoment (μ : Measure Y) (s : Finset (𝓞 K)) : ℝ :=
   ∫ x, ∏ i ∈ s, prediction μ (i : K) x ∂μ
 
-variable {e : Coordinates K} {Ω : Set V} {R : ℕ → ℝ}
-  {l : Filter ℕ} [l.NeBot] {μ : Measure Y} [IsFiniteMeasure μ]
+variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)} {R : ℕ → ℝ}
+  {l : Filter ℕ} [l.NeBot] {μ : Measure (TimedOrbit K)} [IsFiniteMeasure μ]
 
 set_option maxHeartbeats 1200000 in
 theorem TimedSamples.predict (h : TimedSamples e Ω R l μ)
@@ -39,6 +39,8 @@ theorem TimedSamples.predict (h : TimedSamples e Ω R l μ)
     (timedBase_le K) timedSign_measurable
     (Eventually.of_forall fun x r => abs_readSign_le r x.2) (h.stationary hΩ hb hR)
     (timedBase_shift e) (fun _ _ => rfl) measurable_const (integrable_const _) ha
+  let _ := Z.space
+  let _ := Z.finite
   have he := ExteriorProducts.conditional_products_of_approx Z.μ s Z.M
     Z.sign Z.F Z.sub Z.bound Z.other Z.approx Z.intSign Z.cond Z.w Z.intWeight Z.visible
   change (∫ x, (1:ℂ) * ∏ i ∈ s, (timedSign (i : K) x : ℂ) ∂μ) =

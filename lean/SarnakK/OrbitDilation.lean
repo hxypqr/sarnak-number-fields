@@ -140,7 +140,7 @@ theorem dilateState_mul (e : Coordinates K) (a b : 𝓞 K) (x : CompactOrbit K) 
     dilateState e (a*b) x = dilateState e a (dilateState e b x) := by
   apply Prod.ext
   · funext r
-    exact Subtype.ext (congrFun (dilate_mul a b (fun s => readSign s x)) r)
+    exact Subtype.ext (congrFun (dilate_mul a b (fun s => readSign s x)) r).symm
   · funext m
     exact mulResidue_mul e a b m (x.2 m)
 

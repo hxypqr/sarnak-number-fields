@@ -40,8 +40,8 @@ theorem prediction_bound (μ : Measure Y) [IsFiniteMeasure μ] (r : K) :
   filter_upwards [hl,hu] with x h₁ h₂
   exact abs_le.mpr ⟨h₁,h₂⟩
 
-variable {e : Coordinates K} {Ω : Set V} {R : ℕ → ℝ} {l : Filter ℕ} [l.NeBot]
-    {μ ν : Measure Y} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)} {R : ℕ → ℝ} {l : Filter ℕ} [l.NeBot]
+    {μ ν : Measure (TimedOrbit K)} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
 theorem TimedSamples.dilate_product (h : TimedSamples e Ω R l μ)
     (hΩ : Bornology.IsBounded Ω) (hR : Tendsto R l atTop)

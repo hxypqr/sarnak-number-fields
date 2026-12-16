@@ -39,8 +39,8 @@ theorem timedSign_integrable (μ : Measure Y) [IsFiniteMeasure μ] (r : K) :
       rw [Real.norm_eq_abs]
       exact abs_readSign_le r x.2)
 
-variable {e : Coordinates K} {Ω : Set V} {R : ℕ → ℝ}
-    {l : Filter ℕ} [l.NeBot] {μ ν : Measure Y} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)} {R : ℕ → ℝ}
+    {l : Filter ℕ} [l.NeBot] {μ ν : Measure (TimedOrbit K)} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
 theorem TimedSamples.prediction_shift (h : TimedSamples e Ω R l μ)
     (hΩ : Bornology.IsBounded Ω) (hb : volume (frontier Ω) = 0)

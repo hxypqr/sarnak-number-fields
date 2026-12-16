@@ -93,8 +93,8 @@ theorem undoResidue_state (e : Coordinates K) (ha : a ≠ 0) (n : 𝓞 K) :
   funext m
   exact undoLayer_state e ha m n
 
-variable {e : Coordinates K} {Ω : Set (Fin dK → ℝ)} {R : ℕ → ℝ}
-    {l : Filter ℕ} {μ : Measure Y}
+variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)} {R : ℕ → ℝ}
+    {l : Filter ℕ} {μ : Measure (CompactOrbit K)}
 
 /-- Two continuous discrete observations agreeing on all arithmetic
 states agree almost everywhere for every sampled limit. -/

@@ -76,7 +76,7 @@ theorem mem_region (hΩ : IsBounded Ω) {R : ℝ} (hR : 0 < R) (n : G) :
   rw [dite_eq_left (And.intro hΩ hR), Set.Finite.mem_toFinset]
   rfl
 
-private lemma pack_count {R : ℝ} (hR : 0 < R) (S : Finset G) {U : Set (Fin D → ℝ)}
+lemma pack_count {R : ℝ} (hR : 0 < R) (S : Finset G) {U : Set (Fin D → ℝ)}
     (hU : IsBounded U) (hsub : ∀ n ∈ S, cell e R n ⊆ U) :
     (S.card : ℝ) ≤ volume.real U * R ^ D := by
   have hs : (⋃ n ∈ S, cell e R n) ⊆ U := Set.iUnion₂_subset hsub

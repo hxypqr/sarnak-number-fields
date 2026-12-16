@@ -23,8 +23,9 @@ theorem omitting_condExp_eq {X K Y : Type} [m : MeasurableSpace X] [mY : Measura
     (hp : Measurable[B] p) (he : b =ᵐ[μ] p) (i : K) {f : X → ℝ} (hf : Integrable f μ) :
     μ[f | omitting B U i] =ᵐ[μ] μ[f | omitting (MeasurableSpace.comap b inferInstance) U i] := by
   let C := MeasurableSpace.comap b mY
-  have hsmall : omitting B U i ≤ m := omitting_le (hle.trans hb.comap_le) hU i
-  have hlarge : omitting C U i ≤ m := omitting_le hb.comap_le hU i
+  let _ : MeasurableSpace X := m
+  have hsmall : omitting B U i ≤ m := omitting_le (mX := m) (hle.trans hb.comap_le) hU i
+  have hlarge : omitting C U i ≤ m := omitting_le (mX := m) hb.comap_le hU i
   have hinc : omitting B U i ≤ omitting C U i :=
     sup_le (hle.trans le_sup_left) le_sup_right
   let Z := {x : X // b x = p x}

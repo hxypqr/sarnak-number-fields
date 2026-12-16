@@ -20,7 +20,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 private theorem sign_defect_sum (e : Coordinates K) (S : Finset (𝓞 K)) (r : K) :
     ∑ n ∈ S, (1 - |readSign r (state e n)|) ≤ 1 := by
-  have hc : (S.filter (fun n => (n : K) + r = 0)).card ≤ 1 := by
+  have hc : (S.filter (fun n : 𝓞 K => (n : K) + r = 0)).card ≤ 1 := by
     simpa using exceptional_count S {r}
   calc
     _ ≤ ∑ n ∈ S, if (n : K) + r = 0 then (1 : ℝ) else 0 := by
@@ -37,7 +37,7 @@ private theorem sign_defect_sum (e : Coordinates K) (S : Finset (𝓞 K)) (r : K
         have hp : 0 < |sign ((n : K) + r)| + 1 := by positivity
         exact sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_right hp.ne')
       simp only [hs, sub_self, le_refl]
-    _ = ((S.filter (fun n => (n : K) + r = 0)).card : ℝ) := by
+    _ = ((S.filter (fun n : 𝓞 K => (n : K) + r = 0)).card : ℝ) := by
       rw [← Finset.sum_filter]
       simp
     _ ≤ _ := by exact_mod_cast hc

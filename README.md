@@ -121,6 +121,11 @@ exterior approximation and comparison to sampled prime rows in this model.
 and proves the translation and dilation laws for conditional means.
 [TimedRecovery](./lean/SarnakK/TimedRecovery.lean) gives the corresponding
 reduction using the predicted product.
+[PrimeRecovery](./lean/SarnakK/PrimeRecovery.lean) proves exterior
+approximation on this time-resolved model from the prime supply.
+It uses two primes chosen after the observation sites have been fixed.
+The small common dictionary and the comparison with the prime rows
+still have to be constructed.
 
 The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
