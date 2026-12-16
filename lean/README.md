@@ -1578,3 +1578,33 @@ bound give a measurably selected word on the ordinary law.
 [SeedTruncation](SarnakK/SeedTruncation.lean) retains the original
 divisor count. The construction at the required scales and its iteration
 through the entropy and observation steps still have to be established.
+
+## A finite seed and the two observation levels
+
+The [local and CI checkpoint](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49732335014)
+at [a1faeb8](https://github.com/hxypqr/sarnak-number-fields/commit/a1faeb850929ef7f00ab1b0acafd803da01ea3f0)
+checks 3,544 declarations. The route to the main statements is still
+conditional on additional mathematical inputs.
+
+* [SeedObservation](SarnakK/SeedObservation.lean) approximates the
+  prediction in mean square using finitely many time tests, residue
+  layers and exterior signs. [SeedPayload](SarnakK/SeedPayload.lean)
+  bounds the size of a message shared by all sites.
+* [SeedOutput](SarnakK/SeedOutput.lean) constructs an entropy word
+  on the sampled law under explicit packing and budget inequalities.
+  [SeedProductMass](SarnakK/SeedProductMass.lean) evaluates the reciprocal
+  mass of an actual family of products, and [SeedBounds](SarnakK/SeedBounds.lean)
+  controls both exceptional tails and the cost of omitted queries.
+* [LawEntropyTwo](SarnakK/LawEntropyTwo.lean) passes from an initial
+  word through a finite schedule to the two observation levels.
+  [RowBridgeStage](SarnakK/RowBridgeStage.lean) and
+  [PrefixBridgeBuild](SarnakK/PrefixBridgeBuild.lean) give finite
+  sufficient conditions for prefix recovery. Constructing compatible
+  schedules, windows and prime lists with the necessary quantitative
+  bounds remains part of the proof.
+* [SignBridgeDirect](SarnakK/SignBridgeDirect.lean) gives the alternative
+  endpoint `Hecke.both_of_arithmetic_rows`. The sign input there is
+  `ArithmeticSigns`. It still requires a uniform construction of
+  weighted rows. The inverse theorem, prime element and linear forms
+  inputs, as well as wave propagation and prefix recovery, remain
+  hypotheses of this endpoint.
