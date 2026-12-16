@@ -79,7 +79,37 @@ a disk growth bound in addition to $(H_K)$.
 The [generator estimate](./lean/SarnakK/UnitMain.lean) groups associates
 by their ideal, with a separate contribution from the constant mode.
 The proof takes the unit-group Fourier expansion and a summable error
-bound as inputs. The [open obligations](./lean/README.md#open-obligations)
+bound as inputs. For nontrivial residue characters,
+[ray_estimate](./lean/SarnakK/RayEstimate.lean) constructs the Hecke
+extensions with the required principal coefficients from compatible
+finite and angular data. [smooth_residue](./lean/SarnakK/SmoothResidue.lean)
+derives the expansion for compactly supported weights by Fourier inversion
+on the norm-one group modulo the integral units. It still requires
+quantitative growth and Fourier bounds.
+The [profile estimate](./lean/SarnakK/ProfileEstimate.lean) replaces the
+Fourier bounds by translation estimates on the periodized weight and its
+fourth radial derivative. The [untwisted estimate](./lean/SarnakK/UntwistedMain.lean)
+retains the Mellin mass of its constant mode. With fixed profile and
+growth constants and $BT_0 \le X^m$ for fixed $m$,
+[mode_saving](./lean/SarnakK/ModeSaving.lean) bounds the error budget
+after multiplying by $\log(X)/X$ by $O(X^{-1/10})$.
+
+For a fixed smooth compactly supported weight away from norm zero,
+[fixed_residue and fixed_untwisted](./lean/SarnakK/FixedPrime.lean) prove
+this rate from the Hecke hypothesis, the norm-character alternative and
+a disk growth bound. The translation and radial bounds are proved for
+the weight. Their constants may depend on the weight and character.
+
+[The angular estimate](./lean/SarnakK/UniformAngular.lean) is uniform
+in a nontrivial residue character and the angular frequency under
+explicit modulus and growth restrictions. [Prime exchanges](./lean/SarnakK/PrimeExchanges.lean)
+uses positivity of the untwisted main term to choose prime generators
+with distinct ideals near the identity. The [short-box argument](./lean/SarnakK/HarmonicMarkTransfer.lean)
+selects a group of prime marks assuming two mean-square estimates.
+[The window construction](./lean/SarnakK/WindowConstruction.lean) propagates
+an exterior approximation at the origin in a stationary law.
+
+The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
 
 ### What remains open in Lean

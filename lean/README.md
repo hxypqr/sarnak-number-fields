@@ -575,10 +575,150 @@ distinguished constant mode with trivial extension and nontrivial
 remaining modes. The main term is the Mellin mass of the distinguished
 weight multiplied by $X/h_K$.
 
-To apply this to the manuscript's prime-element weights one still needs
-the concrete continuous character on the open subgroup with the required
-residue and angular values, the growth estimate in the conductor aspect,
-the unit-lattice expansion and the bounds for its coefficients.
+### Realizing finite and angular characters
+
+[RayOpen](SarnakK/RayOpen.lean) proves openness of the congruence
+condition by testing integrality of the finite part of $(u-1)/b$.
+[RayUnits](SarnakK/RayUnits.lean) embeds the global residue ring
+into the product of the local residue rings at places dividing $b$.
+Divisibility of the circle suffices to extend the character along
+this injection. [ArchExtension](SarnakK/ArchExtension.lean) pulls
+the inverse angular character back at infinity.
+
+[RayLift](SarnakK/RayLift.lean) computes the finite correction on
+principal representatives. [RayCharacter](SarnakK/RayCharacter.lean)
+constructs a Hecke character from the two factors when their product
+is trivial on global units. It proves that the extension is unramified
+away from the modulus and has the prescribed principal coefficients.
+[RayEstimate](SarnakK/RayEstimate.lean) chooses these extensions inside
+the nontrivial residue estimate. The expansion hypothesis only refers
+to the original finite and angular factors. The theorem retains the
+restriction to the ray subgroup for each class twist so that the finite
+modulus and angular character are available in the growth estimate.
+
+[NormOne](SarnakK/NormOne.lean) proves compactness of the norm-one
+group modulo the integral units using the bounded part of the fundamental
+cone. [NormOneHausdorff](SarnakK/NormOneHausdorff.lean) proves the units
+are discrete and closed. [Periodized](SarnakK/Periodized.lean) constructs
+the continuous periodization of a compactly supported continuous function
+and identifies its values as sums over units. [AngularLift](SarnakK/AngularLift.lean)
+normalizes the mixed archimedean vector by its positive radial factor.
+[TorsionTwist](SarnakK/TorsionTwist.lean) and [UnitTwist](SarnakK/UnitTwist.lean)
+first match the torsion character at an infinite place and then interpolate
+on the unit lattice to obtain a compatible continuous angular character.
+
+[CompactFourier](SarnakK/CompactFourier.lean) proves Fourier inversion
+on a compact abelian group with probability Haar measure, assuming its
+continuous characters separate points and the coefficients are absolutely
+summable. Stone–Weierstrass gives uniqueness in the space of continuous
+functions. [ModeBudget](SarnakK/ModeBudget.lean) proves an explicit
+total error bound from polynomial counts of modes in each shell, linear
+growth of the archimedean parameter and decay of the radial weights
+and their Mellin costs.
+
+[LogSeparate](SarnakK/LogSeparate.lean) and [AngSeparate](SarnakK/AngSeparate.lean)
+separate points on the actual quotient using Dirichlet lattice coordinates
+and the phase at each infinite place. [AngularFourier](SarnakK/AngularFourier.lean)
+proves the twisted inversion formula. The twist is removed before
+periodization and restored after Fourier inversion.
+
+[RadialSlice](SarnakK/RadialSlice.lean) identifies the radial variable
+with the scaled ideal norm. [PrimeSupport](SarnakK/PrimeSupport.lean)
+proves finiteness of the support on prime generators.
+[PrimeExpansion](SarnakK/PrimeExpansion.lean) and
+[RadialSupport](SarnakK/RadialSupport.lean) expand the sum over the
+associates of each prime generator and recover the same radial support.
+[RayBudget](SarnakK/RayBudget.lean) gives both summability statements.
+The resulting [smooth_residue](SarnakK/SmoothResidue.lean) estimates
+
+$$
+\sum_{(p)\ {\rm prime}}\log N(p)\,\eta(p)\,W(p/Q)
+$$
+
+for a nontrivial residue character and a compactly supported continuous
+weight in a positive norm annulus. The sum counts elements. Its bound
+uses the norm-character alternative, disk growth on each twist,
+polynomial shell counts, and smoothness and decay estimates for the
+explicit radial Fourier coefficients. The expansion identity is proved
+in Lean. [AngularHeight](SarnakK/AngularHeight.lean) measures each quotient
+character by the first neighbourhood where it stays within $1/2$
+of one. The [compact net](SarnakK/CompactNet.lean) yields a
+[Haar volume bound](SarnakK/AngularVolume.lean) for these neighbourhoods.
+[Orthogonality](SarnakK/CompactBessel.lean) then gives a polynomial
+[bound on the number of characters](SarnakK/AngularCount.lean) of
+each height. [CompactDifference](SarnakK/CompactDifference.lean) and
+[AngularDecay](SarnakK/AngularDecay.lean) convert quantitative differences
+under small translations into coefficient decay. [FourierRadial](SarnakK/FourierRadial.lean) commutes radial
+differentiation with the coefficient functional. [MellinSup](SarnakK/MellinSup.lean)
+controls the Mellin cost by two uniform bounds, one on the function
+itself and one on its fourth radial derivative.
+[ProfileBounds](SarnakK/ProfileBounds.lean) and
+[profile_estimate](SarnakK/ProfileEstimate.lean) thus require translation
+bounds on the periodized function and its fourth radial derivative,
+together with smooth dependence on the radius. The order of differencing
+is the real dimension of the mixed space plus five.
+[ProfileWindow](SarnakK/ProfileWindow.lean) finds a finite set of units
+that works for all radii on a compact set of representatives.
+[SmoothSlice](SarnakK/SmoothSlice.lean) gives joint continuity of the
+radial derivatives, including across zero. [CompactCurves](SarnakK/CompactCurves.lean)
+and [ProfileSmooth](SarnakK/ProfileSmooth.lean) deduce smoothness in the
+supremum norm from smoothness of the original weight supported away
+from norm zero. No choice of
+Fourier basis, shell counts or coefficient bounds remains as an input
+to this estimate. [MulDifference](SarnakK/MulDifference.lean) controls iterated multiplicative
+differences by differentiating along the action on the tangent bundle.
+[PhaseLipschitz](SarnakK/PhaseLipschitz.lean) bounds a fixed character near
+the identity by estimating a geometric sum. [OrbitBound](SarnakK/OrbitBound.lean)
+uses both estimates to prove the translation bound. [ProfileRadial](SarnakK/ProfileRadial.lean)
+realizes the fourth derivative as another periodized weight with the same
+support restriction.
+
+[FixedPrime](SarnakK/FixedPrime.lean) combines these arguments for a
+smooth compactly supported weight on the mixed space whose nonzero
+values have absolute norm in a fixed positive interval. The two estimates
+use the Hecke hypothesis, the norm-character alternative and a disk
+growth bound for the corresponding family. The constants can depend on
+the weight and the residue character. The following two results specialize
+these estimates in different directions.
+
+* [UniformAngular](SarnakK/UniformAngular.lean) handles a nontrivial
+  residue character and arbitrary angular modulation. With $X=Q^D$,
+  the constant in the bound for the logarithmically weighted prime
+  sum after multiplication by $\log(X)/X$ is independent of both
+  characters for $b^D < rX$ and $BT_0 \le X^m$. Here $r$ is the
+  lower support threshold. The disk growth exponent and $m$ are fixed.
+  [UnitCompact](SarnakK/UnitCompact.lean) interpolates the restriction to
+  the units inside a compact family. [UniformTwist](SarnakK/UniformTwist.lean)
+  bounds its variation, while [ShiftedExpansion](SarnakK/ShiftedExpansion.lean)
+  places the remaining frequency in the Hecke family.
+* [PrimeExchanges](SarnakK/PrimeExchanges.lean) constructs a sequence of
+  windows of prime elements near the identity. A [smooth bump](SarnakK/PrimeBump.lean)
+  yields a strictly positive [angular coefficient](SarnakK/PositiveAngular.lean)
+  at radius one and hence a positive [Mellin mass](SarnakK/PositiveMellin.lean).
+  [PrimeLimit](SarnakK/PrimeLimit.lean) turns the error bound into a lower
+  bound for the sum and [PrimeLower](SarnakK/PrimeLower.lean) retains the
+  order of the count after selecting distinct ideals. The resulting
+  exchange can avoid any prescribed finite set of sites.
+
+The full prime-sum lemma in the paper also needs the radial modulation,
+the larger range of moduli, removal of the logarithmic weight, uniform
+control of shrinking boxes and the principal-mode decay.
+
+[ModeSaving](SarnakK/ModeSaving.lean) converts the error budget at
+$\theta=3/4$ into $O(X^{-1/10})$ after multiplication by $\log(X)/X$.
+Here $BT_0\le X^m$ for a fixed natural $m$, and the profile and disk
+bound constants must be uniform in $X$.
+
+[PrincipalModes](SarnakK/PrincipalModes.lean) selects the trivial Hecke
+extension for the constant mode, and rules out poles on the other
+modes. For the untwisted sum, [untwisted_main](SarnakK/UntwistedMain.lean)
+then identifies the main term as the Mellin mass of the constant
+coefficient times $Q^D/h_K$. [PrimeSamples](SarnakK/PrimeSamples.lean)
+passes from the sum over elements to an exact finite sample.
+[SampleTwists](SarnakK/SampleTwists.lean) applies the resulting pair
+of estimates to the quotient tests, conditional on the sample and
+the weight agreeing and the errors fitting their budgets. This
+step still needs the chosen weights and a bound on the main term.
 Outside the cutoff regime one must also account for primes omitted at
 the modulus.
 
@@ -985,6 +1125,27 @@ window and smaller-window mass at most $V^2$, reciprocal mass at least
 $\max(1,V^2/\eta^2)$ suffices. The theorem `approx_of_exchange` still
 requires actual dilation slices, measurable cylinder fits and mixed
 integrability for the process.
+
+### From separated boxes to prime marks
+
+[SeparatedPacking](SarnakK/SeparatedPacking.lean) phases each of the
+separated local tests so their correlations contribute with the same
+sign to one harmonic pairing. On a small box the new test is either
+zero or part of a single original test.
+[HarmonicMarkTransfer](SarnakK/HarmonicMarkTransfer.lean) inserts two
+prime marks and selects a group of primes that retains the correlation.
+The two harmonic mean-square bounds on the marks remain inputs.
+
+### Stationarity and the exterior observations
+
+[OrdinaryStationarity](SarnakK/OrdinaryStationarity.lean) proves the
+translation identity for limiting cylinder integrals and the time-weighted
+residue calculation. [WindowConstruction](SarnakK/WindowConstruction.lean)
+pulls back exterior conditional expectations under reindexing and under
+a weighted restriction to a visible slice. Its construction
+`ExteriorWindow.ofStationary` propagates the approximation at the
+origin to the other sites. Existence of the limit law with the required
+slice maps and the joint resampling estimate are still open.
 
 ## Open obligations
 
