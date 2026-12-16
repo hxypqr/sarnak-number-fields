@@ -494,3 +494,10 @@ public import SarnakK.ConditionalTest
 public import SarnakK.SignProjection
 public import SarnakK.WordProjection
 public import SarnakK.WordEstimates
+public import SarnakK.ProjectedCost
+public import SarnakK.TraceWeight
+public import SarnakK.TraceMean
+public import SarnakK.TraceLoss
+public import SarnakK.TraceEstimates
+public import SarnakK.TraceEndpoint
+public import SarnakK.WordTiles

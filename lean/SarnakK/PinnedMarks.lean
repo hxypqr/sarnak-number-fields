@@ -63,6 +63,7 @@ theorem TimedSamples.pinned_marks (h : TimedSamples e Ω R l μ)
   filter_upwards [pin_ae e _ (rowIdeal_ne B n) hs (ae_all_iff.mpr hi)] with y hy z i x
   unfold pinnedPoint RowSample.mark principalRow
   rw [hy z i x.val,pin_residue]
-  split <;> simp
+  rw [mul_ite,mul_one,mul_zero]
+  <;> split_ifs <;> first | rfl | contradiction
 
 end SarnakK.OrdinaryLaw

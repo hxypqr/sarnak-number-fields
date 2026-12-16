@@ -42,16 +42,19 @@ theorem project_envelope (s : Finset ι) (f d : ι → X → ℝ) (g : ι → X 
     {H : X → ℝ} (hH : Integrable H μ)
     (hb : ∀ᵐ x ∂μ, ‖∑ i ∈ s, f i x • g i x‖ ≤ H x) :
     ∀ᵐ x ∂μ, ‖∑ i ∈ s, d i x • g i x‖ ≤ μ[H | m] x := by
+  have hs (v : X → ℝ) (w : X → ℂ) (x : X) : (v • w) x = v x • w x := rfl
   let F := ∑ i ∈ s, f i • g i
   have hF : Integrable F μ := integrable_finsetSum' s hi
   have ha : (fun x => ‖F x‖) ≤ᵐ[μ] H := by
-    simpa only [F,Finset.sum_apply,Pi.smul_apply] using hb
+    filter_upwards [hb] with x hx
+    change ‖F x‖ ≤ H x
+    simpa only [F,Finset.sum_apply,hs] using hx
   have hle := (norm_condExp_le (μ := μ) (m := m) F).trans (condExp_mono hF.norm hH ha)
   filter_upwards [project_sum s f d g hf hd hg hi,hle] with x hx hx'
   change ‖μ[F | m] x‖ ≤ μ[H | m] x at hx'
   unfold F at hx'
   rw [← hx] at hx'
-  simpa only [Finset.sum_apply,Pi.smul_apply] using hx'
+  simpa only [Finset.sum_apply,hs] using hx'
 
 theorem simultaneous_test {T : Type} [TopologicalSpace T] [SecondCountableTopology T]
     (S : Set T) (F : X → T → ℝ) (G : X → ℝ) (hc : ∀ x, Continuous (F x))
