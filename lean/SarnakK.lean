@@ -462,3 +462,7 @@ public import SarnakK.MessageError
 public import SarnakK.EntropyStep
 public import SarnakK.PrimeBall
 public import SarnakK.MitsuiWindows
+public import SarnakK.BallEnclosure
+public import SarnakK.BallSupply
+public import SarnakK.BallCodes
+public import SarnakK.BallFrames

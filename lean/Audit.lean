@@ -1923,3 +1923,17 @@ import SarnakK
 #print axioms SarnakK.Hecke.MitsuiBalls.choose
 #print axioms SarnakK.Hecke.MitsuiBalls.windows
 #print axioms SarnakK.Hecke.MitsuiBalls.origin
+#print axioms SarnakK.PrimeTransfer.mem_centredBox
+#print axioms SarnakK.PrimeTransfer.centredSide_tendsto
+#print axioms SarnakK.PrimeTransfer.annulus_centred
+#print axioms SarnakK.PrimeTransfer.dyadic_centred
+#print axioms SarnakK.Hecke.MitsuiBalls.supply
+#print axioms SarnakK.Hecke.BallSupply.lower
+#print axioms SarnakK.Hecke.BallSupply.scaled
+#print axioms SarnakK.Hecke.BallSupply.gain
+#print axioms SarnakK.Hecke.BallSupply.cofinal
+#print axioms SarnakK.Hecke.BallSupply.nonempty_tail
+#print axioms SarnakK.Hecke.BallSupply.enclosure
+#print axioms SarnakK.Hecke.BallCodes.entropy
+#print axioms SarnakK.Hecke.BallCodes.frame_count
+#print axioms SarnakK.Hecke.BallCodes.frame_forms
