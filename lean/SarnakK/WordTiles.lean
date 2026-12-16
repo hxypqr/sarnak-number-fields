@@ -33,7 +33,8 @@ theorem tile_position {P : ℕ} (hP : 0 < P) (x : 𝓞 K) :
   rw [mem_cube_coords]
   intro i
   simp only [position,address,map_sub,map_nsmul,Pi.sub_apply,Pi.smul_apply,
-    AddEquiv.apply_symm_apply,nsmul_eq_mul]
+    AddEquiv.apply_symm_apply]
+  rw [nsmul_eq_mul]
   have he := Int.emod_add_mul_ediv (e x i) (P : ℤ)
   have h₁ := Int.emod_nonneg (e x i) hp.ne'
   have h₂ := Int.emod_lt_of_pos (e x i) hp

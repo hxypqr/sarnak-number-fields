@@ -501,3 +501,5 @@ public import SarnakK.TraceLoss
 public import SarnakK.TraceEstimates
 public import SarnakK.TraceEndpoint
 public import SarnakK.WordTiles
+public import SarnakK.TiledCodes
+public import SarnakK.TraceNormalization

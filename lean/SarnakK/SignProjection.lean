@@ -41,7 +41,8 @@ theorem sign_coefficient_integrable (i : 𝓞 K) (g : (𝓞 K ⧸ I) → ℂ) :
   refine (integrable_const (μ := ν) (∑ z, ‖g z‖)).mono'
     ((timedSign_measurable (i : K)).smul h).aestronglyMeasurable ?_
   filter_upwards with y
-  rw [Pi.smul_apply,norm_smul,Real.norm_eq_abs]
+  change ‖timedSign (i : K) y • g (readIdeal e I hI y.2)‖ ≤ _
+  rw [norm_smul,Real.norm_eq_abs]
   refine (mul_le_of_le_one_left (norm_nonneg _) (abs_readSign_le (i : K) y.2)).trans ?_
   exact Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ _)
 

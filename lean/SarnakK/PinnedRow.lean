@@ -19,7 +19,6 @@ open scoped NumberField Classical BigOperators
 
 variable {K : Type} [Field K] [NumberField K]
 local notation "Y" => TimedOrbit K
-local notation "V" => (Fin (Module.finrank ℚ K) → ℝ)
 variable {e : Coordinates K} {k : ℕ} (B : RowFrame e k) (n : ℕ)
     (Ω : Set (Fin (Module.finrank ℚ K) → ℝ)) (ν : Measure (TimedOrbit K))
     (j : 𝓞 K) (c : ℝ) (chooseWord : TimedOrbit K → B.J n)
@@ -33,7 +32,8 @@ def pinnedRow (y : Y) : RowSample B n where
 theorem pinnedRow_bounded (y : Y) :
     ∀ z i x t, |(pinnedRow B n Ω ν j c chooseWord y).V z i x t| ≤ 1 := by
   intro z i x t
-  rw [pinnedRow,abs_neg]
+  change |-clipped ν (x.val + (t-j)*i.val) (pinnedPoint B n y z)| ≤ 1
+  rw [abs_neg]
   exact clipped_bound _ _ _
 
 theorem pinnedRow_amplitude (hc : 0 < c)

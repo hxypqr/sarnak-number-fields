@@ -2067,3 +2067,7 @@ import SarnakK
 #print axioms SarnakK.OrdinaryLaw.tile_reassemble
 #print axioms SarnakK.OrdinaryLaw.tile_position
 #print axioms SarnakK.OrdinaryLaw.tile_address
+#print axioms SarnakK.Hecke.tileWord_rate
+#print axioms SarnakK.Hecke.tilePick_spec
+#print axioms SarnakK.OrdinaryLaw.TimedSamples.traceWeight_integral
+#print axioms SarnakK.OrdinaryLaw.sample_traceWeight

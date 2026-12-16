@@ -67,7 +67,8 @@ theorem slideCost_small {e : Coordinates K} {P : ℕ → ℕ} (hp : ∀ n, 0 < P
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h ?_ ?_
   · exact fun n => integral_nonneg (slideCost_nonneg _ _ _ (hg n))
   · intro n
-    rw [(slideCost_mean (hs n) _ _ (hi n)).2]
+    dsimp only
+    rw [(slideCost_mean (hs n) (P n) M (hi n)).2]
     exact mul_le_mul_of_nonneg_right (slide_ratio e (hp n) hm) (integral_nonneg (hg n))
 
 end SarnakK.OrdinaryLaw
