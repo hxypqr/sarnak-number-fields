@@ -83,6 +83,7 @@ theorem pin_cost_test {μ : Measure Y} (hs : ∀ a, MeasurePreserving (timedShif
   have hc := hy z _ (hψ (pick (pinnedPoint B n y z)))
   have hz : rowResidue B n (pinnedPoint B n y z) = z :=
     pin_residue e _ (rowIdeal_ne B n) y z
+  unfold pinnedPoint at hz
   rw [wordTest,hz] at hc
   exact hc
 

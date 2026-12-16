@@ -41,6 +41,7 @@ theorem tileWord_rate :
   rw [Fintype.card_fun,Nat.cast_pow,Real.log_pow]
   ring
 
+set_option maxHeartbeats 1500000 in
 def BallCodes.enlarge : BallCodes A where
   P := D.P
   large := D.large
@@ -59,7 +60,9 @@ def BallCodes.enlarge : BallCodes A where
     split
     · exact hn _ _
     · norm_num
-  rate := tileWord_rate D e M
+  rate := by
+    let _ := D.codes
+    exact tileWord_rate D e M
 
 def tilePick (pick : ∀ n, Y → D.J n) (n : ℕ) (y : Y) : (D.enlarge e M).J n :=
   fun i : ↥(tiles e M) => pick n (timedShift e (D.P n • i.val) y)

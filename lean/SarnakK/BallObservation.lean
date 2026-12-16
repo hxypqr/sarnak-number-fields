@@ -65,7 +65,7 @@ theorem BallObservation.cancel {μ : Measure Y} [IsFiniteMeasure μ]
   have ha : a ≠ 0 := mul_ne_zero
     (div_ne_zero (by norm_num) (sampleFactor_positive L).ne') hn
   have hε : 0 < ‖(a : ℂ)‖ := norm_pos_iff.mpr (by exact_mod_cast ha)
-  obtain ⟨y,hy,hsmall⟩ := select_path (Y := fun _ => Y) (sampleLaw L Z.D)
+  obtain ⟨y,hy,hsmall⟩ := select_path («Y» := fun _ => TimedOrbit K) (sampleLaw L Z.D)
     (fun n y => (row n y).value s) Z.loss (fun n => (ht n).1) Z.finite
     (Good := fun n y => (row n y).Good W s Z.j (fun c => Z.loss c n y))
     (fun n => (Z.good n).mono fun y hy =>
