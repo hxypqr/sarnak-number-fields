@@ -49,6 +49,7 @@ theorem common_sites (e : Coordinates K) (hq : q ≠ ⊥)
       (timedShift e (v x) y) := by
   unfold sites
   refine Finset.expect_congr rfl fun x _ => ?_
+  dsimp only
   rw [common_mark_fit,markedError,sampledWeight_shift,alignWord_shift e hm a v E hv _ hy,
     mul_assoc]
   <;> rfl

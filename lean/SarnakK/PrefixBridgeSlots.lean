@@ -69,7 +69,7 @@ theorem prefixAtom_variance (ha : ∑ x, a x = 1) (d η : S → ℝ)
     Fintype.sum_equiv F _ _ (hw x)
   rw [he,prefixAtom_sum p r a ha]
 
-/-- For fixed cells, summing the normalized divisibility marks restores
+/- For fixed cells, summing the normalized divisibility marks restores
 the initial weight and one two-label weight per slot. -/
 omit [∀ s, Fintype (J s)] [∀ s, DecidableEq (J s)] [∀ s j, Nontrivial (I s j)]
     [∀ s j i, Nontrivial (Z s j i)] in
@@ -99,7 +99,7 @@ theorem prefixAtom_group (z : ∀ s j i, Z s j i) (j : ∀ s, J s)
         Finset.prod_mul_distrib]
       ring
 
-/-- The sampled law uses unnormalized divisibility indicators. A common
+/- The sampled law uses unnormalized divisibility indicators. A common
 lower bound for the prefix norms supplies the factor lost on restriction. -/
 omit [∀ s, Fintype (J s)] [∀ s, DecidableEq (J s)] [∀ s j, Nontrivial (I s j)]
     [∀ s j i, Nontrivial (Z s j i)] in

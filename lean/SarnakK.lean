@@ -611,3 +611,6 @@ public import SarnakK.HeckeBridgeSelection
 public import SarnakK.HeckeBridgeWaveJump
 public import SarnakK.RaisingBridgeLaw
 public import SarnakK.SeedLaw
+public import SarnakK.SeedIntegrable
+public import SarnakK.SeedTruncation
+public import SarnakK.SeedMajorant

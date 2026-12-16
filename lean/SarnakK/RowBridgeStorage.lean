@@ -78,7 +78,8 @@ theorem windowCode_cost [Fintype J] [Nonempty J] :
       Real.log ((cube e H).card : ℝ) +
         (tiles e (M + 1)).card * Real.log (Fintype.card J) := by
   have h : 0 < (cube e H).card := by rw [card_cube]; positivity
-  rw [WindowCode,Fintype.card_prod,Fintype.card_fun,Fintype.card_coe,Fintype.card_coe,
+  unfold WindowCode
+  rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_coe,Fintype.card_coe,
     Nat.cast_mul,Nat.cast_pow,Real.log_mul (by positivity) (by positivity),Real.log_pow]
 
 end SarnakK.OrdinaryLaw

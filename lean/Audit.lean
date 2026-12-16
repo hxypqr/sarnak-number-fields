@@ -2494,3 +2494,10 @@ import SarnakK
 #print axioms SarnakK.OrdinaryLaw.TimedSamples.prefix_mark
 #print axioms SarnakK.OrdinaryLaw.prefix_group_sum_le
 #print axioms SarnakK.OrdinaryLaw.PrefixBundle.windowCost_le
+#print axioms SarnakK.Sampling.integrable_finite_choice
+#print axioms SarnakK.Sampling.integrable_residual
+#print axioms SarnakK.Sampling.loss_integrable
+#print axioms SarnakK.Sampling.truncated_jensen
+#print axioms SarnakK.Sampling.Record.truncation
+#print axioms SarnakK.Sampling.loss_majorant_row
+#print axioms SarnakK.Sampling.Record.loss_majorant
