@@ -33,9 +33,9 @@ def ShortProbeAt (A : BallSupply K) (e : Coordinates K) (s : ℕ) : Prop :=
       DetectRows (cubeClasses e P (2^i*h)) (cutRows e S k P (2^i*h))
         W (u n : ℝ)⁻¹ τ (ratio K i) (C*u n)
 
-theorem probe_of_short {A : BallSupply K} {e : Coordinates K} {S : Set (𝓞 K → ℂ)}
+theorem probe_of_short_at {A : BallSupply K} {e : Coordinates K} {S : Set (𝓞 K → ℂ)}
     {Φ : Finset Letter → ℕ → Prop} {s : ℕ} (hs : 0 < s)
-    (hloc : RangeLocal A e S s) (hglob : QuantitativeProbeWhere e Φ)
+    (hloc : RangeLocal A e S s) (hglob : QuantitativeProbeAt e Φ (2^s))
     (hshort : ShortProbeAt A e s) : RangeProbeOn A e S Φ := by
   intro C hC u hu hp
   obtain ⟨η,T,hη,hη',hT,hl⟩ := hloc u hu hp
@@ -44,9 +44,7 @@ theorem probe_of_short {A : BallSupply K} {e : Coordinates K} {S : Set (𝓞 K �
   let z (n : ℕ) := max (v n) (w n)
   have hz : TowerBound z := hv.maximum hw
   have hzp (n) : 0 < z n := (hvp n).trans_le (le_max_left _ _)
-  have hs' : 2 ≤ (2:ℕ)^s := by
-    simpa using Nat.pow_le_pow_right (by decide : 0 < (2:ℕ)) hs
-  obtain ⟨U,b,t,τ,hb,ht,hτ,hτ',hU,hΦ,hg⟩ := hglob _ hs' z hz hzp
+  obtain ⟨U,b,t,τ,hb,ht,hτ,hτ',hU,hΦ,hg⟩ := hglob z hz hzp
   refine ⟨U,b,fun n => max (T n) (max (z n) (t n)),τ,
     hb,hT.maximum (hz.maximum ht),hτ,hτ',hU,hΦ,?_⟩
   intro n i hi k _ hk P hP ξ r hcell hside
@@ -64,5 +62,12 @@ theorem probe_of_short {A : BallSupply K} {e : Coordinates K} {S : Set (𝓞 K �
   intro F hF hU'
   exact hg' F hF ((inv_anti₀ (Nat.cast_pos.mpr (hwp n))
     (Nat.cast_le.mpr (le_max_right _ _))).trans hU')
+
+theorem probe_of_short {A : BallSupply K} {e : Coordinates K} {S : Set (𝓞 K → ℂ)}
+    {Φ : Finset Letter → ℕ → Prop} {s : ℕ} (hs : 0 < s)
+    (hloc : RangeLocal A e S s) (hglob : QuantitativeProbeWhere e Φ)
+    (hshort : ShortProbeAt A e s) : RangeProbeOn A e S Φ :=
+  probe_of_short_at hs hloc (hglob _ (by
+    simpa using Nat.pow_le_pow_right (by decide : 0 < (2:ℕ)) hs)) hshort
 
 end SarnakK.PrimeTransfer.MarkWave

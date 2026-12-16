@@ -138,15 +138,15 @@ private theorem digit_probe (e : Coordinates K) {s H z u : ℕ} (hH : 0 < H) (hu
 /-- All losses in the digit encoding and in taking real components occur
 inside the argument of the interval bound. The side threshold and the
 reciprocal output correlation can therefore use that same bound. -/
-theorem QuantitativeInverseWhere.probe {Ψ : Presentation → ℕ → Prop}
-    (h : QuantitativeInverseWhere Ψ) (e : Coordinates K) {Φ : Finset Letter → ℕ → Prop}
+theorem QuantitativeInverseAt.probe {Ψ : Presentation → ℕ → Prop}
+    {s : ℕ} (h : QuantitativeInverseAt Ψ s) (hs : 2 ≤ s) (e : Coordinates K) {Φ : Finset Letter → ℕ → Prop}
     (hΦ : ∀ T : Finset Letter, ∀ u : ℕ, (∀ b ∈ T, Ψ b.data u) → Φ T u) :
-    QuantitativeProbeWhere e Φ := by
-  intro s hs z hz hz'
+    QuantitativeProbeAt e Φ s := by
+  intro z hz hz'
   cases s with
   | zero => omega
   | succ m =>
-    obtain ⟨C,hC⟩ := h.finite hs
+    obtain ⟨C,hC⟩ := h.finite
     obtain ⟨M,hM,hsp⟩ := split_inverse m
     let D := (4 * (m+1+1)) ^ (Module.finrank ℚ K * (m+1+1))
     have hD : 0 < D := by unfold D; positivity
@@ -183,6 +183,12 @@ theorem QuantitativeInverseWhere.probe {Ψ : Presentation → ℕ → Prop}
     obtain ⟨w,hw,hscore⟩ := score_component_word F v
       (pulled_lattice_probe e N (T := fun _ => T n) hv) hc (Or.inr he)
     exact ⟨w,hw,latticeProbes_unit hw,hscore⟩
+
+theorem QuantitativeInverseWhere.probe {Ψ : Presentation → ℕ → Prop}
+    (h : QuantitativeInverseWhere Ψ) (e : Coordinates K) {Φ : Finset Letter → ℕ → Prop}
+    (hΦ : ∀ T : Finset Letter, ∀ u : ℕ, (∀ b ∈ T, Ψ b.data u) → Φ T u) :
+    QuantitativeProbeWhere e Φ :=
+  fun s hs => (h s hs).probe hs e hΦ
 
 theorem QuantitativeInverse.probe (h : QuantitativeInverse) (e : Coordinates K) :
     QuantitativeProbe e :=

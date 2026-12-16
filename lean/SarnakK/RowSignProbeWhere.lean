@@ -18,14 +18,17 @@ open Hecke
 
 variable {K : Type} [Field K] [NumberField K]
 
-def QuantitativeProbeWhere (e : Coordinates K) (Φ : Finset Letter → ℕ → Prop) : Prop :=
-  ∀ s : ℕ, 2 ≤ s → ∀ z : ℕ → ℕ, TowerBound z → (∀ n, 0 < z n) →
+def QuantitativeProbeAt (e : Coordinates K) (Φ : Finset Letter → ℕ → Prop) (s : ℕ) : Prop :=
+  ∀ z : ℕ → ℕ, TowerBound z → (∀ n, 0 < z n) →
     ∃ T : ℕ → Finset Letter, ∃ u U : ℕ → ℕ, ∃ τ : ℕ → ℝ,
     TowerBound u ∧ TowerBound U ∧ (∀ n, 0 < τ n) ∧ RealTowerBound (fun n => (τ n)⁻¹) ∧
     (∀ n, ∀ b ∈ T n, SmallLetter b (u n)) ∧
     (∀ n, ∃ w ≤ u n, Φ (T n) w) ∧
     ∀ n N, U n ≤ N → GlobalProbe e N s (latticeProbes e (T n) N) (z n : ℝ)⁻¹ (τ n)
 
+
+def QuantitativeProbeWhere (e : Coordinates K) (Φ : Finset Letter → ℕ → Prop) : Prop :=
+  ∀ s : ℕ, 2 ≤ s → QuantitativeProbeAt e Φ s
 
 variable {e : Coordinates K} {Φ : Finset Letter → ℕ → Prop}
 

@@ -37,8 +37,8 @@ normalization of the observable, passage to a finite list of rational
 Mal'cev presentations and a bound for the displacement polynomial
 on the unit box. The reference and these coordinate conversions are
 assumptions of this reduction. -/
-def QuantitativeInverseWhere (Ψ : Presentation → ℕ → Prop) : Prop :=
-  ∀ s : ℕ, 2 ≤ s → ∃ C : ℕ, ∀ z : ℕ, 0 < z →
+def QuantitativeInverseAt (Ψ : Presentation → ℕ → Prop) (s : ℕ) : Prop :=
+  ∃ C : ℕ, ∀ z : ℕ, 0 < z →
     ∃ Γ : Finset Presentation, (∀ p ∈ Γ, SmallPresentation p (inverseBound C z)) ∧
     (∀ p ∈ Γ, Ψ p (inverseBound C z)) ∧
     ∀ N : ℕ, inverseBound C z ≤ N → ∀ g : ℤ → ℝ, (∀ n, |g n| ≤ 1) →
@@ -46,6 +46,9 @@ def QuantitativeInverseWhere (Ψ : Presentation → ℕ → Prop) : Prop :=
       ∃ p ∈ Γ, ∃ F, p.chart.Observable p.L F ∧
       ∃ x : ℤ → Space p.dim, Trajectory p.degree x ∧
         (inverseBound C z : ℝ)⁻¹ ≤ ‖𝔼 n ∈ intSegment N, (g n:ℂ) * conj (F (x n))‖
+
+def QuantitativeInverseWhere (Ψ : Presentation → ℕ → Prop) : Prop :=
+  ∀ s : ℕ, 2 ≤ s → QuantitativeInverseAt Ψ s
 
 abbrev QuantitativeInverse : Prop := QuantitativeInverseWhere (fun _ _ => True)
 
@@ -106,12 +109,12 @@ def IntervalProbe (s z u : ℕ) (T : Finset Letter) : Prop :=
     (z : ℝ)⁻¹ ≤ boxUniformity (intSegment N) s g →
     ∃ w ∈ signals T, (u : ℝ)⁻¹ / 2 ≤ ‖𝔼 n ∈ intSegment N, (g n:ℂ) * w n‖
 
-theorem QuantitativeInverseWhere.finite {Ψ : Presentation → ℕ → Prop}
-    (h : QuantitativeInverseWhere Ψ) {s : ℕ} (hs : 2 ≤ s) :
+theorem QuantitativeInverseAt.finite {Ψ : Presentation → ℕ → Prop}
+    {s : ℕ} (h : QuantitativeInverseAt Ψ s) :
     ∃ C : ℕ, ∀ z : ℕ, 0 < z → ∃ T : Finset Letter,
       (∀ b ∈ T, SmallLetter b (inverseBound C z)) ∧
       (∀ b ∈ T, Ψ b.data (inverseBound C z)) ∧ IntervalProbe s z (inverseBound C z) T := by
-  obtain ⟨C,hC⟩ := h s hs
+  obtain ⟨C,hC⟩ := h
   refine ⟨C,?_⟩
   intro z hz
   obtain ⟨Γ,hΓ,hΨ,hd⟩ := hC z hz
@@ -127,6 +130,13 @@ theorem QuantitativeInverseWhere.finite {Ψ : Presentation → ℕ → Prop}
     (𝔼 n ∈ intSegment N, (g n:ℂ)*conj (F (x n)))
     (𝔼 n ∈ intSegment N, (g n:ℂ)*w n)
   exact ⟨w,hw,by linarith only [htri,herr,hlarge]⟩
+
+theorem QuantitativeInverseWhere.finite {Ψ : Presentation → ℕ → Prop}
+    (h : QuantitativeInverseWhere Ψ) {s : ℕ} (hs : 2 ≤ s) :
+    ∃ C : ℕ, ∀ z : ℕ, 0 < z → ∃ T : Finset Letter,
+      (∀ b ∈ T, SmallLetter b (inverseBound C z)) ∧
+      (∀ b ∈ T, Ψ b.data (inverseBound C z)) ∧ IntervalProbe s z (inverseBound C z) T :=
+  (h s hs).finite
 
 theorem QuantitativeInverse.finite (h : QuantitativeInverse) {s : ℕ} (hs : 2 ≤ s) :
     ∃ C : ℕ, ∀ z : ℕ, 0 < z → ∃ T : Finset Letter,
