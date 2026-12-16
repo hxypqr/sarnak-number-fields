@@ -1397,6 +1397,12 @@ variation by twice the relative entropy.
 [EntropyProjection](SarnakK/EntropyProjection.lean) combines these results
 in `select_projections`. The same revealed set gives the weighted
 mean-square gain bound $2J_*$ for every family of bounded readings.
+[PosteriorCovariance](SarnakK/PosteriorCovariance.lean) projects one
+centered reading onto the field enlarged by the other message.
+[MessagePairs](SarnakK/MessagePairs.lean) bounds the resulting weighted
+pair sum by $4\beta + \sqrt{8J_*}$ when the total mass is at most one,
+the diagonal mass is at most $\beta$, and each off-diagonal pair mass
+is bounded by the corresponding public weight.
 The remaining recovery argument must incorporate these estimates into
 the geometric row construction.
 

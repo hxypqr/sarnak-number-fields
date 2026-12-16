@@ -28,9 +28,9 @@ private theorem gap_diff {x : ℝ} (hx : 0 < x) : HasDerivAt gap (slope x) x := 
   have hr := (((hi.sub_const 1).pow 2).fun_div (hi.add_const 2) ha).const_mul (3 / 2)
   have h := ((((hi.mul (Real.hasDerivAt_log hx.ne')).sub hi).add_const 1).sub hr)
   convert h using 1
+  · rfl
   simp only [slope,Pi.pow_apply]
-  field_simp
-  ring
+  field_simp <;> ring
 
 private theorem slope_diff {x : ℝ} (hx : 0 < x) :
     HasDerivAt slope (((x - 1) ^ 2 * (x + 8)) / (x * (x + 2) ^ 3)) x := by
@@ -39,9 +39,9 @@ private theorem slope_diff {x : ℝ} (hx : 0 < x) :
     (((hasDerivAt_id' x).add_const 2).pow 2) (pow_ne_zero 2 ha)
   have h := ((Real.hasDerivAt_log hx.ne').sub_const (3 / 2)).add hr
   convert h using 1
-  try simp only [Pi.pow_apply]
-  field_simp
-  ring
+  · rfl
+  simp only [Pi.pow_apply]
+  field_simp <;> ring
 
 private theorem gap_nonneg {x : ℝ} (hx : 0 < x) : 0 ≤ gap x := by
   have hm : MonotoneOn slope (Ioi 0) := by
@@ -84,7 +84,6 @@ theorem pinsker_atom {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (ha : 0 < p → 0
       (p + 2*q) * (p * log (p/q) - p + q) - 3/2 * (p - q)^2 := by
     unfold gap
     field_simp
-    ring
   rw [he] at hg
   linarith only [hg]
 

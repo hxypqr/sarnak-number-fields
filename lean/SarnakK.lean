@@ -455,3 +455,5 @@ public import SarnakK.MessageEntropy
 public import SarnakK.FinitePinsker
 public import SarnakK.PosteriorTest
 public import SarnakK.EntropyProjection
+public import SarnakK.PosteriorCovariance
+public import SarnakK.MessagePairs

@@ -1767,3 +1767,13 @@ import SarnakK
 #print axioms SarnakK.Information.observed_refines
 #print axioms SarnakK.Information.meanGain_le
 #print axioms SarnakK.Information.select_projections
+#print axioms SarnakK.Information.reading_bound
+#print axioms SarnakK.Information.reading_congr
+#print axioms SarnakK.Information.residual_bound
+#print axioms SarnakK.Information.project_cross
+#print axioms SarnakK.Information.cross_bound
+#print axioms SarnakK.Information.drop_nonneg
+#print axioms SarnakK.Information.diagonal_pair_le
+#print axioms SarnakK.Information.off_diagonal_pair_le
+#print axioms SarnakK.Information.pair_atom
+#print axioms SarnakK.Information.pair_loss_bound
