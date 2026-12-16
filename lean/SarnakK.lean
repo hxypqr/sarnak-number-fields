@@ -452,3 +452,6 @@ public import SarnakK.SampleDictionary
 public import SarnakK.MeasurableDictionary
 public import SarnakK.EntropySelection
 public import SarnakK.MessageEntropy
+public import SarnakK.FinitePinsker
+public import SarnakK.PosteriorTest
+public import SarnakK.EntropyProjection

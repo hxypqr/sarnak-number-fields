@@ -29,7 +29,7 @@ theorem entropy_bounds [Nonempty A] (p : A → ℝ) (hp : ∀ i, 0 ≤ p i) (h1 
     exact Real.log_nonpos (hp i)
       ((Finset.single_le_sum (f := p) (fun j _ => hp j) (Finset.mem_univ i)).trans_eq h1)
   let n : ℝ := Fintype.card A
-  have hn : 0 < n := by exact_mod_cast (Fintype.card_pos : 0 < Fintype.card A)
+  have hn : 0 < n := by unfold n; exact_mod_cast (Fintype.card_pos : 0 < Fintype.card A)
   have hm : ∑ i, p i = ∑ _i : A, n⁻¹ := by
     rw [h1,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
     exact (mul_inv_cancel₀ hn.ne').symm
@@ -56,16 +56,19 @@ def fiberMass (p : X → ℝ) (o : X → O) (x : X) : ℝ :=
 def posterior (p : X → ℝ) (a : X → A) (o : X → O) (x : X) (v : A) : ℝ :=
   (∑ y, if o y = o x then (if a y = v then p y else 0) else 0) / fiberMass p o x
 
+theorem fiberMass_pos (p : X → ℝ) (o : X → O) (hp : ∀ y, 0 ≤ p y)
+    {x : X} (hx : 0 < p x) : 0 < fiberMass p o x := by
+  have h : (if o x = o x then p x else 0) ≤ fiberMass p o x :=
+    Finset.single_le_sum (f := fun y => if o y = o x then p y else 0)
+      (fun y _ => by split <;> first | exact hp y | exact le_rfl) (Finset.mem_univ x)
+  exact hx.trans_le (by simpa using h)
+
 theorem posterior_law (p : X → ℝ) (a : X → A) (o : X → O) (hp : ∀ y, 0 ≤ p y)
     {x : X} (hx : 0 < p x) :
     (∀ v, 0 ≤ posterior p a o x v) ∧ ∑ v, posterior p a o x v = 1 := by
   have hn (P : Prop) [Decidable P] {u : ℝ} (hu : 0 ≤ u) : 0 ≤ if P then u else 0 := by
     split <;> first | assumption | exact le_rfl
-  have hpos : 0 < fiberMass p o x := by
-    have h : (if o x = o x then p x else 0) ≤ fiberMass p o x :=
-      Finset.single_le_sum (f := fun y => if o y = o x then p y else 0)
-        (fun y _ => hn _ (hp y)) (Finset.mem_univ x)
-    exact hx.trans_le (by simpa using h)
+  have hpos := fiberMass_pos p o hp hx
   constructor
   · exact fun v => div_nonneg (Finset.sum_nonneg fun y _ =>
       hn _ (hn _ (hp y))) hpos.le

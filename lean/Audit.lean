@@ -1755,3 +1755,15 @@ import SarnakK
 #print axioms SarnakK.Information.posterior_law
 #print axioms SarnakK.Information.conditionalEntropy_bounds
 #print axioms SarnakK.Information.finite_message_selection
+#print axioms SarnakK.Information.pinsker_atom
+#print axioms SarnakK.Information.finite_pinsker
+#print axioms SarnakK.Information.fiberMass_pos
+#print axioms SarnakK.Information.posterior_congr
+#print axioms SarnakK.Information.posterior_positive
+#print axioms SarnakK.Information.posterior_test
+#print axioms SarnakK.Information.posterior_transfer
+#print axioms SarnakK.Information.entropy_decrement
+#print axioms SarnakK.Information.projection_gain
+#print axioms SarnakK.Information.observed_refines
+#print axioms SarnakK.Information.meanGain_le
+#print axioms SarnakK.Information.select_projections

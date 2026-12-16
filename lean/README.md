@@ -1388,8 +1388,17 @@ public fibers. It defines the posterior on each observed message tuple,
 proves normalization on positive-mass fibers and bounds conditional
 entropy by the log of the alphabet size. One fixed set of revealed
 messages then satisfies both the budget and the weighted bound for
-the sum of entropy decrements. The projection and covariance estimates
-in the rest of the entropy step are still needed.
+the sum of entropy decrements.
+
+[PosteriorTest](SarnakK/PosteriorTest.lean) identifies the decrement
+under a refinement with the mean relative entropy of the two posteriors.
+[FinitePinsker](SarnakK/FinitePinsker.lean) bounds the squared unhalved
+variation by twice the relative entropy.
+[EntropyProjection](SarnakK/EntropyProjection.lean) combines these results
+in `select_projections`. The same revealed set gives the weighted
+mean-square gain bound $2J_*$ for every family of bounded readings.
+The remaining recovery argument must incorporate these estimates into
+the geometric row construction.
 
 The new reduction `both_of_prime_windows` keeps the prime supply,
 the lowered cancellation estimate, the inverse theorem on intervals
