@@ -71,8 +71,9 @@ theorem push_pull_mark (hp : ∀ p ∈ P, Prime (Ideal.span {p})) (C : Test) :
   have hp0 := (prime_sign (hp p h)).1
   by_cases hd : p ∣ n
   · obtain ⟨m,rfl⟩ := hd
-    rw [Pi.smul_apply, primePush_mul hp0, primePull, smul_neg, neg_neg,
-      ← mul_smul, primeWeight, mul_inv_rev, mul_comm (OrdinaryLaw.mass p)⁻¹ (realMass P)⁻¹,
+    rw [Pi.smul_apply, primePush_mul hp0, primePull]
+    simp only [smul_neg, neg_neg]
+    rw [← mul_smul, primeWeight, mul_inv_rev, mul_comm (OrdinaryLaw.mass p)⁻¹ (realMass P)⁻¹,
       mul_assoc, inv_mul_cancel₀ (OrdinaryLaw.mass_pos hp0).ne', mul_one,
       Complex.real_smul, Complex.ofReal_inv, realMass_cast,
       ite_eq_left (dvd_mul_right p m), orderedMass, one_div]

@@ -1,6 +1,7 @@
 module
 
 public import SarnakK.TimedMove
+public import SarnakK.FiniteExterior
 public import SarnakK.TimedRestrict
 public import SarnakK.PredictionProduct
 public import SarnakK.SwapAvoidance
@@ -49,6 +50,7 @@ theorem TimedSamples.marked_integral (h : TimedSamples e Ω R (U : Filter ℕ) �
   rw [← integral_map hd.measurable.aemeasurable hg.aestronglyMeasurable,hd.map_eq,
     ← integral_indicator (timedSlice_measurable e p hp)]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+  change markBase e p (timedData K x) * g x = _
   rcases markBase_zero_or_one e p (timedData K x) with hx | hx
   · have hn : x ∉ timedSlice e p hp := by
       change dividesState e p hp x.2 ≠ 1
@@ -77,16 +79,24 @@ theorem moveWord_measurable (e : Coordinates K) (p q : 𝓞 K)
   hf.comp (((measurable_moveBase e p q).comp (measurable_timedData K)).prodMk
     (measurable_pi_iff.mpr fun j => timedSign_measurable ((p : K) / q * j.val)))
 
+theorem moveWord_avoids (e : Coordinates K) (p q : 𝓞 K)
+    {f : D × (↥J → ℝ) → ℝ} (hf : Measurable f) {E : Finset K}
+    (hr : ∀ j ∈ J, (p : K) / q * j ∉ E) :
+    Measurable[finiteExterior E] (moveWord e p q f) := by
+  letI : MeasurableSpace (TimedOrbit K) := finiteExterior E
+  have ha : Measurable[finiteExterior E] (timedData K) :=
+    (timedData_visible K).mono le_sup_left le_rfl
+  have hb : Measurable[finiteExterior E]
+      (fun x => fun j : ↥J => timedSign ((p : K) / q * j.val) x) :=
+    measurable_pi_iff.mpr fun j => outside_visible (hr _ j.property)
+  exact hf.comp (((measurable_moveBase e p q).comp ha).prodMk hb)
+
 theorem moveWord_away (e : Coordinates K) (p q : 𝓞 K)
     {f : D × (↥J → ℝ) → ℝ} (hf : Measurable f) {r : K}
     (hr : ∀ j ∈ J, (p : K) / q * j ≠ r) :
     Measurable[omitting (timedBase K) timedSign r] (moveWord e p q f) := by
-  have ha : Measurable[omitting (timedBase K) timedSign r] (timedData K) :=
-    (timedData_visible K).mono le_sup_left le_rfl
-  have hb : Measurable[omitting (timedBase K) timedSign r]
-      (fun x => fun j : ↥J => timedSign ((p : K) / q * j.val) x) :=
-    measurable_pi_iff.mpr fun j => other_measurable (hr _ j.property)
-  exact hf.comp (((measurable_moveBase e p q).comp ha).prodMk hb)
+  rw [← finiteExterior_singleton]
+  exact moveWord_avoids e p q hf (fun j hj h => hr j hj (Finset.mem_singleton.mp h))
 
 theorem TimedSamples.moveWord_dilate (h : TimedSamples e Ω R (U : Filter ℕ) μ)
     {p q : 𝓞 K} (hp : Prime (Ideal.span {p})) (hq : Prime (Ideal.span {q}))

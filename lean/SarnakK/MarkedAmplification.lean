@@ -43,7 +43,7 @@ variable {ι : Type} {I : Finset ι} {Q : ι → Finset (𝓞 K)}
     (hm : 0 ≤ M) (hr : 0 < R) (hj : 1 ≤ J)
     (hone : harmonicMoment S (fun _ => 1) ≤ M ^ 2)
     (herr : harmonicMoment S (fun n => orderedMass (I.biUnion Q) 1 n - 1) ≤ 1)
-    {F : Test} (hf : (Function.support F).Finite) (he : testEnergy F ≤ R ^ 2)
+    {F : 𝓞 K → ℂ} (hf : (Function.support F).Finite) (he : testEnergy F ≤ R ^ 2)
     {d : Parameters J (2 * (M + 1)) R u}
 
 include hi hne hdis hq hm hr hj hone herr hf he in

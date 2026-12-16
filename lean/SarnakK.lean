@@ -442,3 +442,8 @@ public import SarnakK.PrimeAdjoint
 public import SarnakK.AveragedAdjoint
 public import SarnakK.MarkedJensen
 public import SarnakK.RaisingError
+public import SarnakK.FiniteExterior
+public import SarnakK.FieldExterior
+public import SarnakK.FiniteProducts
+public import SarnakK.PredictionField
+public import SarnakK.ConditionalWords

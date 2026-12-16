@@ -38,8 +38,12 @@ def PrimeWindows (K : Type) [Field K] [NumberField K] : Prop :=
         (3/4 * (n : ℝ) ^ Module.finrank ℚ K) (5/4 * (n : ℝ) ^ Module.finrank ℚ K)) ∧
     DyadicGain T
 
-theorem origin_of_prime_windows (hs : PrimeWindows K) : OriginRecovery K := by
-  intro e Ω hΩ hb R hR l hl μ hμ
+theorem finite_origin_of_prime_windows (hs : PrimeWindows K)
+    (e : Coordinates K) {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)}
+    (hΩ : Bornology.IsBounded Ω) (hb : volume (frontier Ω) = 0)
+    {R : ℕ → ℝ} (hR : Tendsto R atTop atTop) {l : Ultrafilter ℕ}
+    (hl : (l : Filter ℕ) ≤ atTop) {μ : Measure (TimedOrbit K)} [IsFiniteMeasure μ]
+    (hμ : TimedSamples e Ω R (l : Filter ℕ) μ) : FiniteApprox μ := by
   obtain ⟨U,hU,houter⟩ := timed_balance e
   obtain ⟨Ψ,hΨ,hb',hbal⟩ := houter Ω hΩ
   have ht := hR.mono_left hl
@@ -50,10 +54,14 @@ theorem origin_of_prime_windows (hs : PrimeWindows K) : OriginRecovery K := by
     (Eventually.of_forall fun n y hy => (hp n y hy).2)
     (Eventually.of_forall fun n y hy => (hp n y hy).1)
     (Eventually.of_forall hi)
-  refine hμ.approx_by_exchange hΩ hb ht hν hΨ hb' ?_ hx
+  refine hμ.finite_approx_by_exchange hΩ hb ht hν hΨ hb' ?_ hx
   intro n p hp' q hq'
   exact hbal (Q ^ n) (pow_pos (zero_lt_one.trans hQ) n) p q
     (hmem _ p hp') (hmem _ q hq')
+
+theorem origin_of_prime_windows (hs : PrimeWindows K) : OriginRecovery K := by
+  intro e Ω hΩ hb R hR l hl μ hμ
+  exact (finite_origin_of_prime_windows hs e hΩ hb hR hl hμ).single
 
 theorem hecke_origin (H : Hypothesis K) (hc : NormAlternative K) :
     ∃ χ : AngMode K → HeckeCharacter K,

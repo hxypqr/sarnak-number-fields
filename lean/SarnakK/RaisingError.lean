@@ -25,7 +25,7 @@ def offDiagonalEnergy (P : Finset (𝓞 K)) (A : Test) : ℝ :=
 
 variable {P : Finset (𝓞 K)} (hp : ∀ p ∈ P, Prime (Ideal.span {p}))
     (hi : Set.InjOn (fun p : 𝓞 K => Ideal.span ({p} : Set (𝓞 K))) ↑P)
-    {A : Test} (ha : (Function.support A).Finite)
+    {A : 𝓞 K → ℂ} (ha : (Function.support A).Finite)
 
 include hp hi ha in
 theorem diagonal_remainder :

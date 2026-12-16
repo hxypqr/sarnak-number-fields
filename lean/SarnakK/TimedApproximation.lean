@@ -55,7 +55,7 @@ private theorem exchange_parameters (a b ε : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
       nlinarith [sq_nonneg b]
 
 set_option maxHeartbeats 2400000 in
-theorem TimedSamples.approx_by_exchange {e : Coordinates K} {Ω Ψ : Set V}
+theorem TimedSamples.finite_approx_by_exchange {e : Coordinates K} {Ω Ψ : Set V}
     {R : ℕ → ℝ} {U : Ultrafilter ℕ} {μ ν : Measure Y} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : TimedSamples e Ω R (U : Filter ℕ) μ)
     (hΩ : Bornology.IsBounded Ω) (hb : volume (frontier Ω) = 0)
@@ -66,13 +66,13 @@ theorem TimedSamples.approx_by_exchange {e : Coordinates K} {Ω Ψ : Set V}
     (hbal : ∀ n, ∀ p ∈ T n, ∀ q ∈ T n,
       (timeMul e p) ⁻¹' Ω ⊆ (timeMul e q) ⁻¹' Ψ)
     (hsupply : ∀ (J E : Finset K) (N : ℝ), Nonempty (SwapPairs.Exchange T J E A N)) :
-    TimedApprox μ := by
-  intro r _ ε hε
+    FiniteApprox μ := by
+  intro E ε hε
   obtain ⟨v,L,δ,N,hv,hL,hd,hN,hmass,hε',hbound⟩ :=
     exchange_parameters (μ.real Set.univ) (ν.real Set.univ) ε
       measureReal_nonneg measureReal_nonneg hε
   obtain ⟨J,hJ,f,hf,hf',_,hfit⟩ := prediction_cylinder ν (δ ^ 2) (sq_pos_of_pos hd)
-  obtain ⟨D⟩ := hsupply J {r} N
+  obtain ⟨D⟩ := hsupply J E N
   letI := D.rows
   let p (i : D.Row) := D.el i false
   let q (i : D.Row) := D.el i true
@@ -96,16 +96,15 @@ theorem TimedSamples.approx_by_exchange {e : Coordinates K} {Ω Ψ : Set V}
   let Q (i : D.Row) (x : Y) := markBase e (q i) (timedData K x) / M
   let b (i : D.Row) := moveWord e (p i) (q i) f
   let err (x : Y) := |prediction ν 0 x - fitWord f x|
-  let m := omitting (timedBase K) timedSign r
-  have hbase : Measurable[m] (timedData K) := (timedData_visible K).mono le_sup_left le_rfl
-  have hP (i : D.Row) : Measurable[m] (P i) :=
+  have hbase : Measurable[finiteExterior E] (timedData K) := (timedData_visible K).mono le_sup_left le_rfl
+  have hP (i : D.Row) : Measurable[finiteExterior E] (P i) :=
     ((measurable_markBase e (p i)).comp hbase).div_const M
   have hQ (i : D.Row) : Measurable (Q i) :=
     ((measurable_markBase e (q i)).comp (measurable_timedData K)).div_const M
-  have hword (i : D.Row) : Measurable[m] (b i) := by
-    refine moveWord_away e (p i) (q i) hf ?_
+  have hword (i : D.Row) : Measurable[finiteExterior E] (b i) := by
+    refine moveWord_avoids e (p i) (q i) hf ?_
     intro j hj he
-    exact D.avoids i true hj (fun h0 => hJ (h0 ▸ hj)) (Finset.mem_singleton.mpr he)
+    exact D.avoids i true hj (fun h0 => hJ (h0 ▸ hj)) he
   have herr : Measurable err := ((prediction_measurable ν 0).sub (fitWord_measurable hf)).abs
   have herr' : ∀ᵐ x ∂ν, |err x| ≤ 2 := by
     filter_upwards [prediction_bound ν 0] with x hx
@@ -134,10 +133,24 @@ theorem TimedSamples.approx_by_exchange {e : Coordinates K} {Ω Ψ : Set V}
     exact h.exchange_error hΩ hb hR hν hΨ (D.prime i false) (D.prime i true)
       (hbal n _ (hn false) _ (hn true)) hf hf' hM
   obtain ⟨g,hg,hi,hg'⟩ := ExteriorSwap.approx_of_bounded_exchange (μ := μ) (ν := ν)
-    (omitting_le (timedBase_le K) timedSign_measurable r) (prediction μ 0) P b Q err hd hv hL
+    (finiteExterior_le E) (prediction μ 0) P b Q err hd hv hL
     (prediction_measurable μ 0) hP hword hQ herr (prediction_bound μ 0)
     (fun i => hmark (p i)) (fun _ _ => hf' _) (fun i => hmark (q i)) herr' hmass
     hvar hsecond he hswap
   exact ⟨g,hg,hi,hg'.trans hε'⟩
+
+theorem TimedSamples.approx_by_exchange {e : Coordinates K} {Ω Ψ : Set V}
+    {R : ℕ → ℝ} {U : Ultrafilter ℕ} {μ ν : Measure Y} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (h : TimedSamples e Ω R (U : Filter ℕ) μ)
+    (hΩ : Bornology.IsBounded Ω) (hb : volume (frontier Ω) = 0)
+    (hR : Tendsto R (U : Filter ℕ) atTop)
+    (hν : TimedSamples e Ψ R (U : Filter ℕ) ν)
+    (hΨ : Bornology.IsBounded Ψ) (hb' : volume (frontier Ψ) = 0)
+    {T : ℕ → Finset (𝓞 K)} {A : ℝ}
+    (hbal : ∀ n, ∀ p ∈ T n, ∀ q ∈ T n,
+      (timeMul e p) ⁻¹' Ω ⊆ (timeMul e q) ⁻¹' Ψ)
+    (hsupply : ∀ (J E : Finset K) (N : ℝ), Nonempty (SwapPairs.Exchange T J E A N)) :
+    TimedApprox μ :=
+  (h.finite_approx_by_exchange hΩ hb hR hν hΨ hb' hbal hsupply).single
 
 end SarnakK.OrdinaryLaw
