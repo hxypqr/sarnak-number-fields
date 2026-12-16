@@ -44,7 +44,7 @@ def rowPrediction (e : Coordinates K) (Ω : Set V) (ν : Measure Y)
 theorem rowPrediction_integrable (e : Coordinates K) (Ω : Set V) (ν : Measure Y)
     [IsFiniteMeasure ν] (s : Finset (𝓞 K)) (j p i : 𝓞 K) :
     Integrable (rowPrediction e Ω ν s j p i) ν := by
-  letI := timed_borel K
+  let := timed_borel K
   have hm : Measurable (rowPrediction e Ω ν s j p i) :=
     ((measurable_markBase e p).comp ((measurable_timedData K).comp
       (continuous_timedShift e i).measurable)).mul
@@ -55,8 +55,8 @@ theorem rowPrediction_integrable (e : Coordinates K) (Ω : Set V) (ν : Measure 
   filter_upwards with y
   rw [Real.norm_eq_abs,rowPrediction,abs_mul,abs_mul,Finset.abs_prod]
   have hc : (∏ t ∈ s, |-clipped ν (i+(t-j)*p) y|) ≤ 1 := by
-    exact Finset.prod_le_one (fun _ _ => abs_nonneg _)
-      (fun t _ => by rw [abs_neg]; exact clipped_bound _ _ _)
+    refine le_trans (Finset.prod_le_prod (g := fun _ => (1:ℝ)) (fun _ _ => abs_nonneg _)
+      (fun t _ => by rw [abs_neg]; exact clipped_bound _ _ _)) (by simp)
   rw [abs_of_nonneg (markBase_nonneg _ _ _)]
   exact mul_le_one₀ (markBase_le_one _ _ _) (by positivity)
     (mul_le_one₀ (timeMask_bound _ _ _ _) (by positivity) hc)
@@ -99,7 +99,8 @@ theorem TimedSamples.row_identity (h : TimedSamples e Ω R (U : Filter ℕ) μ)
     rw [hc]
   refine integral_congr_ae ((ae_all_iff.mpr ha).mono fun y hy => ?_)
   unfold rowPrediction g
-  rw [Finset.prod_neg_distrib,he.neg_one_pow,one_mul]
+  have hsign (a : ℝ) : -a = (-1:ℝ) * a := by ring
+  simp only [hsign,Finset.prod_mul_distrib,Finset.prod_const,he.neg_one_pow,one_mul]
   exact congrArg (fun a : ℝ => markBase e p (timedData K (timedShift e i y)) *
     (timeMask e Ω p y.1 * a)) (Finset.prod_congr rfl fun t ht' => hy ⟨t,ht'⟩)
 

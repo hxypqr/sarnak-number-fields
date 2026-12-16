@@ -482,3 +482,7 @@ public import SarnakK.PinnedMarks
 public import SarnakK.RowPrediction
 public import SarnakK.PinnedRow
 public import SarnakK.FiniteMixture
+public import SarnakK.PinnedIntegral
+public import SarnakK.BallSample
+public import SarnakK.BallObservation
+public import SarnakK.BallEndpoint

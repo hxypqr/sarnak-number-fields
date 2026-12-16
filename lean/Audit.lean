@@ -2000,3 +2000,17 @@ import SarnakK
 #print axioms SarnakK.OrdinaryLaw.unitMass_ae
 #print axioms SarnakK.OrdinaryLaw.unitMass_integrable
 #print axioms SarnakK.OrdinaryLaw.unitMass_integral
+#print axioms SarnakK.OrdinaryLaw.predictionMean_integrable
+#print axioms SarnakK.OrdinaryLaw.predictionMean_integral
+#print axioms SarnakK.OrdinaryLaw.pinned_integral
+#print axioms SarnakK.OrdinaryLaw.codes_positive
+#print axioms SarnakK.OrdinaryLaw.sample_mass_positive
+#print axioms SarnakK.OrdinaryLaw.sample_probability
+#print axioms SarnakK.OrdinaryLaw.sampleFactor_positive
+#print axioms SarnakK.OrdinaryLaw.ballSample_amplitude
+#print axioms SarnakK.OrdinaryLaw.ballSample_bounded
+#print axioms SarnakK.OrdinaryLaw.ballSample_integral
+#print axioms SarnakK.OrdinaryLaw.BallObservation.good
+#print axioms SarnakK.OrdinaryLaw.BallObservation.cancel
+#print axioms SarnakK.Hecke.even_of_observations
+#print axioms SarnakK.Hecke.both_of_ball_estimates
