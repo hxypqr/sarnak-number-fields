@@ -1937,3 +1937,16 @@ import SarnakK
 #print axioms SarnakK.Hecke.BallCodes.entropy
 #print axioms SarnakK.Hecke.BallCodes.frame_count
 #print axioms SarnakK.Hecke.BallCodes.frame_forms
+#print axioms SarnakK.KaiForms.cubeBody_convex
+#print axioms SarnakK.KaiForms.cubeBody_closed
+#print axioms SarnakK.KaiForms.cubeBody_coord
+#print axioms SarnakK.KaiForms.cubeBody_bounded
+#print axioms SarnakK.KaiForms.cubeBody_neighbourhood
+#print axioms SarnakK.KaiForms.cubeBody_volume_pos
+#print axioms SarnakK.KaiForms.cubeBody_frontier
+#print axioms SarnakK.KaiForms.meshPoint_injective
+#print axioms SarnakK.KaiForms.lattice_body_limit
+#print axioms SarnakK.KaiForms.corner_mesh
+#print axioms SarnakK.KaiForms.parameters_mesh
+#print axioms SarnakK.KaiForms.centred_count_nat
+#print axioms SarnakK.KaiForms.centred_count

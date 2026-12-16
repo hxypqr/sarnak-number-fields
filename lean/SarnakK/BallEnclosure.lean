@@ -76,6 +76,7 @@ theorem annulus_centred (e : Coordinates K) :
     exact_mod_cast ht.trans (mul_le_mul_of_nonneg_right hc.le hn'.le)
   rw [Nat.floor_natCast]
   rw [← Nat.cast_mul] at ha
+  obtain ⟨hlo,hhi⟩ := abs_le.mp ha
   omega
 
 theorem dyadic_centred (e : Coordinates K) :

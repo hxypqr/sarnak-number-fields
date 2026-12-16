@@ -466,3 +466,6 @@ public import SarnakK.BallEnclosure
 public import SarnakK.BallSupply
 public import SarnakK.BallCodes
 public import SarnakK.BallFrames
+public import SarnakK.CubeBody
+public import SarnakK.IntegerBody
+public import SarnakK.CentredCount
