@@ -154,7 +154,7 @@ private theorem freeze {B : Finset (𝓞 K)} (x : 𝓞 K) (w : 𝓞 K → ℂ)
         have hr : (N x : ℂ) * (u i / normN (x+i)) - u i =
             u i * ((N x / N (x+i) - 1 : ℝ) : ℂ) := by
           rw [Complex.ofReal_sub, Complex.ofReal_div, Complex.ofReal_one,
-            show (N (x+i) : ℂ) = normN (x+i) by simp [N, normN]]
+            show (N (x+i) : ℂ) = normN (x+i) by unfold N normN; rw [Complex.ofReal_natCast]]
           ring
         rw [hr, norm_mul, Complex.norm_real, Real.norm_eq_abs]
         exact (mul_le_of_le_one_left (abs_nonneg _) hu).trans (herr i hi)
@@ -221,13 +221,13 @@ private theorem assemble (e : Coordinates K) {h C : ℕ} (hh : 0 < h)
   have hval (u : D) : F (a u) = f u.1 u.2.val := by
     have hv : ∃ v : D, a v = a u := ⟨u,rfl⟩
     unfold F
-    rw [dif_pos hv, ha (Classical.choose_spec hv)]
+    rw [dite_eq_left hv, ha (Classical.choose_spec hv)]
   have hzero (n : 𝓞 K) (hn : n ∉ T) : F n = 0 := by
     have hv : ¬∃ u : D, a u = n := by
       rintro ⟨u, rfl⟩
       exact hn (Finset.mem_image.mpr ⟨u, Finset.mem_univ _, rfl⟩)
     unfold F
-    rw [dif_neg hv]
+    rw [dite_eq_right hv]
   have hblock (y : ↥A) (i : 𝓞 K) (hi : i ∈ cube e h) : F (y.val+i) = f y i :=
     hval (y, ⟨i,hi⟩)
   refine ⟨F, ?_, fun n hn => hzero n (fun h => hn (hsub h)), hblock, ?_, ?_⟩
@@ -355,7 +355,7 @@ theorem separated_harmonic_packing (e : Coordinates K) {L : ℝ} (hL : 1 < L)
       (fun n => (weight .liouville n : ℂ)) F = ∑ y : ↥A, (‖Z y‖ : ℂ) := by
     calc
       _ = ∑ n ∈ annulus K (2 * L) (X j), g n * F n := by
-        unfold harmonic
+        unfold PrimeTransfer.harmonic
         refine Finset.sum_congr rfl fun n _ => ?_
         unfold g
         rw [div_mul_eq_mul_div]

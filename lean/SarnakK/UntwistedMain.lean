@@ -83,7 +83,7 @@ theorem untwisted_main (H : Hypothesis K) (hc : NormAlternative K)
         (∑' e : (𝓞 K)ˣ, primeWeight (1 : MulChar (labelRing K 1) ℂ) W Q (unitTranslate p e)) := by
     refine (prime_expansion μ (one_compatible (K := K)) W hW hq hsum p).congr_fun fun i => ?_
     unfold rayMode unitMode
-    rw [hres i,hang i] <;> rfl
+    rw [hres i,hang i]
   have hcut' : ((1 : ℕ) : ℝ) ^ Module.finrank ℚ K < r * X := by
     simpa only [Nat.cast_one, one_pow] using hcut
   have hz := hmain P (B := fun _ => B) (T := T) (C := fun _ => C) (M := M)

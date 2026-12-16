@@ -68,12 +68,12 @@ theorem prime_exchanges (H : Hypothesis K) (hc : NormAlternative K)
         (Ideal.absNorm (Ideal.span {y}) : ℝ) ∈ Icc (r * (n : ℝ) ^ dK) (R * (n : ℝ) ^ dK)) ∧
       ∃ Q : ℕ, 1 < Q ∧ ∀ (I E : Finset K) (M : ℝ),
         Nonempty (SwapPairs.Exchange (fun n => T (Q ^ n)) I E (R / r) M) := by
-  letI : MeasurableSpace (AngQuot K) := borel _
-  letI : BorelSpace (AngQuot K) := ⟨rfl⟩
+  let : MeasurableSpace (AngQuot K) := borel _
+  let : BorelSpace (AngQuot K) := ⟨rfl⟩
   let μ : Measure (AngQuot K) := Measure.haarMeasure ⊤
-  letI : IsProbabilityMeasure μ :=
+  let : IsProbabilityMeasure μ :=
     ⟨Measure.haarMeasure_self (K₀ := (⊤ : TopologicalSpace.PositiveCompacts (AngQuot K)))⟩
-  letI : μ.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
+  let : μ.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
   have hR' := zero_lt_one.trans hR
   obtain ⟨χ,D,hχ,hray,h⟩ := fixed_untwisted μ H hc hr hR'
   refine ⟨χ,D,hχ,hray,?_⟩

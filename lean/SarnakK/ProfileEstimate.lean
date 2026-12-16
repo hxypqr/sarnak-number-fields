@@ -44,12 +44,12 @@ theorem profile_estimate (H : Hypothesis K) (hc : NormAlternative K)
     translationBound (CompactFourier.radialMap^[4] (radialProfile τ W hW)) (diffOrder K) L →
     ‖∑' p, primeWeight η W Q p‖ ≤
       modeBudget A U θ B T₀ C (Q ^ Module.finrank ℚ K) R (D₀ * L) C₀ := by
-  letI : MeasurableSpace (AngQuot K) := borel _
-  letI : BorelSpace (AngQuot K) := ⟨rfl⟩
+  let : MeasurableSpace (AngQuot K) := borel _
+  let : BorelSpace (AngQuot K) := ⟨rfl⟩
   let μ : Measure (AngQuot K) := Measure.haarMeasure ⊤
-  letI : IsProbabilityMeasure μ :=
+  let : IsProbabilityMeasure μ :=
     ⟨Measure.haarMeasure_self (K₀ := (⊤ : TopologicalSpace.PositiveCompacts (AngQuot K)))⟩
-  letI : μ.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
+  let : μ.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
   obtain ⟨A,U,hA,hU,h⟩ := smooth_residue μ H hc hθ
   obtain ⟨C₀,hC₀,hfin,hcard⟩ := angHeight_count μ
   obtain ⟨D₀,hD₀,hd⟩ := profile_bound μ (R := R) hr (diffOrder K)

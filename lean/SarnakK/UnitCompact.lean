@@ -37,7 +37,7 @@ theorem torsion_family (K : Type) [Field K] [NumberField K] :
   obtain ⟨g,hg⟩ := exists_zpow_surjective ↥(torsion K)
   let a := g.val
   have ha : IsOfFinOrder a := g.property
-  letI : NeZero (orderOf a) := ⟨(orderOf_pos_iff.mpr ha).ne'⟩
+  let : NeZero (orderOf a) := ⟨(orderOf_pos_iff.mpr ha).ne'⟩
   have hroot : IsPrimitiveRoot (φ (a : K)) (orderOf a) :=
     (IsPrimitiveRoot.coe_coe_iff.mpr (IsPrimitiveRoot.orderOf a)).map_of_injective φ.injective
   have hphase : (χ (normUnits K a) : ℂ) = φ (a : K) := by

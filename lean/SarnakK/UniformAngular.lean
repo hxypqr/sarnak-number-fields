@@ -55,12 +55,12 @@ theorem uniform_angular (H : Hypothesis K) (hc : NormAlternative K)
     (∀ i ψ, DiskGrowth (D i ψ) B (T₀ * (1 + (angHeight i : ℝ))) C) →
     Real.log (Q ^ dK) / Q ^ dK * ‖∑' p, shiftedWeight σ η W Q p‖ ≤
       c * (Q ^ dK) ^ (-(1/10) : ℝ) := by
-  letI : MeasurableSpace (AngQuot K) := borel _
-  letI : BorelSpace (AngQuot K) := ⟨rfl⟩
+  let : MeasurableSpace (AngQuot K) := borel _
+  let : BorelSpace (AngQuot K) := ⟨rfl⟩
   let μ : Measure (AngQuot K) := Measure.haarMeasure ⊤
-  letI : IsProbabilityMeasure μ :=
+  let : IsProbabilityMeasure μ :=
     ⟨Measure.haarMeasure_self (K₀ := (⊤ : TopologicalSpace.PositiveCompacts (AngQuot K)))⟩
-  letI : μ.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
+  let : μ.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
   obtain ⟨A,U,hA,hU,h⟩ := ray_budget (I := AngMode K) H hc (θ := 3/4) (by norm_num)
   obtain ⟨C₀,hC₀,hfin,hcard⟩ := angHeight_count μ
   obtain ⟨D₀,hD₀,hd⟩ := profile_bound μ (R := R) hr (diffOrder K)

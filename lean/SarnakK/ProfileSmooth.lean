@@ -42,8 +42,12 @@ theorem profile_deriv_continuous (τ : ↥(normOne K) →ₜ* Circle)
   let q := QuotientGroup.mk' (normUnits K).range
   have hq : Continuous q := QuotientGroup.continuous_mk
   have ho : IsOpenMap q := QuotientGroup.isOpenMap_coe (N := (normUnits K).range)
+  have hid : IsOpenMap (id : ℝ → ℝ) := by
+    intro s hs
+    rw [Set.image_id]
+    exact hs
   have hprod : IsQuotientMap (Prod.map (id : ℝ → ℝ) q) :=
-    (isOpenMap_id.prodMap ho).isQuotientMap (continuous_id.prodMap hq) (by
+    (hid.prodMap ho).isQuotientMap (continuous_id.prodMap hq) (by
       rintro ⟨a,b⟩
       obtain ⟨x,hx⟩ := QuotientGroup.mk'_surjective (normUnits K).range b
       exact ⟨(a,x),Prod.ext rfl hx⟩)
@@ -62,7 +66,7 @@ theorem profile_deriv_continuous (τ : ↥(normOne K) →ₜ* Circle)
       continuous_snd.mul continuous_const
     exact ((CompactFourier.wave τ⁻¹).continuous.comp hv).mul
       ((sliceValue_continuous W hw hr hs n).comp (continuous_fst.prodMk hv))
-  refine hc.continuousAt.congr ?_
+  refine hc.continuousAt.congr_of_eventuallyEq ?_
   have hmem : (fun y : ℝ × ↥(normOne K) => y.2) ⁻¹' A ∈ 𝓝 p :=
     continuous_snd.continuousAt.preimage_mem_nhds hp
   filter_upwards [hmem] with y hy
@@ -73,7 +77,7 @@ theorem profile_deriv_continuous (τ : ↥(normOne K) →ₜ* Circle)
   change iteratedDeriv n (fun t => radialProfile τ W hW t (q y.2)) y.1 = _
   have hf (e : (𝓞 K)ˣ) (_ : e ∈ E) : ContDiffAt ℝ n (f e) y.1 :=
     (contDiff_const.mul ((sliceValue_smooth W hw hr hs (v e y.2)).of_le
-      (by simp : (n : ℕ∞ω) ≤ ∞))).contDiffAt
+      (WithTop.coe_le_coe.mpr (ENat.natCast_lt_top n).le))).contDiffAt
   rw [heq,iteratedDeriv_fun_sum hf]
   apply Finset.sum_congr rfl
   intro e _
@@ -100,6 +104,6 @@ theorem profile_smooth (τ : ↥(normOne K) →ₜ* Circle)
     (iteratedDeriv (k + 1) (fun x => radialProfile τ W hW x z) t) t
   rw [iteratedDeriv_succ]
   exact ((profile_pointwise τ W hW hw hr hs z).differentiable_iteratedDeriv k
-    (by simp) t).hasDerivAt
+    (WithTop.coe_lt_coe.mpr (ENat.natCast_lt_top k)) t).hasDerivAt
 
 end SarnakK.Hecke

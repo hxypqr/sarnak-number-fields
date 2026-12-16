@@ -21,7 +21,7 @@ variable {X Y K : Type}
 
 /-- The base records time and residues. The other generators may include
 nonintegral sites even when the requested product has integral shifts. -/
-def omitting (B : MeasurableSpace X) (U : K → X → ℝ) (i : K) : MeasurableSpace X :=
+abbrev omitting (B : MeasurableSpace X) (U : K → X → ℝ) (i : K) : MeasurableSpace X :=
   B ⊔ ⨆ r : {r : K // r ≠ i}, (borel ℝ).comap (U r.val)
 
 variable {B : MeasurableSpace X} {C : MeasurableSpace Y}
@@ -135,7 +135,7 @@ theorem conditional_slice {A : Set Y} {q : ℝ≥0∞} (hq : q ≠ ⊤)
     (hV : ∀ r, V r ∘ T = c • U (d r))
     (hC : C ≤ mY) (hm : ∀ r, Measurable (V r)) (i : K) (hi : Integrable (V i) ν) :
     (ν[V i | omitting C V i]) ∘ T =ᵐ[μ] c • μ[U (d i) | omitting B U (d i)] := by
-  letI : IsFiniteMeasure (q • ν.restrict A) := Measure.smul_finite _ hq
+  let : IsFiniteMeasure (q • ν.restrict A) := Measure.smul_finite _ hq
   have hD := omitting_le hC hm i
   have ha : MeasurableSet[omitting C V i] A :=
     (show C ≤ omitting C V i from le_sup_left) A hA
@@ -159,7 +159,7 @@ used in the ordinary recovery argument. Only the origin predictor
 needs a family of approximations avoiding individual other sites.
 All the shifted predictors are literal translates of that one function. -/
 def ofStationary (s : Finset (𝓞 K)) (μ : Measure X) [IsFiniteMeasure μ]
-    (B : MeasurableSpace X) (U : K → X → ℝ) (S : 𝓞 K → X → X) (w : X → ℂ)
+    (U : K → X → ℝ) (S : 𝓞 K → X → X) (w : X → ℂ)
     (hb : B ≤ mX) (hu : ∀ r, Measurable (U r))
     (hone : ∀ᵐ x ∂μ, ∀ r, |U r x| ≤ 1)
     (hs : ∀ a, MeasurePreserving (S a) μ μ)

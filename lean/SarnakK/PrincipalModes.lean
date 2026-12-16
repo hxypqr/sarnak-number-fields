@@ -21,6 +21,7 @@ open scoped Classical
 
 variable {K : Type} [Field K] [NumberField K]
 
+omit [NumberField K] in
 theorem one_residue_unit (x : 𝓞 K) : IsUnit (reduceLabel K 1 x) := by
   have he : reduceLabel K 1 x = reduceLabel K 1 1 := by
     apply Ideal.Quotient.eq.mpr
@@ -36,7 +37,7 @@ theorem one_residue (x : 𝓞 K) :
 theorem one_compatible (e : (𝓞 K)ˣ) :
     (1 : MulChar (labelRing K 1) ℂ) (reduceLabel K 1 e.val) *
       ((1 : ↥(normOne K) →ₜ* Circle) (normUnits K e) : ℂ) = 1 := by
-  rw [one_residue,one_mul] <;> rfl
+  rw [one_residue,one_mul]; rfl
 
 theorem angularFamily_one (x : mixedEmbedding.mixedSpace K) :
     angularFamily (1 : ↥(normOne K) →ₜ* Circle) 1 x = 1 := by
@@ -64,7 +65,7 @@ theorem principal_mode (i : AngMode K) :
     refine ⟨1,oneData K,rfl,?_,?_,fun _ => rfl⟩
     · exact funext fun x => (angularFamily_one x).symm
     · intro u _
-      rw [angularFamily_one,inv_one] <;> rfl
+      rw [angularFamily_one,inv_one]; rfl
   · have hhom (t : ℝ) (ht : 0 < t) (p : 𝓞 K) (_ : p ≠ 0) :
         angularFamily 1 i (t • arch K p) = angularFamily 1 i (arch K p) := by
       simp only [angularFamily,angularLift,direction_smul ht]
