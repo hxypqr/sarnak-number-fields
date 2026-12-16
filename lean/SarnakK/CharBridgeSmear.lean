@@ -32,8 +32,9 @@ structure Smear (r A : ℝ) where
     ¬ R.Quiet δ χ → ‖coeff μ k χ‖ ≤ 8*δ*A*(r⁻¹)^(dK+1)
 
 set_option maxHeartbeats 1600000 in
-theorem smears : ∃ A : ℝ, 0 < A ∧ ∀ r : ℝ, 0 < r → r ≤ 1 →
-    Nonempty (R.Smear μ r A) := by
+theorem smears_with_density : ∃ A : ℝ, 0 < A ∧ ∀ r : ℝ, 0 < r → ∀ hr : r ≤ 1,
+    ∃ s : R.Smear μ r A, ∃ M : ℝ, 0 < M ∧ r^(dK+1)/A ≤ M ∧
+      M = (∫ z, R.tent r z ∂μ) ∧ s.k = R.density hr M := by
   obtain ⟨c,hc,hvol⟩ := R.ball_volume μ
   let A := 2^(dK+1)/c
   have ha : 0 < A := by unfold A; positivity
@@ -53,7 +54,7 @@ theorem smears : ∃ A : ℝ, 0 < A ∧ ∀ r : ℝ, 0 < r → r ≤ 1 →
     rw [inv_pow,← div_eq_mul_inv,← inv_div]
     exact (inv_le_inv₀ hM (by positivity)).mpr hm
   have hk := R.density_probability μ hr' hM rfl
-  refine ⟨⟨R.density hr' M,hk,?_,?_,?_⟩⟩
+  refine ⟨⟨R.density hr' M,hk,?_,?_,?_⟩,M,hM,hm,rfl,rfl⟩
   · intro z hz
     exact R.tent_ball (by
       intro hn
@@ -71,6 +72,11 @@ theorem smears : ∃ A : ℝ, 0 < A ∧ ∀ r : ℝ, 0 < r → r ≤ 1 →
     refine (R.density_tail μ hr' hM hd hd' χ h).trans ?_
     rw [div_eq_mul_inv,mul_assoc (8*δ)]
     exact mul_le_mul_of_nonneg_left hi (by positivity)
+
+theorem smears : ∃ A : ℝ, 0 < A ∧ ∀ r : ℝ, 0 < r → r ≤ 1 →
+    Nonempty (R.Smear μ r A) := by
+  obtain ⟨A,hA,h⟩ := R.smears_with_density μ
+  exact ⟨A,hA,fun r hr hr' => ⟨(h r hr hr').choose⟩⟩
 
 end ArchPeriod
 end SarnakK.PrimeTransfer

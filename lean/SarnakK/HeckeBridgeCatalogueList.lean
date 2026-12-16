@@ -34,10 +34,10 @@ open Transport
 
 /-- The estimates for the change of variables from a positive
 integer cube to the original local path. -/
-structure Rescaling (S : Bundle K G B) (e : Coordinates K) (P : Finset (𝓞 K)) (N u M : ℕ)
+structure Rescaling (S : Bundle K G B) (e : Coordinates K) (P : Finset (𝓞 K)) (N u : ℕ) (good : G → Prop)
     (s t : Sizes (𝓞 K → G)) : Prop where
   smooth : ∀ q : ℕ, 0 < q → q ≤ u → ∀ d r, ∀ x : Slice (cubeClasses e P N) d r,
-    ∀ a : G, dist 1 a ≤ M → ∀ ε ∈ S.paths, s.smooth ε →
+    ∀ a : G, good a → ∀ ε ∈ S.paths, s.smooth ε →
     ∀ E ∈ S.paths, (∀ y, E (pivot e (address e N P d r x) q + (q:𝓞 K)*y) = a * ε y) →
       t.smooth E
   rat : ∀ q : ℕ, 0 < q → q ≤ u → ∀ b : 𝓞 K, ∀ z ∈ S.Γ,
@@ -50,7 +50,7 @@ variable [∀ d, Fintype (PrimeAlphabet P d)] {C : Predicate K}
 /-- Each entry stores one subgroup and its own list of global bases.
 Every list is chosen before the prime label and its residue class. -/
 structure ProjectedList (S : Bundle K G B) (e : Coordinates K) (C : Predicate K)
-    (s : Sizes (𝓞 K → G)) (n k i h u v w M : ℕ) (P : Finset (𝓞 K))
+    (s : Sizes (𝓞 K → G)) (n k i h u v w : ℕ) (good : G → Prop) (P : Finset (𝓞 K))
     [∀ d, Fintype (PrimeAlphabet P d)] where
   a : Alternative S
   graded : HasGrades e a.T.paths
@@ -58,7 +58,7 @@ structure ProjectedList (S : Bundle K G B) (e : Coordinates K) (C : Predicate K)
   p : Sizes (𝓞 K → B)
   q : Sizes (𝓞 K → B)
   r : Sizes (𝓞 K → B)
-  scale : Rescaling S e P (2^i*h) u M s t
+  scale : Rescaling S e P (2^i*h) u good s t
   geo : a.Bounds e P (2^i*h) t p q r
   bound : ℝ
   count : ℕ
@@ -67,10 +67,13 @@ structure ProjectedList (S : Bundle K G B) (e : Coordinates K) (C : Predicate K)
 
 variable {I : Type} [Fintype I]
 
-def catalogue_of_lists (J : I → ProjectedList S e C s n k i h u v w M P)
+def catalogue_of_lists {good : G → Prop} {m : ℕ}
+    (J : I → ProjectedList S e C s n k i h u v w good P)
+    (hm : M ≤ m) (hreps : ∀ y, ∃ a, ∃ z ∈ S.Γ, y = a*z ∧ good a ∧
+      ∀ x y, dist (a*x) (a*y) ≤ m * dist x y)
     (hp : ∀ d : ↥P, d.val ≠ 0) (hc : ∀ x, (fun _ => x) ∈ S.paths)
     (hcard : ∑ j, (J j).count ≤ v) (hb : ∑ j, (J j).bound ≤ (u:ℝ)⁻¹)
-    (hfactor : ∀ g, S.Signal e Z L M u g → ∃ j, (J j).a.Factors s g) :
+    (hfactor : ∀ g, S.Signal e Z L m u g → ∃ j, (J j).a.Factors s g) :
     Catalogue S e C n k i h u v w L M Z P := by
   let X := Σ j, (J j).tab.I
   let σ : X ≃ Fin (Fintype.card X) := Fintype.equivFin _
@@ -82,7 +85,9 @@ def catalogue_of_lists (J : I → ProjectedList S e C s n k i h u v w M P)
     exact (Finset.sum_le_sum (fun j _ => (J j).tab.card)).trans hcard
   · exact (density_union (ratio_pos i).le (fun j => (J j).tab.exceptional)).trans
       ((Finset.sum_le_sum (fun j _ => (J j).tab.budget)).trans hb)
-  intro d r he l hl hφ q hq hq' x a ha z hz hsig
+  intro d r he l hl hφ q hq hq' x hall
+  obtain ⟨a,z,hz,heq,ha,hlip⟩ := hreps (l (pivot e (address e (2^i*h) P d r x) q))
+  have hsig := hall a z hz heq m hm hlip
   obtain ⟨j,ε,hε,γ,hγ,f,hf,hs,hr,h⟩ := hfactor _ hsig
   obtain ⟨E,hE,R,hR,g,hg,ht,hg'⟩ := restore_factors (J j).a.inc
     (J j).geo.graded (J j).graded hc hl hq hε hγ hf h

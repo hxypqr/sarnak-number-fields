@@ -46,9 +46,10 @@ structure Catalogue (S : Bundle K G B) (e : Coordinates K) (C : Predicate K)
   resolve : ∀ d r, ¬ exceptional d r → ∀ l ∈ S.paths,
     (∀ t, S.φ (l t) = S.base (site (origin e (2^i*h) P d r) d.val t)) →
     ∀ (q : ℕ), 0 < q → q ≤ u → ∀ x : Slice (cubeClasses e P (2^i*h)) d r,
-    ∀ a : G, dist 1 a ≤ M → ∀ z ∈ S.Γ,
-      S.Signal e Z L M u
-        (renormalize l a z (pivot e (address e (2^i*h) P d r x) q) q) →
+    (∀ a : G, ∀ z ∈ S.Γ, l (pivot e (address e (2^i*h) P d r x) q) = a*z →
+      ∀ m : ℕ, M ≤ m → (∀ x y, dist (a*x) (a*y) ≤ m * dist x y) →
+      S.Signal e Z L m u
+        (renormalize l a z (pivot e (address e (2^i*h) P d r x) q) q)) →
       ∃ j, (candidate j).Realizes e (2^i*h) d.val (origin e (2^i*h) P d r) l
 
 variable {C : Predicate K} [PseudoMetricSpace H] [IsIsometricSMul Hᵐᵒᵖ H]
@@ -59,7 +60,7 @@ polynomial orbit from all decisions involving observables and rows. -/
 def makeFactor (hπ : QuotientData S T π)
     (hz : π.line.Length j) (hm : π.MetricLift a) (hku : k*j ≤ u)
     (hT : ∃ k', k*(1+a) ≤ k' ∧ Data C T n k' ∧ (k'+1)^2 ≤ v)
-    (hrep : Representatives S.Γ M) (hg : HasGrades e S.paths)
+    (_hrep : Representatives S.Γ M) (hg : HasGrades e S.paths)
     (hc : ∀ x, (fun _ => x) ∈ S.paths)
     (A : Catalogue S e C n k i h u v w L M π.line P)
     (hp : ∀ d : ↥P, d.val ≠ 0)
@@ -83,10 +84,12 @@ def makeFactor (hπ : QuotientData S T π)
   budget := A.budget
   factor := by
     rintro d r he F hF y ⟨l,hl,hφ,hy⟩ hit
-    obtain ⟨q,x,a,z,hz',hq,hq',ha,hs⟩ :=
-      extract_signal (hπ.central e P _ hz hm hf) hz rfl hrep hg hc (hp d)
-        ((hf F hF).mono hk) hl hy hit
-    obtain ⟨j,hj⟩ := A.resolve d r he l hl hφ q hq hq' x a ha z hz' hs
+    obtain ⟨k',q,x,ψ,hk',hk'',hq,hq',hψ,hmean⟩ :=
+      extract_test (hπ.central e P _ hz hm hf) hz rfl (hp d) ((hf F hF).mono hk) hy hit
+    have ha := A.resolve d r he l hl hφ q hq hq' x
+    obtain ⟨j,hj⟩ := ha (fun a z hz' h₀ m _ hlip =>
+      ⟨renormalize_mem hg hc hl _ _ _ _,renormalize_zero h₀,k',_,hk',hk'',
+        hψ.translate a hlip,by rwa [hψ.normalized_mean l a hz' _ L q]⟩)
     exact ⟨j,(A.candidate j).pulls (hp d) (hf F hF) hy hj
       (fun h => hi _ d.property _ h (A.bounded j).small)⟩
 
