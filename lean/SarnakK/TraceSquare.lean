@@ -27,7 +27,7 @@ theorem mark_square_loss {X : Type} [MeasurableSpace X] {μ : Measure X}
     rw [integral_undef hn] at h
     exact zero_ne_one h
   have h₁ : Integrable (fun x => w x * |a x|) μ := by
-    refine (hi.mul_const 2).mono' (hi.aestronglyMeasurable.mul ha.abs.aestronglyMeasurable) ?_
+    refine (hi.mul_const 2).mono' (hi.aestronglyMeasurable.mul (continuous_abs.measurable.comp ha).aestronglyMeasurable) ?_
     filter_upwards with x
     rw [Real.norm_of_nonneg (mul_nonneg (hw x) (abs_nonneg _))]
     exact mul_le_mul_of_nonneg_left (hb x) (hw x)
@@ -44,11 +44,14 @@ theorem mark_square_loss {X : Type} [MeasurableSpace X] {μ : Measure X}
   have hpos : 0 ≤ ∫ x, (w x * a x ^ 2 + w x * t ^ 2) - w x * |a x| * (2*t) ∂μ := by
     apply integral_nonneg
     intro x
+    change 0 ≤ w x * a x ^ 2 + w x * t ^ 2 - w x * |a x| * (2*t)
     have hs := mul_nonneg (hw x) (sq_nonneg (|a x| - t))
     rw [sub_sq,sq_abs] at hs
     linarith only [hs]
-  rw [integral_sub (h₂.add (hi.mul_const _)) (h₁.mul_const _),
-    integral_add h₂ (hi.mul_const _), integral_mul_const, integral_mul_const,h] at hpos
+  have hsum : Integrable (fun x => w x * a x ^ 2 + w x * t ^ 2) μ :=
+    h₂.add (hi.mul_const (t^2))
+  rw [integral_sub hsum (h₁.mul_const (2*t)),
+    integral_add h₂ (hi.mul_const (t^2)), integral_mul_const, integral_mul_const,h] at hpos
   unfold t at hpos
   linarith only [hpos]
 

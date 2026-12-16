@@ -42,7 +42,7 @@ theorem TimedSamples.public_crt (h : TimedSamples e Ω R l μ)
       μ.real Set.univ * (𝔼 b, 𝔼 z, g b z) := by
   let T := q ⊓ ⨅ i, p i
   let E := IdealLaw.crt q p hc hp
-  letI : Fintype (𝓞 K ⧸ T) := Fintype.ofEquiv _ E.symm
+  let _ : Fintype (𝓞 K ⧸ T) := Fintype.ofEquiv _ E.symm
   have ht : T ≠ ⊥ := Ideal.absNorm_eq_zero_iff.not.mp
     ((Ideal.absNorm_ne_zero_iff T).mpr (inferInstance : Finite (𝓞 K ⧸ T)))
   let f (z : 𝓞 K ⧸ T) := g (E z).1 (E z).2
@@ -58,6 +58,7 @@ theorem TimedSamples.public_crt (h : TimedSamples e Ω R l μ)
       ae_all_iff.mpr (fun i => h.readIdeal_factor ht (hn i) (hp' i))] with y h₁ h₂
     rw [he,h₁]
     exact congrArg (g _) (funext h₂)
+  let _ := timed_borel K
   let F : CompactOrbit K →ᵇ ℝ :=
     BoundedContinuousFunction.mkOfCompact ⟨_,continuous_readIdeal e T ht f⟩
   let G : Y →ᵇ ℝ := F.compContinuous ⟨Prod.snd,continuous_snd⟩

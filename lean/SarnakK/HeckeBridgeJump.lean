@@ -19,7 +19,7 @@ open scoped Classical
 
 variable {K : Type} [Field K] [NumberField K]
 local notation "Test" => (𝓞 K → ℂ)
-variable {P Q U V : Finset (𝓞 K)} {A C : Test} {δ M ε : ℝ}
+variable {P Q U V : Finset (𝓞 K)} {A C : 𝓞 K → ℂ} {δ M ε : ℝ}
 
 theorem band_energy_lower (S : Finset (𝓞 K)) (hδ : 0 < δ) (hM : 0 < M)
     (he : ε ≤ δ / 4) (ha : δ / 2 ≤ totalPair P Q 1 A)

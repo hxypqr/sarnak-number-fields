@@ -59,8 +59,14 @@ theorem continuous_traceProfile :
   exact (Complex.continuous_ofReal.comp hw).mul
     ((Complex.continuous_ofReal.comp hs).mul ((continuous_apply x).comp continuous_snd))
 
+private theorem continuous_fix_left {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
+    (f : A → B → ℝ) (hf : Continuous (fun u : A × B => f u.1 u.2)) (a : A) :
+    Continuous (f a) := by
+  have h : Continuous (fun b : B => (a,b)) := continuous_const.prodMk continuous_id
+  exact hf.comp h
+
 theorem continuous_traceProfile_test (z : Z) : Continuous (traceProfile e T P z) :=
-  (continuous_traceProfile e T P).comp (continuous_const.prodMk continuous_id)
+  continuous_fix_left (traceProfile e T P) (continuous_traceProfile e T P) z
 
 variable (S : Set Test) (hc : IsCompact (closure S))
 

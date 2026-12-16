@@ -18,7 +18,6 @@ open scoped NumberField Classical
 
 variable {K : Type} [Field K] [NumberField K]
 local notation "Test" => (𝓞 K → ℂ)
-variable {P : Finset (𝓞 K)} {A C : Test} {e G : ℝ}
 
 /-- The three moment bounds refer to the off-diagonal sum, the first
 moment against the approximant and the mass mark of its square. -/
@@ -37,14 +36,10 @@ structure RoundedLift (P : Finset (𝓞 K)) (A C : Test) (e G : ℝ) where
   first : |testCross (averagePush P D) C - testCross C₀ C| ≤ e
   marked : testCross C (orderedMass P 1 * C) ≤ testEnergy C + e
 
-variable (hne : P.Nonempty) (hp : ∀ p ∈ P, Prime (Ideal.span {p}))
-    (hi : Set.InjOn (fun p : 𝓞 K => Ideal.span ({p} : Set (𝓞 K))) ↑P)
+theorem primeWeight_card {P : Finset (𝓞 K)}
+    (hne : P.Nonempty) (hp : ∀ p ∈ P, Prime (Ideal.span {p}))
     (hsize : ∀ p ∈ P, ∀ q ∈ P, OrdinaryLaw.mass q ≤ 2 * OrdinaryLaw.mass p)
-    (ha : (Function.support A).Finite)
-    (he : 0 ≤ e) (he' : e ≤ 1) (hG : 0 ≤ G)
-
-include hne hp hsize in
-theorem primeWeight_card (p : 𝓞 K) (h : p ∈ P) :
+    (p : 𝓞 K) (h : p ∈ P) :
     primeWeight P p ≤ 2 / (P.card : ℝ) := by
   have hmass := realMass_pos hne hp
   have hpos (q : 𝓞 K) (hq : q ∈ P) :=
@@ -59,8 +54,13 @@ theorem primeWeight_card (p : 𝓞 K) (h : p ∈ P) :
       exact mul_le_mul_of_nonneg_left (hsize p h q hq) hmass.le
     _ = _ := by rw [← Finset.mul_sum, primeWeight_sum hne hp, mul_one]
 
-include hne hp hi hsize ha he hG in
-theorem RoundedLift.energy_error (L : RoundedLift P A C e G)
+theorem RoundedLift.energy_error {P : Finset (𝓞 K)} {A C : 𝓞 K → ℂ} {e G : ℝ}
+    (L : RoundedLift P A C e G)
+    (hne : P.Nonempty) (hp : ∀ p ∈ P, Prime (Ideal.span {p}))
+    (hi : Set.InjOn (fun p : 𝓞 K => Ideal.span ({p} : Set (𝓞 K))) ↑P)
+    (hsize : ∀ p ∈ P, ∀ q ∈ P, OrdinaryLaw.mass q ≤ 2 * OrdinaryLaw.mass p)
+    (ha : (Function.support A).Finite)
+    (he : 0 ≤ e) (hG : 0 ≤ G)
     (hcard : 2 * G ^ 2 ≤ e * (P.card : ℝ)) :
     |testEnergy C - testEnergy (lower P A)| ≤ 4 * e * G + 2 * e ^ 2 + 2 * e := by
   have hdiag := offDiagonal_error hp hi L.rounded hne (primeWeight_card hne hp hsize) L.pulls
@@ -78,8 +78,11 @@ theorem RoundedLift.energy_error (L : RoundedLift P A C e G)
   obtain ⟨i,j⟩ := abs_le.mp h₃
   exact abs_le.mpr ⟨by linarith only [a,c,g,i], by linarith only [b,d,f,j]⟩
 
-include hne hp ha he he' hG in
-theorem RoundedLift.first_error (L : RoundedLift P A C e G) :
+theorem RoundedLift.first_error {P : Finset (𝓞 K)} {A C : 𝓞 K → ℂ} {e G : ℝ}
+    (L : RoundedLift P A C e G)
+    (hne : P.Nonempty) (hp : ∀ p ∈ P, Prime (Ideal.span {p}))
+    (ha : (Function.support A).Finite)
+    (he : 0 ≤ e) (he' : e ≤ 1) (hG : 0 ≤ G) :
     |testCross (averagePush P A) C - testEnergy C| ≤ 2 * e * G + 2 * e := by
   have hj := (marked_jensen hne hp C L.finite).trans L.marked
   have hl : testEnergy (lower P C) ≤ (G + 1) ^ 2 := by
@@ -96,8 +99,13 @@ theorem RoundedLift.first_error (L : RoundedLift P A C e G) :
   obtain ⟨f,g⟩ := abs_le.mp h₂
   exact abs_le.mpr ⟨by linarith only [b,c,g], by linarith only [a,d,f]⟩
 
-include hne hp hi hsize ha he he' hG in
-theorem RoundedLift.raising (L : RoundedLift P A C e G)
+theorem RoundedLift.raising {P : Finset (𝓞 K)} {A C : 𝓞 K → ℂ} {e G : ℝ}
+    (L : RoundedLift P A C e G)
+    (hne : P.Nonempty) (hp : ∀ p ∈ P, Prime (Ideal.span {p}))
+    (hi : Set.InjOn (fun p : 𝓞 K => Ideal.span ({p} : Set (𝓞 K))) ↑P)
+    (hsize : ∀ p ∈ P, ∀ q ∈ P, OrdinaryLaw.mass q ≤ 2 * OrdinaryLaw.mass p)
+    (ha : (Function.support A).Finite)
+    (he : 0 ≤ e) (he' : e ≤ 1) (hG : 0 ≤ G)
     (hcard : 2 * G ^ 2 ≤ e * (P.card : ℝ)) :
     |testEnergy C - testEnergy (lower P A)| +
     |testCross A (lower P C) - testEnergy (lower P A)| +

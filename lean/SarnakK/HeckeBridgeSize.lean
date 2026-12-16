@@ -92,7 +92,7 @@ theorem BallSupply.cell_card_threshold (A : BallSupply K) {c e : ℝ} (hc : 0 < 
 theorem BallSupply.cell_weight_decay (A : BallSupply K) {c ε : ℝ} (hc : 0 < c)
     (hε : 0 < ε) (k : ℕ) :
     ∀ᶠ i : ℕ in atTop, ∀ ξ : ℝ, ∀ P, A.Cell i ξ c P →
-      ∀ p ∈ P, primeWeight P p * ((i : ℝ) + 1)^k ≤ ε := by
+      ∀ p ∈ P, PrimeTransfer.primeWeight P p * ((i : ℝ) + 1)^k ≤ ε := by
   filter_upwards [A.cell_card_growth hc (2 / ε) k] with i hi
   intro ξ P h p hp
   have hw := primeWeight_card h.2.1 h.prime h.comparable p hp

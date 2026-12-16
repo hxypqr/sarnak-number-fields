@@ -72,7 +72,7 @@ structure WaveTower (P : Finset (𝓞 K)) (J H : ℕ) (c : ℝ) where
     WaveCost (U (n+1) j) c (primePull p X)
 
 variable {J : ℕ} {B R u : ℝ} {d : Parameters J B R u}
-    {c b : ℝ} {F : Test} {S : Finset (𝓞 K)} {ι : Type} {I : Finset ι}
+    {c b : ℝ} {F : 𝓞 K → ℂ} {S : Finset (𝓞 K)} {ι : Type} {I : Finset ι}
     {Q : ι → Finset (𝓞 K)}
 
 set_option maxHeartbeats 1400000 in

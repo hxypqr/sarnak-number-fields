@@ -82,6 +82,7 @@ theorem BlockFit.delta_pos (n : ℕ) : 0 < Z.delta n := by
   positivity
 
 theorem BlockFit.delta_small : Tendsto Z.delta atTop (𝓝 0) := by
+  unfold delta
   simpa only [Real.sqrt_zero,zero_add] using
     Z.small.sqrt.add (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
@@ -114,8 +115,8 @@ theorem BlockFit.penalty_small (hR : Tendsto R (U : Filter ℕ) atTop) :
   have hd : (Z.delta n)⁻¹ * a ≤ Z.delta n := by
     rw [inv_mul_le_iff₀ hn,← sq]
     exact (Real.sq_sqrt ha).symm.le.trans (pow_le_pow_left₀ (Real.sqrt_nonneg _) hs 2)
-  unfold penalty
-  rw [integral_add ((Z.finite n).const_mul _) (hu.const_mul _),
+  dsimp only [penalty]
+  rw [integral_add ((Z.finite n).const_mul (1 + (Z.delta n)⁻¹)) (hu.const_mul (Z.delta n)),
     integral_const_mul,integral_const_mul,he,mul_one,add_mul,one_mul]
   exact add_le_add (add_le_add le_rfl hd) le_rfl
 

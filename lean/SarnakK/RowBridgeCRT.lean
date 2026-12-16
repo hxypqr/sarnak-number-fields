@@ -35,7 +35,7 @@ theorem TimedSamples.coprime_product (h : TimedSamples e Ω R l μ)
     (∫ y, g (readIdeal e q hq y.2) * f (readIdeal e p hp y.2) ∂μ) =
       μ.real Set.univ * ((𝔼 z, g z) * 𝔼 z, f z) := by
   let E := (Ideal.quotientInfEquivQuotientProd q p hc).toEquiv
-  letI : Fintype (𝓞 K ⧸ (q ⊓ p)) := Fintype.ofEquiv _ E.symm
+  let _ : Fintype (𝓞 K ⧸ (q ⊓ p)) := Fintype.ofEquiv _ E.symm
   have hh : (q ⊓ p) ≠ ⊥ := Ideal.absNorm_eq_zero_iff.not.mp
     ((Ideal.absNorm_ne_zero_iff _).mpr (inferInstance : Finite (𝓞 K ⧸ (q ⊓ p))))
   rw [h.residue_pair_integral hs hh hq hp inf_le_left inf_le_right (fun a b => g a * f b)]
@@ -49,6 +49,7 @@ theorem TimedSamples.coprime_product (h : TimedSamples e Ω R l μ)
       rw [← Finset.univ_product_univ, Finset.expect_product]
       simp only [← Finset.mul_expect,← Finset.expect_mul]
 
+set_option maxHeartbeats 1400000 in
 theorem TimedSamples.trace_coprime (h : TimedSamples e Ω R l μ)
     (hs : ∀ i, MeasurePreserving (timedShift e i) μ μ)
     {k : ℕ} (B : RowFrame e k) (n : ℕ)
@@ -81,7 +82,7 @@ theorem sample_prefixCost (L : UpperBox e Ω R U A) (D : BallCodes A)
     Integrable (prefixCost e (A.T (D.P n)) (D.P n) hq g) (sampleLaw L D n) ∧
     (∫ y, prefixCost e (A.T (D.P n)) (D.P n) hq g y ∂sampleLaw L D n) =
       𝔼 z, g z := by
-  letI := timed_borel K
+  let _ := timed_borel K
   let ν : Measure Y := L.law (D.P n)
   let m := sampleLaw L D n
   let T := A.T (D.P n)
@@ -115,6 +116,6 @@ theorem sample_prefixCost (L : UpperBox e Ω R U A) (D : BallCodes A)
   refine ⟨(integrable_finsetSum _ (f := u) (fun i _ => hi i)).div_const _,?_⟩
   rw [integral_div,integral_finsetSum _ (f := u) (fun i _ => hi i)]
   simp only [hu,Finset.sum_const,nsmul_eq_mul]
-  exact mul_div_cancel_left₀ _ (by positivity)
+  exact mul_div_cancel_left₀ (𝔼 z, g z) (by positivity : ((cube e (D.P n)).card : ℝ) ≠ 0)
 
 end SarnakK.OrdinaryLaw
