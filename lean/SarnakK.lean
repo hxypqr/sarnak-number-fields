@@ -447,3 +447,6 @@ public import SarnakK.FieldExterior
 public import SarnakK.FiniteProducts
 public import SarnakK.PredictionField
 public import SarnakK.ConditionalWords
+public import SarnakK.MaskCode
+public import SarnakK.SampleDictionary
+public import SarnakK.MeasurableDictionary

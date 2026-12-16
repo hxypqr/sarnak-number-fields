@@ -34,7 +34,7 @@ theorem RaiseTest.lower_energy {P : Finset (𝓞 K)} {W : ℕ → Set Test}
 variable {P Q : Finset (𝓞 K)}
     (hp : ∀ p ∈ P, Prime (Ideal.span {p})) (hq : ∀ q ∈ Q, Prime (Ideal.span {q}))
     (hd : ∀ p ∈ P, ∀ q ∈ Q, Ideal.span {q} ≠ Ideal.span {p})
-    {W : ℕ → ℕ → Set Test} {t δ B : ℝ} {J N : ℕ}
+    {W : ℕ → ℕ → Set (𝓞 K → ℂ)} {t δ B : ℝ} {J N : ℕ}
 
 include hp hq hd in
 theorem interior_descent (ht : 0 < t) (ht' : t ≤ 1/8) (hδ : 0 < δ) (hδ' : δ ≤ 1)

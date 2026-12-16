@@ -43,7 +43,7 @@ theorem FieldExterior.test_products (h : FieldExterior μ)
   · intro i _ j _ hji
     exact (other_measurable (B := timedBase K) (U := timedSign) hji).stronglyMeasurable.aestronglyMeasurable
   · intro i _ j _
-    simpa only [finiteExterior_singleton] using h {i} j
+    exact (h {i} j).mono (finiteExterior_site (Finset.mem_singleton_self i))
 
 theorem FieldExterior.setIntegral_products (h : FieldExterior μ)
     (s : Finset K) (A : Set Y) (hA' : MeasurableSet A)

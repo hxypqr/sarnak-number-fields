@@ -1361,8 +1361,23 @@ lemma on this window. The law is finite and need not have mass one.
   probability of that word is $\prod_{i\in S}(1+\sigma_i F_i)/2$.
   This includes the empty word and words of odd length.
 
-This argument uses paired primes on enlarged windows. It does not
-supply the entropy estimates for the initial dictionary.
+#### Sampling the initial dictionary
+
+The finite sampling step has a deterministic decoder.
+[MaskCode](SarnakK/MaskCode.lean) stores at most $m$ labelled locations
+from a finite ambient set $V$. [SampleDictionary](SarnakK/SampleDictionary.lean)
+uses the variance bound in [Sampling](SarnakK/Sampling.lean). Each record
+specifies the active rows, eligible sites, retained divisors and a rule
+depending only on the queried signs. The dictionary is fixed before
+reading those signs.
+
+For a finite nonempty record type $T$, the number of words is at most
+$|T|(2|V|+1)^m$. [MeasurableDictionary](SarnakK/MeasurableDictionary.lean)
+bounds the logarithmic cost and gives a measurable choice with weighted
+squared error at most $2E$ relative to the truncated average, provided
+the size and variance bounds in `measurable_dictionary` hold.
+Constructing the arithmetic records and proving their asymptotic cost
+and truncation error remain separate obligations.
 
 The new reduction `both_of_prime_windows` keeps the prime supply,
 the lowered cancellation estimate, the inverse theorem on intervals

@@ -1738,3 +1738,14 @@ import SarnakK
 #print axioms SarnakK.OrdinaryLaw.moveWord_avoids
 #print axioms SarnakK.OrdinaryLaw.TimedSamples.finite_approx_by_exchange
 #print axioms SarnakK.Hecke.finite_origin_of_prime_windows
+#print axioms SarnakK.Sampling.card_maskCode
+#print axioms SarnakK.Sampling.encode_mask
+#print axioms SarnakK.Sampling.estimate_recorded
+#print axioms SarnakK.Sampling.Record.decode_bound
+#print axioms SarnakK.Sampling.Record.exists_code
+#print axioms SarnakK.Sampling.dictionary_card
+#print axioms SarnakK.Sampling.dictionary_bound
+#print axioms SarnakK.Sampling.dictionary_approximates
+#print axioms SarnakK.Sampling.Record.loss_congr
+#print axioms SarnakK.Sampling.dictionary_cost
+#print axioms SarnakK.Sampling.measurable_dictionary
