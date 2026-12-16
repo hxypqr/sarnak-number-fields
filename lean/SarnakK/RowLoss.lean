@@ -73,6 +73,7 @@ def compressed (p : B → X → ℝ) (a : ∀ d, B → X → L d) (f : ∀ d, B 
     (q : B → V → D → ℝ) (G : Finset D) (b : B) (v : V) (x : X) : ℝ :=
   ∑ d, q b v d * reading (p b) (a d b) (observed a b G) (f d b v) x
 
+omit [Fintype B] [Fintype V] in
 theorem compressed_congr (p : B → X → ℝ) (a : ∀ d, B → X → L d)
     (f : ∀ d, B → V → L d → ℝ) (q : B → V → D → ℝ) (G : Finset D)
     (b : B) (v : V) {x y : X} (h : observed a b G x = observed a b G y) :

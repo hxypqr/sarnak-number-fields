@@ -17,6 +17,19 @@ the Hecke hypothesis and to construct the ordinary-law records.
 last step of the proof. The cancellation of their marked products is
 proved inside Lean.
 
+Three intermediate results are available separately.
+
+* [The finite-level reduction](SarnakK/LevelRecovery.lean) makes the
+  remaining assumptions on the prime supply, short boxes and rows explicit.
+* [The exterior law](SarnakK/ConditionalWords.lean) gives the conditional
+  probability of each finite sign word at arbitrary sites in the field.
+* [The finite entropy step](SarnakK/EntropyStep.lean) gives one subset
+  of messages and the recovery error bound for finite public data.
+
+The [detailed notes](#the-exterior-lemma-on-a-bounded-jordan-window)
+describe which parts of the dictionary and recovery argument these
+results cover.
+
 ## What the kernel checks
 
 The entry point is [Field.lean](SarnakK/Field.lean). The following names live

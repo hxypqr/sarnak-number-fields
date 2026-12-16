@@ -34,6 +34,7 @@ variable (p : B → X → ℝ) (a : ∀ d, B → X → L d)
     (f : ∀ d, B → V → L d → ℝ) (hf : ∀ d b v y, |f d b v y| ≤ 1)
 
 include hp in
+omit [Fintype B] [Fintype D] [∀ d, Nonempty (L d)] in
 theorem drop_nonneg (G : Finset D) (b : B) (d j : D) : 0 ≤ drop p a G b d j := by
   have hh := meanGain_le p a hp b G j d (fun _ => 0) (fun _ => by norm_num)
   have hn : 0 ≤ meanGain p a b G j d (fun _ => 0) :=
@@ -55,7 +56,7 @@ theorem diagonal_pair_le (G : Finset D) (b : B) (v : V) (d : D) :
     _ = _ := by rw [← Finset.sum_mul,h1,one_mul]
 
 include hp h1 hf in
-omit [Fintype V] in
+omit [Fintype V] [Fintype B] [Fintype D] [∀ d, Nonempty (L d)] in
 theorem off_diagonal_pair_le (G : Finset D) (b : B) (v : V) (d j : D) (t : ℝ) :
     2 * t * rowPair p a f G b v d j ≤ t^2 + 8 * drop p a G b d j := by
   refine cross_bound (p b) (a d b) (observed a b G) (observed a b (insert j G))
@@ -77,6 +78,7 @@ variable (m : B → V → D → D → ℝ) (hm : ∀ b v d j, 0 ≤ m b v d j)
     (hcover : ∀ b d j, d ≠ j → pairMass m b d j ≤ ω b d)
 
 include hp h1 hf hm hw hcover in
+omit [Fintype B] [Fintype D] [∀ d, Nonempty (L d)] in
 theorem pair_atom (G : Finset D) (b : B) (d j : D) {t : ℝ} (ht : 0 ≤ t) :
     2 * t * (∑ v, m b v d j * rowPair p a f G b v d j) ≤
       t^2 * pairMass m b d j + 8*t * (if d = j then pairMass m b d j else 0) +
@@ -104,6 +106,7 @@ theorem pair_atom (G : Finset D) (b : B) (d j : D) {t : ℝ} (ht : 0 ≤ t) :
     _ ≤ _ := by linarith only [mul_le_mul_of_nonneg_right (hcover b d j hd) hn]
 
 include hp h1 hf hm hw hcover in
+omit [∀ d, Nonempty (L d)] in
 theorem pair_loss_bound (G : Finset D) {β J : ℝ}
     (hdiag : (∑ j, ∑ b, pairMass m b j j) ≤ β)
     (htotal : (∑ j, ∑ b, ∑ d, pairMass m b d j) ≤ 1)

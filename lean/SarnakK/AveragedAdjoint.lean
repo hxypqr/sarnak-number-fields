@@ -61,6 +61,7 @@ theorem averaged_adjoint (P : Finset (𝓞 K)) (hp : ∀ p ∈ P, Prime (Ideal.s
   refine Finset.sum_congr rfl fun p h => ?_
   rw [testCross_comm C, prime_adjoint (prime_sign (hp p h)).1]
 
+omit [NumberField K] in
 private theorem finite_weighted (P : Finset (𝓞 K)) (w : 𝓞 K → ℝ) (B : 𝓞 K → Test)
     (hB : ∀ p ∈ P, (Function.support (B p)).Finite) :
     (Function.support (∑ p ∈ P, w p • B p)).Finite := by

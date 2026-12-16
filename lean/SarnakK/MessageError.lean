@@ -59,6 +59,7 @@ def messageError (p : B → X → ℝ) (m : B → V → ℝ) (q : B → V → D 
 
 variable {m : B → V → ℝ} {q : B → V → D → ℝ} {β : ℝ}
 
+omit [∀ d, Fintype (L d)] in
 theorem RowLaw.jensen (h : RowLaw m q β) (p : B → X → ℝ) (hp : ∀ b x, 0 ≤ p b x)
     (a : ∀ d, B → X → L d) (f : ∀ d, B → V → L d → ℝ) (Y : B → V → X → ℝ) :
     mse p m Y (rowMean a f q) ≤ messageError p m q a f Y := by

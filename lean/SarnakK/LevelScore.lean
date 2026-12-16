@@ -23,6 +23,7 @@ local notation "Test" => (𝓞 K → ℂ)
 def levelScore (P Q : Finset (𝓞 K)) (t q : ℝ) (j : ℕ) (A : Test) : ℝ :=
   totalPair P Q j A / divisor t q j
 
+omit [NumberField K] in
 theorem finite_test_scale (A : Test) (h : (Function.support A).Finite) (r : ℝ) :
     (Function.support (r • A)).Finite := by
   apply h.subset
@@ -30,6 +31,7 @@ theorem finite_test_scale (A : Test) (h : (Function.support A).Finite) (r : ℝ)
   change (r • A) x ≠ 0 at hx
   exact fun hz => hx (by rw [Pi.smul_apply, show A x = 0 from hz, smul_zero])
 
+omit [NumberField K] in
 theorem finite_test_sub (A B : Test) (ha : (Function.support A).Finite)
     (hb : (Function.support B).Finite) : (Function.support (A - B)).Finite := by
   apply (ha.union hb).subset

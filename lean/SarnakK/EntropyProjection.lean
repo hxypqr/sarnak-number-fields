@@ -64,6 +64,7 @@ def meanGain (p : B → X → ℝ) (a : ∀ d, B → X → L d) (b : B) (G : Fin
   ∑ x, p b x * (reading (p b) (a d b) (observed a b (insert j G)) f x -
     reading (p b) (a d b) (observed a b G) f x) ^ 2
 
+omit [Fintype B] [Fintype D] [∀ d, Nonempty (L d)] in
 theorem meanGain_le (p : B → X → ℝ) (a : ∀ d, B → X → L d) (hp : ∀ b x, 0 ≤ p b x)
     (b : B) (G : Finset D) (j d : D) (f : L d → ℝ) (hf : ∀ v, |f v| ≤ 1) :
     meanGain p a b G j d f ≤
