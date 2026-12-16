@@ -46,11 +46,11 @@ theorem BlockFit.tiled_control (hR : Tendsto R (U : Filter ℕ) atTop)
   let ν : Measure Y := L.law P
   have hs (a : 𝓞 K) :=
     (sample_stationary L Z.D hR n (P • a)).quasiMeasurePreserving.ae (Z.term_control n)
-  filter_upwards [ae_all_iff.mpr hs] with y hy
+  filter_upwards [(eventually_all_finset (tiles e M)).mpr (fun a _ => hs a)] with y hy
   let f (a i : 𝓞 K) := blockTerm e T ν
     (Z.D.f n (Z.pick n (timedShift e (P • a) y))) (timedShift e (P • a) y) i
   refine le_trans (sum_tiles_le e (codes_positive Z.D n) hm _ f
-    (fun a i => blockTerm_nonneg _ _ _ _ _ _) ?_) (Finset.sum_le_sum fun a _ => hy a)
+    (fun a i => blockTerm_nonneg _ _ _ _ _ _) ?_) (Finset.sum_le_sum fun a ha => hy a ha)
   intro x hx
   have ha := tile_address e (codes_positive Z.D n) hm hx
   have he : timedShift e (position e P x) (timedShift e (P • address e P x) y) =
@@ -61,7 +61,7 @@ theorem BlockFit.tiled_control (hR : Tendsto R (U : Filter ℕ) atTop)
     rw [← shiftState_add,tile_reassemble]
   change blockTerm e T ν (tileWord Z.D e M n _) y x = f (address e P x) (position e P x)
   unfold f blockTerm
-  rw [tileWord,dif_pos ha,he] <;> rfl
+  rw [tileWord,dite_eq_left ha,he] <;> rfl
 
 set_option maxHeartbeats 1000000 in
 theorem BlockFit.word_control (hR : Tendsto R (U : Filter ℕ) atTop)
@@ -85,6 +85,7 @@ theorem BlockFit.word_control (hR : Tendsto R (U : Filter ℕ) atTop)
   rw [h₂ i hi]
   have ht : traceWeight e (A.T (Z.D.P n)) (timedShift e i y) =
       wordMark (principalRow (B.T n)) (rowResidue B n y) i := h₁ i
-  rw [ht] <;> rfl
+  rw [ht]
+  rfl
 
 end SarnakK.OrdinaryLaw

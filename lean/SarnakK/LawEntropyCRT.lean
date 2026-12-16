@@ -26,7 +26,7 @@ local notation "Y" => TimedOrbit K
 
 theorem ideal_atom_measurable (e : Coordinates K) (q : Ideal (𝓞 K)) (hq : q ≠ ⊥)
     (b : 𝓞 K ⧸ q) : MeasurableSet {y : Y | readIdeal e q hq y.2 = b} := by
-  letI := timed_borel K
+  let _ := timed_borel K
   let f (z : 𝓞 K ⧸ q) : ℝ := if z = b then 1 else 0
   have hm : Measurable (fun y : Y => f (readIdeal e q hq y.2)) :=
     ((continuous_readIdeal e q hq f).comp continuous_snd).measurable

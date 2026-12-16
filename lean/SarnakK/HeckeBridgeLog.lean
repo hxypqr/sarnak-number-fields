@@ -72,7 +72,7 @@ theorem BallSupply.dyadic_upper :
       _ ≤ (a+1) * (n : ℝ)^dK / M := by
         rw [← Finset.sum_div]
         exact div_le_div_of_nonneg_right hsum hm.le
-      _ = _ := by unfold M; field_simp <;> ring
+      _ = _ := by unfold M; field_simp
   rw [le_div_iff₀ (by positivity : 0 < (i : ℝ)+1),
     le_div_iff₀ (by positivity : 0 < Real.log 2 / 2),mul_assoc]
   exact h

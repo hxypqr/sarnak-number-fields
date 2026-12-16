@@ -68,21 +68,22 @@ private theorem continuous_fix_left {A B : Type} [TopologicalSpace A] [Topologic
 theorem continuous_traceProfile_test (z : Z) : Continuous (traceProfile e T P z) :=
   continuous_fix_left (traceProfile e T P) (continuous_traceProfile e T P) z
 
-variable (S : Set Test) (hc : IsCompact (closure S))
-
-def traceMaximum (hc : IsCompact (closure S)) : Y →ᵇ ℝ :=
+def traceMaximum (S : Set (𝓞 K → ℂ)) (hc : IsCompact (closure S)) :
+    (TimedOrbit K) →ᵇ ℝ :=
   let f : Z →ᵇ ℝ := BoundedContinuousFunction.mkOfCompact
     ⟨fun z => sSup (traceProfile e T P z '' closure S),
       hc.continuous_sSup (f := traceProfile e T P) (continuous_traceProfile e T P)⟩
   f.compContinuous ⟨Prod.snd,continuous_snd⟩
 
-theorem traceMaximum_dominates (y : Y) {φ : Test} (hφ : φ ∈ S) :
+theorem traceMaximum_dominates (S : Set (𝓞 K → ℂ)) (hc : IsCompact (closure S))
+    (y : Y) {φ : Test} (hφ : φ ∈ S) :
     traceTest e T P φ y ≤ traceMaximum e T P S hc y := by
   rw [traceProfile_eq]
   exact le_csSup (hc.bddAbove_image (continuous_traceProfile_test e T P y.2).continuousOn)
     (Set.mem_image_of_mem _ (subset_closure hφ))
 
-theorem traceMaximum_nonneg (hs : S.Nonempty) (y : Y) :
+theorem traceMaximum_nonneg (S : Set (𝓞 K → ℂ)) (hc : IsCompact (closure S))
+    (hs : S.Nonempty) (y : Y) :
     0 ≤ traceMaximum e T P S hc y := by
   obtain ⟨φ,hφ⟩ := hs
   exact le_trans (show 0 ≤ traceTest e T P φ y from norm_nonneg _)

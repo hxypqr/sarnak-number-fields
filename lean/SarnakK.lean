@@ -583,3 +583,16 @@ public import SarnakK.RaisingBridgeDiagonal
 public import SarnakK.RowBridgeStorage
 public import SarnakK.RowBridgeMark
 public import SarnakK.RowBridgeError
+public import SarnakK.RaisingBridgeDeficit
+public import SarnakK.LawEntropyBudget
+public import SarnakK.PrefixBridgeGroups
+public import SarnakK.SignBridgeChange
+public import SarnakK.RowBridgeBill
+public import SarnakK.PrefixBridgeTop
+public import SarnakK.RaisingBridgeInformation
+public import SarnakK.LawEntropyReplacement
+public import SarnakK.HeckeBridgeBudget
+public import SarnakK.RowBridgeDrop
+public import SarnakK.SignBridgeLocal
+public import SarnakK.HeckeBridgeDiscrepancy
+public import SarnakK.RaisingBridgeWindows

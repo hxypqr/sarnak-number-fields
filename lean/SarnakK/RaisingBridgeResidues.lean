@@ -18,13 +18,13 @@ open scoped Classical
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ]
 
-theorem kernel_variation (π : ι → κ) (k : ι → ℝ) (m p u : κ → ℝ)
-    (hk : ∀ i, 0 ≤ k i) (h1 : ∀ x, rowLoad π k x = 1) :
-    (∑ i, m (π i) * |p (π i) * k i - u (π i) * k i|) =
+theorem kernel_variation (proj : ι → κ) (k : ι → ℝ) (m p u : κ → ℝ)
+    (hk : ∀ i, 0 ≤ k i) (h1 : ∀ x, rowLoad proj k x = 1) :
+    (∑ i, m (proj i) * |p (proj i) * k i - u (proj i) * k i|) =
     ∑ x, m x * |p x - u x| := by
-  rw [← show (∑ i, k i * (m (π i) * |p (π i) - u (π i)|)) =
+  rw [← show (∑ i, k i * (m (proj i) * |p (proj i) - u (proj i)|)) =
       ∑ x, m x * |p x - u x| by
-    rw [rowLoad_sum π k (fun x => m x * |p x - u x|)]
+    rw [rowLoad_sum proj k (fun x => m x * |p x - u x|)]
     simp only [h1, one_mul]]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← sub_mul, abs_mul, abs_of_nonneg (hk i)]
@@ -60,13 +60,13 @@ theorem weighted_residue_variation (m p u : κ → ℝ)
   rw [Real.sqrt_sq_eq_abs] at h'
   exact (le_abs_self _).trans h'
 
-theorem label_variation (π : ι → κ) (k : ι → ℝ) (m p u : κ → ℝ)
-    (hk : ∀ i, 0 ≤ k i) (h1 : ∀ x, rowLoad π k x = 1)
+theorem label_variation (proj : ι → κ) (k : ι → ℝ) (m p u : κ → ℝ)
+    (hk : ∀ i, 0 ≤ k i) (h1 : ∀ x, rowLoad proj k x = 1)
     (hm : ∀ x, 0 ≤ m x) (hp : ∀ x, 0 ≤ p x) (hu : ∀ x, 0 < u x)
     (h₁ : ∑ x, m x * p x = 1) (h₂ : ∑ x, m x * u x = 1)
     {D : ℝ} (hD : ∑ x, m x * (p x * log (p x / u x)) ≤ D) :
-    (∑ i, m (π i) * |p (π i) * k i - u (π i) * k i|) ≤ √(4 * D) := by
-  rw [kernel_variation π k m p u hk h1]
+    (∑ i, m (proj i) * |p (proj i) * k i - u (proj i) * k i|) ≤ √(4 * D) := by
+  rw [kernel_variation proj k m p u hk h1]
   exact weighted_residue_variation m p u hm hp hu h₁ h₂ hD
 
 /-- Single-label moments incur one variation factor, with no maximum

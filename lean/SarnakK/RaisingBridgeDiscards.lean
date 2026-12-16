@@ -19,11 +19,11 @@ open scoped Classical
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ]
 
-def rowLoad (π : ι → κ) (w : ι → ℝ) (x : κ) : ℝ :=
-  ∑ i, if π i = x then w i else 0
+def rowLoad (proj : ι → κ) (w : ι → ℝ) (x : κ) : ℝ :=
+  ∑ i, if proj i = x then w i else 0
 
-theorem rowLoad_sum (π : ι → κ) (w : ι → ℝ) (g : κ → ℝ) :
-    ∑ i, w i * g (π i) = ∑ x, rowLoad π w x * g x := by
+theorem rowLoad_sum (proj : ι → κ) (w : ι → ℝ) (g : κ → ℝ) :
+    ∑ i, w i * g (proj i) = ∑ x, rowLoad proj w x * g x := by
   simp only [rowLoad, Finset.sum_mul]
   rw [Finset.sum_comm (s := (Finset.univ : Finset κ))]
   simp [ite_mul]
@@ -43,21 +43,21 @@ private theorem clip_loss {x y : ℝ} (hy : 0 ≤ y) :
 
 /-- The moment assumption allows zero row mass. In applications E is
 the mass-weighted second moment of the sum of all neighboring overlaps. -/
-def rowSecondMoment (π : ι → κ) (w : ι → ℝ) (m p : κ → ℝ) (B : ℝ) : Prop :=
+def rowSecondMoment (proj : ι → κ) (w : ι → ℝ) (m p : κ → ℝ) (B : ℝ) : Prop :=
   ∃ E : κ → ℝ, (∀ x, 0 ≤ E x) ∧ (∑ x, E x) ≤ B ∧
-    ∀ x, rowLoad π w x ^ 2 ≤ m x * p x * E x
+    ∀ x, rowLoad proj w x ^ 2 ≤ m x * p x * E x
 
-theorem actual_drop (π : ι → κ) (w : ι → ℝ) (m p u : κ → ℝ) {B δ : ℝ}
+theorem actual_drop (proj : ι → κ) (w : ι → ℝ) (m p u : κ → ℝ) {B δ : ℝ}
     (hm : ∀ x, 0 ≤ m x) (hu : ∀ x, 0 ≤ u x)
-    (hB : rowSecondMoment π w m p B)
+    (hB : rowSecondMoment proj w m p B)
     (hδ : ∑ x, m x * |p x - u x| ≤ δ) :
-    ∑ i, w i * (1 - retainFraction (p (π i)) (u (π i))) ≤ √(δ * B) := by
+    ∑ i, w i * (1 - retainFraction (p (proj i)) (u (proj i))) ≤ √(δ * B) := by
   obtain ⟨E,hE,hE',hs⟩ := hB
   let d (x : κ) := 1 - retainFraction (p x) (u x)
   have h₀ (x : κ) (_ : x ∈ (Finset.univ : Finset κ)) :=
     mul_nonneg (hm x) (abs_nonneg (p x - u x))
   have h₁ (x : κ) (_ : x ∈ (Finset.univ : Finset κ)) :
-      (rowLoad π w x * d x) ^ 2 ≤ m x * |p x - u x| * E x := by
+      (rowLoad proj w x * d x) ^ 2 ≤ m x * |p x - u x| * E x := by
     rw [mul_pow]
     calc
       _ ≤ (m x * p x * E x) * d x ^ 2 := mul_le_mul_of_nonneg_right (hs x) (sq_nonneg _)
@@ -65,18 +65,18 @@ theorem actual_drop (π : ι → κ) (w : ι → ℝ) (m p u : κ → ℝ) {B δ
       _ ≤ _ := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (clip_loss (hu x)) (hm x)) (hE x)
   have hc := Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul Finset.univ
-    (r := fun x => rowLoad π w x * d x) h₀ (fun x _ => hE x) h₁
+    (r := fun x => rowLoad proj w x * d x) h₀ (fun x _ => hE x) h₁
   have h := Real.sqrt_le_sqrt (hc.trans (mul_le_mul hδ hE'
     (Finset.sum_nonneg fun x _ => hE x) ((Finset.sum_nonneg h₀).trans hδ)))
   rw [Real.sqrt_sq_eq_abs] at h
-  rw [rowLoad_sum π w d]
+  rw [rowLoad_sum proj w d]
   exact (le_abs_self _).trans h
 
-theorem auxiliary_drop (π : ι → κ) (w : ι → ℝ) (m p u : κ → ℝ) {C δ : ℝ}
-    (hm : ∀ x, 0 ≤ m x) (hC : 0 ≤ C) (hrow : ∀ x, rowLoad π w x ≤ C * m x)
+theorem auxiliary_drop (proj : ι → κ) (w : ι → ℝ) (m p u : κ → ℝ) {C δ : ℝ}
+    (hm : ∀ x, 0 ≤ m x) (hC : 0 ≤ C) (hrow : ∀ x, rowLoad proj w x ≤ C * m x)
     (hδ : ∑ x, m x * |p x - u x| ≤ δ) :
-    ∑ i, w i * (u (π i) - min (p (π i)) (u (π i))) ≤ C * δ := by
-  rw [rowLoad_sum π w (fun x => u x - min (p x) (u x))]
+    ∑ i, w i * (u (proj i) - min (p (proj i)) (u (proj i))) ≤ C * δ := by
+  rw [rowLoad_sum proj w (fun x => u x - min (p x) (u x))]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left hδ hC)
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun x _ => ?_

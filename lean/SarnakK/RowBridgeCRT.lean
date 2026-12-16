@@ -68,7 +68,8 @@ theorem TimedSamples.trace_coprime (h : TimedSamples e Ω R l μ)
   rw [hg,wordMark_mean,mul_one] at he
   refine Eq.trans (integral_congr_ae ?_) he
   filter_upwards [h.traceWeight_eq B n] with y hy
-  rw [hy i,mul_comm] <;> rfl
+  rw [hy i,mul_comm]
+  rfl
 
 def prefixCost (e : Coordinates K) (T : Finset (𝓞 K)) (P : ℕ)
     {q : Ideal (𝓞 K)} (hq : q ≠ ⊥) (g : (𝓞 K ⧸ q) → ℝ) (y : Y) : ℝ :=
@@ -116,6 +117,7 @@ theorem sample_prefixCost (L : UpperBox e Ω R U A) (D : BallCodes A)
   refine ⟨(integrable_finsetSum _ (f := u) (fun i _ => hi i)).div_const _,?_⟩
   rw [integral_div,integral_finsetSum _ (f := u) (fun i _ => hi i)]
   simp only [hu,Finset.sum_const,nsmul_eq_mul]
-  exact mul_div_cancel_left₀ (𝔼 z, g z) (by positivity : ((cube e (D.P n)).card : ℝ) ≠ 0)
+  simpa only [Finset.expect_eq_sum_div_card] using
+    mul_div_cancel_left₀ (𝔼 z, g z) (by positivity : ((cube e (D.P n)).card : ℝ) ≠ 0)
 
 end SarnakK.OrdinaryLaw

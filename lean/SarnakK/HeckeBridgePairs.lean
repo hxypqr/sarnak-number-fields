@@ -33,7 +33,7 @@ theorem bandPair_hit {p q : 𝓞 K}
     rw [markHit_mul_self]
     simp [markHit,bandPair]
   have hiff : n ∈ bandPair p q ↔ n ∈ Ideal.span {p} ∧ n ∈ Ideal.span {q} := by
-    rw [bandPair,if_neg h,Ideal.mul_eq_inf_of_isCoprime (hd h)]
+    rw [bandPair,ite_eq_right h,Ideal.mul_eq_inf_of_isCoprime (hd h)]
     rfl
   by_cases hp : n ∈ Ideal.span {p} <;> by_cases hq : n ∈ Ideal.span {q} <;>
     simp [markHit,hiff,hp,hq]
@@ -53,6 +53,7 @@ theorem bandPair_bounds {p q : 𝓞 K} (hp : Prime (Ideal.span {p}))
   · rw [map_mul,Nat.cast_mul,sq]
     exact ⟨mul_pos hp' hq',mul_le_mul h₁ h₂ hq'.le (zero_le_one.trans hm)⟩
 
+omit [NumberField K] in
 theorem bandPair_coprime {p q r s : 𝓞 K}
     (h₁ : IsCoprime (Ideal.span {p}) (Ideal.span {r}))
     (h₂ : IsCoprime (Ideal.span {p}) (Ideal.span {s}))
@@ -76,9 +77,9 @@ theorem bandPair_density (P : Finset (𝓞 K)) :
       (Ideal.absNorm (bandPair p q) : ℝ)⁻¹ ≤ d p * d q + if q = p then d p else 0 := by
     by_cases he : p = q
     · subst q
-      rw [bandPair,if_pos rfl,if_pos rfl]
+      rw [bandPair,ite_eq_left rfl,ite_eq_left rfl]
       exact le_add_of_nonneg_left (mul_self_nonneg _)
-    · rw [bandPair,if_neg he,if_neg (Ne.symm he),add_zero,map_mul,Nat.cast_mul,mul_inv_rev,mul_comm] <;> exact le_rfl
+    · rw [bandPair,ite_eq_right he,ite_eq_right (Ne.symm he),add_zero,map_mul,Nat.cast_mul,mul_inv_rev,mul_comm]
   calc
     _ ≤ ∑ p ∈ P, (d p * realMass P + d p) := by
       refine Finset.sum_le_sum fun p hp => ?_
@@ -121,6 +122,6 @@ theorem band_square_bound (B P : Finset (𝓞 K)) (f : 𝓞 K → ℝ)
     simp only [Finset.mul_sum]
     exact Finset.sum_le_sum fun p hp => Finset.sum_le_sum (hpair p hp)
   exact (mul_le_mul_of_nonneg_left hy (sq_nonneg ((realMass P)⁻¹))).trans_eq
-    (by field_simp; ring)
+    (by field_simp)
 
 end SarnakK.PrimeTransfer

@@ -33,7 +33,7 @@ theorem TimedSamples.marked_square (h : TimedSamples e Ω R (U : Filter ℕ) μ)
     _ = ∫ y, markBase e p (timedData K y) * (F y + prediction μ 0 y)^2 ∂μ := by
       refine integral_congr_ae ?_
       filter_upwards [clipped_ae μ 0] with y hy
-      rw [hy,map_zero]
+      rw [hy, show ((0 : 𝓞 K) : K) = 0 from rfl]
     _ = _ := by
       rw [h.marked_integral hΩ hR hp₀ hν (fun y => (F y + prediction μ 0 y)^2)
         ((hf.add (prediction_measurable μ 0)).pow_const 2)]

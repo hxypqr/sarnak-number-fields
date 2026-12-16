@@ -16,7 +16,7 @@ open scoped Classical BigOperators BoundedContinuousFunction
 
 variable {K : Type} [Field K] [NumberField K]
 local notation "Y" => TimedOrbit K
-variable {e : Coordinates K} {μ : Measure Y} {V : Type} {m : Ideal (𝓞 K)}
+variable {e : Coordinates K} {μ : Measure (TimedOrbit K)} {V : Type} {m : Ideal (𝓞 K)}
 
 theorem measurableSet_timed_residue (e : Coordinates K) (hm : m ≠ ⊥) (a : 𝓞 K ⧸ m) :
     MeasurableSet {y : Y | readIdeal e m hm y.2 = a} := by

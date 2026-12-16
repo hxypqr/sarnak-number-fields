@@ -42,6 +42,7 @@ variable {V S : Type} [Fintype V] [Nonempty V] [Fintype S] [DecidableEq S]
 def oldWeight (v : V → 𝓞 K) (W : (𝓞 K ⧸ q) → ℝ) (b : 𝓞 K ⧸ q) (x : V) : ℝ :=
   W (b + Ideal.Quotient.mk q (v x)) / Fintype.card V
 
+omit [NumberField K] in
 theorem oldWeight_mean (v : V → 𝓞 K) (W : (𝓞 K ⧸ q) → ℝ) :
     (𝔼 b, ∑ x, oldWeight q v W b x) = 𝔼 b, W b := by
   have he (x : V) : (𝔼 b, W (b + Ideal.Quotient.mk q (v x))) = 𝔼 b, W b :=

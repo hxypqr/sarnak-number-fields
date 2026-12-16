@@ -56,8 +56,8 @@ variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)}
 theorem CentreBound.limit {S : Set Test} (L : UpperBox e Ω R U A)
     (hs : S.Nonempty) (hc : IsCompact (closure S))
     (hR : Tendsto R (U : Filter ℕ) atTop) (h : CentreBound e A S L.B) :
-    Tendsto (fun p => ∫ y, traceMaximum e (A.T p) p S hc y
-      ∂unitMass (L.law p : Measure Y)) atTop (𝓝 0) := by
+    Tendsto (fun p : ℕ => ∫ y : TimedOrbit K, traceMaximum e (A.T p) p S hc y
+      ∂unitMass (L.law p : Measure (TimedOrbit K))) atTop (𝓝 (0 : ℝ)) := by
   apply Metric.tendsto_nhds.mpr
   intro ε hε
   filter_upwards [h (ε/2) (half_pos hε),eventually_gt_atTop 0] with p hp hp'

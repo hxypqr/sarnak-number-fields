@@ -41,7 +41,7 @@ theorem TimedSamples.public_upper (h : TimedSamples e Ω R l μ)
     (hu : ∀ᵐ y ∂μ, readIdeal e m hm y.2 = a →
       F y ≤ g (readIdeal e q hq y.2) (readRows e p hn y)) :
     (∫ y, alignedRead e hm a F y ∂μ) ≤ μ.real Set.univ * C := by
-  letI := @Fintype.ofFinite (𝓞 K ⧸ m)
+  let _ := @Fintype.ofFinite (𝓞 K ⧸ m)
     ((Ideal.absNorm_ne_zero_iff m).mp (Ideal.absNorm_eq_zero_iff.not.mpr hm))
   let M := (Ideal.absNorm m : ℝ)
   have hM : 0 < M := by unfold M; rw [← ideal_quotient_card]; positivity

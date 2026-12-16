@@ -34,6 +34,7 @@ def timedMarks (e : Coordinates K) (p : I → Ideal (𝓞 K))
     (v : V → 𝓞 K) (y : Y) : V → I → ℝ :=
   markVector (residueHit (required p v)) (readRows e p hn y)
 
+omit [Fintype I] [DecidableEq I] [Fintype V] in
 theorem timedMarks_eq (e : Coordinates K) (hn : ∀ i, p i ≠ ⊥)
     (v : V → 𝓞 K) (y : Y) (x : V) (i : I) :
     timedMarks e p hn v y x i =
@@ -77,7 +78,7 @@ theorem TimedSamples.public_envelope (h : TimedSamples e Ω R l μ)
     _ hi ?_
   filter_upwards [hit,h.readIdeal_factor hq hm hle] with y hy hz ha
   have hu := (hg _ (hz.trans ha)).2 (readRows e p hn y) (pick y) (target y)
-  rw [excess_at_hits _ _ _ (F y) _ (hy ha)] at hu
-  exact hu
+  exact (excess_at_hits (W (readIdeal e q hq y.2)) (timedMarks e p hn v y)
+    (A (readIdeal e q hq y.2) (pick y)) (F y) (readWord (target y)) (hy ha)).symm.trans_le hu
 
 end SarnakK.OrdinaryLaw

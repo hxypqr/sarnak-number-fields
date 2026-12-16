@@ -22,7 +22,7 @@ open PrimeTransfer
 variable {e : Coordinates K} {Ω Ψ : Set (Fin (Module.finrank ℚ K) → ℝ)}
     {R : ℕ → ℝ} {U : Ultrafilter ℕ}
     {μ ν : Measure (TimedOrbit K)} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
-    {W C : Y → ℝ} {B : ℝ}
+    {W C : TimedOrbit K → ℝ} {B : ℝ}
 
 def topRowError (e : Coordinates K) (p : 𝓞 K) (W C : Y → ℝ) (ν : Measure Y) (y : Y) : ℝ :=
   markBase e p (timedData K y) * (W y * (C y - prediction ν 0 y)^2)
