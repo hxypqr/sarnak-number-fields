@@ -33,6 +33,7 @@ def recordedSites (c : MaskCode V m) : Finset K :=
 def recordedBits (c : MaskCode V m) (x : K) : Bool :=
   decide (recorded c x true)
 
+omit [DecidableEq K] in
 theorem encode_mask (hV : M ⊆ V) (hm : M.card ≤ m) (f : K → Bool) :
     ∃ c : MaskCode V m, recordedSites c = M ∧ ∀ x ∈ M, recordedBits c x = f x := by
   let label (z : ↥M) : ↥V × Bool := (⟨z.val,hV z.property⟩,f z.val)

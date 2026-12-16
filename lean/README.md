@@ -1379,6 +1379,18 @@ the size and variance bounds in `measurable_dictionary` hold.
 Constructing the arithmetic records and proving their asymptotic cost
 and truncation error remain separate obligations.
 
+#### Selecting messages by entropy
+
+[EntropySelection](SarnakK/EntropySelection.lean) proves the variational
+step with zero total cost and zero initial potential allowed.
+[MessageEntropy](SarnakK/MessageEntropy.lean) instantiates it on finite
+public fibers. It defines the posterior on each observed message tuple,
+proves normalization on positive-mass fibers and bounds conditional
+entropy by the log of the alphabet size. One fixed set of revealed
+messages then satisfies both the budget and the weighted bound for
+the sum of entropy decrements. The projection and covariance estimates
+in the rest of the entropy step are still needed.
+
 The new reduction `both_of_prime_windows` keeps the prime supply,
 the lowered cancellation estimate, the inverse theorem on intervals
 and the joint dictionary and prime-row comparison as explicit inputs.

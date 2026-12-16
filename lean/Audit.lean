@@ -1749,3 +1749,9 @@ import SarnakK
 #print axioms SarnakK.Sampling.Record.loss_congr
 #print axioms SarnakK.Sampling.dictionary_cost
 #print axioms SarnakK.Sampling.measurable_dictionary
+#print axioms SarnakK.Information.select_potential
+#print axioms SarnakK.Information.select_messages
+#print axioms SarnakK.Information.entropy_bounds
+#print axioms SarnakK.Information.posterior_law
+#print axioms SarnakK.Information.conditionalEntropy_bounds
+#print axioms SarnakK.Information.finite_message_selection

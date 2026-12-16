@@ -450,3 +450,5 @@ public import SarnakK.ConditionalWords
 public import SarnakK.MaskCode
 public import SarnakK.SampleDictionary
 public import SarnakK.MeasurableDictionary
+public import SarnakK.EntropySelection
+public import SarnakK.MessageEntropy
