@@ -48,11 +48,11 @@ theorem EntropySchedule.produce_stage (hR : Tendsto R (U : Filter ℕ) atTop)
     (hT : ∀ b, Y.T b = P.T (N b))
     (hChart : ∀ j b, EntropyChart L (up (D.suffix.join (C.baseIndex j,D.index b))).state
       (N b) (k j) (side j b))
-    {M c t H₀ W ε : ℝ}
-    (hGeometry : ∀ b, EntropyGeometry L C.slots F (N b) k (fun j => side j b) M c t H₀ W ε)
+    {M c t H₀ ε : ℝ} {W : D.slots.Tuple → ℝ}
+    (hGeometry : ∀ b, EntropyGeometry L C.slots F (N b) k (fun j => side j b) M c t H₀ (W b) ε)
     (hBudget : ∀ j b, Real.log (Ideal.absNorm F.c) +
       ((up (D.suffix.join (C.baseIndex j,D.index b))).state.budget + D.slots.logResidues b) ≤
-        t * prefixRoom H₀ ((N b : ℝ)^dK) W)
+        t * prefixRoom H₀ ((N b : ℝ)^dK) (W b))
     {δ β : ℝ} (hδ : 0 ≤ δ)
     (hEnv : ∀ j b, let V := (up (D.suffix.join (C.baseIndex j,D.index b))).state
       ∀ w : EntropyWord V, UniformEnvelope (principalRow (Y.T b)) V.site
@@ -65,7 +65,7 @@ theorem EntropySchedule.produce_stage (hR : Tendsto R (U : Filter ℕ) atTop)
         (Fintype.card (lo (C.baseIndex j)).state.V) ≤ β)
     (hError : mixedCost η (12 * ∑ s, (D.slots.v s)⁻¹) d
       (ζ * (H.bound (Real.sqrt E) n)^2) (ξ * (H.bound (Real.sqrt E) m)^2) + (δ + β) ≤ ε) :
-    ∃ b, ∃ Z : PrefixStage L (N b), Z.Control c t H₀ W ε := by
+    ∃ b, ∃ Z : PrefixStage L (N b), Z.Control c t H₀ (W b) ε := by
   let pub := fun j b => C.alignedPublic F hC hq hw lo j (side j b)
   obtain ⟨b,Z,hcost,hrow⟩ := H.observations hR h0 h m hm C D hη hξ hζ lo up pub Y
     hc ht hp hsmall hd hEnv hPrice

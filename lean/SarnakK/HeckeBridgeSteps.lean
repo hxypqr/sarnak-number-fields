@@ -85,32 +85,30 @@ theorem signed_atom (P Q : Finset (𝓞 K)) (B : Set Test) (hneg : ∀ X ∈ B, 
   exact abs_le.mpr ⟨by linarith only [hn],hb Y hy⟩
 
 set_option maxHeartbeats 2600000 in
-theorem BallSupply.layer_step (e : Coordinates K) {L δ : ℝ}
-    (hL : 1 < L) (hδ : 0 < δ) :
-    ∃ m : ℕ, ∀ H : BallSupply K, H.r ≤ A.r → ∀ c G : ℝ, 0 ≤ c → 0 ≤ G →
-    ∃ D₀ N : ℕ, 1 < D₀ ∧ ∃ Y η r v : ℝ, 0 < Y ∧ 0 < η ∧ 0 < r ∧ 0 < v ∧
+theorem BallSupply.layer_step_parameters (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
+    ∃ M T : ℝ, 0 < M ∧ 0 ≤ T ∧ ∀ δ : ℝ, 0 < δ →
+    ∀ H : BallSupply K, H.r ≤ A.r → ∀ c G : ℝ, 0 ≤ c → 0 ≤ G →
+    ∀ d : JumpParameters δ M T c G, ∃ D₀ N : ℕ, 1 < D₀ ∧ ∃ Y η : ℝ, 0 < Y ∧ 0 < η ∧
     ∀ D n b ℓ t u : ℕ, A.LateRanges D t u → N ≤ n → D₀*n ≤ b → 2*ℓ ≤ n → b ≤ t →
     ∀ X Z : ℝ, X ≤ Z → Y ≤ X / ((2^b : ℕ) : ℝ) →
     normCeiling K (D*u)^4 ≤ X / ((2^b : ℕ) : ℝ) →
     ∀ B W B' : Set Test, H.Dictionary (annulus K (2*L) X) (Finset.Ico (n-ℓ) b) W η →
       H.Dictionary (annulus K (2*L) Z) (Finset.Ico (n-ℓ) b) B' η →
-    (∀ W ∈ B', -W ∈ B') → (∀ i ∈ Finset.Ico n b, H.LayerPass B W B' i ℓ m c G r) →
+    (∀ W ∈ B', -W ∈ B') → (∀ i ∈ Finset.Ico n b, H.LayerPass B W B' i ℓ d.m c G d.e) →
     let P := dyadicRange A.T D t
     let Q := dyadicRange A.T D u
-    ∀ F ∈ B, δ ≤ totalPair P Q 1 F → ∃ W ∈ B', v < totalPair P Q 1 W := by
+    ∀ F ∈ B, δ ≤ totalPair P Q 1 F → ∃ W ∈ B', d.v < totalPair P Q 1 W := by
   have h₂ : 1 < 2*L := by linarith
   obtain ⟨T,_,hbound⟩ := annulus_harmonic_bound e h₂
   obtain ⟨M,hM,hf⟩ := A.range_fourth e (L := 4*L) (by linarith)
   obtain ⟨Y₁,hY₁⟩ := eventually_atTop.1 (hbound.and hf)
-  obtain ⟨m,hm⟩ := jump_parameters_uniform hδ hM (sq_nonneg T)
-  refine ⟨m,?_⟩
-  intro H hradius c G hc hG
-  obtain ⟨d,rfl⟩ := hm c G hG
+  refine ⟨M,T^2,hM,sq_nonneg T,?_⟩
+  intro δ hδ H hradius c G hc hG d
   obtain ⟨D₂,N₂,hD₂,Y₂,η,hη,hrem⟩ := A.remove_three H hradius e h₂ d.vpos
   obtain ⟨N₃,hN₃⟩ := eventually_atTop.1 (H.full_threshold d.epos G)
   let Y := max 1 (max Y₁ Y₂)
   have hY : 0 < Y := zero_lt_one.trans_le (le_max_left _ _)
-  refine ⟨D₂,max N₂ (2*N₃),hD₂,Y,η,d.e,d.v,hY,hη,d.epos,d.vpos,?_⟩
+  refine ⟨D₂,max N₂ (2*N₃),hD₂,Y,η,hY,hη,?_⟩
   intro D n b ℓ t u hLate hn hb hℓ ht X Z hZ hX hceil B W B' hB hB' hneg hlift P Q F hF hlarge
   have hN := (le_max_left _ _).trans hn
   have hN' := (le_max_right _ _).trans hn
@@ -149,6 +147,27 @@ theorem BallSupply.layer_step (e : Coordinates K) {L δ : ℝ}
     hm hpull hpull' (fun k hk W hW hfin _ => hl k hk W hW hfin)
   exact signed_atom P Q B' hneg d.vpos.le d.cost hB'.finite hZ' hpair
 
+theorem BallSupply.layer_step (e : Coordinates K) {L δ : ℝ}
+    (hL : 1 < L) (hδ : 0 < δ) :
+    ∃ m : ℕ, ∀ H : BallSupply K, H.r ≤ A.r → ∀ c G : ℝ, 0 ≤ c → 0 ≤ G →
+    ∃ D₀ N : ℕ, 1 < D₀ ∧ ∃ Y η r v : ℝ, 0 < Y ∧ 0 < η ∧ 0 < r ∧ 0 < v ∧
+    ∀ D n b ℓ t u : ℕ, A.LateRanges D t u → N ≤ n → D₀*n ≤ b → 2*ℓ ≤ n → b ≤ t →
+    ∀ X Z : ℝ, X ≤ Z → Y ≤ X / ((2^b : ℕ) : ℝ) →
+    normCeiling K (D*u)^4 ≤ X / ((2^b : ℕ) : ℝ) →
+    ∀ B W B' : Set Test, H.Dictionary (annulus K (2*L) X) (Finset.Ico (n-ℓ) b) W η →
+      H.Dictionary (annulus K (2*L) Z) (Finset.Ico (n-ℓ) b) B' η →
+    (∀ W ∈ B', -W ∈ B') → (∀ i ∈ Finset.Ico n b, H.LayerPass B W B' i ℓ m c G r) →
+    let P := dyadicRange A.T D t
+    let Q := dyadicRange A.T D u
+    ∀ F ∈ B, δ ≤ totalPair P Q 1 F → ∃ W ∈ B', v < totalPair P Q 1 W := by
+  obtain ⟨M,T,hM,hT,hstep⟩ := A.layer_step_parameters e hL
+  obtain ⟨m,hm⟩ := jump_parameters_uniform hδ hM hT
+  refine ⟨m,?_⟩
+  intro H hradius c G hc hG
+  obtain ⟨d,rfl⟩ := hm c G hG
+  obtain ⟨D,N,hD,Y,η,hY,hη,h⟩ := hstep δ hδ H hradius c G hc hG d
+  exact ⟨D,N,hD,Y,η,d.e,d.v,hY,hη,d.epos,d.vpos,h⟩
+
 set_option maxHeartbeats 2600000 in
 theorem BallSupply.jump_step (H : BallSupply K) (hradius : H.r ≤ A.r)
     (e : Coordinates K) {L δ c G : ℝ}
@@ -171,4 +190,3 @@ theorem BallSupply.jump_step (H : BallSupply K) (hradius : H.r ≤ A.r)
     (fun i hi => (hlift i hi).layer)
 
 end SarnakK.Hecke
-

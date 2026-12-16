@@ -68,6 +68,7 @@ theorem prefix_window_sizes {D : ℕ} (hd : 0 < D) {ι α : Type}
     (s H : ι → ℝ) {C : ℝ} (hc : 1 ≤ C) (hs : ∀ j, 1 ≤ s j)
     (hh : ∀ j, s j ≤ H j) (hshape : ∀ a, (3*v a)^D ≤ C*s (g a)) :
     ∃ k : ι → ℕ, (∀ j, 0 < k j) ∧ (∀ a, 3*v a ≤ k (g a)) ∧
+      (∀ j, s j ≤ (k j : ℝ)^D) ∧
       (∀ j, (k j : ℝ)^D ≤ (2^D*C) * s j) ∧
       ∀ N : ℕ, 0 < N → ∃ n : ι → ℕ, ∀ j,
         (k j : ℝ)*N ≤ 2*C*((2^(n j) : ℕ) : ℝ) ∧
@@ -75,11 +76,13 @@ theorem prefix_window_sizes {D : ℕ} (hd : 0 < D) {ι α : Type}
         ((2^(n j) : ℕ) : ℝ)^D ≤ 2^D * ((N : ℝ)^D * H j) := by
   choose t ht ht' using fun j =>
     prefix_dyadic_volume hd (one_le_mul_of_one_le_of_one_le hc (hs j))
-  refine ⟨fun j => 2^(t j),fun j => by positivity,?_,?_,?_⟩
+  refine ⟨fun j => 2^(t j),fun j => by positivity,?_,?_,?_,?_⟩
   · intro a
     have ha := hv a
     exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) hd.ne').mp
       ((hshape a).trans (ht _))
+  · intro j
+    exact (le_mul_of_one_le_left (zero_le_one.trans (hs j)) hc).trans (ht j)
   · intro j
     rw [mul_assoc]
     exact ht' j

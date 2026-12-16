@@ -32,10 +32,12 @@ def BallSupply.TerminalWaves {J : ℕ} {M R δ : ℝ}
       (Finset.Ico u (D*u)) (fun r => A.T (2^r)) F C G (atomCutoff d C) (liftCutoff d G)
 
 set_option maxHeartbeats 2800000 in
-theorem BallSupply.terminal_bound (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
-    ∃ M R Y : ℝ, 0 < M ∧ 0 < R ∧ 0 < Y ∧ ∃ D₀ N : ℕ, 1 < D₀ ∧
+theorem BallSupply.terminal_bound_bounded (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
+    ∃ M R Y κ : ℝ, 0 < M ∧ 0 < R ∧ 0 < Y ∧ 0 < κ ∧ ∃ D₀ N : ℕ, 1 < D₀ ∧
     ∀ δ : ℝ, 0 < δ → ∀ J : ℕ, 2 ≤ J → ∀ d : Parameters J (2 * (M+1)) R δ,
-    ∀ ξ : ℝ, 0 < ξ → ∃ c : ℝ, 0 < c ∧ ∀ C G : ℝ, 0 ≤ C → 0 ≤ G →
+    ∀ ξ : ℝ, 0 < ξ → ∃ c : ℝ, 0 < c ∧
+    c⁻¹ ≤ κ * (1+ξ⁻¹)^Module.finrank ℝ (mixedEmbedding.mixedSpace K) * δ⁻¹ ∧
+    ∀ C G : ℝ, 0 ≤ C → 0 ≤ G →
     ∀ D t u : ℕ, D₀ ≤ D → N ≤ t → D*t ≤ u →
     ∀ X : ℝ, Y ≤ X / ((2^u : ℕ) : ℝ) → normCeiling K (D*u)^4 ≤ X / ((2^u : ℕ) : ℝ) →
     ∀ B : Set Test, A.TerminalWaves d ξ c C G L X D t u B →
@@ -49,11 +51,12 @@ theorem BallSupply.terminal_bound (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
   obtain ⟨Y,hY⟩ := eventually_atTop.1 (hinput.and (hbottom.and hvar))
   obtain ⟨_,_,hpieces⟩ := A.dyadic_lower
   obtain ⟨N₁,hN₁⟩ := eventually_atTop.1 hpieces
-  obtain ⟨N₂,hselect⟩ := A.select_cell_after
-  refine ⟨M,R,max 1 Y,hM,hR,zero_lt_one.trans_le (le_max_left _ _),D₀,N₀+N₁+N₂+1,hD₀,?_⟩
+  obtain ⟨κ,hκ,N₂,hselect⟩ := A.select_cell_bounded
+  refine ⟨M,R,max 1 Y,κ*(2*(M+1)*M),hM,hR,zero_lt_one.trans_le (le_max_left _ _),
+    by positivity,D₀,N₀+N₁+N₂+1,hD₀,?_⟩
   intro δ hδ J hJ d ξ hξ
-  obtain ⟨c,hc,hN₂⟩ := hselect ξ M δ hξ hM hδ
-  refine ⟨c,hc,?_⟩
+  obtain ⟨c,hc,hsize,hN₂⟩ := hselect ξ M δ hξ hM hδ
+  refine ⟨c,hc,hsize.trans_eq (by ring),?_⟩
   intro C G hC hG
   obtain ⟨hv,hv',hτ,hτ',herr⟩ := explicit_cutoffs d (by positivity) hR C hG
   intro D t u hD ht hu X hX hceil B hwave F hF hnorm hout
@@ -99,5 +102,20 @@ theorem BallSupply.terminal_bound (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
   exact hgain.not_ge (marked_amplification (Q := fun r => A.T (2^r)) (d := d)
     (hne u htu) (hpiece u htu) (dyadic_pairwise A.T A.inj A.bounds _) hq hM.le hR
     (by omega : 1 ≤ J) hone hvq hf hen hP.prime (fun p hp => hd p (hP.1 hp)) f).le
+
+theorem BallSupply.terminal_bound (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
+    ∃ M R Y : ℝ, 0 < M ∧ 0 < R ∧ 0 < Y ∧ ∃ D₀ N : ℕ, 1 < D₀ ∧
+    ∀ δ : ℝ, 0 < δ → ∀ J : ℕ, 2 ≤ J → ∀ d : Parameters J (2 * (M+1)) R δ,
+    ∀ ξ : ℝ, 0 < ξ → ∃ c : ℝ, 0 < c ∧ ∀ C G : ℝ, 0 ≤ C → 0 ≤ G →
+    ∀ D t u : ℕ, D₀ ≤ D → N ≤ t → D*t ≤ u →
+    ∀ X : ℝ, Y ≤ X / ((2^u : ℕ) : ℝ) → normCeiling K (D*u)^4 ≤ X / ((2^u : ℕ) : ℝ) →
+    ∀ B : Set Test, A.TerminalWaves d ξ c C G L X D t u B →
+    ∀ F ∈ B, (∀ n, ‖F n‖ ≤ 1) → (∀ n ∉ annulus K (2*L) X, F n = 0) →
+      totalPair (dyadicRange A.T D t) (dyadicRange A.T D u) 1 F < 2 * δ := by
+  obtain ⟨M,R,Y,κ,hM,hR,hY,_,D,N,hD,h⟩ := A.terminal_bound_bounded e hL
+  refine ⟨M,R,Y,hM,hR,hY,D,N,hD,?_⟩
+  intro δ hδ J hJ d ξ hξ
+  obtain ⟨c,hc,_,hbound⟩ := h δ hδ J hJ d ξ hξ
+  exact ⟨c,hc,hbound⟩
 
 end SarnakK.Hecke

@@ -48,6 +48,7 @@ theorem PrefixFrame.dimensions (e : Coordinates K) {C B : ℝ} (hc : 1 ≤ C) (h
     (H : (∀ s, J s) → ℝ) (hs : ∀ j, 1 ≤ F.scale j) (hh : ∀ j, F.scale j ≤ H j) :
     ∃ (η : PrefixPath A I → (𝓞 K)ˣ) (k : (∀ s, J s) → ℕ),
       (∀ j, 0 < k j) ∧ (∀ u, 3 * ‖timeMul e ((F.rotate η).d u)‖ ≤ k (prefixTuple u)) ∧
+      (∀ j, F.scale j ≤ (k j : ℝ)^dK) ∧
       (∀ j, (k j : ℝ)^dK ≤ (2^dK*(C*B)) * F.scale j) ∧
       ∀ N : ℕ, 0 < N → ∃ n : (∀ s, J s) → ℕ, ∀ j,
         (k j : ℝ)*N ≤ 2*(C*B)*((2^(n j) : ℕ) : ℝ) ∧
