@@ -149,8 +149,10 @@ theorem PrefixFrame.variance_le [∀ s j, Nontrivial (I s j)] (d η : S → ℝ)
 
 omit [DecidableEq S] [∀ s, DecidableEq (J s)] [∀ s j, Fintype (I s j)]
     [∀ s j, DecidableEq (I s j)] [∀ t, Fintype (𝓞 K ⧸ P t)] in
-theorem PrefixFrame.injective (hm : Function.Injective m) : Function.Injective F.d := by
+theorem PrefixFrame.ideal_injective (hm : Function.Injective m) :
+    Function.Injective (fun u => Ideal.span ({F.d u} : Set (𝓞 K))) := by
   intro u v he
+  change Ideal.span {F.d u} = Ideal.span {F.d v} at he
   have hv : u.2 = v.2 := by
     funext s
     by_contra hn
@@ -171,6 +173,12 @@ theorem PrefixFrame.injective (hm : Function.Injective m) : Function.Injective F
   rw [he,F.factor v,hv] at h₃
   have hg : (∏ t, P ⟨t,v.2 t⟩) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun _ _ => F.nz _
   exact Prod.ext (hm (mul_right_cancel₀ hg h₃.symm)) hv
+
+omit [DecidableEq S] [∀ s, DecidableEq (J s)] [∀ s j, Fintype (I s j)]
+    [∀ s j, DecidableEq (I s j)] [∀ t, Fintype (𝓞 K ⧸ P t)] in
+theorem PrefixFrame.injective (hm : Function.Injective m) : Function.Injective F.d := by
+  intro u v he
+  exact F.ideal_injective hm (congrArg (fun x : 𝓞 K => Ideal.span {x}) he)
 
 theorem prefix_nonempty_of_mass {X : Type} [Fintype X] (a : X → ℝ) (h : ∑ x, a x = 1) :
     Nonempty X := by
@@ -194,5 +202,23 @@ theorem PrefixFrame.count_bound (hm : Function.Injective m) (b : Finset (𝓞 K)
   rw [← Fintype.card_coe]
   exact Fintype.card_le_of_injective (fun u => (⟨F.d u,hb u⟩ : ↥b))
     (fun _ _ h => F.injective hm (congrArg Subtype.val h))
+
+omit [∀ s, DecidableEq (J s)] [∀ s j, Fintype (I s j)]
+    [∀ s j, DecidableEq (I s j)] [∀ t, Fintype (𝓞 K ⧸ P t)]
+    [∀ t, Nontrivial (𝓞 K ⧸ P t)] in
+theorem PrefixFrame.label_le [∀ s j, Nontrivial (I s j)] {H : ℝ}
+    (h : ∀ u, (Ideal.absNorm (Ideal.span {F.d u}) : ℝ) ≤ H) (t : Labels J I) :
+    (Ideal.absNorm (P t) : ℝ) ≤ H := by
+  obtain ⟨s,j⟩ := t
+  obtain ⟨⟨x,f⟩⟩ := F.hasPaths
+  let u : PrefixPath A I := (x,Function.update f s j)
+  have hs : u.2 s = j := Function.update_self _ _ _
+  have ht : P ⟨s,j⟩ ∣ Ideal.span ({F.d u} : Set (𝓞 K)) := by
+    rw [F.factor]
+    refine dvd_mul_of_dvd_right ?_ _
+    simpa only [hs] using (Finset.dvd_prod_of_mem (fun t => P ⟨t,u.2 t⟩) (Finset.mem_univ s))
+  have hp : 0 < Ideal.absNorm (Ideal.span {F.d u}) := Nat.pos_of_ne_zero
+    (mt Ideal.absNorm_eq_zero_iff.mp (mt Ideal.span_singleton_eq_bot.mp (F.nonzero u)))
+  exact (Nat.cast_le.mpr (Nat.le_of_dvd hp (map_dvd Ideal.absNorm ht))).trans (h u)
 
 end SarnakK.OrdinaryLaw

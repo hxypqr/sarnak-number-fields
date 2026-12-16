@@ -27,6 +27,34 @@ local notation "dK" => Module.finrank ℚ K
 variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)}
     {R : ℕ → ℝ} {U : Ultrafilter ℕ} {A₀ : BallSupply K} {L : UpperBox e Ω R U A₀}
 
+/-- Equality of the indexing finsets suffices when the two filters
+use different decision procedures. Keep all the analytic data unchanged. -/
+def PrefixGroup.reindex {ι : Type} {D : PrefixBundle e ι} {s t : Finset ι}
+    {μ : Measure (TimedOrbit K)} (A : PrefixGroup D s μ) (h : s = t) :
+    PrefixGroup D t μ where
+  q := A.q
+  p := A.p
+  hq := A.hq
+  hp := A.hp
+  hc := A.hc
+  fq := A.fq
+  fp := A.fp
+  G := A.G
+  W := A.W
+  L := A.L
+  keep := A.keep
+  le := A.le
+  pos := A.pos
+  full := A.full
+  mean := A.mean
+  coeff := A.coeff
+  nonneg := A.nonneg
+  C := A.C
+  meas := A.meas
+  bound := A.bound
+  agree i hi := A.agree i (h.symm ▸ hi)
+  transfer := by rw [← h]; exact A.transfer
+
 theorem prefix_top_balance (e : Coordinates K) :
     ∃ G ∈ 𝓝 (1 : mixedEmbedding.mixedSpace K),
     ∀ A : BallSupply K, ball (1 : mixedEmbedding.mixedSpace K) A.r ⊆ G →
@@ -142,7 +170,9 @@ def PrefixBoxes.stage : PrefixStage L N where
   outer j := closedBall 0 (L.B * ((3*N*X.k j : ℕ) : ℝ))
   ρ j := L.law (X.k j)
   σ j := L.law (3*N*X.k j)
-  G j := F.group B j (L.samples (X.k j))
+  G j := (F.group B j (L.samples (X.k j))).reindex (by
+    ext u
+    simp only [tupleRecords,Finset.mem_filter,prefixTuple])
   lower j := L.samples (X.k j)
   upper j := L.samples (3*N*X.k j)
   bounded _ := isBounded_closedBall
