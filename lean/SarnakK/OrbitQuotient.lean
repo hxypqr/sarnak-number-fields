@@ -33,7 +33,7 @@ theorem ideal_eq_of_residue (e : Coordinates K) (I : Ideal (𝓞 K)) (hI : I ≠
     Ideal.Quotient.mk I x = Ideal.Quotient.mk I y := by
   have hd (j : Fin (Module.finrank ℚ K)) :
       ∃ t : ℤ, e x j - e y j = (Ideal.absNorm I : ℤ) * t :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub (e x j) (e y j) (Ideal.absNorm I)).mp (h j)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub (e y j) (e x j) (Ideal.absNorm I)).mp (h j).symm
   choose t ht using hd
   have he : x - y = Ideal.absNorm I • e.symm t := by
     apply e.injective
@@ -81,7 +81,7 @@ theorem measurable_readIdeal (e : Coordinates K) (I : Ideal (𝓞 K)) (hI : I �
   have hs : Measurable[residueBase K] (fun x : CompactOrbit K => x.2) :=
     comap_measurable _
   have hx : Measurable[residueBase K] (fun x : CompactOrbit K => x.2 m) :=
-    measurable_pi_iff.mp hs m
+    (measurable_pi_apply (X := fun n : ℕ+ => Fin (Module.finrank ℚ K) → ZMod (n : ℕ)) m).comp hs
   exact hf.measurable.comp hx
 
 def dividesState (e : Coordinates K) (a : 𝓞 K) (ha : a ≠ 0) (x : CompactOrbit K) : ℝ :=

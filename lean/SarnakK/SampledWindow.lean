@@ -40,7 +40,7 @@ def sampledWindow (e : Coordinates K) (s : Finset (𝓞 K)) (μ : Measure Y)
 theorem sampledWindow_original (e : Coordinates K) (s : Finset (𝓞 K)) (μ : Measure Y)
     [IsFiniteMeasure μ] (hs : ∀ i, MeasurePreserving (shiftState e i) μ μ)
     (ha : OriginApprox μ) :
-    (sampledWindow e s μ hs ha).original = ((∫ x, signProduct s x ∂μ) : ℂ) := by
+    (sampledWindow e s μ hs ha).original = Complex.ofReal (∫ x, signProduct s x ∂μ) := by
   change (∫ x, (1:ℂ) * ∏ i ∈ s, (readSign (i : K) x : ℂ) ∂μ) = _
   rw [← integral_complex_ofReal]
   simp only [signProduct,Complex.ofReal_prod,one_mul]

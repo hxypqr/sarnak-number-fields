@@ -78,7 +78,7 @@ theorem TimedSamples.approx_by_exchange {e : Coordinates K} {Ω Ψ : Set V}
   let q (i : D.Row) := D.el i true
   let M := swapMass (fun i => Ideal.span {p i})
   have hm : N ≤ M := by
-    simpa only [one_div,SwapPairs.norm] using D.mass
+    simpa only [M, swapMass, p, one_div, SwapPairs.norm] using D.mass
   have h1 := hN.trans hm
   have hM := zero_lt_one.trans_le h1
   have hq : swapMass (fun i => Ideal.span {q i}) ≤ M := by

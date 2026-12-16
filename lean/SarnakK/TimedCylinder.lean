@@ -1,6 +1,6 @@
 module
 
-public import SarnakK.PredictionLaw
+public import SarnakK.PredictionProduct
 
 /-!
 # Finite exterior observations for the timed law
@@ -137,20 +137,9 @@ theorem prediction_cylinder (μ : Measure Y) [IsFiniteMeasure μ] (ε : ℝ) (h�
       (∫ x, (prediction μ 0 x - f (timedData K x, fun j => timedSign j.val x)) ^ 2 ∂μ) < ε := by
   obtain ⟨J, h₀, hJ, hc⟩ := exterior_exhaustion (K := K)
   let ℱ := cylinderFiltration J hJ
-  let M := omitting (timedBase K) timedSign 0
-  have hm : StronglyMeasurable[M] (prediction μ 0) := stronglyMeasurable_condExp
-  have hb : ∀ᵐ x ∂μ, |prediction μ 0 x| ≤ 1 := by
-    have hle : M ≤ (inferInstance : MeasurableSpace Y) :=
-      omitting_le (timedBase_le K) timedSign_measurable 0
-    have hi := timedSign_integrable μ 0
-    have hx (x : Y) : |timedSign 0 x| ≤ 1 := abs_readSign_le 0 x.2
-    have hl := condExp_mono (m := M) (integrable_const (-1 : ℝ)) hi
-      (Eventually.of_forall fun x => (abs_le.mp (hx x)).1)
-    have hu := condExp_mono (m := M) hi (integrable_const (1 : ℝ))
-      (Eventually.of_forall fun x => (abs_le.mp (hx x)).2)
-    rw [condExp_const hle] at hl hu
-    filter_upwards [hl, hu] with x h₁ h₂
-    exact abs_le.mpr ⟨h₁, h₂⟩
+  have hm : StronglyMeasurable[omitting (timedBase K) timedSign 0] (prediction μ 0) :=
+    stronglyMeasurable_condExp
+  have hb := prediction_bound μ (0 : K)
   obtain ⟨n, hi, hn⟩ := filtration_square_fit μ ℱ (prediction μ 0)
     integrable_condExp (hm.mono (exterior_le_cylinder hJ hc)) hb ε hε
   have hF : StronglyMeasurable[MeasurableSpace.comap (cylinderQuery (J n)) inferInstance]

@@ -18,7 +18,7 @@ open MeasureTheory Filter
 
 theorem omitting_condExp_eq {X K Y : Type} [m : MeasurableSpace X] [mY : MeasurableSpace Y]
     {μ : Measure X} [IsFiniteMeasure μ] {b : X → Y} {B : MeasurableSpace X}
-    {U : K → X → ℝ} (hb : Measurable b) (hU : ∀ r, Measurable (U r))
+    {U : K → X → ℝ} (hb : Measurable[m] b) (hU : ∀ r, Measurable[m] (U r))
     (hle : B ≤ MeasurableSpace.comap b inferInstance) {p : X → Y}
     (hp : Measurable[B] p) (he : b =ᵐ[μ] p) (i : K) {f : X → ℝ} (hf : Integrable f μ) :
     μ[f | omitting B U i] =ᵐ[μ] μ[f | omitting (MeasurableSpace.comap b inferInstance) U i] := by

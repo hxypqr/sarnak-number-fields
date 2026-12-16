@@ -63,7 +63,7 @@ theorem timed_limit (e : Coordinates K) (Ω : Set V) (hΩ : Bornology.IsBounded 
       have hmem : timedState e (R j) n ∈ S :=
         ⟨subset_closure ((mem_region e Ω hΩ hj n).mp hn),Set.mem_univ _⟩
       rw [Measure.dirac_apply' _ hS.isClosed.measurableSet.compl]
-      exact Set.indicator_of_notMem (fun h => h hmem) _
+      exact Set.indicator_of_notMem (show timedState e (R j) n ∉ Sᶜ from fun h => h hmem) _
   have hweak : ∃ ν ∈ {ν : FiniteMeasure Y | ν.mass ≤ c ∧ ν Sᶜ = 0},
       Tendsto M (U : Filter ℕ) (𝓝 ν) := by
     simp only [Tendsto, ← Ultrafilter.coe_map]
