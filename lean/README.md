@@ -1,18 +1,72 @@
 # Sarnak over a number field in Lean
 
-This directory formalizes the implication **ordinary Chowla ⇒ uniform Sarnak**
-in [the manuscript](../Sarnak_Number_Fields_AMS.pdf) for every number field.
-The arithmetic proof from the Hecke hypothesis remains open in this code.
+[Theorem statements](#what-the-kernel-checks) · [Proof map](#proof-map) · [Build and audit](#reproduction) · [Manuscript](../Sarnak_Number_Fields_AMS.pdf)
+
+## Current proof status
+
+The library proves the implication from ordinary affine Chowla to uniform
+Sarnak for every number field. It also derives **both manuscript theorems
+under explicit additional assumptions**. The graph and window comparison
+is proved in [`comparison_windows`](SarnakK/TowerInternal.lean) from a central
+factorization estimate. A proof using only [the Hecke hypothesis](SarnakK/Hecke.lean)
+remains open.
+
+### Two routes to the joint conclusion
+
+Both routes yield `Theorem12 K ∧ Theorem11 K`. Each conjunct has the
+Hecke hypothesis as an antecedent. All theorem names below belong to
+the `SarnakK.Hecke` namespace.
+
+1. [`both_of_sources`](SarnakK/TowerInternal.lean) uses the five
+   [inputs listed below](#both-manuscript-conclusions). The companion
+   `chowla_sarnak_of_sources` also takes [`ZeroFreeGerms K`](SarnakK/KaiKZeroFree.lean)
+   and gives ordinary Chowla and uniform Sarnak in every integral coordinate
+   system.
+2. [`both_of_models_lines`](SarnakK/TowerKModels.lean) uses
+   `InverseModels` and the same two functional equations. It requires a
+   proof that under the Hecke hypothesis some **single** choice of integral
+   coordinates admits both [`Kai.CramerSaving`](SarnakK/MixedKKaiCorollary.lean)
+   and [`Horizontal.LineEstimate`](SarnakK/DetectKLineTest.lean) at every
+   order $s^2$ with $s\ge 2$. The conclusion still covers every choice of
+   coordinates.
+
+### How to check the hypotheses
+
+After the [build](#reproduction), use the following commands in a Lean file
+in this project. The two definitions show where the Hecke hypothesis
+enters. The types of the proofs show which other inputs are required.
+
+```lean
+import SarnakK
+
+#print SarnakK.Theorem11
+#print SarnakK.Theorem12
+#check SarnakK.chowla_implies_sarnak
+#check SarnakK.Hecke.both_of_sources
+#check SarnakK.Hecke.both_of_models_lines
+#print axioms SarnakK.Hecke.both_of_sources
+```
+
+The [core audit at `404f840`](https://github.com/hxypqr/sarnak-number-fields/commit/404f84076f60fcb2671b1be4764717ca67528371) covers **11,539 named declarations**.
+An axiom audit checks the dependencies
+of a proof under its stated hypotheses.
+
+### Guide to the intermediate reductions
+
 The project extends the block argument of
 [Norm90732 with Codex](https://github.com/Norm90732/sarnak-lean).
+The sections below record successive reductions. Statements about
+remaining inputs in those sections refer to the particular theorem
+being discussed. The [joint conclusion](#both-manuscript-conclusions)
+incorporates later proofs of intermediate steps.
 
 The [porting guide](#porting-the-ordinary-chowla-argument) compares
-the individual proof steps with the integer development. The new
+the individual proof steps with the integer development. The
 [`both_of_separated_and_windows`](SarnakK/WindowRecovery.lean) allows
 auxiliary randomness in the ordinary law. A deterministic alternative
 is [`both_of_fixed_and_records`](SarnakK/RecordRecovery.lean).
-The two remaining tasks are to obtain short-box cancellation from
-the Hecke hypothesis and to construct the ordinary-law records.
+Earlier reductions express the problem in terms of short-box
+cancellation and the construction of ordinary-law records.
 [PrimeRecord](SarnakK/PrimeRecord.lean) specifies the data used for the
 last step of the proof. The cancellation of their marked products is
 proved inside Lean.
@@ -760,6 +814,8 @@ the modulus.
 
 ## Porting the ordinary Chowla argument
 
+The table records the original reductions. Later sections cover [prefix recovery](#prefix-recovery-on-the-ordinary-law) and the [comparison argument](#both-manuscript-conclusions).
+
 The source links pin [Vojdanovski's project](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d).
 These are proof correspondences. The integer library is not imported.
 Its main theorem has a Dirichlet hypothesis. Its local-to-ordinary
@@ -1437,6 +1493,9 @@ number of words required for the latter comparison.
 
 ## Open obligations
 
+This section concerns the earlier window and record formulations. For the
+joint theorem, see [current proof status](#current-proof-status).
+
 The [window formulation](SarnakK/WindowRecovery.lean) uses the cited
 interval input, `SparseSeparatedTests` under the Hecke hypothesis,
 and `WindowRealization`. The last condition includes the finite-window
@@ -1780,9 +1839,146 @@ the denominator, counting and rounding estimates for all eligible
 subgraphs. The threshold on the modulus exponent is fixed before
 the large ambient scale is chosen.
 
-The remaining screened-window implication must derive a common
-Archimedean correlation or a lower-dimensional family from these
-data. In particular, it still needs the mixed central obstruction.
+The screened-window implication in this formulation asks for a common
+Archimedean correlation or a lower-dimensional family. The later
+[joint theorem](#both-manuscript-conclusions) incorporates the comparison step.
 The theorem also retains the inverse and linear-forms inputs,
 bounded-order realization, graph detection, vector quotient models,
 non-norm continuation and the conductor estimate.
+
+## Central factorization and the functional equation
+
+[TowerCentralConclusion.lean](SarnakK/TowerCentralConclusion.lean)
+proves `Hecke.both_of_central`. The proof specializes to a field
+satisfying the manuscript hypothesis before deriving the quadratic
+conductor bound. [CharBridgeConductorProof.lean](SarnakK/CharBridgeConductorProof.lean)
+uses the non-norm functional equation and a Rademacher estimate.
+[HeckeBridgeRelativeTransport.lean](SarnakK/HeckeBridgeRelativeTransport.lean)
+constructs the required vector quotient planes.
+[MarkWaveCentralDetection.lean](SarnakK/MarkWaveCentralDetection.lean)
+derives Lie detection, hence graph detection, from a one-dimensional
+central factorization estimate.
+
+This implication still requires the inverse input and its controlled
+realization, Kai's linear forms input, the central estimate in the
+specified coordinates, the two analytic inputs above and screened
+windows. The subsequent comparison argument deals with the window condition.
+The two conclusions are conditional on the Hecke hypothesis as in
+[Field.lean](SarnakK/Field.lean).
+
+## From individual inverse witnesses to one graph with both estimates
+
+[TowerPacketConclusion.lean](SarnakK/TowerPacketConclusion.lean)
+proves `Hecke.both_of_packets`. Its four non-window inputs are
+statements to be supplied separately.
+
+* [RealizeKInverse.lean](SarnakK/RealizeKInverse.lean) takes a
+  pointwise interval inverse theorem at cofinally many orders. The
+  finite list, graded realization and order bounds follow from
+  integral polynomial tables.
+* [KaiKMain.lean](SarnakK/KaiKMain.lean) reduces the linear-forms
+  input to the fixed integral basis and fixed dimensions in
+  [KaiKSimultaneous.lean](SarnakK/KaiKSimultaneous.lean).
+* [DetectKIntegral.lean](SarnakK/DetectKIntegral.lean) reduces the
+  central estimate to exact integral grids by clearing denominators
+  and descending the subgroup, smooth increments and rational part.
+* [AnalyticKConductor.lean](SarnakK/AnalyticKConductor.lean) derives
+  a uniform conductor estimate from the completed functional equation
+  with nonuniform strip growth under the field hypothesis.
+
+The remaining internal input is `PacketWindows`.
+[PhaseKReduction.lean](SarnakK/PhaseKReduction.lean) extracts a
+single graph supporting all requested terminal walk bounds and
+Archimedean packet estimates. The common nonzero vertical mode
+and exclusion of horizontal relations refer to the very same family.
+Obtaining a common Archimedean witness or a dimension drop from
+these data is still required. None of the five inputs is an axiom
+of the project.
+
+## Local phase criterion
+
+[TowerLocalPhase.lean](SarnakK/TowerLocalPhase.lean) proves
+`Hecke.both_of_local_phase`. The input `LocalPhaseWindows` now asks
+for a common real logarithmic row on sufficiently many vertices.
+[PhaseKCriterion.lean](SarnakK/PhaseKCriterion.lean) shows how to
+use this local conclusion. The proof first keeps individual
+correlations, supplies any fixed finite list of simultaneous lifts
+on the same graph and converts the approximations into a global
+Archimedean witness. The other premises are `FilteredInverse`,
+`Kai.Simultaneous`, `MetricCentralEstimate` and `HeckeTheta`.
+The analytic step uses the functional equation for a pair of Mellin
+transforms. All these premises are visible in the type.
+
+[MixedKObstruction.lean](SarnakK/MixedKObstruction.lean) turns
+a dense normalized slab into a nonzero small integral relation
+under explicit scale inequalities. [MixedKNoSlope.lean](SarnakK/MixedKNoSlope.lean)
+gives the corresponding derivative estimate. Connecting these
+statements to all the hypotheses of `GoodPhase`, including extraction
+of the polynomial comparisons from the group trajectories, remains open.
+
+## Quantitative comparisons
+
+[TowerComparisonConclusion.lean](SarnakK/TowerComparisonConclusion.lean)
+proves `Hecke.both_of_comparisons`. It gives both manuscript statements,
+each conditional on the stated zero-free hypothesis, from the filtered
+inverse theorem, the simultaneous short-box input in the integral basis,
+central factorization in intrinsic coordinates, the two analytic
+functional-equation inputs, and `ComparisonWindows`. The proof of [comparison_windows](SarnakK/TowerInternal.lean) below
+provides the last condition from the central estimate.
+
+[PhaseKPrepared.lean](SarnakK/PhaseKPrepared.lean) chooses the lifting
+losses before the exponent excluding horizontal relations is fixed.
+[PhaseKComparisons.lean](SarnakK/PhaseKComparisons.lean) separates a
+scalar jet estimate and a two-step obstruction. The latter produces a
+forbidden horizontal relation from an approximation by integral rows.
+[PlaneKOutcome.lean](SarnakK/PlaneKOutcome.lean) proves the scalar jet
+estimate once the lifting output for a common denominator is available.
+[RealizeKPairProjection.lean](SarnakK/RealizeKPairProjection.lean)
+treats the alternative between a horizontal obstruction on a projection
+and a rational graph for the two trajectories.
+
+## Scalar comparison and the first noncommuting layer
+
+[PlaneKWCube.lean](SarnakK/PlaneKWCube.lean) proves the multivariate
+Weyl estimate on a cube using weighted differences and induction on
+degree. [KaiKBoxScalar.lean](SarnakK/KaiKBoxScalar.lean) applies this
+estimate on an edge, and [PhaseKScalarLift.lean](SarnakK/PhaseKScalarLift.lean)
+selects a common denominator before simultaneous lifting.
+[PhaseKTwoStep.lean](SarnakK/PhaseKTwoStep.lean) reduces the comparison
+step to its noncommutative part using that Weyl estimate.
+
+[SkewKQuotient.lean](SarnakK/SkewKQuotient.lean) constructs a two-step
+quotient using the first coordinate where the two multiplication orders
+can differ. The coefficient of the linear term of the power polynomial
+is the logarithm. The antisymmetric difference of its quadratic product
+coefficients gives the alternating form. Clearing its denominators
+preserves all earlier coordinates and costs at most a fixed power of the
+input height. This construction applies to a noncommutative realization
+with the specified triangular coordinate law.
+
+## Both manuscript conclusions
+
+The entry for the five-input theorem is [TowerInternal.lean](SarnakK/TowerInternal.lean).
+Its theorem `SarnakK.Hecke.both_of_sources` removes the local comparison
+hypothesis. It uses the following explicit inputs.
+
+| Input | Role |
+| --- | --- |
+| [`FilteredInverse`](SarnakK/RealizeKFiltered.lean) | Interval inverse theorem for high Gowers norms |
+| [`Kai.Simultaneous (integralCoordinates K)`](SarnakK/KaiKSimultaneous.lean) | Prime correlations in one fixed integral basis |
+| [`∀ e s, MalcevCentralEstimate e s`](SarnakK/DetectKMalcev.lean) | Quantitative central factorization on cubes |
+| [`NonNormCompletedEquation K`](SarnakK/AnalyticKSource.lean) | Completed Hecke functional equation away from norm twists |
+| [`DedekindEquation K`](SarnakK/AnalyticKZeta.lean) | Completed Dedekind zeta equation |
+
+With those inputs the theorem proves `Theorem12 K ∧ Theorem11 K`.
+Both assertions retain the manuscript's zero-free hypothesis.
+`SarnakK.Hecke.chowla_sarnak_of_sources` takes that hypothesis in its
+analytic-germ formulation and returns ordinary affine Chowla and
+uniform Sarnak for every integral coordinate system.
+
+[RowsKFixed.lean](SarnakK/RowsKFixed.lean) implements successive
+scalar lifts and the last central lift. [KaiKBoxReduction.lean](SarnakK/KaiKBoxReduction.lean)
+uses the resulting obstruction to exclude each noncommutative packet.
+The proof invokes [PlaneKWCube.lean](SarnakK/PlaneKWCube.lean) for the
+other case. The five inputs above are theorem parameters. A successful
+axiom audit checks the deductions with these parameters in scope.
