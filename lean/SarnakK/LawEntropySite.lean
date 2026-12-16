@@ -57,14 +57,14 @@ theorem row_representative (e : Coordinates K) (ha : a ≠ 0) (hP : P ≠ ⊥)
       Ideal.absNorm P * (markBase e a (timedData K
         (timedShift e (rep (Ideal.Quotient.mk P x)) y)) * F (rep (Ideal.Quotient.mk P x))) := by
   subst P
-  let J := Ideal.span {a}
   rw [markBase_timedData e a ha,dividesState]
   simp only [timedShift,readIdeal_shiftState,hr]
-  by_cases h : readIdeal e J hP y.2 + Ideal.Quotient.mk J x = 0
-  · have he : -readIdeal e J hP y.2 = Ideal.Quotient.mk J x :=
+  by_cases h : readIdeal e (Ideal.span {a}) hP y.2 + Ideal.Quotient.mk (Ideal.span {a}) x = 0
+  · have he : -readIdeal e (Ideal.span {a}) hP y.2 = Ideal.Quotient.mk (Ideal.span {a}) x :=
       neg_eq_iff_add_eq_zero.mpr h
     rw [ite_eq_left h,ite_eq_left h,he,one_mul]
-  simp only [ite_eq_right h,zero_mul,mul_zero]
+  rw [ite_eq_right h,ite_eq_right h]
+  ring
 
 variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)}
     {R : ℕ → ℝ} {U : Ultrafilter ℕ}

@@ -676,3 +676,15 @@ public import SarnakK.HeckeBridgeChain
 public import SarnakK.HeckeBridgeHeight
 public import SarnakK.HeckeBridgeExplicit
 public import SarnakK.HeckeBridgeTerminal
+public import SarnakK.SeedVariance
+public import SarnakK.SeedForced
+public import SarnakK.SeedMultiplicity
+public import SarnakK.SeedPush
+public import SarnakK.SeedPrincipal
+public import SarnakK.SeedQueries
+public import SarnakK.RowBridgeWeight
+public import SarnakK.RowBridgeClipping
+public import SarnakK.RowBridgeDependent
+public import SarnakK.RowBridgePrimeTest
+public import SarnakK.HeckeBridgeHits
+public import SarnakK.HeckeBridgeMax
