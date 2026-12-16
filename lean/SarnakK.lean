@@ -354,3 +354,15 @@ public import SarnakK.CompactCurves
 public import SarnakK.ProfileWindow
 public import SarnakK.SmoothSlice
 public import SarnakK.ProfileSmooth
+public import SarnakK.MulDifference
+public import SarnakK.PhaseLipschitz
+public import SarnakK.OrbitWindow
+public import SarnakK.OrbitModel
+public import SarnakK.OrbitDifference
+public import SarnakK.OrbitBound
+public import SarnakK.ProfileRadial
+public import SarnakK.FixedPrime
+public import SarnakK.PrimeLower
+public import SarnakK.PrimeLimit
+public import SarnakK.PositiveAngular
+public import SarnakK.PositiveMellin

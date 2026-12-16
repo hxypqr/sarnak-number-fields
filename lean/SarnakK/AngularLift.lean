@@ -40,20 +40,20 @@ theorem radius_smul {t : ℝ} (ht : 0 < t) (x : V) : radius (t • x) = t * radi
     Real.mul_rpow (pow_nonneg ht.le _) (mixedEmbedding.norm_nonneg x),
     Real.pow_rpow_inv_natCast ht.le Module.finrank_pos.ne']
 
-private theorem normalized {x : V} (hx : mixedEmbedding.norm x ≠ 0) :
+theorem direction_normalized {x : V} (hx : mixedEmbedding.norm x ≠ 0) :
     mixedEmbedding.norm ((radius x)⁻¹ • x) = 1 := by
   rw [mixedEmbedding.norm_smul,abs_of_pos (inv_pos.mpr (radius_pos hx)),inv_pow,
     radius_pow,inv_mul_cancel₀ hx]
 
 def direction (x : V) : ↥(normOne K) :=
   if hx : mixedEmbedding.norm x ≠ 0 then
-    ⟨mixedUnit ((radius x)⁻¹ • x) (ne_of_eq_of_ne (normalized hx) one_ne_zero), normalized hx⟩
+    ⟨mixedUnit ((radius x)⁻¹ • x) (ne_of_eq_of_ne (direction_normalized hx) one_ne_zero), direction_normalized hx⟩
   else 1
 
 theorem direction_val {x : V} (hx : mixedEmbedding.norm x ≠ 0) :
     (direction x).val.val = (radius x)⁻¹ • x := by
   rw [direction, dite_eq_left hx]
-  exact mixedUnit_val _ _
+  rfl
 
 theorem direction_normOne (u : ↥(normOne K)) : direction u.val.val = u := by
   have hu : mixedEmbedding.norm u.val.val = 1 := u.property

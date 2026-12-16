@@ -665,8 +665,21 @@ and [ProfileSmooth](SarnakK/ProfileSmooth.lean) deduce smoothness in the
 supremum norm from smoothness of the original weight supported away
 from norm zero. No choice of
 Fourier basis, shell counts or coefficient bounds remains as an input
-to this estimate. Establishing the profile and conductor bounds for
-the manuscript weights remains open.
+to this estimate. [MulDifference](SarnakK/MulDifference.lean) controls iterated multiplicative
+differences by differentiating along the action on the tangent bundle.
+[PhaseLipschitz](SarnakK/PhaseLipschitz.lean) bounds a fixed character near
+the identity by estimating a geometric sum. [OrbitBound](SarnakK/OrbitBound.lean)
+uses both estimates to prove the translation bound. [ProfileRadial](SarnakK/ProfileRadial.lean)
+realizes the fourth derivative as another periodized weight with the same
+support restriction.
+
+[FixedPrime](SarnakK/FixedPrime.lean) combines these arguments for a
+smooth compactly supported weight on the mixed space whose nonzero
+values have absolute norm in a fixed positive interval. The two estimates
+use the Hecke hypothesis, the norm-character alternative and a disk
+growth bound for the corresponding family. The constants can depend on
+the weight and the residue character. Uniform estimates for varying
+weights and conductor parameters are still needed in the manuscript.
 
 [ModeSaving](SarnakK/ModeSaving.lean) converts the error budget at
 $\theta=3/4$ into $O(X^{-1/10})$ after multiplication by $\log(X)/X$.

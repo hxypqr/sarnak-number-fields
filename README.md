@@ -94,6 +94,12 @@ growth constants and $BT_0 \le X^m$ for fixed $m$,
 [mode_saving](./lean/SarnakK/ModeSaving.lean) bounds the error budget
 after multiplying by $\log(X)/X$ by $O(X^{-1/10})$.
 
+For a fixed smooth compactly supported weight away from norm zero,
+[fixed_residue and fixed_untwisted](./lean/SarnakK/FixedPrime.lean) prove
+this rate from the Hecke hypothesis, the norm-character alternative and
+a disk growth bound. The translation and radial bounds are proved for
+the weight. Their constants may depend on the weight and character.
+
 The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
 

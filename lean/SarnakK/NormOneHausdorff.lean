@@ -26,8 +26,10 @@ theorem normUnits_isDiscrete :
   let F : ↥(normOne K) → mixedEmbedding.mixedSpace K := fun x => x.val.val
   have hc : Continuous F := Units.continuous_val.comp continuous_subtype_val
   have hi : Function.Injective F := fun _ _ h => Subtype.ext (Units.ext h)
-  have hd : IsDiscrete (mixedEmbedding.integerLattice K : Set (mixedEmbedding.mixedSpace K)) :=
-    DiscreteTopology.isDiscrete
+  have hd : IsDiscrete (mixedEmbedding.integerLattice K : Set (mixedEmbedding.mixedSpace K)) := by
+    letI : DiscreteTopology ↥(mixedEmbedding.integerLattice K : Set (mixedEmbedding.mixedSpace K)) :=
+      inferInstanceAs (DiscreteTopology ↥(mixedEmbedding.integerLattice K))
+    exact DiscreteTopology.isDiscrete
   refine (hd.preimage hc.continuousOn hi).mono ?_
   rintro _ ⟨e,rfl⟩
   exact ⟨e.val,rfl⟩
