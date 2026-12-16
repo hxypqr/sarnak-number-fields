@@ -4,41 +4,38 @@
 
 ## Current proof status
 
-The library proves the implication from ordinary affine Chowla to uniform
-Sarnak for every number field. It also derives **both manuscript theorems
-under explicit additional assumptions**. The graph and window comparison
-is proved in [`comparison_windows`](SarnakK/TowerInternal.lean) from a central
-factorization estimate. A proof using only [the Hecke hypothesis](SarnakK/Hecke.lean)
-remains open.
+**16 December 2026.** The current [joint theorem](../extensions/analytic-bridge/Detected.lean)
+deduces ordinary affine Chowla and uniform Sarnak for every choice of
+integral coordinates under the Hecke hypothesis and two further inputs.
+A derivation from [`Hypothesis K`](SarnakK/Hecke.lean) alone remains open.
 
-### Two routes to the joint conclusion
+### From the core to the joint conclusion
 
-Both routes yield `Theorem12 K ∧ Theorem11 K`. Each conjunct has the
-Hecke hypothesis as an antecedent. All theorem names below belong to
-the `SarnakK.Hecke` namespace.
-
-1. [`both_of_sources`](SarnakK/TowerInternal.lean) uses the five
-   [inputs listed below](#both-manuscript-conclusions). The companion
-   `chowla_sarnak_of_sources` also takes [`ZeroFreeGerms K`](SarnakK/KaiKZeroFree.lean)
-   and gives ordinary Chowla and uniform Sarnak in every integral coordinate
-   system. The [analytic extension](../extensions/non-norm/NonNorm.lean)
-   supplies both functional equations. Its `both_of_arithmetic_sources`
-   retains the inverse theorem, simultaneous prime estimate and central
-   factorization. The corresponding direct conclusion,
-   `chowla_sarnak_of_arithmetic_sources`, also takes `ZeroFreeGerms K`.
-2. [`both_of_models_lines`](SarnakK/TowerKModels.lean) uses
-   `InverseModels` and the same two functional equations. It requires a
-   proof that under the Hecke hypothesis some **single** choice of integral
-   coordinates admits both [`Kai.CramerSaving`](SarnakK/MixedKKaiCorollary.lean)
-   and [`Horizontal.LineEstimate`](SarnakK/DetectKLineTest.lean) at every
-   order $s^2$ with $s\ge 2$. The conclusion still covers every choice of
-   coordinates.
+1. [`OneParameter.line`](SarnakK/DetectKDetection.lean) proves the one-parameter
+   estimate at every degree. The same module proves multidimensional
+   horizontal detection, the required central factorization and graph detection.
+   [`unconditional_windows`](SarnakK/TowerKDetected.lean) then proves
+   `ComparisonWindows e` without arithmetic assumptions.
+2. [`both_of_models_and_primes`](SarnakK/TowerKDetected.lean) uses
+   [`InverseModels`](SarnakK/TowerKModels.lean), a proof of
+   `Hypothesis K → Kai.OneBox K`, and the two completed functional equations.
+   [`OneBox`](SarnakK/MixedKKaiOne.lean) asks for the
+   [Cramér estimate](SarnakK/MixedKKaiCorollary.lean) in a single basis.
+3. [`both_of_two_estimates`](../extensions/analytic-bridge/Detected.lean)
+   supplies both functional equations using the [analytic extension](../extensions/README.md).
+   Its two remaining parameters are `InverseModels` and
+   `Hypothesis K → Kai.OneBox K`. The conclusion is
+   `Theorem12 K ∧ Theorem11 K`, with the Hecke hypothesis inside each
+   [statement](SarnakK/Field.lean).
+4. For the direct conclusion, `ordinary_and_uniform_of_two_estimates`
+   takes `InverseModels`, `Kai.OneBox K` and `Hypothesis K`.
+   The result quantifies over all integral bases, including those
+   different from the one used for the prime estimate.
 
 ### How to check the hypotheses
 
-After the [build](#reproduction), use the following commands in a Lean file
-in this project. The two definitions show where the Hecke hypothesis
-enters. The types of the proofs show which other inputs are required.
+After [building the core](#reproduction), run these commands in a Lean file
+to inspect the two definitions, the joint reduction and its dependencies.
 
 ```lean
 import SarnakK
@@ -46,27 +43,26 @@ import SarnakK
 #print SarnakK.Theorem11
 #print SarnakK.Theorem12
 #check SarnakK.chowla_implies_sarnak
-#check SarnakK.Hecke.both_of_sources
-#check SarnakK.Hecke.both_of_models_lines
-#print axioms SarnakK.Hecke.both_of_sources
+#check SarnakK.Hecke.unconditional_windows
+#check SarnakK.Hecke.both_of_models_and_primes
+#print axioms SarnakK.Hecke.both_of_models_and_primes
 ```
 
-The [core audit at `404f840`](https://github.com/hxypqr/sarnak-number-fields/commit/404f84076f60fcb2671b1be4764717ca67528371) covers **11,539 named declarations**.
-The [separate extension checks](../extensions/README.md) have their own
-build scripts and audit reports. A joint local Lean check on 16 December
-2026 covered **11,555 distinct declarations** across the three lists.
+The [extension check](../extensions/analytic-bridge/Audit.lean) imports
+`Detected` and prints the dependencies of both final theorems.
+A joint local Lean audit covered **12,181 distinct declarations**.
 
-| List | Declarations checked |
-| --- | ---: |
-| [Core](Audit.lean) | 11,539 |
-| [Dedekind](../extensions/all-fields/Audit.lean) | 5 |
-| [Hecke](../extensions/non-norm/Audit.lean) | 12 |
+| Audit list | Names in list | New names in this order |
+| --- | ---: | ---: |
+| [Core](Audit.lean) | 12,157 | 12,157 |
+| [Dedekind](../extensions/all-fields/Audit.lean) | 5 | 5 |
+| [Hecke](../extensions/non-norm/Audit.lean) | 12 | 11 |
+| [Joint theorem](../extensions/analytic-bridge/Audit.lean) | 24 | 8 |
 
-The two extension lists share `NumberField.exists_completedDedekindZeta_package`.
-The union adds 16 distinct names to the core list. The GitHub workflow
-builds and audits the core. The extension scripts check the other two
-lists separately. An axiom audit checks the dependencies of each proof
-under its stated hypotheses.
+The GitHub workflow checks the core. The local audit used the union of
+the four lists with `SarnakK` and `Detected` imported together.
+A successful dependency check leaves the mathematical hypotheses of
+each theorem explicit.
 
 ### Guide to the intermediate reductions
 
@@ -74,8 +70,8 @@ The project extends the block argument of
 [Norm90732 with Codex](https://github.com/Norm90732/sarnak-lean).
 The sections below record successive reductions. Statements about
 remaining inputs in those sections refer to the particular theorem
-being discussed. The [joint conclusion](#both-manuscript-conclusions)
-incorporates later proofs of intermediate steps.
+being discussed. The [five-input theorem](#both-manuscript-conclusions) below is an
+earlier stage of the [current reduction](#current-proof-status).
 
 The [porting guide](#porting-the-ordinary-chowla-argument) compares
 the individual proof steps with the integer development. The
@@ -1975,7 +1971,7 @@ with the specified triangular coordinate law.
 
 ## Both manuscript conclusions
 
-The entry for the five-input theorem is [TowerInternal.lean](SarnakK/TowerInternal.lean).
+The earlier five-input theorem appears in [TowerInternal.lean](SarnakK/TowerInternal.lean).
 Its theorem `SarnakK.Hecke.both_of_sources` removes the local comparison
 hypothesis. It uses the following explicit inputs.
 

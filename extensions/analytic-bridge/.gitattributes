@@ -1,0 +1,3 @@
+# Preserve the bytes listed in SHA256SUMS on all checkouts.
+* -text
+verification/** -text

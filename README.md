@@ -2,7 +2,7 @@
 
 [**Manuscript (PDF)**](Sarnak_Number_Fields_AMS.pdf) · [TeX source](Sarnak_Number_Fields_AMS.tex) · [**Lean 4 code**](./lean) · [Proof status](#lean-4-formalization) · [Build and audit](#build-and-audit) · [Main statements](#main-statements) · [Credits](#sources-and-contributions)
 
-**Both manuscript conclusions now have conditional Lean proofs.** For every number field, [`both_of_sources`](./lean/SarnakK/TowerInternal.lean) derives Theorems 1.2 and 1.1 from five explicit inputs. The [analytic extension](./extensions/README.md) supplies two of them. Three additional inputs remain alongside the Hecke zero-free hypothesis $(H_K)$. The proof from $(H_K)$ alone remains incomplete.
+**Conditional Lean proof · 16 December 2026.** The [joint theorem](./extensions/analytic-bridge/Detected.lean) derives ordinary affine Chowla and uniform Sarnak disjointness over every number field from the Hecke zero-free hypothesis $(H_K)$ and [two additional inputs](#what-remains-open-in-lean). A joint local audit checked **12,181 distinct declarations**.
 
 Can a dynamical system of zero entropy correlate with the Möbius function on the Gaussian integers?
 
@@ -30,33 +30,30 @@ The manuscript *Ordinary Chowla Correlations and Möbius Disjointness over Numbe
 
 ## Lean 4 formalization
 
-[**Core build · 16 December 2026**](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49832419761) · [Source at `404f840`](https://github.com/hxypqr/sarnak-number-fields/tree/404f84076f60fcb2671b1be4764717ca67528371/lean) · [Detailed proof guide](./lean/README.md) · [Analytic extension](./extensions/README.md)
+[**Joint theorem**](./extensions/analytic-bridge/Detected.lean) · [Core proof](./lean/SarnakK/TowerKDetected.lean) · [Proof guide](./lean/README.md) · [Analytic extension](./extensions/README.md) · [Verification runs](https://github.com/hxypqr/sarnak-number-fields/actions/workflows/lean.yml)
 
 ### What the joint theorem proves
 
-[Field.lean](./lean/SarnakK/Field.lean) defines the two manuscript statements. For a fixed number field $K$, Theorem 1.2 asserts that $(H_K)$ implies ordinary affine Chowla in every integral coordinate system. Theorem 1.1 asserts that $(H_K)$ implies uniform Sarnak disjointness in every such system.
+For a number field $K$, [`ordinary_and_uniform_of_two_estimates`](./extensions/analytic-bridge/Detected.lean) takes `InverseModels`, `Kai.OneBox K` and `Hecke.Hypothesis K`. It returns ordinary Chowla and uniform Sarnak for **every** choice of integral coordinates. In particular, it suffices to control the prime weight in one basis.
 
-The proof in [TowerInternal.lean](./lean/SarnakK/TowerInternal.lean) supplies the graph and window comparison step. It handles the commutative case by a [multivariable Weyl estimate](./lean/SarnakK/PlaneKWCube.lean) and the noncommutative case by [successive lifts](./lean/SarnakK/RowsKFixed.lean) and a [central obstruction](./lean/SarnakK/KaiKBoxReduction.lean). The five inputs to `both_of_sources` are listed below.
-
-| Input | Role |
-| --- | --- |
-| [`FilteredInverse`](./lean/SarnakK/RealizeKFiltered.lean) | A quantitative interval inverse theorem at arbitrarily large Gowers orders |
-| [`Kai.Simultaneous`](./lean/SarnakK/KaiKSimultaneous.lean) | Simultaneous prime correlations in a fixed integral basis |
-| [`MalcevCentralEstimate`](./lean/SarnakK/DetectKMalcev.lean) | Quantitative central factorization on cubes for all coordinates and orders |
-| [`NonNormCompletedEquation`](./lean/SarnakK/AnalyticKSource.lean) | The completed Hecke functional equation outside the norm family |
-| [`DedekindEquation`](./lean/SarnakK/AnalyticKZeta.lean) | The completed Dedekind zeta equation |
-
-The companion theorem [`chowla_sarnak_of_sources`](./lean/SarnakK/TowerInternal.lean) takes the five inputs and [`ZeroFreeGerms K`](./lean/SarnakK/KaiKZeroFree.lean) and returns both conclusions directly. The latter condition expresses nonvanishing in terms of analytic continuation of the Dirichlet series.
-
-### What the analytic extension proves
-
-The [analytic extension](./extensions/README.md) proves both functional equations from pinned sources. Its [`chowla_sarnak_of_arithmetic_sources`](./extensions/non-norm/NonNorm.lean) gives the two conclusions for every integral coordinate system from the first three inputs and `ZeroFreeGerms K`. The extension has [its own build instructions](./extensions/non-norm/README.md) and [audit report](./extensions/non-norm/verification.log).
-
-The extension includes the relevant files from [Rogerhu12/hecke-seven-eighths at `c77efa9`](https://github.com/Rogerhu12/hecke-seven-eighths/tree/c77efa9237c4635ed61933fbca98722c359c984a), the [357-module manifest](./extensions/non-norm/sources.json), the [upstream license](./extensions/non-norm/upstream/LICENSE) and the [FLT attribution](./extensions/non-norm/upstream/vendor/flt/ATTRIBUTION.md). The Hecke zero-free theorem is outside this import graph.
+The companion theorem `both_of_two_estimates` allows the prime estimate itself to depend on $(H_K)$. Its conclusion is `Theorem12 K ∧ Theorem11 K`. Both [statements](./lean/SarnakK/Field.lean) include $(H_K)$ as an antecedent.
 
 ### What remains open in Lean
 
-An alternative route, [`both_of_models_lines`](./lean/SarnakK/TowerKModels.lean), uses a common family of inverse models and the two functional equations. Under $(H_K)$ it asks for **one** integral coordinate system in which both a [Cramér model estimate](./lean/SarnakK/MixedKKaiCorollary.lean) and a [one-parameter estimate](./lean/SarnakK/DetectKLineTest.lean) at every order $s^2$ for $s\ge 2$ hold. It then gives the conclusions for **every** coordinate system. The [proof guide](./lean/README.md#current-proof-status) distinguishes these two routes and their assumptions.
+The two additional inputs are explicit theorem parameters. The derivation from $(H_K)$ alone remains open in this project.
+
+| Input | What the proof needs |
+| --- | --- |
+| [`InverseModels`](./lean/SarnakK/TowerKModels.lean) | A quantitative interval inverse theorem with a common family of models and bounds on size and order. |
+| [`Kai.OneBox K`](./lean/SarnakK/MixedKKaiOne.lean) | In one integral basis, a [Gowers uniformity estimate](./lean/SarnakK/MixedKKaiCorollary.lean) on full boxes for the difference between the principal von Mangoldt weight and its Cramér model. |
+
+### What changed in the proof
+
+The earlier [five-input reduction](./lean/SarnakK/TowerInternal.lean) used a central factorization estimate. [DetectKDetection.lean](./lean/SarnakK/DetectKDetection.lean) now proves horizontal detection, central factorization for the required polynomial spaces and graph detection at every degree. [`unconditional_windows`](./lean/SarnakK/TowerKDetected.lean) proves the window comparison without an arithmetic assumption.
+
+The [analytic extension](./extensions/analytic-bridge/README.md) supplies both completed functional equations. [AllFields.lean](./extensions/analytic-bridge/AllFields.lean) handles the Dedekind zeta function and [NonNorm.lean](./extensions/analytic-bridge/NonNorm.lean) handles the remaining Hecke characters. The [bridge audit](./extensions/analytic-bridge/verification/Audit.log) includes the joint theorem.
+
+The extension includes the relevant files from [Rogerhu12/hecke-seven-eighths at `c77efa9`](https://github.com/Rogerhu12/hecke-seven-eighths/tree/c77efa9237c4635ed61933fbca98722c359c984a), the [357-module manifest](./extensions/non-norm/sources.json), the [upstream license](./extensions/non-norm/upstream/LICENSE) and the [FLT attribution](./extensions/non-norm/upstream/vendor/flt/ATTRIBUTION.md). The Hecke zero-free theorem is outside this import graph.
 
 ### What Lean verifies
 
@@ -81,9 +78,16 @@ See the [porting guide](./lean/README.md#porting-the-ordinary-chowla-argument) f
 
 ### Build and audit
 
-**11,555 distinct declarations passed a joint local axiom check** on 16 December 2026. The two extension reports list 5 and 12 declarations, with one in common. Together they add 16 to the core count.
+The [GitHub workflow](./.github/workflows/lean.yml) builds the core on Linux. The local check also loaded the analytic extension. The counts below refer to the 16 December 2026 snapshot.
 
-The local Lean 4.35.0 audit for [`404f840`](https://github.com/hxypqr/sarnak-number-fields/commit/404f84076f60fcb2671b1be4764717ca67528371) passed for **11,539 distinct declarations**. The [GitHub Actions run](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49832419761) checks the same core library on Linux. To reproduce the checks from the repository root with elan, Git and Python 3 installed, run
+| Audit scope | Distinct declarations |
+| --- | ---: |
+| [Core](./lean/Audit.lean) | 12,157 |
+| Core and all three extension lists, after removing duplicates | **12,181** |
+
+The axiom check allows only `propext`, `Classical.choice` and `Quot.sound`. It verifies deductions under the hypotheses in each theorem’s type. Those hypotheses still need proofs or separate justification.
+
+With elan, Git and Python 3 installed, run these commands from the repository root to check the core.
 
 ```sh
 cd lean
@@ -92,13 +96,10 @@ lake build
 python3 audit.py
 ```
 
-The [audit script](./lean/audit.py) checks every declaration in [Audit.lean](./lean/Audit.lean) against the allowed axioms `propext`, `Classical.choice` and `Quot.sound`. Explicit mathematical hypotheses are part of each theorem’s type. They remain obligations even when the audit passes.
-
-To check the analytic extension after building the core, run the following from the repository root in PowerShell 7 with Lean 4.35.0 on the path. The second script also compiles the Dedekind modules required by the Hecke argument.
+To check the joint theorem with Lean 4.35.0, return to the repository root and run the following in PowerShell 7. The script uses the pinned sources included here. The [extension guide](./extensions/README.md) also gives the two standalone checks.
 
 ```powershell
-./extensions/all-fields/check.ps1
-./extensions/non-norm/check.ps1
+./extensions/analytic-bridge/check.ps1 -Source ./extensions/non-norm/upstream
 ```
 
 ## Sources and contributions
