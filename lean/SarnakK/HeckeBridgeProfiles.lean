@@ -41,6 +41,12 @@ theorem BallSupply.range_ceiling {D t u : ℕ} (h : t ≤ u) (p : 𝓞 K) (hp : 
   obtain ⟨i,hi,hp⟩ := Finset.mem_biUnion.mp hp
   exact A.le_normCeiling ((Finset.mem_Ico.mp hi).2.le.trans (Nat.mul_le_mul_left D h)) p hp
 
+theorem BallSupply.subball (H : BallSupply K) (hr : H.r ≤ A.r) (n : ℕ) :
+    H.T n ⊆ A.T n := by
+  intro p hp
+  obtain ⟨hn,hp',h⟩ := (H.full n p).mp hp
+  exact (A.full n p).mpr ⟨hn,hp',Metric.mem_ball.mpr ((Metric.mem_ball.mp h).trans_le hr)⟩
+
 theorem BallSupply.before_range {D j t : ℕ} (h : j < t) :
     ∀ p ∈ A.T (2^j), ∀ q ∈ dyadicRange A.T D t, Ideal.span {q} ≠ Ideal.span {p} := by
   intro p hp q hq he
@@ -48,13 +54,13 @@ theorem BallSupply.before_range {D j t : ℕ} (h : j < t) :
   have hj := (dyadic_ideal_unique A.T A.inj A.bounds j i p hp q hq he.symm).1
   exact h.not_ge ((Finset.mem_Ico.mp hi).1.trans_eq hj.symm)
 
-theorem BallSupply.range_mass :
-    ∃ D N : ℕ, 1 < D ∧ ∀ E t, D ≤ E → N ≤ t → 1 ≤ realMass (dyadicRange A.T E t) := by
+theorem BallSupply.large_range_mass {z : ℝ} (hz : 0 < z) :
+    ∃ D N : ℕ, 1 < D ∧ ∀ E t, D ≤ E → N ≤ t → z ≤ realMass (dyadicRange A.T E t) := by
   have hp (n : ℕ) (p : 𝓞 K) (h : p ∈ A.T n) :
       Prime (Ideal.span {p}) ∧ ‖normN p‖ ≤ 5/4 * (n : ℝ)^dK := by
     rw [normN,Complex.norm_natCast]
     exact ⟨(A.bounds n p h).1,(A.bounds n p h).2.2⟩
-  obtain ⟨D,hD,ht⟩ := A.lower.dyadic_mass_interval (by norm_num : (0 : ℝ) < 5/4) hp zero_lt_one
+  obtain ⟨D,hD,ht⟩ := A.lower.dyadic_mass_interval (by norm_num : (0 : ℝ) < 5/4) hp hz
   obtain ⟨N,hN⟩ := eventually_atTop.1 ht
   refine ⟨D,N,hD,?_⟩
   intro E t hE ht
@@ -66,6 +72,27 @@ theorem BallSupply.range_mass :
       (Finset.mem_Ico.mp hi).2.trans_le (Nat.mul_le_mul_right t hE)⟩
   · unfold realMass
     exact Finset.sum_nonneg (fun p _ => by positivity)
+
+theorem BallSupply.range_mass :
+    ∃ D N : ℕ, 1 < D ∧ ∀ E t, D ≤ E → N ≤ t → 1 ≤ realMass (dyadicRange A.T E t) :=
+  A.large_range_mass zero_lt_one
+
+/-- These predicates involve the two late intervals alone. They are
+fixed before the initial length is changed even once. -/
+structure BallSupply.LateRanges (D t u : ℕ) : Prop where
+  wide : 1 < D
+  separated : D*t ≤ u
+  left : 1 ≤ realMass (dyadicRange A.T D t)
+  right : 1 ≤ realMass (dyadicRange A.T D u)
+
+theorem BallSupply.late_ranges :
+    ∃ D₀ N : ℕ, 1 < D₀ ∧ ∀ D t u : ℕ, D₀ ≤ D → N ≤ t → D*t ≤ u → A.LateRanges D t u := by
+  obtain ⟨D₀,N,hD₀,h⟩ := A.range_mass
+  refine ⟨D₀,N,hD₀,?_⟩
+  intro D t u hD ht hu
+  have hd := hD₀.trans_le hD
+  have htu := (Nat.le_mul_of_pos_left t hd.le).trans hu
+  exact ⟨hd,hu,h D t hD ht,h D u hD (ht.trans htu)⟩
 
 theorem BallSupply.full_threshold {e : ℝ} (he : 0 < e) (G : ℝ) :
     ∀ᶠ i : ℕ in atTop, (A.T (2^i)).Nonempty ∧

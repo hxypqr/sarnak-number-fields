@@ -86,8 +86,8 @@ def PrefixScheme.pick (n : ℕ) : Y → S.codes.J n := by
 theorem PrefixScheme.read_words (n : ℕ) :
     ∀ᵐ y ∂(L.law (S.codes.P n) : Measure Y), ∀ x ∈ cube e (S.codes.P n),
       S.codes.f n (S.pick n y) x = S.observation n (timedShift e x y) := by
-  letI := S.finite n
-  letI := S.inh n
+  let _ := S.finite n
+  let _ := S.inh n
   exact (S.B n).word_eq (L.samples (S.P n)) (S.decode n)
 
 set_option maxHeartbeats 1200000 in
@@ -95,7 +95,7 @@ theorem PrefixScheme.source_mean (hR : Tendsto R (U : Filter ℕ) atTop)
     {μ : Measure (TimedOrbit K)} [IsFiniteMeasure μ]
     (hμ : TimedSamples e (closedBall 0 (3*L.B)) R (U : Filter ℕ) μ) :
     Tendsto (fun n => sourceMean e (A.T (S.codes.P n)) μ (S.observation n)) atTop (𝓝 0) := by
-  letI := S.finite
+  let _ := S.finite
   let hb := (convex_closedBall (0 : V) (3*L.B)).addHaar_frontier volume
   have hs := hμ.stationary isBounded_closedBall hb hR
   refine prefix_source_limit S.D (fun n => A.T (S.P n)) S.available hμ hb hR
@@ -106,7 +106,7 @@ theorem PrefixScheme.source_mean (hR : Tendsto R (U : Filter ℕ) atTop)
   · have ht := S.variance.const_mul (μ.real Set.univ)
     rw [mul_zero] at ht
     refine ht.congr' (Eventually.of_forall fun n => ?_)
-    letI := (S.B n).residue
+    let _ := (S.B n).residue
     exact ((S.B n).W.defect_eq (S.B n).ne (S.B n).le hμ hs).symm
 
 end SarnakK.OrdinaryLaw

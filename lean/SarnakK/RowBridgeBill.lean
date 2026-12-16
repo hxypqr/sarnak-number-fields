@@ -52,7 +52,7 @@ theorem common_sites (e : Coordinates K) (hq : q ≠ ⊥)
   dsimp only
   rw [common_mark_fit,markedError,sampledWeight_shift,alignWord_shift e hm a v E hv _ hy,
     mul_assoc]
-  <;> rfl
+  rfl
 
 set_option maxHeartbeats 800000 in
 theorem bill_identity (e : Coordinates K) (hq : q ≠ ⊥)

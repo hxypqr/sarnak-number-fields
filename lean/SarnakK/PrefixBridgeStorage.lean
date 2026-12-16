@@ -58,7 +58,7 @@ def PrefixStorage.cards : PrefixCards D where
     unfold WindowCode
     infer_instance
   hasCode i := by
-    letI := B.hasCode i
+    let _ := B.hasCode i
     exact ⟨⟨⟨_,tile_position e (B.pos i) 0⟩,fun _ => Classical.choice (B.hasCode i)⟩⟩
   f i := windowWord e (B.pos i) (D.d i) B.M (B.f i)
   bound i := windowWord_bound e (B.pos i) (D.d i) B.M (B.bound i)
@@ -80,8 +80,8 @@ def PrefixStorage.cost : ℝ :=
     (tiles e (B.M + 1)).card * Real.log (Fintype.card (B.J i)))
 
 theorem PrefixStorage.cost_eq : B.cards.book.cost = B.cost := by
-  letI := B.codes
-  letI := B.hasCode
+  let _ := B.codes
+  let _ := B.hasCode
   change Real.log (Ideal.absNorm B.q) +
     (∑ i, Real.log (Fintype.card (WindowCode e (B.H i) B.M (B.J i)))) = _
   unfold cost

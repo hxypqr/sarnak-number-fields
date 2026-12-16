@@ -1,6 +1,6 @@
 module
 
-public import SarnakK.SeedRows
+public import SarnakK.SeedIntegrable
 public import SarnakK.ConditionalWords
 public import SarnakK.LawEntropyTimed
 
@@ -57,7 +57,6 @@ theorem seed_dictionary (hμ : 0 < μ.real Set.univ)
     {q : Ideal (𝓞 K)} (hq : q ≠ ⊥) (W : (𝓞 K ⧸ q) → ℝ)
     (hrows : ∀ᵐ y ∂μ, (r (t y)).matches (fun i => (a i : K))
       (fun i => W (readIdeal e q hq y.2 + Ideal.Quotient.mk q (a i))))
-    (hi : Integrable (fun y => (r (t y)).loss (seedBit y) (fun i => prediction μ i y)) μ)
     {δ : ℝ} (hδ : (∫ y, (r (t y)).loss (seedBit y) (fun i => prediction μ i y)
       ∂unitMass μ) ≤ δ) :
     ∃ D : Finset (I → ℝ), D.Nonempty ∧
@@ -68,6 +67,9 @@ theorem seed_dictionary (hμ : 0 < μ.real Set.univ)
         (∫ y, 𝔼 i, W (readIdeal e q hq y.2 + Ideal.Quotient.mk q (a i)) *
           (prediction μ (a i : K) y - g y i)^2 ∂unitMass μ) ≤ 2 * δ + 4 * E := by
   let _ := unitMass_prob hμ
+  have hi : Integrable (fun y => (r (t y)).loss (seedBit y) (fun i => prediction μ i y)) μ :=
+    loss_integrable r ht (fun i _ => measurable_seedBit i) (fun y i => prediction μ i y)
+      (fun _ => integrable_condExp) (prediction_integrable_sq μ)
   let b (i : I) := (a i : K)
   have hb : Function.Injective b := (IsFractionRing.injective (𝓞 K) K).comp ha
   obtain ⟨D,hn,hc,hbd,v,hv,hd,herr⟩ := initial_dictionary r hJ hθ h1 hU hs he hw hsize hE hm

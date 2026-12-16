@@ -1540,3 +1540,41 @@ must still be read to see their mathematical hypotheses.
   The integer declarations are not imported as number-field results.
 * This Lean extension was developed with Codex. The [Apache-2.0 license](LICENSE)
   in this directory covers the code here.
+
+## The source-window reduction
+
+The build at [4692c35](https://github.com/hxypqr/sarnak-number-fields/commit/4692c35a871753a04b9225c86143fae154bddcb5)
+passed [CI and the audit](https://github.com/hxypqr/sarnak-number-fields/actions/runs/49724522788)
+for 2,501 declarations. The audit checks the proof of each implication.
+Its hypotheses remain explicit.
+
+[Hecke.both_of_cofinal_inverse](SarnakK/WaveRestriction.lean)
+concludes `Theorem12 K ∧ Theorem11 K` from six inputs. Three describe
+specializations of external results. They are stated as propositions.
+
+* The one-dimensional interval inverse theorem for a fixed family of
+  witnesses at a cofinal set of orders. [InverseOrders](SarnakK/InverseOrders.lean)
+  supplies the order comparison.
+* The prime element asymptotic [MitsuiBalls](SarnakK/PrimeBall.lean)
+  for every fixed ball, counting every generator in its dilation.
+* The fixed-class linear forms estimates [CentredCounts](SarnakK/CentredVolume.lean)
+  including a two-copy count used for a single form.
+
+The other three inputs require internal work under the zero-free hypothesis.
+
+* [BallSupply.WaveCells](SarnakK/HeckeBridgeWaves.lean) asks for a tower
+  of tests on biased cells, including terminal cancellation and rounded
+  lifts for bounded-cost combinations at intermediate levels.
+* [PrefixRecovery](SarnakK/PrefixBridgeRecovery.lean) asks for dictionaries
+  with a common observation and controlled prefix errors. [SourceRecovery](SarnakK/SourceRecovery.lean)
+  uses one source window of radius 3B. [SourceEstimate](SarnakK/SourceEstimate.lean)
+  converts the mean error over prime labels into the marked error.
+* [FiniteWeightedSigns](SarnakK/SignBridgeWindow.lean) asks for a finite
+  arithmetic estimate allowing a different test at each centre.
+
+The [initial dictionary](SarnakK/SeedLaw.lean) is one step toward the
+second input. A finite record, its decoding rule and a truncation error
+bound give a measurably selected word on the ordinary law.
+[SeedTruncation](SarnakK/SeedTruncation.lean) retains the original
+divisor count. The construction at the required scales and its iteration
+through the entropy and observation steps still have to be established.
