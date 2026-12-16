@@ -757,7 +757,7 @@ to prove short-box cancellation would reverse a dependency.
 | --- | --- | --- |
 | [Minimax.ordinary_of_native](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Minimax/Endpoint.lean), [LocalUniformity.shift_of_native](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Paper/Transfer.lean) | [both_of_separated_and_windows](SarnakK/WindowRecovery.lean) | Conditional composition. Both arithmetic inputs remain explicit. |
 | [Direct.exists_native_inverse](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Direct/Inverse.lean) | [IntervalInverse](SarnakK/DigitInverse.lean) | The test family and interval result are parameters. Coding, cube counts and pullback are proved. |
-| [Ladder.theta_of_grh](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Ladder/ThetaGRH.lean), [Terminal.terminal_estimate](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Terminal/Proof.lean) | [SparseSeparatedTests](SarnakK/SeparatedTests.lean) | Extraction and separation of centres proved. The numerical estimates from Hecke data and the marked terminal argument remain open. |
+| [Ladder.theta_of_grh](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Ladder/ThetaGRH.lean), [Terminal.terminal_estimate](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Terminal/Proof.lean) | [SparseSeparatedTests](SarnakK/SeparatedTests.lean) | Extraction and separation of centres proved. One lowering step is proved in [DyadicGain](SarnakK/DyadicGain.lean). Iteration, uniform estimates for the terminal ranges and the marked terminal argument remain open. |
 | [Law.I_substitute](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Swap.lean), [Law.exists_fit_away](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Omit.lean) | [SwapOrbit](SarnakK/SwapOrbit.lean), [SwapSupply](SarnakK/SwapSupply.lean), [SwapVisible](SarnakK/SwapVisible.lean) | Finite change of variables, prime pairs, and a conditional approximation by exterior observations. The actual limit-law slices still need to be constructed. |
 | [Law.Fit.weighted_products](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Law/Products.lean) | [conditional_products_of_approx](SarnakK/ExteriorLimit.lean) | Proved on a finite measure space with exterior approximations. No independence of the signs is assumed. |
 | [Prefix.common_band and ordinary_recovery](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Prefix/Ordinary.lean) | [RowFrame](SarnakK/OrdinaryRows.lean), [OrdinaryObservation](SarnakK/OrdinaryObservation.lean) | Observation bounds are proved. Constructing the two compatible dictionaries and choosing the final prime band remain open. |
@@ -1134,7 +1134,51 @@ sign to one harmonic pairing. On a small box the new test is either
 zero or part of a single original test.
 [HarmonicMarkTransfer](SarnakK/HarmonicMarkTransfer.lean) inserts two
 prime marks and selects a group of primes that retains the correlation.
-The two harmonic mean-square bounds on the marks remain inputs.
+[SmallMarkTransfer](SarnakK/SmallMarkTransfer.lean) proves both required
+second-moment bounds under explicit norm, mass and distinctness
+conditions. [BoxResidue](SarnakK/BoxResidue.lean) sandwiches the count
+in a translated cube between two volumes divided by the index.
+[BoxMarkCounts](SarnakK/BoxMarkCounts.lean) applies the bound to one or
+two prime ideals. [MarkSquare](SarnakK/MarkSquare.lean) expands the
+square and separates the diagonal terms. Positivity permits bounding
+the harmonic moment on an annulus by a sum over a larger cube in
+[AnnulusMoment](SarnakK/AnnulusMoment.lean). The resulting estimate in
+[AnnulusMarkSquare](SarnakK/AnnulusMarkSquare.lean) is uniform over
+the prime lists once the tolerance is fixed. The proof of [dyadic_gain](SarnakK/DyadicGain.lean) chooses
+two bands of prime elements. [DyadicMass](SarnakK/DyadicMass.lean)
+uses a lower count at each scale to build up enough reciprocal
+mass. [DyadicDisjoint](SarnakK/DyadicDisjoint.lean) keeps the ideals
+distinct across the union and [DyadicIndices](SarnakK/DyadicIndices.lean)
+places the bands at powers of the short side. The second mark remains
+close to one on all the smaller annuli involved in
+[DyadicTransfer](SarnakK/DyadicTransfer.lean). The zero values created
+by failed divisibility in the definition of `quotient` are accounted for in
+[DyadicSupport](SarnakK/DyadicSupport.lean).
+[LowerCancellation](SarnakK/LowerCancellation.lean) bounds the
+second moment of a lowered test from below. [RemoveLastMark](SarnakK/RemoveLastMark.lean)
+controls the change in the pairing upon discarding the final mark.
+[OrderedLevels](SarnakK/OrderedLevels.lean) iterates the exact lowering
+identity at any fixed height and permits selection of the second prime
+box after fixing the terminal test. [TotalPair](SarnakK/TotalPair.lean)
+proves the support-independent lowering and linearity identities for
+finitely supported tests.
+
+In degree $d$, if the local correlation exceeds $\rho$ on a separated
+family of size at least $\delta(X/H)^d$, the new real pairing is at least
+$\rho\delta/(8L^d)$. Here $L$ is the original annulus parameter. The
+family of prime generators is supplied by
+[hecke_dyadic_gain](SarnakK/PrimeBias.lean) under the same analytic
+hypotheses as the prime exchanges. For every fixed integer $k\ge 1$
+the selected prime scale $P=2^i$ satisfies
+$P^k \le H < (2P)^{kD^2}$ for a fixed $D>1$ chosen before $k$.
+The separation constant is chosen before $\delta$.
+
+[LoweredDecay](SarnakK/LoweredDecay.lean) gives a sufficient upper bound
+for these pairings. The proof of `both_of_lowered_and_windows` reduces
+the two goals to this bound with a suitable prime family, the interval
+inverse statement and the ordinary window construction. Proving the
+bound, including the remaining propagation and terminal estimates,
+and constructing the windows remain open.
 
 ### Stationarity and the exterior observations
 
@@ -1144,8 +1188,33 @@ residue calculation. [WindowConstruction](SarnakK/WindowConstruction.lean)
 pulls back exterior conditional expectations under reindexing and under
 a weighted restriction to a visible slice. Its construction
 `ExteriorWindow.ofStationary` propagates the approximation at the
-origin to the other sites. Existence of the limit law with the required
-slice maps and the joint resampling estimate are still open.
+origin to the other sites.
+
+[CompactOrbit](SarnakK/CompactOrbit.lean) retains all field-indexed
+signs and the integral coordinates modulo every positive integer.
+[EmpiricalWindow](SarnakK/EmpiricalWindow.lean) weights each sample in
+a fixed Jordan region by the reciprocal of the dilation volume.
+[EmpiricalLimit](SarnakK/EmpiricalLimit.lean) uses compactness of the
+space of finite measures of bounded mass. It works with any ultrafilter
+refining the tails of the sequence. No division by the volume or point
+count is necessary. [StationaryLimit](SarnakK/StationaryLimit.lean)
+gives invariance under every integral shift.
+
+[CompactLimit](SarnakK/CompactLimit.lean) identifies the moments of the
+sampled law with the limits of the actual averages.
+[LimitSigns](SarnakK/LimitSigns.lean) shows that almost surely every
+sign has absolute value one. [CompactResidues](SarnakK/CompactResidues.lean)
+proves uniformity of each finite residue marginal.
+[SampledWindow](SarnakK/SampledWindow.lean) extracts the approximation
+along ordinary indices when the conditional expectation at the origin
+can be approximated with each other site omitted.
+
+This compact model has integrated out the time variable on a fixed
+region. [EmpiricalRecovery](SarnakK/EmpiricalRecovery.lean) gives a
+sufficient condition for the window input on this model. Proving
+`OriginApprox` and the joint comparison to the mixed prime rows
+in `SampledRows` remains open. A proof using the time-resolved law
+instead would also need the compatible dilation slices.
 
 ## Open obligations
 

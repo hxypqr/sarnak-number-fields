@@ -104,10 +104,19 @@ the weight. Their constants may depend on the weight and character.
 in a nontrivial residue character and the angular frequency under
 explicit modulus and growth restrictions. [Prime exchanges](./lean/SarnakK/PrimeExchanges.lean)
 uses positivity of the untwisted main term to choose prime generators
-with distinct ideals near the identity. The [short-box argument](./lean/SarnakK/HarmonicMarkTransfer.lean)
-selects a group of prime marks assuming two mean-square estimates.
+with distinct ideals near the identity. The [short-box argument](./lean/SarnakK/SmallMarkTransfer.lean)
+selects a group of prime marks after proving the two mean-square bounds
+under norm, mass and distinctness conditions.
+[Dyadic lowering](./lean/SarnakK/PrimeBias.lean) uses the prime generators
+above to transfer a positive density of separated correlations to a
+single smaller scale. [The needed upper estimate](./lean/SarnakK/LoweredDecay.lean)
+for the lowered correlations remains open.
 [The window construction](./lean/SarnakK/WindowConstruction.lean) propagates
 an exterior approximation at the origin in a stationary law.
+[CompactLimit](./lean/SarnakK/CompactLimit.lean) constructs a stationary
+weak limit on a fixed region and identifies its finite sign moments.
+[SampledRows](./lean/SarnakK/EmpiricalRecovery.lean) describes the remaining
+exterior approximation and comparison to sampled prime rows in this model.
 
 The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.
