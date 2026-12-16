@@ -23,7 +23,7 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "Y" => TimedOrbit K
 variable {a : 𝓞 K}
 
-private theorem undo_sign_bound (a : 𝓞 K) (y : Y) (r : K) :
+theorem undo_sign_bound (a : 𝓞 K) (y : Y) (r : K) :
     |weight .liouville a * readSign (r * (a : K)) y.2| ≤ 1 := by
   rw [abs_mul]
   exact (mul_le_of_le_one_left (abs_nonneg _) (abs_weight_le_one .liouville a)).trans

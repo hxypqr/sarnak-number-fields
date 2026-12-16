@@ -50,8 +50,11 @@ theorem ConditionalAlignment.aligned {e : Coordinates K} {Q : BallSupply K}
     (fun P hp _ p ht _ hmul => dyadic_mem_annulus_of_mul hp (zero_lt_one.trans hL)
       (Q.scaled P p ht) hmul) hH
   filter_upwards [hmodel,hscore] with P hm hs
-  filter_upwards [hm,hs] with X hm' hs' z hz
-  exact ConditionalSteps.descent (hm' z hz) hs'
+  filter_upwards [hm,hs] with X hm' hs' A z hz
+  have hrow := hm' z hz
+  unfold conditionalClass at hrow
+  unfold alignedBands
+  exact hrow.descent hs'
 
 def ConditionalSigns (K : Type) [Field K] [NumberField K]
     (W : ℕ → Set (ℤ → ℂ)) : Prop :=

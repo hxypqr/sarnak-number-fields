@@ -43,7 +43,7 @@ theorem GramAlignment.conditional {e : Coordinates K} {Q : BallSupply K}
   obtain ⟨j,L,c,H,hL,hc,hH,hm⟩ := h δ hδ m ε hε
   refine ⟨j,L,c,H,hL,hc,hH,?_⟩
   filter_upwards [hm] with P hp
-  filter_upwards [hp] with X hx z hz
+  filter_upwards [hp] with X hx A z hz
   have hg := hx z hz
   unfold gramClass at hg
   unfold conditionalClass

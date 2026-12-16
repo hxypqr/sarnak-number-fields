@@ -45,7 +45,7 @@ theorem jump_parameters {δ M T c G : ℝ}
   obtain ⟨hu,hl⟩ := lt_min_iff.mp he'
   have hc : 0 < residualCost c 1 m := by unfold residualCost; positivity
   refine ⟨⟨m,ε,e,ε / residualCost c 1 m,hε,he,by positivity,h₁.le,?_,?_,
-    (lt_div_iff₀ (half_pos hd)).mp hm,hu.le,?_,?_⟩⟩
+    (div_lt_iff₀ (half_pos hd)).mp hm,hu.le,?_,?_⟩⟩
   · change 4 * ε ≤ d
     linarith only [h₂]
   · rw [mul_comm]

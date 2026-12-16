@@ -52,7 +52,7 @@ theorem seedRead_measurable (e : Coordinates K) (hp : p ≠ 0)
 theorem seedRead_bound (e : Coordinates K) (hp : p ≠ 0)
     {f : D × (↥J → ℝ) → ℝ} (hf : ∀ u, |f u| ≤ 1) (y : Y) : |seedRead e hp f y| ≤ 1 := by
   rw [seedRead,abs_mul]
-  exact mul_le_one₀ (abs_weight_le_one _ _) (abs_nonneg _) (hf _)
+  exact (mul_le_of_le_one_left (abs_nonneg _) (abs_weight_le_one _ _)).trans (hf _)
 
 theorem TimedSamples.seedRead_dilate (h : TimedSamples e Ω R l μ)
     (hp : p ≠ 0) (f : D × (↥J → ℝ) → ℝ) :

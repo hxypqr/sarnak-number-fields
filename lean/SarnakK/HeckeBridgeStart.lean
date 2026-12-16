@@ -112,7 +112,7 @@ theorem BallSupply.start_product (e : Coordinates K) {L ρ : ℝ}
     apply le_of_eq
     unfold v
     rw [mul_pow]
-    field_simp <;> ring
+    field_simp; ring
   rw [totalPair_eq _ _ _ _ _ hout]
   refine le_trans ?_ hm
   change v ≤ a - (2 * ε * B + ε^2)

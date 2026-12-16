@@ -61,8 +61,9 @@ theorem BallSupply.dyadic_lower :
   exact ⟨(A.bounds n p hp).1,(A.bounds n p hp).2.2⟩
 
 set_option maxHeartbeats 1200000 in
-theorem BallSupply.select_cell {ξ M u : ℝ} (hξ : 0 < ξ) (hm : 0 < M) (hu : 0 < u) :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ i : ℕ in atTop,
+theorem BallSupply.select_cell_after :
+    ∃ N₀ : ℕ, ∀ ξ M u : ℝ, 0 < ξ → 0 < M → 0 < u →
+    ∃ c : ℝ, 0 < c ∧ ∀ i : ℕ, N₀ ≤ i →
     ∀ (L X : ℝ), 0 < L → ∀ (Q : Finset (𝓞 K)), (∀ q ∈ Q, Prime (Ideal.span {q})) →
       (∀ p ∈ A.T (2^i), ∀ q ∈ Q, Ideal.span {q} ≠ Ideal.span {p}) →
       let S := annulus K (4 * L) (X / ((2^i : ℕ) : ℝ))
@@ -71,12 +72,16 @@ theorem BallSupply.select_cell {ξ M u : ℝ} (hξ : 0 < ξ) (hm : 0 < M) (hu : 
       ∀ F : Test, (∀ n, ‖F n‖ ≤ 1) → (∀ n ∉ annulus K (2 * L) X, F n = 0) →
       2 * u ≤ totalPair (A.T (2^i)) Q 1 F →
         ∃ P, A.Cell i ξ c P ∧ u < totalPair P Q 1 F := by
-  obtain ⟨N,hN,g,hg⟩ := A.cell_cover hξ
   obtain ⟨a,ha,hcount⟩ := A.dyadic_lower
+  obtain ⟨N₀,hN₀⟩ := eventually_atTop.1 hcount
+  refine ⟨N₀,?_⟩
+  intro ξ M u hξ hm hu
+  obtain ⟨N,hN,g,hg⟩ := A.cell_cover hξ
   let B := 2 * (M + 1) * M
   have hB : 0 < B := by unfold B; positivity
   refine ⟨u * a / ((N : ℝ) * B),by positivity,?_⟩
-  filter_upwards [hcount] with i hi
+  intro i h₀
+  have hi := hN₀ i h₀
   intro L X hL Q hq hd S hone herr F hF hout hbig
   let n := (2 : ℕ)^i
   let f (p : 𝓞 K) := g ((n : ℝ)⁻¹ • arch K p)
@@ -114,5 +119,20 @@ theorem BallSupply.select_cell {ξ M u : ℝ} (hξ : 0 < ξ) (hm : 0 < M) (hu : 
     obtain ⟨hmem,heq⟩ := Finset.mem_filter.mp h
     rw [← heq]
     exact ((hg n).2 p hmem).2
+
+set_option maxHeartbeats 1200000 in
+theorem BallSupply.select_cell {ξ M u : ℝ} (hξ : 0 < ξ) (hm : 0 < M) (hu : 0 < u) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ i : ℕ in atTop,
+    ∀ (L X : ℝ), 0 < L → ∀ (Q : Finset (𝓞 K)), (∀ q ∈ Q, Prime (Ideal.span {q})) →
+      (∀ p ∈ A.T (2^i), ∀ q ∈ Q, Ideal.span {q} ≠ Ideal.span {p}) →
+      let S := annulus K (4 * L) (X / ((2^i : ℕ) : ℝ))
+      harmonicMoment S (fun _ => 1) ≤ M ^ 2 →
+      harmonicMoment S (fun n => orderedMass Q 1 n - 1) ≤ 1 →
+      ∀ F : Test, (∀ n, ‖F n‖ ≤ 1) → (∀ n ∉ annulus K (2 * L) X, F n = 0) →
+      2 * u ≤ totalPair (A.T (2^i)) Q 1 F →
+        ∃ P, A.Cell i ξ c P ∧ u < totalPair P Q 1 F := by
+  obtain ⟨N,hN⟩ := A.select_cell_after
+  obtain ⟨c,hc,h⟩ := hN ξ M u hξ hm hu
+  exact ⟨c,hc,eventually_atTop.2 ⟨N,h⟩⟩
 
 end SarnakK.Hecke
