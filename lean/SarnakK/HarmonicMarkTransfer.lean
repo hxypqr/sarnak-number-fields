@@ -56,7 +56,7 @@ theorem annulus_harmonic_bound (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
     _ = ((annulus K L X).card : ℝ) / (X / L) ^ d := by
       rw [Finset.sum_const, nsmul_eq_mul, ← mul_div_assoc, mul_one]
     _ ≤ C * X ^ d / (X / L) ^ d := div_le_div_of_nonneg_right hcard (by positivity)
-    _ = _ := by rw [div_pow]; field_simp <;> ring
+    _ = _ := by rw [div_pow]; field_simp
 
 private theorem harmonic_cauchy (S : Finset (𝓞 K)) (f g : 𝓞 K → ℂ)
     {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
@@ -151,7 +151,8 @@ theorem weightedMark_mul (Q : Finset (𝓞 K)) (a : 𝓞 K → ℝ)
 def realMass (P : Finset (𝓞 K)) : ℝ := ∑ p ∈ P, 1 / ‖normN p‖
 
 theorem realMass_cast (P : Finset (𝓞 K)) : (realMass P : ℂ) = mass P := by
-  simp [realMass, mass, normN]
+  simp only [realMass, mass, normN, Complex.norm_natCast, Complex.ofReal_sum,
+    Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_natCast]
 
 theorem realMass_pos {P : Finset (𝓞 K)} (hne : P.Nonempty)
     (hp : ∀ p ∈ P, Prime (Ideal.span {p})) : 0 < realMass P := by
@@ -200,7 +201,7 @@ private theorem first_level_sum (S P : Finset (𝓞 K)) (W F : 𝓞 K → ℂ)
     simp only [orderedMass, Finset.mul_sum]
     refine Finset.sum_congr rfl fun p _ => ?_
     by_cases hpn : p ∣ n
-    · rw [if_pos hpn, if_pos hpn, mul_div_cancel₀ _ (mass_nonzero hne hp)]
+    · rw [ite_eq_left hpn, ite_eq_left hpn, mul_div_cancel₀ _ (mass_nonzero hne hp)]
     · simp [hpn]
   rw [realMass_cast, harmonic, Finset.mul_sum]
   refine Finset.sum_congr rfl fun n _ => ?_

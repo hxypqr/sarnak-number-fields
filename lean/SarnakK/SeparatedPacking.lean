@@ -317,7 +317,7 @@ theorem separated_harmonic_packing (e : Coordinates K) {L : ℝ} (hL : 1 < L)
         (hslide _ hy _ hi) fun φ => (hbj i hi φ).trans ?_
       apply le_of_eq
       unfold q
-      field_simp <;> ring
+      field_simp
     have hf := freeze y.val (w y).val (w y).property.2 herr
     have hc : (0 : ℝ) < U.card := by
       unfold U

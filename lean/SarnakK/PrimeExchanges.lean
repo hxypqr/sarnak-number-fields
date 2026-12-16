@@ -90,7 +90,6 @@ theorem prime_exchanges (H : Hypothesis K) (hc : NormAlternative K)
   have hf : Tendsto (fun Q : ℝ => F Q / ((Q ^ dK : ℝ) : ℂ)) atTop (𝓝 m) := by
     refine normalized_prime_limit (F := F) hx (c := c) (δ := 1/10) (by norm_num) ?_
     filter_upwards [he] with Q hq
-    change Real.log (Q ^ dK) / Q ^ dK * ‖F Q - ((Q ^ dK : ℝ) : ℂ) * m‖ ≤ _
     unfold m
     rw [← mul_div_assoc]
     exact hq

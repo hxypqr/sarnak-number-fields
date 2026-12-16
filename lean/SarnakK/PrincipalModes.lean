@@ -30,6 +30,7 @@ theorem one_residue_unit (x : 𝓞 K) : IsUnit (reduceLabel K 1 x) := by
   rw [he,map_one]
   exact isUnit_one
 
+omit [NumberField K] in
 theorem one_residue (x : 𝓞 K) :
     (1 : MulChar (labelRing K 1) ℂ) (reduceLabel K 1 x) = 1 :=
   MulChar.one_apply (one_residue_unit x)
