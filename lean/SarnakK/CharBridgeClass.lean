@@ -50,7 +50,7 @@ theorem ClassMap.signed_class_bound (L : ClassMap K) (H : Hypothesis K) :
       ∃ D : ∀ ψ : ClassChar K, Regularized (L.twist χ ψ),
       ∀ {B T C : ℝ}, 1 ≤ B → 1 ≤ T → 0 ≤ C →
       (∀ ψ, DiskGrowth (D ψ) B T C) →
-      ∀ q : Ideal (𝓞 K), q ≠ ⊥ → ∀ {X r R : ℝ}, 1 ≤ X → 0 < r →
+      ∀ q : Ideal (𝓞 K), q ≠ ⊥ → ∀ {X r R : ℝ}, 0 < X → 0 < r →
       ∀ f : ℝ → ℂ, ContDiff ℝ ∞ f → (∀ x, f x ≠ 0 → x ∈ Icc r R) →
       ∀ c : ClassGroup (𝓞 K), Summable (signedClass q c χ f X) ∧
         ‖∑' J, signedClass q c χ f X J‖ ≤

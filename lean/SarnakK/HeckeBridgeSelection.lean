@@ -30,10 +30,17 @@ def CrossDiscrepancy (S : Fin 4 → Finset (𝓞 K)) (U : Fin 4 → ℕ → Fins
     twoMarkError (S a) (U a i) (U a j) Z ≤ η ∧
     oneMarkError (S a) (U a i) Z ≤ η ∧ oneMarkError (S a) (U a j) Z ≤ η
 
-set_option maxHeartbeats 1900000 in
-theorem BallSupply.remove_bands (H : BallSupply K) (hr : H.r ≤ A.r)
-    (e : Coordinates K) {L τ : ℝ} (hL : 1 < L) (hτ : 0 < τ) :
-    ∃ D₀ N : ℕ, 1 < D₀ ∧ ∃ Y η : ℝ, 0 < η ∧
+def BallSupply.BandBudget (A : BallSupply K) (C F τ δ : ℝ) (D N : ℕ) : Prop :=
+    ∀ n b ℓ : ℕ, N ≤ n → D*n ≤ b → 2*ℓ ≤ n →
+    ∀ j : Fin 4 → ℕ → ℕ, (∀ a, ∀ i ∈ Finset.Ico n b, j a i ∈ ({i,i-ℓ} : Finset ℕ)) →
+    let s := Finset.Ico n b
+    let U := A.bands j
+    ∃ w : ℕ → ℝ, ∃ M : ℝ, (∀ i ∈ s, 0 ≤ w i) ∧
+      (∀ a, ∀ i ∈ s, 0 < realMass (U a i) ∧ realMass (U a i) ≤ 1 ∧ w i ≤ realMass (U a i)) ∧
+      (∀ a, ∑ i ∈ s, realMass (U a i) ≤ M) ∧
+      4 * (1 * ((C + δ * M) * F)) < (∑ i ∈ s, w i) * τ^2
+
+def BallSupply.BandRemoval (H : BallSupply K) (L τ Y η : ℝ) (D₀ N : ℕ) : Prop :=
     ∀ D n b ℓ t u : ℕ, A.LateRanges D t u → N ≤ n → D₀*n ≤ b → 2*ℓ ≤ n → b ≤ t →
     ∀ X : Fin 4 → ℝ, (∀ a, Y ≤ X a) → (∀ a, normCeiling K (D*u)^4 ≤ X a) →
     ∀ j : Fin 4 → ℕ → ℕ, (∀ a, ∀ i ∈ Finset.Ico n b, j a i ∈ ({i,i-ℓ} : Finset ℕ)) →
@@ -45,13 +52,19 @@ theorem BallSupply.remove_bands (H : BallSupply K) (hr : H.r ≤ A.r)
     (∀ a, ∀ i ∈ s, ∀ Z ∈ B a i, ∀ x, ‖Z x‖ ≤ 1) →
     CrossDiscrepancy S U s B η →
     ∃ i ∈ s, ∀ a, ∀ Z ∈ B a i,
-      |bandLoss (dyadicRange A.T D t) (dyadicRange A.T D u) (U a i) Z| ≤ τ := by
+      |bandLoss (dyadicRange A.T D t) (dyadicRange A.T D u) (U a i) Z| ≤ τ
+
+set_option maxHeartbeats 1900000 in
+theorem BallSupply.removal_constants (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
+    ∃ C F Y : ℝ, 0 < C ∧ 0 < F ∧ ∀ H : BallSupply K, H.r ≤ A.r →
+    ∀ {τ δ : ℝ} {D₁ N₁ : ℕ}, 0 < τ → 0 < δ → H.BandBudget C F τ δ D₁ N₁ →
+    A.BandRemoval H L τ Y (δ/3) D₁ N₁ := by
   obtain ⟨C,hC,hv⟩ := band_variance e hL
   obtain ⟨F,hF,hf⟩ := two_band_annulus e hL
   obtain ⟨Y,hY⟩ := eventually_atTop.1 (hv.and hf)
-  obtain ⟨D₁,N₁,hD₁,δ,hδ,hbudget⟩ := H.band_budget hC hF hτ
-  refine ⟨D₁,N₁,hD₁,Y,δ/3,by positivity,?_⟩
-  intro D n b ℓ t u hLate hn hb hℓ ht X hX hceil j hj s U S B hne hs hz herr
+  refine ⟨C,F,Y,hC,hF,?_⟩
+  intro H hr τ δ D₁ N₁ hτ hδ hbudget D n b ℓ t u hLate hn hb hℓ ht X
+    hX hceil j hj s U S B hne hs hz herr
   obtain ⟨hD,hu,hm',hm''⟩ := hLate
   have hd := hD.le
   have htu : t ≤ u := (Nat.le_mul_of_pos_left _ hd).trans hu
@@ -86,5 +99,25 @@ theorem BallSupply.remove_bands (H : BallSupply K) (hr : H.r ≤ A.r)
     obtain ⟨h₁,h₂,h₃⟩ := herr a i hi k hk hik Z hZ W hW
     refine (band_cross_bound (S a) (U a i) (U a k) Z W).trans ?_
     exact (add_le_add (add_le_add h₁ h₂) h₃).trans_eq (by ring)
+
+set_option maxHeartbeats 1900000 in
+theorem BallSupply.remove_bands (H : BallSupply K) (hr : H.r ≤ A.r)
+    (e : Coordinates K) {L τ : ℝ} (hL : 1 < L) (hτ : 0 < τ) :
+    ∃ D₀ N : ℕ, 1 < D₀ ∧ ∃ Y η : ℝ, 0 < η ∧
+    ∀ D n b ℓ t u : ℕ, A.LateRanges D t u → N ≤ n → D₀*n ≤ b → 2*ℓ ≤ n → b ≤ t →
+    ∀ X : Fin 4 → ℝ, (∀ a, Y ≤ X a) → (∀ a, normCeiling K (D*u)^4 ≤ X a) →
+    ∀ j : Fin 4 → ℕ → ℕ, (∀ a, ∀ i ∈ Finset.Ico n b, j a i ∈ ({i,i-ℓ} : Finset ℕ)) →
+    let s := Finset.Ico n b
+    let U := H.bands j
+    let S := fun a => annulus K L (X a)
+    ∀ B : Fin 4 → ℕ → Set Test, (∀ a i, (B a i).Nonempty) →
+    (∀ a, ∀ i ∈ s, ∀ Z ∈ B a i, ∀ x ∉ S a, Z x = 0) →
+    (∀ a, ∀ i ∈ s, ∀ Z ∈ B a i, ∀ x, ‖Z x‖ ≤ 1) →
+    CrossDiscrepancy S U s B η →
+    ∃ i ∈ s, ∀ a, ∀ Z ∈ B a i,
+      |bandLoss (dyadicRange A.T D t) (dyadicRange A.T D u) (U a i) Z| ≤ τ := by
+  obtain ⟨C,F,Y,hC,hF,h⟩ := A.removal_constants e hL
+  obtain ⟨D₁,N₁,hD₁,δ,hδ,hbudget⟩ := H.band_budget hC hF hτ
+  exact ⟨D₁,N₁,hD₁,Y,δ/3,by positivity,h H hr hτ hδ hbudget⟩
 
 end SarnakK.Hecke

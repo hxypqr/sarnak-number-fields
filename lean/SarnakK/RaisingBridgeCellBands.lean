@@ -21,13 +21,12 @@ local notation "dK" => Module.finrank ℚ K
 
 open Hecke
 
-theorem cell_bands (A : BallSupply K) {c : ℝ} (hc : 0 < c) :
-    ∃ V : ℝ, 0 < V ∧ ∀ᶠ i : ℕ in atTop, ∀ {ξ Y : ℝ} {P : Finset (𝓞 K)} {h : ℕ},
+theorem all_cell_bands (A : BallSupply K) :
+    ∀ᶠ i : ℕ in atTop, ∀ {c : ℝ}, 0 < c → ∀ {ξ Y : ℝ} {P : Finset (𝓞 K)} {h : ℕ},
       A.Cell i ξ c P → (∃ m : ℕ, h = 2^m) → gridRadius K i ≤ Y →
-      PrimeBand P i h 2 V Y := by
-  refine ⟨2/(c*(3/4)),by positivity,?_⟩
+      PrimeBand P i h 2 (2/(c*(3/4))) Y := by
   filter_upwards [A.dyadic_away,A.mass_product_bound] with i ha hm
-  intro ξ Y P h hcell hh hY
+  intro c hc ξ Y P h hcell hh hY
   refine ⟨hcell.2.1,hcell.prime,hcell.inj,hcell.comparable,?_,?_,?_,?_⟩
   · intro p hp
     exact mem_annulus.mpr (scaled_arch_bounds (by positivity) (A.scaled _ p (hcell.1 hp)))
@@ -47,5 +46,12 @@ theorem cell_bands (A : BallSupply K) {c : ℝ} (hc : 0 < c) :
   have h₁ := OrdinaryLaw.mass_pos (prime_sign (A.bounds _ p hp).1).1
   unfold OrdinaryLaw.mass at h₁ ⊢
   exact_mod_cast (Nat.cast_pos.mp h₁)
+
+theorem cell_bands (A : BallSupply K) {c : ℝ} (hc : 0 < c) :
+    ∃ V : ℝ, 0 < V ∧ ∀ᶠ i : ℕ in atTop, ∀ {ξ Y : ℝ} {P : Finset (𝓞 K)} {h : ℕ},
+      A.Cell i ξ c P → (∃ m : ℕ, h = 2^m) → gridRadius K i ≤ Y →
+      PrimeBand P i h 2 V Y := by
+  refine ⟨2/(c*(3/4)),by positivity,?_⟩
+  filter_upwards [all_cell_bands A] with i h using h hc
 
 end SarnakK.PrimeTransfer

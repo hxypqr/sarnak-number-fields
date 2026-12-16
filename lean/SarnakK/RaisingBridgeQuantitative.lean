@@ -77,7 +77,10 @@ theorem CutModel.tower_top_of_marked (model : CutModel e S) (h : TowerMarkedDeca
     ((Nat.cast_nonneg t).trans hy) (show (1:ℝ) ≤ towerSide i h (J-1) by exact_mod_cast ht'))
   have hwin := mark_window hB hJ (by unfold J; omega) hi hu' hh' hh hl hx
   have hmass := mark_mass hD (hc m) (by omega : 1 ≤ t) ((hu m).1.trans hU') hi hp hl
-  have hslide := ht m _ hlarge i u _ hwin P hp.1 hmass
+  have hradX := ((gridRadius_mono K hi₂.le).trans s.lower).trans
+    (le_mul_of_one_le_left ((Nat.cast_nonneg t).trans hy)
+      (show (1:ℝ) ≤ towerSide i h (J-1) by exact_mod_cast ht'))
+  have hslide := ht m _ hlarge i u _ hwin hradX P hp.1 hmass
   obtain ⟨hR,hr⟩ := hrad s.lower ht' hi₂.le hu₂.le
   exact hs (he m) hR ((hu m).2.trans (hU'.trans hy)) ht' hiu hp
     (hN₁ u (by omega)).1 hr hslide F hf

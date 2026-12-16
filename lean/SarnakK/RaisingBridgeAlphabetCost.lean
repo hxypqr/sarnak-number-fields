@@ -21,9 +21,11 @@ local notation "dK" => Module.finrank ℚ K
 
 open OrdinaryLaw Real
 
-theorem table_cost_bound (e : Coordinates K) (M : ℝ) (k l : ℕ)
+theorem table_cost_explicit (e : Coordinates K) (M : ℝ) (k l : ℕ)
     {B : ℝ} (hB : 0 ≤ B) :
-    ∃ F : ℝ, 0 < F ∧ ∀ {i h : ℕ} {P : Finset (𝓞 K)} {T : Type}
+    let A := ((tiles e (M+1)).card : ℝ)
+    let F := (dK:ℝ) + (dK*B + A*(1 + (l:ℝ)*k*B))
+    0 < F ∧ ∀ {i h : ℕ} {P : Finset (𝓞 K)} {T : Type}
       [Fintype T] [Nonempty T],
     0 < h → log h ≤ B*((i:ℝ)+1) → Fintype.card T ≤ h^k →
     P.Nonempty → (∀ p ∈ P, Prime (Ideal.span {p})) → P ⊆ annulus K 2 (2^i : ℕ) →
@@ -33,7 +35,7 @@ theorem table_cost_bound (e : Coordinates K) (M : ℝ) (k l : ℕ)
   let F := (dK:ℝ) + (dK*B + A*(1 + (l:ℝ)*k*B))
   have hd : 0 < dK := Module.finrank_pos
   have hA : 0 ≤ A := by unfold A; positivity
-  refine ⟨F,by unfold F; positivity,?_⟩
+  refine ⟨by positivity,?_⟩
   intro i h P T _ _ hh hlog hT hne hp hsub
   have hx : 1 ≤ (i:ℝ)+1 := le_add_of_nonneg_left (Nat.cast_nonneg _)
   have hx' := le_self_pow₀ hx (by decide : 2 ≠ 0)
@@ -53,5 +55,15 @@ theorem table_cost_bound (e : Coordinates K) (M : ℝ) (k l : ℕ)
       fun d _ => mul_le_mul_of_nonneg_left (hcost d) (primeWeight_nonneg _ _)
     _ = _ := by
       rw [← Finset.sum_mul,Finset.sum_coe_sort P (primeWeight P),primeWeight_sum hne hp,one_mul]
+
+theorem table_cost_bound (e : Coordinates K) (M : ℝ) (k l : ℕ)
+    {B : ℝ} (hB : 0 ≤ B) :
+    ∃ F : ℝ, 0 < F ∧ ∀ {i h : ℕ} {P : Finset (𝓞 K)} {T : Type}
+      [Fintype T] [Nonempty T],
+    0 < h → log h ≤ B*((i:ℝ)+1) → Fintype.card T ≤ h^k →
+    P.Nonempty → (∀ p ∈ P, Prime (Ideal.span {p})) → P ⊆ annulus K 2 (2^i : ℕ) →
+    (∑ d : ↥P, primeWeight P d.val * tableCost e h M (Fin (l*(i+1)) → T) d) ≤
+      F*((i:ℝ)+1)^2 :=
+  ⟨_,table_cost_explicit e M k l hB⟩
 
 end SarnakK.PrimeTransfer

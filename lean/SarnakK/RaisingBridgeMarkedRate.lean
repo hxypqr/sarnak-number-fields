@@ -28,7 +28,7 @@ def TowerMarkedDecay (A : BallSupply K) (e : Coordinates K)
     ∀ L : ℝ, 1 < L → ∀ k : ℕ → ℕ, TowerBound k →
     ∀ ε : ℕ → ℝ, (∀ m, 0 < ε m) → RealTowerBound (fun m => (ε m)⁻¹) →
     ∃ T : ℕ → ℕ, TowerBound T ∧ ∀ m : ℕ, ∀ X : ℝ, (T m : ℝ) ≤ X →
-    ∀ i u H : ℕ, MarkedWindow a b B J i u H X →
+    ∀ i u H : ℕ, MarkedWindow a b B J i u H X → gridRadius K i ≤ X →
       ∀ P ⊆ A.T (2^i), 1 ≤ (Real.log (Real.log X))^5 * realMass P →
         SlideBound e S (k m) (level P (orderedMass (A.T (2^u)) 1) J) L X H (ε m)
 

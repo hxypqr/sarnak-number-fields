@@ -34,10 +34,7 @@ theorem BallSupply.Dictionary.finite {A : BallSupply K} {S : Finset (𝓞 K)}
   intro X hX
   exact S.finite_toSet.subset fun x hx => Classical.byContradiction fun h' => hx (h.out X hX x h')
 
-set_option maxHeartbeats 1500000 in
-theorem BallSupply.remove_three (H : BallSupply K) (hr : H.r ≤ A.r)
-    (e : Coordinates K) {L τ : ℝ} (hL : 1 < L) (hτ : 0 < τ) :
-    ∃ D₀ N : ℕ, 1 < D₀ ∧ ∃ Y η : ℝ, 0 < η ∧
+def BallSupply.ThreeRemoval (H : BallSupply K) (L τ Y η : ℝ) (D₀ N : ℕ) : Prop :=
     ∀ D n b ℓ t u : ℕ, A.LateRanges D t u → N ≤ n → D₀*n ≤ b → 2*ℓ ≤ n → b ≤ t →
     ∀ X Z : ℝ, Y ≤ X → Y ≤ Z → normCeiling K (D*u)^4 ≤ X → normCeiling K (D*u)^4 ≤ Z →
     ∀ B B' : Set Test, H.Dictionary (annulus K L X) (Finset.Ico (n-ℓ) b) B η →
@@ -47,9 +44,12 @@ theorem BallSupply.remove_three (H : BallSupply K) (hr : H.r ≤ A.r)
     ∃ i ∈ Finset.Ico n b,
       (∀ W ∈ B, |bandLoss P Q (H.T (2^i)) W| ≤ τ) ∧
       (∀ W ∈ B, |bandLoss P Q (H.T (2^(i-ℓ))) W| ≤ τ) ∧
-      (∀ W ∈ B', |bandLoss P Q (H.T (2^i)) W| ≤ τ) := by
-  obtain ⟨D₀,N,hD₀,Y,η,hη,h⟩ := A.remove_bands H hr e hL hτ
-  refine ⟨D₀,N,hD₀,Y,η,hη,?_⟩
+      (∀ W ∈ B', |bandLoss P Q (H.T (2^i)) W| ≤ τ)
+
+set_option maxHeartbeats 1500000 in
+theorem BallSupply.BandRemoval.three {A H : BallSupply K} {L τ Y η : ℝ} {D₀ N : ℕ}
+    (h : A.BandRemoval H L τ Y η D₀ N) :
+    A.ThreeRemoval H L τ Y η D₀ N := by
   intro D n b ℓ t u hLate hn hb hℓ ht X Z hX hZ hx hz B B' hB hB' P Q
   let R (a : Fin 4) := if a.val < 2 then X else Z
   let F (a : Fin 4) := if a.val < 2 then B else B'
@@ -82,5 +82,23 @@ theorem BallSupply.remove_three (H : BallSupply K) (hr : H.r ≤ A.r)
     j hj (fun a _ => F a) (fun a _ => (hf a).ne) (fun a _ _ => (hf a).out)
     (fun a _ _ => (hf a).unit) hdisc
   exact ⟨i,hi,hr 0,hr 1,hr 2⟩
+
+set_option maxHeartbeats 1500000 in
+theorem BallSupply.remove_three (H : BallSupply K) (hr : H.r ≤ A.r)
+    (e : Coordinates K) {L τ : ℝ} (hL : 1 < L) (hτ : 0 < τ) :
+    ∃ D₀ N : ℕ, 1 < D₀ ∧ ∃ Y η : ℝ, 0 < η ∧
+    ∀ D n b ℓ t u : ℕ, A.LateRanges D t u → N ≤ n → D₀*n ≤ b → 2*ℓ ≤ n → b ≤ t →
+    ∀ X Z : ℝ, Y ≤ X → Y ≤ Z → normCeiling K (D*u)^4 ≤ X → normCeiling K (D*u)^4 ≤ Z →
+    ∀ B B' : Set Test, H.Dictionary (annulus K L X) (Finset.Ico (n-ℓ) b) B η →
+    H.Dictionary (annulus K L Z) (Finset.Ico (n-ℓ) b) B' η →
+    let P := dyadicRange A.T D t
+    let Q := dyadicRange A.T D u
+    ∃ i ∈ Finset.Ico n b,
+      (∀ W ∈ B, |bandLoss P Q (H.T (2^i)) W| ≤ τ) ∧
+      (∀ W ∈ B, |bandLoss P Q (H.T (2^(i-ℓ))) W| ≤ τ) ∧
+      (∀ W ∈ B', |bandLoss P Q (H.T (2^i)) W| ≤ τ) := by
+  obtain ⟨D₀,N,hD₀,Y,η,hη,h⟩ := A.remove_bands H hr e hL hτ
+  exact ⟨D₀,N,hD₀,Y,η,hη,BallSupply.BandRemoval.three (A := A) (H := H) (L := L)
+    (τ := τ) (Y := Y) (η := η) (D₀ := D₀) (N := N) h⟩
 
 end SarnakK.Hecke

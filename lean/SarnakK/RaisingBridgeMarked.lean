@@ -25,7 +25,7 @@ open Hecke
 def MarkedDecay (A : BallSupply K) (e : Coordinates K) (S : Set (𝓞 K → ℂ)) : Prop :=
   ∀ a : ℕ, 0 < a → ∃ b : ℕ, 1 < b ∧ ∀ B : ℕ, b ≤ B → ∀ J : ℕ, 2 ≤ J →
     ∀ k : ℕ, ∀ L ε : ℝ, 1 < L → 0 < ε →
-    ∀ᶠ X : ℝ in atTop, ∀ i u H : ℕ, MarkedWindow a b B J i u H X →
+    ∀ᶠ X : ℝ in atTop, ∀ i u H : ℕ, MarkedWindow a b B J i u H X → gridRadius K i ≤ X →
       ∀ P ⊆ A.T (2^i), 1 ≤ (Real.log (Real.log X))^5 * realMass P →
         SlideBound e S k (level P (orderedMass (A.T (2^u)) 1) J) L X H ε
 
@@ -58,8 +58,10 @@ theorem MarkedDecay.slides (h : MarkedDecay A e S) :
   have hy := (Real.exp_pos _).trans_le s.lower
   have hlarge := (s.large hD.le hX).trans (le_mul_of_one_le_left hy.le
     (show (1:ℝ) ≤ towerSide i h (J-1) by exact_mod_cast ht'))
+  have hradX := ((gridRadius_mono K hi₂.le).trans s.lower).trans
+    (le_mul_of_one_le_left hy.le (show (1:ℝ) ≤ towerSide i h (J-1) by exact_mod_cast ht'))
   exact hX₀ _ hlarge i u _ (mark_window hB hJ (by unfold J; omega) hi hu hh' hh hl hx)
-    P hp.1 (mark_mass hD hc ht hs hi hp hl)
+    hradX P hp.1 (mark_mass hD hc ht hs hi hp hl)
 
 theorem CutModel.top_of_marked (model : CutModel e S) (htop : MarkedDecay A e S) :
     TopCells A e S (MatchedScale K) := model.top_of_slides htop.slides

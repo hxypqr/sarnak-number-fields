@@ -23,12 +23,12 @@ open Real
 
 variable {x B η : ℝ} {h k m : ℕ} {T : Type} [Fintype T]
 
-theorem list_length (e : Coordinates K) (hB : 0 ≤ B) (hη : 0 < η) :
-    ∃ l : ℕ, 0 < l ∧ ∀ i h : ℕ, 0 < h → log h ≤ B*((i:ℝ)+1) →
+theorem list_length_at (e : Coordinates K) (hB : 0 ≤ B) (hη : 0 < η)
+    {l : ℕ} (hl : 32 * (4 + dK * B) / η^2 < (l:ℝ)) :
+    0 < l ∧ ∀ i h : ℕ, 0 < h → log h ≤ B*((i:ℝ)+1) →
       32 * log (4 * (cube e h).card) ≤ ((l*(i+1) : ℕ) : ℝ) * η^2 := by
-  obtain ⟨l,hl⟩ := exists_nat_gt (32 * (4 + dK * B) / η^2)
   have hp : (0:ℝ) < l := lt_trans (by positivity) hl
-  refine ⟨l,Nat.cast_pos.mp hp,?_⟩
+  refine ⟨Nat.cast_pos.mp hp,?_⟩
   intro i h hh hlog
   have h₄ : log 4 ≤ 4 * ((i:ℝ)+1) :=
     (log_le_self (by norm_num : (0:ℝ) ≤ 4)).trans (le_mul_of_one_le_right
@@ -38,6 +38,12 @@ theorem list_length (e : Coordinates K) (hB : 0 ≤ B) (hη : 0 < η) :
   have ht := mul_le_mul_of_nonneg_right ((div_lt_iff₀ (by positivity : 0 < η^2)).mp hl).le
     (show 0 ≤ (i:ℝ)+1 by positivity)
   linarith only [h₄,ht,mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg dK : (0:ℝ) ≤ dK)]
+
+theorem list_length (e : Coordinates K) (hB : 0 ≤ B) (hη : 0 < η) :
+    ∃ l : ℕ, 0 < l ∧ ∀ i h : ℕ, 0 < h → log h ≤ B*((i:ℝ)+1) →
+      32 * log (4 * (cube e h).card) ≤ ((l*(i+1) : ℕ) : ℝ) * η^2 := by
+  obtain ⟨l,hl⟩ := exists_nat_gt (32 * (4 + dK * B) / η^2)
+  exact ⟨l,list_length_at e hB hη hl⟩
 
 theorem log_list_option [Nonempty T] {l i : ℕ}
     (hT : Fintype.card T ≤ h^k) (hlog : log h ≤ B*((i:ℝ)+1)) :
