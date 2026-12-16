@@ -58,14 +58,14 @@ theorem pin_integrable (hs : ∀ i, MeasurePreserving (timedShift e i) μ μ)
     Integrable (fun y => 𝔼 z : (𝓞 K ⧸ I), g (pin e I hI y z)) μ := by
   simp_rw [pin_average,Fintype.expect_eq_sum_div_card]
   have hi (a : (𝓞 K ⧸ I)) : Integrable (fun y => g (timedShift e (Quotient.out a) y)) μ :=
-    hg.comp_measurePreserving (hs (Quotient.out a))
+    (hs (Quotient.out a)).integrable_comp_of_integrable hg
   exact (integrable_finsetSum _ fun a _ => hi a).div_const _
 
 theorem pin_integral (hs : ∀ i, MeasurePreserving (timedShift e i) μ μ)
     (g : Y → ℝ) (hg : Integrable g μ) :
     (∫ y, 𝔼 z : (𝓞 K ⧸ I), g (pin e I hI y z) ∂μ) = ∫ y, g y ∂μ := by
   let f (a : (𝓞 K ⧸ I)) (y : Y) := g (timedShift e (Quotient.out a) y)
-  have hf (a) : Integrable (f a) μ := hg.comp_measurePreserving (hs (Quotient.out a))
+  have hf (a) : Integrable (f a) μ := (hs (Quotient.out a)).integrable_comp_of_integrable hg
   have h (a) : (∫ y, f a y ∂μ) = ∫ y, g y ∂μ := by
     have ht := hs (Quotient.out a)
     have ha : AEStronglyMeasurable g (μ.map (timedShift e (Quotient.out a))) :=

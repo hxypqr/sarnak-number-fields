@@ -43,7 +43,8 @@ theorem pinnedRow_amplitude (hc : 0 < c)
   have hq := hc.trans_le (hb p hp)
   change ‖((c / (Ideal.absNorm (Ideal.span {p}) : ℝ) * timeMask e Ω p y.1 : ℝ) : ℂ)‖ ≤ 1
   rw [Complex.norm_real,Real.norm_eq_abs,abs_mul,abs_of_nonneg (div_nonneg hc.le hq.le)]
-  exact mul_le_one₀ ((div_le_one hq).mpr (hb p hp)) (abs_nonneg _) (timeMask_bound _ _ _ _)
+  exact (mul_le_of_le_one_left (abs_nonneg _) ((div_le_one hq).mpr (hb p hp))).trans
+    (timeMask_bound _ _ _ _)
 
 def predictionMean (s : Finset (𝓞 K)) (y : Y) : ℝ :=
   𝔼 i : ↥(B.T n), 𝔼 x : ↥(cube e (B.P n)), c * rowPrediction e Ω ν s j i.val x.val y

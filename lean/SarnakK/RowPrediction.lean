@@ -55,11 +55,11 @@ theorem rowPrediction_integrable (e : Coordinates K) (Ω : Set V) (ν : Measure 
   filter_upwards with y
   rw [Real.norm_eq_abs,rowPrediction,abs_mul,abs_mul,Finset.abs_prod]
   have hc : (∏ t ∈ s, |-clipped ν (i+(t-j)*p) y|) ≤ 1 := by
-    refine le_trans (Finset.prod_le_prod (g := fun _ => (1:ℝ)) (fun _ _ => abs_nonneg _)
-      (fun t _ => by rw [abs_neg]; exact clipped_bound _ _ _)) (by simp)
+    exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _)
+      (fun t _ => by rw [abs_neg]; exact clipped_bound _ _ _)
   rw [abs_of_nonneg (markBase_nonneg _ _ _)]
-  exact mul_le_one₀ (markBase_le_one _ _ _) (by positivity)
-    (mul_le_one₀ (timeMask_bound _ _ _ _) (by positivity) hc)
+  refine (mul_le_of_le_one_left (by positivity) (markBase_le_one _ _ _)).trans ?_
+  exact (mul_le_of_le_one_right (abs_nonneg _) hc).trans (timeMask_bound _ _ _ _)
 
 variable {e : Coordinates K} {Ω Ψ : Set (Fin (Module.finrank ℚ K) → ℝ)}
     {R : ℕ → ℝ} {U : Ultrafilter ℕ}
@@ -99,7 +99,7 @@ theorem TimedSamples.row_identity (h : TimedSamples e Ω R (U : Filter ℕ) μ)
     rw [hc]
   refine integral_congr_ae ((ae_all_iff.mpr ha).mono fun y hy => ?_)
   unfold rowPrediction g
-  have hsign (a : ℝ) : -a = (-1:ℝ) * a := by ring
+  have hsign (a : 𝓞 K) : -clipped ν a y = (-1:ℝ) * clipped ν a y := by ring
   simp only [hsign,Finset.prod_mul_distrib,Finset.prod_const,he.neg_one_pow,one_mul]
   exact congrArg (fun a : ℝ => markBase e p (timedData K (timedShift e i y)) *
     (timeMask e Ω p y.1 * a)) (Finset.prod_congr rfl fun t ht' => hy ⟨t,ht'⟩)

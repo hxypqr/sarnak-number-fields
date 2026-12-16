@@ -486,3 +486,7 @@ public import SarnakK.PinnedIntegral
 public import SarnakK.BallSample
 public import SarnakK.BallObservation
 public import SarnakK.BallEndpoint
+public import SarnakK.DisplacedFit
+public import SarnakK.OneWordFit
+public import SarnakK.RowEnclosure
+public import SarnakK.WordLoss
