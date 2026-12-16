@@ -47,7 +47,7 @@ omit [Fintype B] in
 theorem atomLaw_sum [Nonempty X] (b : B) : ∑ x, atomLaw μ u a b x = 1 := by
   by_cases hz : publicMass μ u a b = 0
   · simp [atomLaw,hz]
-  simp only [atomLaw,if_neg hz,← Finset.sum_div]
+  simp only [atomLaw,ite_eq_right hz,← Finset.sum_div]
   exact div_self hz
 
 omit [Fintype B] in
@@ -58,7 +58,7 @@ theorem publicMass_mul_atomLaw [Nonempty X] (b : B) (x : X) :
     refine le_antisymm measureReal_nonneg ?_
     exact (Finset.single_le_sum (f := fun y => μ.real (jointCell u a b y))
       (fun _ _ => measureReal_nonneg) (Finset.mem_univ x)).trans_eq hz
-  rw [atomLaw,if_neg hz,mul_div_cancel₀ _ hz]
+  rw [atomLaw,ite_eq_right hz,mul_div_cancel₀ _ hz]
 
 theorem integral_jointCells
     (hm : ∀ b x, MeasurableSet (jointCell u a b x))

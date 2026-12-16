@@ -94,7 +94,7 @@ theorem law_entropy_step (μ : Measure Ω) [IsFiniteMeasure μ]
     refine Eq.trans ?_ (integrated_tableLoss μ u a hm π hπ Y hy h2 P)
     refine integral_congr_ae (Filter.Eventually.of_forall fun s => ?_)
     refine Finset.sum_congr rfl fun v _ => ?_
-    rw [hCT,siteMass,Finset.sum_mul]
+    rw [hCT (u s) v (a s),siteMass,Finset.sum_mul]
   rw [hP,← hbudget,add_assoc]
   have hR : (∫ s, ∑ v, ∑ d, π (u s) v d *
         (Y v s - f d (u s) v (a s d))^2 ∂μ) =

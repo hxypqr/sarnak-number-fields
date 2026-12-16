@@ -117,7 +117,8 @@ theorem BallSupply.sparse_of_cells (e : Coordinates K)
     have hri := (dyadic_ideal_unique A.T A.inj A.bounds i r p hpi q hqr heq.symm).1
     exact hib.not_ge ((Finset.mem_Ico.mp hk').1.trans_eq hri.symm)
   have hp (p : 𝓞 K) (h : p ∈ A.T (2^i)) := (A.bounds _ p h).1
-  have hq := dyadic_prime A.T A.bounds I
+  have hq : ∀ q ∈ dyadicRange A.T D (b j), Prime (Ideal.span {q}) :=
+    dyadic_prime A.T A.bounds I
   have hbig : 2 * u ≤ totalPair (A.T (2^i)) (dyadicRange A.T D (b j)) 1 F := by
     rw [totalPair_eq _ _ _ _ _ hout,
       trlevels _ hp _ (orderedMass_one_mul _ _ hp hq hdis) _ F hout 0]

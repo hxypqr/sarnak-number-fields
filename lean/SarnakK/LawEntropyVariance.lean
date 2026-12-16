@@ -51,9 +51,10 @@ theorem atom_loss_identity (S : Set Ω) {Y : Ω → ℝ}
     ring
   have hi : Integrable (fun s => 2*(z-t)*(Y s-z)) μ :=
     (hy.sub (integrable_const z)).const_mul _
-  rw [he,integral_add ((integrable_const _).add hi.restrict)
-      (integrable_sq_shift hy h2 z).restrict,
-    integral_add (integrable_const _) hi.restrict,setIntegral_const,smul_eq_mul,
+  have hj : Integrable (fun s => (z-t)^2 + 2*(z-t)*(Y s-z)) μ :=
+    (integrable_const ((z-t)^2)).add hi
+  rw [he,integral_add hj.restrict (integrable_sq_shift hy h2 z).restrict,
+    integral_add (integrable_const ((z-t)^2)) hi.restrict,setIntegral_const,smul_eq_mul,
     integral_const_mul,centered_atom_integral S hy,mul_zero,add_zero]
 
 theorem sqrt_add_variance {E F r t : ℝ} (hE : 0 ≤ E) (hF : 0 ≤ F) (hr : 0 ≤ r)

@@ -54,13 +54,6 @@ def BlockFit.estimates (M : ℝ) (hR : Tendsto R (U : Filter ℕ) atTop) (hm : 0
       exact (projectedCost_mean (L.law (Z.D.P n)) (G.H c (Z.D.P n))
         (Eventually.of_forall (G.nonneg _ _))).symm
   fit := Z.word_control hR hm
-  test c n := by
-    let p := Z.D.P n
-    let B := (Z.D.enlarge e M).frame e 0
-    have hp := codes_positive Z.D n
-    refine projectedCost_dominates (L.law p) (G.H c p) B n (he p)
-      _ (G.finite c p hp) ?_
-    filter_upwards [(L.samples p).traceTest_eq B n,G.dominates c p hp] with y h₁ h₂ φ hφ
-    exact (h₁ φ).trans_le (h₂ φ hφ)
+  test c n := G.word_bound (Z.D.enlarge e M) he c n
 
 end SarnakK.OrdinaryLaw

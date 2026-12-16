@@ -65,7 +65,22 @@ theorem TraceFit.cost_small (hR : Tendsto R (U : Filter ℕ) atTop) (hM : 0 ≤ 
     exact (projectedCost_mean (L.law (Z.D.P n)) (G.H c (Z.D.P n))
       (Eventually.of_forall (G.nonneg _ _))).symm
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 2000000 in
+theorem SignEnvelope.word_bound (D : BallCodes A)
+    (he : ∀ p, FieldExterior (L.law p : Measure Y)) (c n : ℕ) :
+    ∀ᵐ y ∂sampleLaw L D n, ∀ φ ∈ pulledTests e W c,
+      wordTest (D.frame e 0) n (L.law (D.P n)) φ y ≤
+        projectedCost (L.law (D.P n)) (G.H c (D.P n)) y := by
+  have hp := codes_positive D n
+  have htest : ∀ᵐ y ∂(L.law (D.P n) : Measure Y), ∀ φ ∈ pulledTests e W c,
+      signTest (D.frame e 0) n φ y ≤ G.H c (D.P n) y := by
+    filter_upwards [(L.samples (D.P n)).traceTest_eq (D.frame e 0) n,
+      G.dominates c (D.P n) hp] with y h₁ h₂ φ hφ
+    exact (h₁ φ).trans_le (h₂ φ hφ)
+  exact projectedCost_dominates (L.law (D.P n)) (G.H c (D.P n))
+    (D.frame e 0) n (he (D.P n)) (pulledTests e W c) (G.finite c (D.P n) hp) htest
+
+set_option maxHeartbeats 2000000 in
 def TraceFit.estimates (hR : Tendsto R (U : Filter ℕ) atTop) (hM : 0 ≤ M)
     (he : ∀ p, FieldExterior (L.law p : Measure Y)) :
     WordEstimates L W M where
@@ -86,13 +101,6 @@ def TraceFit.estimates (hR : Tendsto R (U : Filter ℕ) atTop) (hM : 0 ≤ M)
       Metric.isBounded_closedBall ((convex_closedBall _ _).addHaar_frontier volume)
       hR M (Z.F n) (Z.pick n) (Z.codes n)
     exact unitMass_ae (ht.mono fun _ h => h.le)
-  test c n := by
-    let p := Z.D.P n
-    have hp := codes_positive Z.D n
-    refine projectedCost_dominates (L.law p) (G.H c p) (Z.D.frame e 0) n (he p)
-      _ (G.finite c p hp) ?_
-    filter_upwards [(L.samples p).traceTest_eq (Z.D.frame e 0) n,
-      G.dominates c p hp] with y h₁ h₂ φ hφ
-    exact (h₁ φ).trans_le (h₂ φ hφ)
+  test c n := G.word_bound Z.D he c n
 
 end SarnakK.OrdinaryLaw

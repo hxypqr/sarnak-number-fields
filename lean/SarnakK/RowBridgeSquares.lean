@@ -1,6 +1,7 @@
 module
 
-public import SarnakK.TraceEstimates
+public import SarnakK.WordEstimates
+public import SarnakK.TraceLoss
 public import SarnakK.TraceNormalization
 
 /-!

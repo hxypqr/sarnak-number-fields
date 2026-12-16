@@ -80,7 +80,7 @@ theorem tilePick_spec (hM : 0 ≤ M) (pick : ∀ n, Y → D.J n) (n : ℕ) (hn :
   have hp := hy ⟨_,ha⟩ (position e (D.P n) x) (tile_position e hn x)
   change tileWord D e M n (fun i => pick n (timedShift e (D.P n • i.val) y)) x = F (timedShift e x y)
   unfold tileWord
-  rw [dif_pos ha]
+  rw [dite_eq_left ha]
   refine hp.trans (congrArg F ?_)
   refine Prod.ext rfl ?_
   change shiftState e _ (shiftState e _ y.2) = shiftState e x y.2

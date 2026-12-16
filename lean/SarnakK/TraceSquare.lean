@@ -1,7 +1,7 @@
 module
 
 public import SarnakK.TraceNormalization
-public import SarnakK.TraceEstimates
+public import SarnakK.TraceLoss
 
 /-!
 # From mean square under the prime marks to the one-site loss
