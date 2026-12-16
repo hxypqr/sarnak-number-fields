@@ -1820,7 +1820,6 @@ import SarnakK
 #print axioms SarnakK.shortBoxDecay_iff_powerThreshold
 #print axioms SarnakK.regularLocal_of_shortBoxDecay
 #print axioms SarnakK.tendsto_limsup_of_regularLocal
-#print axioms SarnakK.for
 #print axioms SarnakK.clear_slopes
 #print axioms SarnakK.sliceWeight_mul
 #print axioms SarnakK.periodic_sliceWeight
