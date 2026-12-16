@@ -473,3 +473,7 @@ public import SarnakK.AffineBody
 public import SarnakK.AffineClassBody
 public import SarnakK.VolumeShape
 public import SarnakK.CentredVolume
+public import SarnakK.TimeMask
+public import SarnakK.LiftPredictions
+public import SarnakK.TimedBoxMass
+public import SarnakK.UpperBox

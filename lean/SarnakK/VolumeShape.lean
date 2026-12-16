@@ -30,7 +30,7 @@ theorem volume_shape {D V : ℝ → ℝ} {k : ℕ} {a : ℝ} (ha : 0 < a)
     rw [div_self ha.ne'] at h
     refine h.congr' ?_
     filter_upwards [hv] with R hR
-    rw [hR,div_div_eq_mul_div]
+    rw [hR,Pi.div_apply,div_div_eq_mul_div]
   · refine ⟨(3:ℝ)^k / (a / 2),by positivity,?_⟩
     filter_upwards [hp,(tendsto_order.mp hd).1 _ (half_lt_self ha)] with R hR hg
     have hl := ((lt_div_iff₀ (pow_pos hR k)).mp hg).le

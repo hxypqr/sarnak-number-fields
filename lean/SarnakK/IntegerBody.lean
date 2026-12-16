@@ -37,9 +37,12 @@ theorem lattice_body_limit (e : X ≃ (ι → ℤ)) (S : Set (ι → ℝ))
   have hn' : (n : ℝ) ≠ 0 := by positivity
   let L := Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι))
   have he : (↑((D n).image (meshPoint e n)) : Set (ι → ℝ)) =
-      S ∩ ((n : ℝ)⁻¹ • L : Submodule ℤ (ι → ℝ)) := by
+      S ∩ (n : ℝ)⁻¹ • (L : Set (ι → ℝ)) := by
     ext y
-    rw [Finset.mem_coe,Finset.mem_image,Set.mem_inter_iff,mem_smul_span_iff]
+    have hy' : y ∈ (n : ℝ)⁻¹ • (L : Set (ι → ℝ)) ↔
+        ∀ i, (n : ℝ) * y i ∈ Set.range (algebraMap ℤ ℝ) :=
+      mem_smul_span_iff (n := n) (v := y)
+    rw [Finset.mem_coe,Finset.mem_image,Set.mem_inter_iff,hy']
     constructor
     · rintro ⟨z,hz,rfl⟩
       refine ⟨(h n hn z).mp hz,fun i => ⟨e z i,?_⟩⟩
@@ -52,9 +55,7 @@ theorem lattice_body_limit (e : X ≃ (ι → ℤ)) (S : Set (ι → ℝ))
         rw [meshPoint,e.apply_symm_apply,div_eq_iff hn',mul_comm]
         exact ha i
       exact ⟨_,(h n hn _).mpr (heq.symm ▸ hy),heq⟩
-  have hc := congrArg (fun t : Set (ι → ℝ) => Nat.card t) he
-  rw [Nat.card_eq_fintype_card,Fintype.card_coe,
-    Finset.card_image_of_injective _ (meshPoint_injective e hn)] at hc
-  rw [← hc]
+  rw [← he,Nat.card_coe_set_eq,Set.ncard_coe_finset,
+    Finset.card_image_of_injective _ (meshPoint_injective e hn)]
 
 end SarnakK.KaiForms

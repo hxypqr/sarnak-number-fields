@@ -50,7 +50,7 @@ theorem affineBody_coord {b x : E} {q r : ℝ} (hq : 1 ≤ q) (hr : 0 < r)
   linarith [hb i, mul_le_mul_of_nonneg_right hq (abs_nonneg (x i))]
 
 theorem axis_rank (d m : ℕ) : Module.finrank ℝ (Axis d m → ℝ) = d * (m+1) := by
-  simp [Axis,Module.finrank_pi]
+  simp [Axis]
 
 theorem affineBody_volume (b : E) {q r : ℝ} (hq : 0 < q) (hr : 0 < r) :
     volume.real (affineBody b q r) =

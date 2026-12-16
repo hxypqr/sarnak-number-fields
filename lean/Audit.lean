@@ -1963,3 +1963,17 @@ import SarnakK
 #print axioms SarnakK.PrimeClasses.centred_density
 #print axioms SarnakK.PrimeClasses.centred_geometry
 #print axioms SarnakK.PrimeClasses.CentredCounts.input
+#print axioms SarnakK.OrdinaryLaw.timeMask_measurable
+#print axioms SarnakK.OrdinaryLaw.timeMask_bound
+#print axioms SarnakK.OrdinaryLaw.timeMask_mul
+#print axioms SarnakK.OrdinaryLaw.TimedSamples.masked_map
+#print axioms SarnakK.OrdinaryLaw.TimedSamples.lift_prediction
+#print axioms SarnakK.OrdinaryLaw.TimedSamples.lift_product
+#print axioms SarnakK.OrdinaryLaw.TimedSamples.recentre
+#print axioms SarnakK.OrdinaryLaw.region_closedBox
+#print axioms SarnakK.OrdinaryLaw.centredBox_card
+#print axioms SarnakK.OrdinaryLaw.centred_side_limit
+#print axioms SarnakK.OrdinaryLaw.TimedSamples.closedBox_mass
+#print axioms SarnakK.OrdinaryLaw.upper_box
+#print axioms SarnakK.OrdinaryLaw.UpperBox.mass
+#print axioms SarnakK.OrdinaryLaw.UpperBox.stationary
