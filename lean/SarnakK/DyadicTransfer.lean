@@ -46,7 +46,7 @@ private theorem dyadic_height {X : ℕ → ℝ} {b : ℕ → ℕ}
   refine ⟨Y ^ k,one_le_pow₀ hY,?_,?_⟩
   · calc
       _ ≤ (Y ^ k) ^ 2 * (c * Y) := le_mul_of_one_le_right (sq_nonneg _) hy
-      _ = c * Y ^ (k*2 + 1) := by rw [pow_succ,pow_mul]; ring
+      _ = c * Y ^ (k*2 + 1) := by rw [pow_succ Y (k*2),pow_mul]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hx' hc.le
   · intro i hi
     have hp : ((2 ^ i : ℕ) : ℝ) ≤ Y ^ D := by

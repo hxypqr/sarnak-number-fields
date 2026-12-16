@@ -26,7 +26,7 @@ archimedean norm, extended by zero away from the cutoff. -/
 def timeAverage (a : (Fin (Module.finrank ℚ K) → ℝ) → ℝ) (u : 𝓞 K → ℝ) (R : ℝ) : ℝ :=
   (∑ n ∈ region e Ω R, a (pt e R n) * u n) / R ^ Module.finrank ℚ K
 
-private theorem time_dist {R : ℝ} (hR : 0 < R) (n i : 𝓞 K) :
+theorem time_dist {R : ℝ} (hR : 0 < R) (n i : 𝓞 K) :
     dist (pt e R n) (pt e R (n+i)) = ‖fun j => (e i j : ℝ)‖ / R := by
   have hd : pt e R (n+i) - pt e R n = R⁻¹ • (fun j => (e i j : ℝ)) := by
     funext j

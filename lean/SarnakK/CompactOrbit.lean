@@ -41,7 +41,7 @@ end Topology
 
 variable {K : Type} [Field K] [NumberField K]
 
-private theorem orbit_bound (n : 𝓞 K) (r : K) : |orbit n r| ≤ 1 := by
+theorem orbit_bound (n : 𝓞 K) (r : K) : |orbit n r| ≤ 1 := by
   unfold orbit sign
   rw [abs_mul]
   exact (mul_le_of_le_one_right (abs_nonneg _) (abs_weight_le_one _ _)).trans

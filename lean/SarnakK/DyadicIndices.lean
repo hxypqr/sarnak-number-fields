@@ -49,7 +49,7 @@ theorem dyadic_indices {H : ℕ → ℕ} {X : ℕ → ℝ}
   · intro r
     filter_upwards [hs r, hlo] with j hx hj
     have he : b j ≤ k * D * b j := by
-      simpa only [one_mul] using Nat.mul_le_mul_right (b j) (Nat.succ_le_of_lt hkD)
+      simpa only [one_mul] using Nat.mul_le_mul_right (b j) (show 1 ≤ k * D from hkD)
     have hpow := (pow_le_pow_right₀ (by decide : 1 ≤ (2 : ℕ)) he).trans hj
     have hcast : ((2 ^ b j : ℕ) : ℝ) ≤ (H j : ℝ) := by exact_mod_cast hpow
     exact (pow_le_pow_left₀ (Nat.cast_nonneg _) hcast r).trans hx

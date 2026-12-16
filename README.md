@@ -117,6 +117,10 @@ an exterior approximation at the origin in a stationary law.
 weak limit on a fixed region and identifies its finite sign moments.
 [SampledRows](./lean/SarnakK/EmpiricalRecovery.lean) describes the remaining
 exterior approximation and comparison to sampled prime rows in this model.
+[PredictionLaw](./lean/SarnakK/PredictionLaw.lean) keeps the time coordinate
+and proves the translation and dilation laws for conditional means.
+[TimedRecovery](./lean/SarnakK/TimedRecovery.lean) gives the corresponding
+reduction using the predicted product.
 
 The [open obligations](./lean/README.md#open-obligations)
 explain where these estimates fit in the arithmetic argument.

@@ -1213,8 +1213,46 @@ This compact model has integrated out the time variable on a fixed
 region. [EmpiricalRecovery](SarnakK/EmpiricalRecovery.lean) gives a
 sufficient condition for the window input on this model. Proving
 `OriginApprox` and the joint comparison to the mixed prime rows
-in `SampledRows` remains open. A proof using the time-resolved law
-instead would also need the compatible dilation slices.
+in `SampledRows` remains open. There is also a time-resolved construction below.
+
+### Time, dilation and prediction on the sampled law
+
+[TimedLimit](SarnakK/TimedLimit.lean) also keeps the real coordinate
+$t=e(n)/R$. For a bounded window, its closure times the compact
+arithmetic state space is compact. The argument allows the same
+ultrafilter on all the windows at once.
+[TimedStationarity](SarnakK/TimedStationarity.lean) freezes time during
+translation of the arithmetic data. The error for joint continuous tests
+is estimated on a compact neighbourhood of the original region.
+
+For nonzero $a$, [TimeMultiplication](SarnakK/TimeMultiplication.lean)
+extends multiplication to a real linear homeomorphism.
+[OrbitDilation](SarnakK/OrbitDilation.lean) acts on residues and signs
+and [OrbitQuotient](SarnakK/OrbitQuotient.lean) reads the ideal
+divisibility slice continuously from one finite modulus.
+[TimedDilation](SarnakK/TimedDilation.lean) proves that multiplication
+pushes the limit on the inverse window to the restriction on that
+slice. The normalization in this statement is $R^{-d}$ per lattice
+point. Converting to the harmonic normalization introduces a factor
+of the absolute norm of $a$.
+
+[TimedBase](SarnakK/TimedBase.lean) records what is visible without
+the signs. Residues in an arbitrary product state can be inconsistent.
+[UndoDilation](SarnakK/UndoDilation.lean) recovers modulus $m$ from
+modulus $mN(a)$ after multiplication on the arithmetic orbit, then
+almost surely under its limit. [ExteriorPullback](SarnakK/ExteriorPullback.lean)
+uses equality of the two observations almost everywhere to compare
+conditional means. This yields the translation and dilation formulas
+for the actual conditional means in [PredictionLaw](SarnakK/PredictionLaw.lean).
+[PredictionProduct](SarnakK/PredictionProduct.lean) treats the even
+product on a divisibility slice.
+
+[TimedMoment](SarnakK/TimedMoment.lean) identifies the ordinary moment
+with a product of conditional means assuming the exterior approximation
+at the origin. [TimedRecovery](SarnakK/TimedRecovery.lean) separates
+this remaining approximation (`OriginRecovery`) from the construction
+and fitting of common prime rows (`PredictedRows`). Neither statement
+is proved in this reduction.
 
 ## Open obligations
 
