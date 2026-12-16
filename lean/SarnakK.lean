@@ -460,3 +460,5 @@ public import SarnakK.MessagePairs
 public import SarnakK.RowLoss
 public import SarnakK.MessageError
 public import SarnakK.EntropyStep
+public import SarnakK.PrimeBall
+public import SarnakK.MitsuiWindows

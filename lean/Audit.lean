@@ -1917,3 +1917,9 @@ import SarnakK
 #print axioms SarnakK.average_insert
 #print axioms SarnakK.cs_step
 #print axioms SarnakK.gowersPower_nonneg
+#print axioms SarnakK.LogPrimeAsymptotic.lower
+#print axioms SarnakK.Hecke.exclude_unit_ratios
+#print axioms SarnakK.Hecke.small_prime_ball
+#print axioms SarnakK.Hecke.MitsuiBalls.choose
+#print axioms SarnakK.Hecke.MitsuiBalls.windows
+#print axioms SarnakK.Hecke.MitsuiBalls.origin
