@@ -17,12 +17,12 @@ print(result.stdout)
 if result.returncode:
     sys.exit(result.returncode)
 checked = set()
-for name, deps in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", result.stdout):
+for name, deps in re.findall(r"'([^\s]+)' depends on axioms:\s*\[([^\]]*)\]", result.stdout):
     used = {item.strip() for item in deps.split(",") if item.strip()}
     if used - allowed:
         sys.exit(f"{name} uses unexpected axioms {used - allowed}")
     checked.add(name)
-checked.update(re.findall(r"'([^']+)' does not depend on any axioms", result.stdout))
+checked.update(re.findall(r"'([^\s]+)' does not depend on any axioms", result.stdout))
 if targets != checked:
     sys.exit(f"Audit declarations differ from expected set {targets ^ checked}")
 print(f"Checked {len(checked)} declarations against the standard axiom list.")
