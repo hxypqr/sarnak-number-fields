@@ -67,7 +67,16 @@ theorem query_tail [Fintype (𝓞 K ⧸ T)] (hT : T ≠ ⊥)
   have hρ (d : β) (_ : d ∈ B) : 0 ≤ μ⁻¹ * invNorm (b d*a) := by
     unfold invNorm
     positivity
-  refine law.low_multiplicity hw B _ hρ h1 _ (weakCount T B b) hμ hpush ht' hU m j ?_
+  let Z (i : β) (x : 𝓞 K ⧸ T) :=
+    Ideal.Quotient.mk T (b i*a) * x + Ideal.Quotient.mk T (b i*u)
+  have hpush' : DominatedImage B (fun i => μ⁻¹ * invNorm (b i*a)) Z
+      (weakCount T B b) μ := by
+    intro g hg
+    refine (hpush g hg).trans_eq ?_
+    refine congrArg (fun x : ℝ => μ⁻¹ * x) (expect_congr rfl fun z _ => ?_)
+    refine congrArg (fun x : ℝ => x * g z) (sum_congr rfl fun i _ => ?_)
+    by_cases hi : Ideal.Quotient.mk T (b i) ∣ z <;> simp [hi]
+  refine law.low_multiplicity hw B _ hρ h1 Z (weakCount T B b) hμ hpush' ht' hU m j ?_
   obtain ⟨v,hv⟩ := query_lift S p a u ha
   intro d hd
   obtain ⟨F,hF,hc',hj,hb⟩ := hf d hd

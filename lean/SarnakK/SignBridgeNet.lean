@@ -66,6 +66,7 @@ theorem net_arithmetic {R : Type} [CommRing R]
     {A : ℝ → Finset R} {W : ℝ → ℝ} (reg : RegularWindows A W)
     (q : Ideal R) [Fintype (R ⧸ q)] (p : I → Ideal R) [∀ i, Fintype (R ⧸ p i)]
     (hq : ∀ i, IsCoprime q (p i)) (hp : Pairwise (fun i j => IsCoprime (p i) (p j)))
+    (ρ : R ⧸ q → ℝ) (hρ : ∀ b, 0 ≤ ρ b) (hmean : (𝔼 b, ρ b) = 1)
     (r : ∀ i, (U → ℂ) → R ⧸ p i → ℂ)
     (d : R ⧸ q → J → I → U → ℂ) {B C η ε δ : ℝ}
     (hsub : ∀ i a b z, r i (a-b) z = r i a z - r i b z)
@@ -76,16 +77,26 @@ theorem net_arithmetic {R : Type} [CommRing R]
     (hsize : (Fintype.card J : ℝ) ≤ Real.exp (ε^2/8 * Fintype.card I))
     (hlarge : 2 ≤ ε * (ε^2/8 * Fintype.card I)) :
     ∀ᶠ T in atTop, ∀ F : R → I → U → ℂ,
-      (∀ n ∈ A T, ∃ j, ∀ i x, ‖F n i x - d (Ideal.Quotient.mk q n) j i x‖ ≤ η) →
-      (∑ n ∈ A T, ‖𝔼 i, r i (F n i) (Ideal.Quotient.mk (p i) n)‖) ≤
+      (∀ n ∈ A T, 0 < ρ (Ideal.Quotient.mk q n) → ∃ j, ∀ i x, ‖F n i x - d (Ideal.Quotient.mk q n) j i x‖ ≤ η) →
+      (∑ n ∈ A T, ρ (Ideal.Quotient.mk q n) * ‖𝔼 i, r i (F n i) (Ideal.Quotient.mk (p i) n)‖) ≤
         (A T).card * (4*(B*C)*ε + B*η) + δ * W T := by
-  let E := fun b => netEnvelope r (d b) B η
+  let E := fun b z => ρ b * netEnvelope r (d b) B η z
   have hm : (𝔼 b, 𝔼 z, E b z) ≤ 4*(B*C)*ε + B*η := by
-    refine (Finset.expect_le_expect ?_).trans_eq (Fintype.expect_const _)
-    intro b _
-    exact net_average r (d b) hc (hb C hC.le) (hd b) hB hC he he' hsize hlarge η
+    calc
+      _ ≤ 𝔼 b, ρ b * (4*(B*C)*ε + B*η) := by
+        refine Finset.expect_le_expect fun b _ => ?_
+        unfold E
+        rw [← Finset.mul_expect]
+        exact mul_le_mul_of_nonneg_left
+          (net_average r (d b) hc (hb C hC.le) (hd b) hB hC he he' hsize hlarge η) (hρ b)
+      _ = _ := by rw [← Finset.expect_mul,hmean,one_mul]
   filter_upwards [periodic_envelope reg q p hq hp E hm hδ] with T hT F hf
-  exact hT _ fun n hn => net_dominates r (d (Ideal.Quotient.mk q n)) hsub
-    (hb η hη) (F n) (hf n hn) _
+  refine hT _ fun n hn => ?_
+  unfold E
+  rcases (hρ (Ideal.Quotient.mk q n)).eq_or_lt with hz|hz
+  · rw [← hz,zero_mul,zero_mul]
+  · exact mul_le_mul_of_nonneg_left
+      (net_dominates r (d (Ideal.Quotient.mk q n)) hsub
+        (hb η hη) (F n) (hf n hn hz) _) hz.le
 
 end SarnakK.OrdinaryLaw

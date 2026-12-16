@@ -34,6 +34,7 @@ theorem delete_marked_tests {A : ℝ → Finset (𝓞 K)} {W : ℝ → ℝ}
         z = Ideal.Quotient.mk _ (-x.val))).card : ℝ) ≤
       1 + c * (H : ℝ)^dK / (Ideal.absNorm (Ideal.span {p}) : ℝ))
     {J : Type} [Fintype J] [Nonempty J]
+    (ρ : 𝓞 K ⧸ q → ℝ) (hρ : ∀ b, 0 ≤ ρ b) (hmean : (𝔼 b, ρ b) = 1)
     (g : 𝓞 K ⧸ q → ↥(cube e H) → ℂ)
     (D : 𝓞 K ⧸ q → J → ↥(cube e H) → ℂ)
     {G η ε δ : ℝ} (hg : ∀ b x, ‖g b x‖ ≤ G) (hd : ∀ b j x, ‖D b j x‖ ≤ 1)
@@ -41,8 +42,8 @@ theorem delete_marked_tests {A : ℝ → Finset (𝓞 K)} {W : ℝ → ℝ}
     (hsize : (Fintype.card J : ℝ) ≤ Real.exp (ε^2/8 * T.card))
     (hlarge : 2 ≤ ε * (ε^2/8 * T.card)) :
     ∀ᶠ X in atTop, ∀ φ : 𝓞 K → ↥(cube e H) → ℂ,
-      (∀ n ∈ A X, ∃ j, ∀ x, ‖φ n x - D (Ideal.Quotient.mk q n) j x‖ ≤ η) →
-      (∑ n ∈ A X, ‖𝔼 x : ↥(cube e H), ((markAt T (n+x.val) - 1 : ℝ) : ℂ) *
+      (∀ n ∈ A X, 0 < ρ (Ideal.Quotient.mk q n) → ∃ j, ∀ x, ‖φ n x - D (Ideal.Quotient.mk q n) j x‖ ≤ η) →
+      (∑ n ∈ A X, ρ (Ideal.Quotient.mk q n) * ‖𝔼 x : ↥(cube e H), ((markAt T (n+x.val) - 1 : ℝ) : ℂ) *
         (g (Ideal.Quotient.mk q n) x * φ n x)‖) ≤
         (A X).card * ((L+c+1)*G*(4*ε+η)) + δ * W X := by
   let p (i : ↥T) := Ideal.span ({i.val} : Set (𝓞 K))
@@ -51,7 +52,7 @@ theorem delete_marked_tests {A : ℝ → Finset (𝓞 K)} {W : ℝ → ℝ}
     unfold d
     rw [norm_mul]
     exact (mul_le_of_le_one_right (norm_nonneg _) (hd b j x)).trans (hg b x)
-  have h := net_arithmetic reg q p (fun i => hq i.val i.property) hp
+  have h := net_arithmetic reg q p (fun i => hq i.val i.property) hp ρ hρ hmean
     (fun i => markedCubeRow e H (p i)) d
     (fun i => markedCubeRow_sub e H (p i)) (fun i => markedCubeRow_centered e H (p i))
     (fun _ hu i => markedCubeRow_variable e hH (p i) (hne _ i.property)
@@ -60,9 +61,9 @@ theorem delete_marked_tests {A : ℝ → Finset (𝓞 K)} {W : ℝ → ℝ}
     (by rw [Fintype.card_coe]; exact hsize) (by rw [Fintype.card_coe]; exact hlarge)
   filter_upwards [h] with X hx φ hφ
   let F (n : 𝓞 K) (_ : ↥T) (x : ↥(cube e H)) := g (Ideal.Quotient.mk q n) x * φ n x
-  have hF (n : 𝓞 K) (hn : n ∈ A X) : ∃ j, ∀ i x,
+  have hF (n : 𝓞 K) (hn : n ∈ A X) (hn' : 0 < ρ (Ideal.Quotient.mk q n)) : ∃ j, ∀ i x,
       ‖F n i x - d (Ideal.Quotient.mk q n) j i x‖ ≤ G * η := by
-    obtain ⟨j,hj⟩ := hφ n hn
+    obtain ⟨j,hj⟩ := hφ n hn hn'
     refine ⟨j,fun i x => ?_⟩
     unfold F d
     rw [← mul_sub,norm_mul]
