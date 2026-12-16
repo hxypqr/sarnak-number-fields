@@ -57,14 +57,14 @@ theorem BallCodes.entropy :
   rw [Fintype.card_coe]
   change c * (D.P n : ℝ)^dK / Real.log (D.P n : ℝ) ≤ (A.T (D.P n)).card at hn
   refine (div_le_div_of_nonneg_left (Real.log_nonneg hJ) (by positivity) hn).trans_eq ?_
-  field_simp <;> ring
+  field_simp
 
-def BallSupply.single (A : BallSupply K) (n : ℕ) (i : ↥(A.T n)) :
+@[implicit_reducible] def BallSupply.single (A : BallSupply K) (n : ℕ) (i : ↥(A.T n)) :
     Fintype (𝓞 K ⧸ principalRow (A.T n) i) :=
   @Fintype.ofFinite _ ((Ideal.absNorm_ne_zero_iff _).mp
     (Ideal.absNorm_eq_zero_iff.not.mpr (A.bounds n i.val i.property).1.ne_zero))
 
-def BallSupply.period (A : BallSupply K) (n : ℕ) :
+@[implicit_reducible] def BallSupply.period (A : BallSupply K) (n : ℕ) :
     Fintype (𝓞 K ⧸ (⨅ i, principalRow (A.T n) i)) :=
   letI := A.single n
   let hc := principal_primes_coprime (A.T n) (fun p hp => (A.bounds n p hp).1) (A.inj n)

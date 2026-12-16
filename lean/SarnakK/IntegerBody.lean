@@ -17,6 +17,7 @@ variable {ι X : Type} [Fintype ι]
 def meshPoint (e : X ≃ (ι → ℤ)) (n : ℕ) (z : X) (i : ι) : ℝ :=
   (e z i : ℝ) / n
 
+omit [Fintype ι] in
 theorem meshPoint_injective (e : X ≃ (ι → ℤ)) {n : ℕ} (hn : 0 < n) :
     Function.Injective (meshPoint e n) := by
   intro x y h
@@ -32,11 +33,11 @@ theorem lattice_body_limit (e : X ≃ (ι → ℤ)) (S : Set (ι → ℝ))
     Tendsto (fun n => (D n).card / (n : ℝ) ^ Fintype.card ι) atTop (𝓝 (volume.real S)) := by
   refine (tendsto_card_div_pow_atTop_volume S hB hM hF).congr' ?_
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-  letI : NeZero n := ⟨hn.ne'⟩
+  let : NeZero n := ⟨hn.ne'⟩
   have hn' : (n : ℝ) ≠ 0 := by positivity
   let L := Submodule.span ℤ (Set.range (Pi.basisFun ℝ ι))
   have he : (↑((D n).image (meshPoint e n)) : Set (ι → ℝ)) =
-      S ∩ (n : ℝ)⁻¹ • (L : Set (ι → ℝ)) := by
+      S ∩ ((n : ℝ)⁻¹ • L : Submodule ℤ (ι → ℝ)) := by
     ext y
     rw [Finset.mem_coe,Finset.mem_image,Set.mem_inter_iff,mem_smul_span_iff]
     constructor
@@ -52,7 +53,6 @@ theorem lattice_body_limit (e : X ≃ (ι → ℤ)) (S : Set (ι → ℝ))
         exact ha i
       exact ⟨_,(h n hn _).mpr (heq.symm ▸ hy),heq⟩
   have hc := congrArg (fun t : Set (ι → ℝ) => Nat.card t) he
-  dsimp only at hc
   rw [Nat.card_eq_fintype_card,Fintype.card_coe,
     Finset.card_image_of_injective _ (meshPoint_injective e hn)] at hc
   rw [← hc]

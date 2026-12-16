@@ -39,7 +39,7 @@ theorem cubeBody_convex (d m : ℕ) : Convex ℝ (cubeBody d m) := by
 
 theorem cubeBody_closed (d m : ℕ) : IsClosed (cubeBody d m) := by
   unfold cubeBody
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   exact isClosed_iInter fun s => isClosed_iInter fun i =>
     isClosed_le (corner s i).continuous_of_finiteDimensional.abs continuous_const
 
@@ -72,7 +72,7 @@ theorem cubeBody_neighbourhood (d m : ℕ) : cubeBody d m ∈ 𝓝 (0 : Axis d m
   exact eventually_all.mpr fun s => eventually_all.mpr (he s)
 
 theorem cubeBody_volume_pos (d m : ℕ) : 0 < volume.real (cubeBody d m) :=
-  ENNReal.toReal_pos (measure_pos_of_mem_nhds volume (cubeBody_neighbourhood d m)).ne'
+  ENNReal.toReal_pos (Measure.measure_pos_of_mem_nhds volume (cubeBody_neighbourhood d m)).ne'
     (cubeBody_bounded d m).measure_lt_top.ne
 
 theorem cubeBody_frontier (d m : ℕ) : volume (frontier (cubeBody d m)) = 0 :=

@@ -1950,3 +1950,16 @@ import SarnakK
 #print axioms SarnakK.KaiForms.parameters_mesh
 #print axioms SarnakK.KaiForms.centred_count_nat
 #print axioms SarnakK.KaiForms.centred_count
+#print axioms SarnakK.KaiForms.affineBody_convex
+#print axioms SarnakK.KaiForms.affineBody_closed
+#print axioms SarnakK.KaiForms.affineBody_coord
+#print axioms SarnakK.KaiForms.axis_rank
+#print axioms SarnakK.KaiForms.affineBody_volume
+#print axioms SarnakK.KaiForms.realParameters_affine
+#print axioms SarnakK.KaiForms.mem_classBody
+#print axioms SarnakK.KaiForms.classBody_box
+#print axioms SarnakK.PrimeClasses.classScale_tendsto
+#print axioms SarnakK.PrimeClasses.volume_shape
+#print axioms SarnakK.PrimeClasses.centred_density
+#print axioms SarnakK.PrimeClasses.centred_geometry
+#print axioms SarnakK.PrimeClasses.CentredCounts.input

@@ -469,3 +469,7 @@ public import SarnakK.BallFrames
 public import SarnakK.CubeBody
 public import SarnakK.IntegerBody
 public import SarnakK.CentredCount
+public import SarnakK.AffineBody
+public import SarnakK.AffineClassBody
+public import SarnakK.VolumeShape
+public import SarnakK.CentredVolume
