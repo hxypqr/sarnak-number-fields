@@ -69,7 +69,7 @@ theorem BallSupply.band_budget {C F τ : ℝ} (hC : 0 < C) (hF : 0 < F) (hτ : 0
         mul_le_mul_of_nonneg_right hsum (sq_nonneg τ)]
     have h₂ : 4*(δ*((R/c)*W)*F) = W*τ^2/2 := by
       unfold δ
-      field_simp <;> ring
+      field_simp; ring
     change 4 * (1 * ((C + δ * (R/c*W)) * F)) < W*τ^2
     linarith only [h₁,h₂]
 

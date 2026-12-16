@@ -1,6 +1,7 @@
 module
 
 public import SarnakK.RowBridgeCRT
+public import SarnakK.IdealLaw
 
 /-!
 # Replacing the truncated initial weight
@@ -23,11 +24,52 @@ variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)}
     {R : ℕ → ℝ} {l : Filter ℕ} [l.NeBot]
     {μ : Measure (TimedOrbit K)} [IsFiniteMeasure μ]
 
+/-- The unnormalized mark for a product can be separated after restoring
+its ideal norm. This equality holds on each complete residue class. -/
+theorem prefix_mark_factor {S : Type} [Fintype S] (q : Ideal (𝓞 K))
+    (p : S → Ideal (𝓞 K)) (hq : ∀ i, IsCoprime q (p i))
+    (hp : Pairwise (fun i j => IsCoprime (p i) (p j)))
+    {J : Ideal (𝓞 K)} (hJ : J = q * ∏ i, p i) (x : 𝓞 K) :
+    (Ideal.absNorm J : ℝ) * (if Ideal.Quotient.mk J x = 0 then (1:ℝ) else 0) =
+      (if Ideal.Quotient.mk q x = 0 then (Ideal.absNorm q : ℝ) else 0) *
+      ∏ i, (if Ideal.Quotient.mk (p i) x = 0 then (Ideal.absNorm (p i) : ℝ) else 0) := by
+  have he : x ∈ J ↔ x ∈ q ∧ ∀ i, x ∈ p i := by
+    rw [hJ,← IdealLaw.level_eq_product q p hq hp,Ideal.mem_inf,Ideal.mem_iInf]
+  simp only [Ideal.Quotient.eq_zero_iff_mem,he,Finset.prod_ite_zero,
+    Finset.mem_univ,true_implies]
+  rw [hJ,map_mul,map_prod,Nat.cast_mul,Nat.cast_prod]
+  by_cases h : x ∈ q <;> by_cases e : ∀ i, x ∈ p i <;> simp [h,e]
+
+/-- On a sampled orbit the same factorization holds almost everywhere.
+The public modulus q can itself be composite. -/
+theorem TimedSamples.prefix_mark (h : TimedSamples e Ω R l μ)
+    {S : Type} [Fintype S] {q : Ideal (𝓞 K)} (p : S → Ideal (𝓞 K))
+    (hq : q ≠ ⊥) (hp : ∀ i, p i ≠ ⊥) (ha : ∀ i, IsCoprime q (p i))
+    (hb : Pairwise (fun i j => IsCoprime (p i) (p j)))
+    {d : 𝓞 K} (hd : d ≠ 0) (he : Ideal.span {d} = q * ∏ i, p i) :
+    ∀ᵐ y ∂μ, (Ideal.absNorm (Ideal.span {d}) : ℝ) * markBase e d (timedData K y) =
+      (if readIdeal e q hq y.2 = 0 then (Ideal.absNorm q : ℝ) else 0) *
+      ∏ i, (if readIdeal e (p i) (hp i) y.2 = 0 then (Ideal.absNorm (p i) : ℝ) else 0) := by
+  have hJ := mt Ideal.span_singleton_eq_bot.mp hd
+  have hI := he.trans (IdealLaw.level_eq_product q p ha hb).symm
+  have h₁ := h.readIdeal_factor hJ hq (hI.le.trans inf_le_left)
+  have h₂ (i : S) := h.readIdeal_factor hJ (hp i)
+    (hI.le.trans (inf_le_right.trans (iInf_le p i)))
+  filter_upwards [h₁,ae_all_iff.mpr h₂] with y hy hz
+  rw [markBase_timedData e d hd,dividesState]
+  obtain ⟨x,hx⟩ := Ideal.Quotient.mk_surjective (readIdeal e (Ideal.span {d}) hJ y.2)
+  rw [← hx,Ideal.Quotient.factor_mk] at hy
+  have ha' (i : S) := hz i
+  simp only [← hx,Ideal.Quotient.factor_mk] at ha'
+  simp only [← hx,← hy,← ha']
+  exact prefix_mark_factor q p ha hb he x
+
+omit [IsFiniteMeasure μ] in
 theorem prefix_residue_integrable (e : Coordinates K)
     {q : Ideal (𝓞 K)} (hq : q ≠ ⊥) [Fintype (𝓞 K ⧸ q)]
     (g : (𝓞 K ⧸ q) → ℝ) {E : Y → ℝ} (hE : Integrable E μ) :
     Integrable (fun y => g (readIdeal e q hq y.2) * E y) μ := by
-  letI := timed_borel K
+  let _ := timed_borel K
   have hm := (continuous_readIdeal e q hq g).comp (continuous_snd : Continuous (fun y : Y => y.2))
   refine (hE.norm.const_mul (∑ z, ‖g z‖)).mono'
     (hm.measurable.aestronglyMeasurable.mul hE.aestronglyMeasurable) ?_

@@ -70,7 +70,7 @@ theorem windowWord_shift {M : ℝ} (hm : 0 ≤ M) (f : J → ↥(cube e H) → �
         ⟨position e H u,tile_position e hH _⟩ else 0) =
     f (pick (timedShift e (-(position e H u)) (timedShift e (d * x) y)))
       ⟨position e H u,tile_position e hH _⟩
-  rw [dif_pos ha,he]
+  rw [dite_eq_left ha,he]
 
 include hH in
 theorem windowCode_cost [Fintype J] [Nonempty J] :

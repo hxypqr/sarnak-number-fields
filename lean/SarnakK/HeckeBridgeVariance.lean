@@ -80,7 +80,7 @@ theorem band_variance (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
   have hmul : realMass P * (∑ n ∈ B, ‖bandVector P A n‖^2) ≤ 6 * T := by
     refine (mul_le_mul_of_nonneg_left hsq hmp.le).trans ?_
     calc
-      _ = 4 * (realMass P * T) + 2 * T := by field_simp <;> ring
+      _ = 4 * (realMass P * T) + 2 * T := by field_simp; ring
       _ ≤ _ := by linarith only [mul_le_of_le_one_left hT hmp']
   refine (mul_le_mul_of_nonneg_left (harmonicMoment_box e hl hX hs _) hmp.le).trans ?_
   rw [← mul_div_assoc]
@@ -89,6 +89,6 @@ theorem band_variance (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
   rw [mul_div_assoc,← div_pow]
   refine mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) ?_ _) (by norm_num)
   rw [div_le_iff₀ (by positivity : 0 < X/L)]
-  exact (mul_le_mul_of_nonneg_left hhi (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by field_simp <;> ring)
+  exact (mul_le_mul_of_nonneg_left hhi (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by field_simp)
 
 end SarnakK.PrimeTransfer

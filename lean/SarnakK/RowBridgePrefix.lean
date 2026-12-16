@@ -48,7 +48,7 @@ variable (B : PrefixBook K)
 
 abbrev PrefixBook.Code := (𝓞 K ⧸ B.q) × (∀ i, B.J i)
 
-def PrefixBook.codeType : Fintype B.Code := by
+@[instance_reducible] def PrefixBook.codeType : Fintype B.Code := by
   let _ := B.residue
   let _ := B.indices
   let _ := B.codes
@@ -72,7 +72,8 @@ theorem PrefixBook.cost_eq :
   let _ := B.hasCode
   change Real.log (Fintype.card ((𝓞 K ⧸ B.q) × (∀ i, B.J i))) = _
   rw [Fintype.card_prod,Nat.cast_mul,Real.log_mul (by positivity) (by positivity),
-    Fintype.card_pi,Nat.cast_prod,Real.log_prod (fun i _ => by positivity),ideal_quotient_card] <;> rfl
+    Fintype.card_pi,Nat.cast_prod,Real.log_prod (fun i _ => by positivity),ideal_quotient_card]
+  rfl
 
 def PrefixBook.word (c : B.Code) (x : 𝓞 K) : ℝ :=
   letI := B.indices

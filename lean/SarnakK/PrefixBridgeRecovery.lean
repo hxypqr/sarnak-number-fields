@@ -35,7 +35,7 @@ theorem PrefixRecovery.source (h : PrefixRecovery K) : SourceRecovery K := by
   refine ⟨G,hG,?_⟩
   intro A hA L he μ hμ hx
   obtain ⟨S⟩ := hg A hA L he μ hμ hx
-  letI := S.finite
+  let _ := S.finite
   exact ⟨S.codes,S.observation,S.pick,fun n => (S.D n).observe_measurable,
     fun n => (S.D n).observe_bound,S.read_words,S.source_mean (hR.mono_left hu) hμ⟩
 

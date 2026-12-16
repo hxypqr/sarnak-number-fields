@@ -55,7 +55,7 @@ theorem sourceSquare_nonneg (e : Coordinates K) (p : 𝓞 K) (ν : Measure Y)
 theorem sourceSquare_integrable (e : Coordinates K) (p : 𝓞 K) (ν : Measure Y)
     [IsFiniteMeasure ν] (F : Y → ℝ) (hf : Measurable F) (hb : ∀ y, |F y| ≤ 1) :
     Integrable (fun z => (F (timedDilate e p z) - prediction ν 0 z)^2) ν := by
-  letI := timed_borel K
+  let _ := timed_borel K
   have hm := hf.comp (continuous_timedDilate e p).measurable
   refine (integrable_const (μ := ν) (4 : ℝ)).mono'
     ((hm.sub (prediction_measurable ν 0)).pow_const 2).aestronglyMeasurable ?_

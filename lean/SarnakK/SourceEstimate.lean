@@ -69,7 +69,6 @@ theorem UpperBox.traceSquare_le (L : UpperBox e Ω R U A) (D : BallCodes A)
   have hne : Nonempty ↥T := D.available n
   have hcard : (Fintype.card ↥T : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
   field_simp
-  <;> ring
 
 set_option maxHeartbeats 1200000 in
 theorem sliding_of_source (L : UpperBox e Ω R U A) (D : BallCodes A)

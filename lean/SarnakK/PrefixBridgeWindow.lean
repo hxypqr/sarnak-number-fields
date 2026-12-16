@@ -28,7 +28,7 @@ def PrefixBundle.payload (p : 𝓞 K) (ν : Measure Y) (i : ι) (y : Y) : ℝ :=
 
 theorem PrefixBundle.payload_measurable (p : 𝓞 K) (ν : Measure Y) (i : ι) :
     Measurable (D.payload p ν i) := by
-  letI := timed_borel K
+  let _ := timed_borel K
   exact (D.wmeas i).mul ((((D.meas i).comp (continuous_timedDilate e p).measurable).add
     (prediction_measurable ν 0)).pow_const 2)
 

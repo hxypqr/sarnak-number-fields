@@ -30,7 +30,7 @@ def PrefixGroup.base (y : Y) : ℝ :=
   B.W (readIdeal e B.q B.hq y.2) * B.L (readIdeal e B.p B.hp y.2)
 
 theorem PrefixGroup.base_measurable : Measurable B.base := by
-  letI := timed_borel K
+  let _ := timed_borel K
   have hs : Continuous (fun y : Y => y.2) := continuous_snd
   exact (((continuous_readIdeal e B.q B.hq B.W).comp hs).mul
     ((continuous_readIdeal e B.p B.hp B.L).comp hs)).measurable
@@ -39,8 +39,8 @@ theorem PrefixGroup.base_nonneg (y : Y) : 0 ≤ B.base y :=
   mul_nonneg (B.keep _) (B.pos _)
 
 theorem PrefixGroup.base_cap : ∃ M : ℝ, ∀ y, B.base y ≤ M := by
-  letI := B.fq
-  letI := B.fp
+  let _ := B.fq
+  let _ := B.fp
   refine ⟨(∑ z, B.W z) * (∑ z, B.L z),?_⟩
   intro y
   exact mul_le_mul (Finset.single_le_sum (fun z _ => B.keep z) (Finset.mem_univ _))
@@ -93,5 +93,43 @@ theorem PrefixGroup.mean_fibre_le (T : Finset (𝓞 K)) [Nonempty ↥T]
     B.fibre_le p.val h (h.stationary hΩ hb hR))).trans ?_
   rw [Finset.expect_add_distrib,Fintype.expect_const]
   exact add_le_add ht le_rfl
+
+theorem prefix_group_sum_le {ι β P : Type} [Fintype ι] [Fintype β] [Fintype P]
+    (g : ι → β) (E : P → β → ι → ℝ) (c : β → ℝ)
+    (h : ∀ b, (𝔼 p, ∑ i ∈ Finset.univ.filter (fun i => g i = b), E p b i) ≤ c b) :
+    (𝔼 p, ∑ i, E p (g i) i) ≤ ∑ b, c b := by
+  have hm : ∀ i ∈ (Finset.univ : Finset ι), g i ∈ (Finset.univ : Finset β) :=
+    fun _ _ => Finset.mem_univ _
+  calc
+    _ = 𝔼 p, ∑ b, ∑ i ∈ Finset.univ.filter (fun i => g i = b), E p b i := by
+      refine Finset.expect_congr rfl fun p _ => ?_
+      rw [← Finset.sum_fiberwise_of_maps_to hm]
+      refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun i hi => ?_
+      rw [(Finset.mem_filter.mp hi).2]
+    _ ≤ _ := by
+      rw [Finset.expect_sum_comm]
+      exact Finset.sum_le_sum fun b _ => h b
+
+set_option maxHeartbeats 1200000 in
+theorem PrefixBundle.windowCost_le (D : PrefixBundle e ι) [Fintype ι] {β : Type} [Fintype β] (g : ι → β)
+    (T : Finset (𝓞 K)) [Nonempty ↥T]
+    {Ω Ψ : β → Set (Fin (Module.finrank ℚ K) → ℝ)}
+    (ρ σ : β → FiniteMeasure Y)
+    (G : ∀ b, PrefixGroup D (Finset.univ.filter fun i => g i = b) (ρ b : Measure Y))
+    (h : ∀ b, TimedSamples e (Ω b) R (U : Filter ℕ) (ρ b : Measure Y))
+    (hΩ : ∀ b, Bornology.IsBounded (Ω b)) (hb : ∀ b, volume (frontier (Ω b)) = 0)
+    (hR : Tendsto R (U : Filter ℕ) atTop)
+    (hσ : ∀ b, TimedSamples e (Ψ b) R (U : Filter ℕ) (σ b : Measure Y))
+    (hΨ : ∀ b, Bornology.IsBounded (Ψ b))
+    (hp : ∀ p ∈ T, Prime (Ideal.span {p})) (hs : ∀ b, ∀ p ∈ T, Ω b ⊆ (timeMul e p) ⁻¹' Ψ b)
+    (hinv : ∀ b, ∀ p ∈ T, ∀ᵐ y ∂(ρ b : Measure Y),
+      (G b).base (timedDilate e p y) = (G b).base y)
+    {d : ℝ} (hd : 0 < d) (hl : ∀ i : ↥T, d ≤ (Ideal.absNorm (principalRow T i) : ℝ)) :
+    (𝔼 p : ↥T, D.windowCost (fun i => ρ (g i)) p.val) ≤
+      ∑ b, ((G b).top T d (σ b) + (G b).discard) := by
+  exact prefix_group_sum_le g (fun p : ↥T => fun b i =>
+    ∫ y, D.windowError p.val (ρ b) i y ∂(ρ b : Measure Y)) _
+    (fun b => (G b).mean_fibre_le T (h b) (hΩ b) (hb b) hR (hσ b) (hΨ b)
+      hp (hs b) (hinv b) hd hl)
 
 end SarnakK.OrdinaryLaw

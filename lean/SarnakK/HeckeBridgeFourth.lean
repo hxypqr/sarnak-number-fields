@@ -138,6 +138,6 @@ theorem two_band_annulus (e : Coordinates K) {L : ℝ} (hL : 1 < L) :
   · rw [← div_mul_eq_mul_div,← div_pow]
     refine mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) ?_ _) (by norm_num)
     rw [div_le_iff₀ (by positivity : 0 < X/L)]
-    exact (mul_le_mul_of_nonneg_left hhi (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by field_simp <;> ring)
+    exact (mul_le_mul_of_nonneg_left hhi (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by field_simp)
 
 end SarnakK.PrimeTransfer

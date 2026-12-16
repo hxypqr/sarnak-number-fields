@@ -38,7 +38,7 @@ def PrefixBundle.word (i : ι) (y : Y) : ℝ :=
   -weight .liouville (D.d i) * D.C i (timedDilate e (D.d i) y)
 
 theorem PrefixBundle.word_measurable (i : ι) : Measurable (D.word i) := by
-  letI := timed_borel K
+  let _ := timed_borel K
   exact measurable_const.mul ((D.meas i).comp (continuous_timedDilate e _).measurable)
 
 theorem PrefixBundle.word_bound (i : ι) (y : Y) : |D.word i y| ≤ 1 := by
@@ -80,7 +80,7 @@ def PrefixBundle.error (i : ι) (y : Y) : ℝ :=
 
 omit [Fintype ι] in
 theorem PrefixBundle.error_integrable (i : ι) : Integrable (D.error μ p i) μ := by
-  letI := timed_borel K
+  let _ := timed_borel K
   have hm : Measurable (D.error μ p i) := (D.wmeas i).mul
     ((((D.word_measurable i).comp (continuous_timedDilate e p).measurable).sub
       (prediction_measurable μ 0)).pow_const 2)

@@ -27,6 +27,7 @@ theorem readIdeal_dilateState (e : Coordinates K) (I : Ideal (𝓞 K)) (hI : I �
   refine ideal_eq_of_residue e I hI _ _ fun j => ?_
   exact residueLift_mod e _ _ j
 
+omit [NumberField K] in
 theorem prefix_unit {I : Ideal (𝓞 K)} {a : 𝓞 K}
     (hc : IsCoprime I (Ideal.span {a})) : IsUnit (Ideal.Quotient.mk I a) := by
   obtain ⟨x,hx,y,hy,h⟩ := Ideal.isCoprime_iff_exists.mp hc
@@ -35,6 +36,7 @@ theorem prefix_unit {I : Ideal (𝓞 K)} {a : 𝓞 K}
   rw [map_add,map_mul,Ideal.Quotient.eq_zero_iff_mem.mpr hx,zero_add,map_one] at he
   exact isUnit_iff_exists_inv.mpr ⟨_,he⟩
 
+omit [NumberField K] in
 theorem prefix_zero_iff {I : Ideal (𝓞 K)} {a : 𝓞 K}
     (hc : IsCoprime I (Ideal.span {a})) (z : 𝓞 K ⧸ I) :
     Ideal.Quotient.mk I a * z = 0 ↔ z = 0 := by
@@ -81,6 +83,7 @@ theorem PrefixResidues.read_shift (h : TimedSamples e Ω R l μ) :
   change W.read hq _ i = W.f i (readIdeal e (W.q i) (W.ne i) (shiftState e x y.2))
   rw [readIdeal_shiftState,read,map_add,Ideal.Quotient.factor_mk,hy i]
 
+include hJ in
 theorem PrefixResidues.defect_eq [Fintype (𝓞 K ⧸ J)] (h : TimedSamples e Ω R l μ)
     (hs : ∀ x, MeasurePreserving (timedShift e x) μ μ) :
     (∫ y, D.defect y ∂μ) = μ.real Set.univ *

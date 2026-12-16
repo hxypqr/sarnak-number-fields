@@ -61,7 +61,8 @@ theorem BlockFit.tiled_control (hR : Tendsto R (U : Filter ℕ) atTop)
     rw [← shiftState_add,tile_reassemble]
   change blockTerm e T ν (tileWord Z.D e M n _) y x = f (address e P x) (position e P x)
   unfold f blockTerm
-  rw [tileWord,dite_eq_left ha,he] <;> rfl
+  rw [tileWord,dite_eq_left ha,he]
+  rfl
 
 set_option maxHeartbeats 1000000 in
 theorem BlockFit.word_control (hR : Tendsto R (U : Filter ℕ) atTop)

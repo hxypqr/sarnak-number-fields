@@ -73,7 +73,7 @@ theorem PrefixGroup.square_le (a : 𝓞 K) : ∀ᵐ y ∂μ, B.square a y ≤ 4 
   exact (pow_le_pow_left₀ (abs_nonneg _) hb 2).trans_eq (by norm_num)
 
 theorem PrefixGroup.square_integrable (a : 𝓞 K) : Integrable (B.square a) μ := by
-  letI := timed_borel K
+  let _ := timed_borel K
   have hm : Measurable (B.square a) :=
     ((B.meas.comp (continuous_timedDilate e a).measurable).add
       (prediction_measurable μ 0)).pow_const 2
@@ -86,8 +86,8 @@ set_option maxHeartbeats 1200000 in
 theorem PrefixGroup.fibre_le (a : 𝓞 K) (h : TimedSamples e Ω R l μ)
     (hs : ∀ i, MeasurePreserving (timedShift e i) μ μ) :
     (∑ i ∈ s, ∫ y, D.windowError a μ i y ∂μ) ≤ B.loss a + B.discard := by
-  letI := B.fq
-  letI := B.fp
+  let _ := B.fq
+  let _ := B.fp
   have hr := h.replace_prefix hs B.hq B.hp B.hc B.G B.W B.L B.le B.pos B.full B.mean
     (B.square a) (B.square_integrable a) (B.square_le a)
   unfold loss discard
@@ -104,7 +104,8 @@ theorem PrefixGroup.fibre_le (a : 𝓞 K) (h : TimedSamples e Ω R l μ)
   refine le_trans (le_of_eq ?_) (le_trans (mul_le_mul_of_nonneg_right hy hh) (le_of_eq ?_))
   · rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun i hsi => ?_
-    rw [PrefixBundle.windowError,PrefixBundle.payload,B.agree i hsi,mul_assoc] <;> rfl
+    rw [PrefixBundle.windowError,PrefixBundle.payload,B.agree i hsi,mul_assoc]
+    rfl
   · change B.coeff * (_ * _) * B.square a y =
       B.coeff * (B.G (readIdeal e B.q B.hq y.2) *
         (B.L (readIdeal e B.p B.hp y.2) * B.square a y))

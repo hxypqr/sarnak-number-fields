@@ -34,8 +34,8 @@ theorem measurableSet_timed_residue (e : Coordinates K) (hm : m ≠ ⊥) (a : �
 theorem alignedRead_integrable (e : Coordinates K) (hm : m ≠ ⊥) (a : 𝓞 K ⧸ m)
     {g : Y → ℝ} (hg : Integrable g μ) : Integrable (alignedRead e hm a g) μ := by
   have h := hg.indicator (measurableSet_timed_residue e hm a)
-  simpa only [alignedRead,Set.indicator,Set.mem_setOf_eq] using
-    h.const_mul (Ideal.absNorm m : ℝ)
+  refine (h.const_mul (Ideal.absNorm m : ℝ)).congr (Eventually.of_forall fun y => ?_)
+  by_cases hy : readIdeal e m hm y.2 = a <;> simp [alignedRead,Set.indicator,hy]
 
 set_option maxHeartbeats 800000 in
 theorem alignedRead_integral [Fintype V] (hs : ∀ i, MeasurePreserving (timedShift e i) μ μ)
@@ -47,8 +47,9 @@ theorem alignedRead_integral [Fintype V] (hs : ∀ i, MeasurePreserving (timedSh
   let _ : Fintype (𝓞 K ⧸ m) := Fintype.ofEquiv V E
   let f (i : V) (y : Y) := if readIdeal e m hm y.2 = a + E i then g y else 0
   have hi (i : V) : Integrable (f i) μ := by
-    simpa only [Set.indicator,Set.mem_setOf_eq,f] using
-      hg.indicator (measurableSet_timed_residue e hm (a + E i))
+    have h := hg.indicator (measurableSet_timed_residue e hm (a + E i))
+    refine h.congr (Eventually.of_forall fun y => ?_)
+    by_cases hy : readIdeal e m hm y.2 = a + E i <;> simp [f,Set.indicator,hy]
   have hsum : (fun y => ∑ i, f i y) = g := by
     funext y
     rw [Fintype.sum_eq_single (E.symm (readIdeal e m hm y.2 - a))]
