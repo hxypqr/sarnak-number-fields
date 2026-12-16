@@ -124,7 +124,7 @@ theorem profile_radial (W : C(V, ℂ)) (hW : HasCompactSupport W) (hw : ContDiff
     apply hz
     rw [he,fderiv_of_notMem_tsupport ℝ hn]
     change a • (0 : ℂ) = 0
-    exact smul_zero _ _
+    exact smul_zero a
   have hW' : HasCompactSupport W' := hW.mono' hsub
   have hc : tsupport W ⊆ {z : V | mixedEmbedding.norm z ∈ Icc r R} :=
     closure_minimal (fun z hz => hs z hz)
