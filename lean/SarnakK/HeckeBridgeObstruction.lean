@@ -50,8 +50,7 @@ theorem BallSupply.chain_bound (e : Coordinates K) {L δ : ℝ}
   intro m J hJ d ξ hξ
   obtain ⟨c,hc,h⟩ := hend _ (half_pos (hv m)) J hJ d ξ hξ
   refine ⟨c,hc,?_⟩
-  intro C G hC hG
-  intro D t u hD ht hu X B hm F hF
+  intro C G hC hG D t u hD ht hu X B hm F hF
   obtain ⟨hstep,hX,hceil,hunit,hmodel⟩ := hm
   by_contra! hlarge
   have hl := hlate D t u ((le_max_right _ _).trans hD) ((le_max_right _ _).trans ht) hu

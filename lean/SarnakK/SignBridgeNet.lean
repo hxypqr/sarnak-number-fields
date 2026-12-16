@@ -67,20 +67,20 @@ theorem net_arithmetic {R : Type} [CommRing R]
     (q : Ideal R) [Fintype (R ⧸ q)] (p : I → Ideal R) [∀ i, Fintype (R ⧸ p i)]
     (hq : ∀ i, IsCoprime q (p i)) (hp : Pairwise (fun i j => IsCoprime (p i) (p j)))
     (ρ : R ⧸ q → ℝ) (hρ : ∀ b, 0 ≤ ρ b) (hmean : (𝔼 b, ρ b) = 1)
-    (r : ∀ i, (U → ℂ) → R ⧸ p i → ℂ)
+    (r : R ⧸ q → ∀ i, (U → ℂ) → R ⧸ p i → ℂ)
     (d : R ⧸ q → J → I → U → ℂ) {B C η ε δ : ℝ}
-    (hsub : ∀ i a b z, r i (a-b) z = r i a z - r i b z)
-    (hc : ∀ i a, ∑ z, r i a z = 0)
-    (hb : ∀ L : ℝ, 0 ≤ L → ∀ i a, (∀ x, ‖a x‖ ≤ L) → ∀ z, ‖r i a z‖ ≤ B * L)
+    (hsub : ∀ t i a b z, r t i (a-b) z = r t i a z - r t i b z)
+    (hc : ∀ t i a, ∑ z, r t i a z = 0)
+    (hb : ∀ t, ∀ L : ℝ, 0 ≤ L → ∀ i a, (∀ x, ‖a x‖ ≤ L) → ∀ z, ‖r t i a z‖ ≤ B * L)
     (hd : ∀ b j i x, ‖d b j i x‖ ≤ C)
     (hB : 0 < B) (hC : 0 < C) (hη : 0 ≤ η) (he : 0 < ε) (he' : ε ≤ 1) (hδ : 0 < δ)
     (hsize : (Fintype.card J : ℝ) ≤ Real.exp (ε^2/8 * Fintype.card I))
     (hlarge : 2 ≤ ε * (ε^2/8 * Fintype.card I)) :
     ∀ᶠ T in atTop, ∀ F : R → I → U → ℂ,
       (∀ n ∈ A T, 0 < ρ (Ideal.Quotient.mk q n) → ∃ j, ∀ i x, ‖F n i x - d (Ideal.Quotient.mk q n) j i x‖ ≤ η) →
-      (∑ n ∈ A T, ρ (Ideal.Quotient.mk q n) * ‖𝔼 i, r i (F n i) (Ideal.Quotient.mk (p i) n)‖) ≤
+      (∑ n ∈ A T, ρ (Ideal.Quotient.mk q n) * ‖𝔼 i, r (Ideal.Quotient.mk q n) i (F n i) (Ideal.Quotient.mk (p i) n)‖) ≤
         (A T).card * (4*(B*C)*ε + B*η) + δ * W T := by
-  let E := fun b z => ρ b * netEnvelope r (d b) B η z
+  let E := fun b z => ρ b * netEnvelope (r b) (d b) B η z
   have hm : (𝔼 b, 𝔼 z, E b z) ≤ 4*(B*C)*ε + B*η := by
     calc
       _ ≤ 𝔼 b, ρ b * (4*(B*C)*ε + B*η) := by
@@ -88,7 +88,7 @@ theorem net_arithmetic {R : Type} [CommRing R]
         unfold E
         rw [← Finset.mul_expect]
         exact mul_le_mul_of_nonneg_left
-          (net_average r (d b) hc (hb C hC.le) (hd b) hB hC he he' hsize hlarge η) (hρ b)
+          (net_average (r b) (d b) (hc b) (hb b C hC.le) (hd b) hB hC he he' hsize hlarge η) (hρ b)
       _ = _ := by rw [← Finset.expect_mul,hmean,one_mul]
   filter_upwards [periodic_envelope reg q p hq hp E hm hδ] with T hT F hf
   refine hT _ fun n hn => ?_
@@ -96,7 +96,7 @@ theorem net_arithmetic {R : Type} [CommRing R]
   rcases (hρ (Ideal.Quotient.mk q n)).eq_or_lt with hz|hz
   · rw [← hz,zero_mul,zero_mul]
   · exact mul_le_mul_of_nonneg_left
-      (net_dominates r (d (Ideal.Quotient.mk q n)) hsub
-        (hb η hη) (F n) (hf n hn hz) _) hz.le
+      (net_dominates (r (Ideal.Quotient.mk q n)) (d (Ideal.Quotient.mk q n))
+        (hsub _) (hb _ η hη) (F n) (hf n hn hz) _) hz.le
 
 end SarnakK.OrdinaryLaw

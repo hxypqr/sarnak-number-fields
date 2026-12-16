@@ -53,9 +53,9 @@ theorem delete_marked_tests {A : ℝ → Finset (𝓞 K)} {W : ℝ → ℝ}
     rw [norm_mul]
     exact (mul_le_of_le_one_right (norm_nonneg _) (hd b j x)).trans (hg b x)
   have h := net_arithmetic reg q p (fun i => hq i.val i.property) hp ρ hρ hmean
-    (fun i => markedCubeRow e H (p i)) d
-    (fun i => markedCubeRow_sub e H (p i)) (fun i => markedCubeRow_centered e H (p i))
-    (fun _ hu i => markedCubeRow_variable e hH (p i) (hne _ i.property)
+    (fun _ i => markedCubeRow e H (p i)) d
+    (fun _ i => markedCubeRow_sub e H (p i)) (fun _ i => markedCubeRow_centered e H (p i))
+    (fun _ _ hu i => markedCubeRow_variable e hH (p i) (hne _ i.property)
       (hcap _ i.property) (hcount _ i.property) hu) hb (B := L+c+1)
     (by positivity) hG (mul_nonneg hG.le hη) he he' hδ
     (by rw [Fintype.card_coe]; exact hsize) (by rw [Fintype.card_coe]; exact hlarge)
