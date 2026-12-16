@@ -30,7 +30,8 @@ private theorem gap_diff {x : ℝ} (hx : 0 < x) : HasDerivAt gap (slope x) x := 
   convert h using 1
   · rfl
   simp only [slope,Pi.pow_apply]
-  field_simp <;> ring
+  field_simp
+  ring
 
 private theorem slope_diff {x : ℝ} (hx : 0 < x) :
     HasDerivAt slope (((x - 1) ^ 2 * (x + 8)) / (x * (x + 2) ^ 3)) x := by
@@ -41,7 +42,8 @@ private theorem slope_diff {x : ℝ} (hx : 0 < x) :
   convert h using 1
   · rfl
   simp only [Pi.pow_apply]
-  field_simp <;> ring
+  field_simp
+  ring
 
 private theorem gap_nonneg {x : ℝ} (hx : 0 < x) : 0 ≤ gap x := by
   have hm : MonotoneOn slope (Ioi 0) := by
@@ -71,7 +73,7 @@ private theorem gap_nonneg {x : ℝ} (hx : 0 < x) : 0 ≤ gap x := by
       exact fun y hy => hs.symm.trans_le (hm ho (sub (interior_subset hy)) (interior_subset hy))
     exact hg.symm.trans_le (ha (mem_Ici.mpr le_rfl) h h)
 
-theorem pinsker_atom {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (ha : 0 < p → 0 < q) :
+theorem pinsker_atom {p q : ℝ} (hp : 0 ≤ p) (_hq : 0 ≤ q) (ha : 0 < p → 0 < q) :
     3 * (p - q)^2 ≤ (p + 2*q) * (2 * (p * log (p / q) - p + q)) := by
   rcases hp.eq_or_lt with h | h
   · rw [← h]

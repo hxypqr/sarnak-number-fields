@@ -52,6 +52,7 @@ variable {B D : Type} [Fintype B] [Fintype D]
 def observed (a : ∀ d, B → X → L d) (b : B) (G : Finset D) (x : X) (i : ↥G) : L i.val :=
   a i.val b x
 
+omit [Fintype X] [Fintype B] [Fintype D] [∀ d, Fintype (L d)] [∀ d, Nonempty (L d)] in
 theorem observed_refines (a : ∀ d, B → X → L d) (b : B) (G : Finset D) (j : D)
     (x y : X) (he : observed a b (insert j G) x = observed a b (insert j G) y) :
     observed a b G x = observed a b G y := by

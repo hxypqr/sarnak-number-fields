@@ -1777,3 +1777,10 @@ import SarnakK
 #print axioms SarnakK.Information.off_diagonal_pair_le
 #print axioms SarnakK.Information.pair_atom
 #print axioms SarnakK.Information.pair_loss_bound
+#print axioms SarnakK.Information.RowLaw.total_pairs
+#print axioms SarnakK.Information.RowLaw.diagonal_pairs
+#print axioms SarnakK.Information.compressed_congr
+#print axioms SarnakK.Information.mse_eq_pairLoss
+#print axioms SarnakK.Information.mse_triangle
+#print axioms SarnakK.Information.RowLaw.jensen
+#print axioms SarnakK.Information.entropy_step

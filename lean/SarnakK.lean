@@ -457,3 +457,6 @@ public import SarnakK.PosteriorTest
 public import SarnakK.EntropyProjection
 public import SarnakK.PosteriorCovariance
 public import SarnakK.MessagePairs
+public import SarnakK.RowLoss
+public import SarnakK.MessageError
+public import SarnakK.EntropyStep

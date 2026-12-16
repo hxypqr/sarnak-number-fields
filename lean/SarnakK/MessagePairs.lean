@@ -42,6 +42,7 @@ theorem drop_nonneg (G : Finset D) (b : B) (d j : D) : 0 ≤ drop p a G b d j :=
   linarith only [hh,hn]
 
 include hp h1 hf in
+omit [Fintype B] [Fintype D] [Fintype V] [∀ d, Nonempty (L d)] in
 theorem diagonal_pair_le (G : Finset D) (b : B) (v : V) (d : D) :
     rowPair p a f G b v d d ≤ 4 := by
   calc
@@ -54,6 +55,7 @@ theorem diagonal_pair_le (G : Finset D) (b : B) (v : V) (d : D) :
     _ = _ := by rw [← Finset.sum_mul,h1,one_mul]
 
 include hp h1 hf in
+omit [Fintype V] in
 theorem off_diagonal_pair_le (G : Finset D) (b : B) (v : V) (d j : D) (t : ℝ) :
     2 * t * rowPair p a f G b v d j ≤ t^2 + 8 * drop p a G b d j := by
   refine cross_bound (p b) (a d b) (observed a b G) (observed a b (insert j G))

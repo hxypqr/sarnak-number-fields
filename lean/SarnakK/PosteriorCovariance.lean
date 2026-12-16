@@ -60,7 +60,7 @@ theorem project_cross (p : X → ℝ) (a : X → A) (o : X → O) (r : X → R)
   have h := posterior_transfer p a r hp (fun x v => f v * z x)
     (fun x y h => by rw [hz x y h])
   simp only [← mul_assoc,← Finset.sum_mul] at h
-  simp only [residual,reading,sub_mul,mul_sub,Finset.sum_sub_distrib,← mul_assoc,← Finset.sum_mul]
+  simp only [residual,reading,sub_mul,mul_sub,Finset.sum_sub_distrib,← mul_assoc]
   rw [h]
 
 theorem cross_bound (p : X → ℝ) (a : X → A) (o : X → O) (r : X → R)

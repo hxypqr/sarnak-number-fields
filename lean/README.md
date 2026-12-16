@@ -1403,8 +1403,18 @@ centered reading onto the field enlarged by the other message.
 pair sum by $4\beta + \sqrt{8J_*}$ when the total mass is at most one,
 the diagonal mass is at most $\beta$, and each off-diagonal pair mass
 is bounded by the corresponding public weight.
-The remaining recovery argument must incorporate these estimates into
-the geometric row construction.
+
+[RowLoss](SarnakK/RowLoss.lean) expands the squared error with pair
+weights $m_v q_d(v)q_j(v)$ and proves the diagonal bound.
+[MessageError](SarnakK/MessageError.lean) supplies Jensen and the
+weighted triangle inequality. The finite theorem
+[entropy_step](SarnakK/EntropyStep.lean) gives the error bound
+$e+2\sqrt{\beta}+(8J_*)^{1/4}$ for an output in $[-1,1]$ determined by
+the public atom and the selected messages. The choice of messages is
+uniform in the bounded readings and the target. The finite formulation
+uses normalized laws on public fibers and absorbs the public probabilities
+into the site masses. The application to the arithmetic rows and the
+limit passage still have to be supplied.
 
 The new reduction `both_of_prime_windows` keeps the prime supply,
 the lowered cancellation estimate, the inverse theorem on intervals
