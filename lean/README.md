@@ -1666,3 +1666,28 @@ number field under just the manuscript's Hecke hypothesis remains open.
   [RowSignMitsui.lean](SarnakK/RowSignMitsui.lean). The latter states
   the open-ball specialization of W. Kai, arXiv:2209.11816, Theorem 1.2.1.
   Its uniform error allows the prime ball to shrink during iteration.
+
+## From the probes to the group and graph estimates
+
+A further reduction is now available in
+[TowerKernelConclusion.lean](SarnakK/TowerKernelConclusion.lean).
+The theorem `Hecke.both_of_product_kernel` uses a common finite list
+of presentations, with coordinate degrees set by their group weights.
+
+* [CornerComplete.lean](SarnakK/CornerComplete.lean) derives a Lipschitz
+  estimate for the missing vertex by rounding integer differences in
+  triangular coordinates. [CornerGraded.lean](SarnakK/CornerGraded.lean)
+  applies this to the whole dictionary. The two algebraic hypotheses
+  used here are specified by `Malcev.LatticeLaw`.
+* [SignBridgeRangeProbe.lean](SarnakK/SignBridgeRangeProbe.lean) combines
+  the short and long side ranges with the same global probe order.
+  [RaisingBridgeDeletion.lean](SarnakK/RaisingBridgeDeletion.lean)
+  proves the mark deletion step for these cut models.
+* Substantial work remains. The new theorem still takes the product
+  kernel descent (`ProductKernel`) and exclusion of dense graphs
+  (`TowerNoDense`) as inputs. The latter is required under the
+  manuscript's Hecke hypothesis. The external interval inverse theorem,
+  the coordinate realizations, the two-form prime estimates and the
+  uniform prime ball estimate are also explicit premises.
+  A successful axiom audit checks the proofs of these implications.
+  It does not discharge their premises.
