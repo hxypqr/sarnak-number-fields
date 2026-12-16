@@ -23,7 +23,7 @@ variable {K : Type} [Field K] [NumberField K] {e : Coordinates K}
     {q : Ideal (𝓞 K)} {μ : Measure (TimedOrbit K)} [IsFiniteMeasure μ]
 local notation "Y" => TimedOrbit K
 
-theorem TimedSamples.shifted_mark (h : TimedSamples e Ω R l μ)
+theorem TimedSamples.seed_shifted_mark (h : TimedSamples e Ω R l μ)
     (hq : q ≠ ⊥) {d : 𝓞 K} (hd : d ≠ 0) (hr : q ≤ Ideal.span {d}) :
     ∀ᵐ y ∂μ, ∀ i : 𝓞 K, Ideal.Quotient.mk q d ∣ readIdeal e q hq y.2 + Ideal.Quotient.mk q i →
       markBase e d (timedData K (timedShift e i y)) = 1 := by

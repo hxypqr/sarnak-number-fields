@@ -3372,3 +3372,10 @@ import SarnakK
 #print axioms SarnakK.OrdinaryLaw.many_auxiliary
 #print axioms SarnakK.OrdinaryLaw.large_dyadic_norm
 #print axioms SarnakK.OrdinaryLaw.auxiliary_range
+#print axioms SarnakK.OrdinaryLaw.TimedSamples.seed_shifted_mark
+#print axioms SarnakK.OrdinaryLaw.SeedFamily.deletion_integral
+#print axioms SarnakK.OrdinaryLaw.SeedFamily.integrated
+#print axioms SarnakK.Hecke.BallSupply.LiftPass.layer
+#print axioms SarnakK.Hecke.BallSupply.layer_step
+#print axioms SarnakK.PrimeTransfer.wave_layered_jump
+#print axioms SarnakK.PrimeTransfer.jump_parameters_uniform

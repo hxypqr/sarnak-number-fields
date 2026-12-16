@@ -72,7 +72,7 @@ theorem SeedFamily.loss (h : TimedSamples e Ω R (U : Filter ℕ) μ)
           A.deletion e b u p (timedShift e i y)) := by
   let _ : Countable K := Finsupp.Countable.of_moduleFinite (R := ℚ)
   have hm := ae_all_iff.mpr (fun d : ↥A.P =>
-    h.shifted_mark A.ne (A.nz d) (A.resolves _ d.property))
+    h.seed_shifted_mark A.ne (A.nz d) (A.resolves _ d.property))
   have hs := ae_all_iff.mpr (fun i : I => h.prediction_shift hΩ hb hR (a i) 0)
   filter_upwards [h.seedBit_eq hR,ae_all_iff.mpr (prediction_bound μ),hm,hs]
     with y hbit hy hmark hshift
