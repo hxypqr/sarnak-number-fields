@@ -724,3 +724,6 @@ public import SarnakK.SignBridgeDensity
 public import SarnakK.SignBridgePolynomial
 public import SarnakK.SignBridgeRate
 public import SarnakK.SignBridgeRemoval
+public import SarnakK.SeedMask
+public import SarnakK.SeedMatch
+public import SarnakK.SeedPacking

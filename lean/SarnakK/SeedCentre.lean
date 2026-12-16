@@ -42,8 +42,8 @@ theorem LabelData.upper (D : LabelData S p L q B d m) (hT : T ≠ ⊥)
     rw [primeHits_mul hs hq,D.large_eq k hk]
     exact (card_union_le _ _).trans_eq (by rw [card_singleton])
   have ha := (ideal_hit_law S p ht hT hc).too_many (ideal_hit_law L q hs hT hl) Z
-    (fun z => (B.filter fun i => Ideal.Quotient.mk T (d i) ∣ z).card) m
+    (weakCard T B d) m
     (D.fibre ht hs) h₁ h₂ hN ht' hj
-  simpa only [weakCount_eq_card,Nat.cast_lt] using ha
+  simpa only [Z,weakCount_eq_card,Nat.cast_lt] using ha
 
 end SarnakK.Seed

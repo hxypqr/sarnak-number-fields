@@ -2895,3 +2895,14 @@ import SarnakK
 #print axioms SarnakK.OrdinaryLaw.RemovalRate.threshold
 #print axioms SarnakK.Hecke.BallSupply.removal_rate
 #print axioms SarnakK.Hecke.BallSupply.erase_public
+#print axioms SarnakK.Sampling.MaskPlan.lower_bound
+#print axioms SarnakK.Sampling.MaskPlan.sum_bound
+#print axioms SarnakK.Sampling.MaskPlan.nonempty
+#print axioms SarnakK.Sampling.MaskPlan.dropped
+#print axioms SarnakK.Sampling.MaskPlan.bound_loss
+#print axioms SarnakK.Sampling.cast_site_injective
+#print axioms SarnakK.Sampling.cast_hits_card
+#print axioms SarnakK.Sampling.MaskPlan.matches
+#print axioms SarnakK.Seed.site_count_eq
+#print axioms SarnakK.Seed.total_hit_bound
+#print axioms SarnakK.Seed.eligible_size

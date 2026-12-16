@@ -1,6 +1,6 @@
 module
 
-public import SarnakK.SeedPrincipal
+public import SarnakK.SeedQueries
 public import SarnakK.SeedUpper
 
 /-!
@@ -47,10 +47,13 @@ theorem hits_of_factor (ht : ∀ i, T ≤ p i) {a : 𝓞 K} {z : 𝓞 K ⧸ T}
   obtain ⟨hs,ha⟩ := mem_filter.mp hi
   exact mem_filter.mpr ⟨hs,(p i).mul_mem_right _ ha⟩
 
+def weakCard (T : Ideal (𝓞 K)) (B : Finset β) (d : β → 𝓞 K) (z : 𝓞 K ⧸ T) : ℕ :=
+  (B.filter fun k => Ideal.Quotient.mk T (d k) ∣ z).card
+
 omit [NumberField K] in
 theorem weakCount_eq_card (z : 𝓞 K ⧸ T) :
-    weakCount T B d z = ((B.filter fun k => Ideal.Quotient.mk T (d k) ∣ z).card : ℝ) := by
-  simp only [weakCount,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+    weakCount T B d z = (weakCard T B d z : ℝ) := by
+  simp only [weakCard,weakCount,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
 
 structure LabelData (S : Finset α) (p : α → Ideal (𝓞 K)) (L : Finset γ)
     (q : γ → Ideal (𝓞 K)) (B : Finset β) (d : β → 𝓞 K) (m : ℕ) where
@@ -64,8 +67,9 @@ variable {L : Finset γ} {q : γ → Ideal (𝓞 K)} {m : ℕ}
 omit [NumberField K] in
 theorem LabelData.fibre (D : LabelData S p L q B d m)
     (ht : ∀ i, T ≤ p i) (hs : ∀ i, T ≤ q i) (z : 𝓞 K ⧸ T) :
-    (B.filter fun k => Ideal.Quotient.mk T (d k) ∣ z).card ≤
+    weakCard T B d z ≤
       (primeHits S p ht z).card.choose m * (primeHits L q hs z).card := by
+  unfold weakCard
   refine divisor_card _ (fun k => S.filter fun i => d k ∈ p i) D.large
     (D.unique.mono (filter_subset _ B)) (fun k hk => D.small_size k (mem_filter.mp hk).1)
     _ _ (fun k hk => hits_of_factor ht (mem_filter.mp hk).2) ?_
