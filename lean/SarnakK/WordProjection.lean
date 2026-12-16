@@ -48,7 +48,7 @@ theorem project_word (h : FieldExterior ν) (φ : 𝓞 K → ℂ)
     {H : Y → ℝ} (hH : Integrable H ν) (hb : ∀ᵐ y ∂ν, signTest B n φ y ≤ H y) :
     ∀ᵐ y ∂ν, wordTest B n ν φ y ≤ ν[H | predictionField ν] y := by
   let _ := B.qall n
-  have ht := h.project_residue e (rowIdeal B n) (rowIdeal_ne B n) (cube e (B.P n))
+  have ht := h.project_residue e (rowIdeal B n) (rowIdeal_ne B n) ν (cube e (B.P n))
     (coefficient B n φ) hH
   have he (y : Y) (f : 𝓞 K → ℝ) := coefficient_sum B n φ (rowResidue B n y) f
   unfold rowResidue at he
@@ -63,6 +63,7 @@ theorem project_all_words (h : FieldExterior ν) (S : Set (𝓞 K → ℂ))
     {H : Y → ℝ} (hH : Integrable H ν)
     (hb : ∀ᵐ y ∂ν, ∀ φ ∈ S, signTest B n φ y ≤ H y) :
     ∀ᵐ y ∂ν, ∀ φ ∈ S, wordTest B n ν φ y ≤ ν[H | predictionField ν] y := by
+  letI : Countable (𝓞 K) := e.injective.countable
   exact simultaneous_test S (fun y φ => wordTest B n ν φ y) (ν[H | predictionField ν])
     (wordTest_continuous B n ν) fun φ hφ =>
       project_word B n ν h φ hH (hb.mono fun _ hy => hy φ hφ)

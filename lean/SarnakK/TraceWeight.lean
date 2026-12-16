@@ -28,7 +28,8 @@ theorem traceWeight_nonneg (e : Coordinates K) (T : Finset (𝓞 K)) (y : Y) :
 
 theorem traceWeight_measurable (e : Coordinates K) (T : Finset (𝓞 K)) :
     Measurable (traceWeight e T) := by
-  simp only [traceWeight,Fintype.expect_eq_sum_div_card]
+  unfold traceWeight
+  simp only [Fintype.expect_eq_sum_div_card]
   refine Measurable.div_const (Finset.measurable_sum _ fun i _ => ?_) _
   exact measurable_const.mul ((measurable_markBase e i.val).comp (measurable_timedData K))
 
