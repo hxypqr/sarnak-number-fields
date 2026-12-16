@@ -1746,3 +1746,24 @@ still be combined to prove the last requirement.
 [EdgeExpansion.lean](SarnakK/EdgeExpansion.lean) develop the spectral
 comparison for these graphs. The residue modulus can exceed the prime
 scale in [CharBridgeAllAngular.lean](SarnakK/CharBridgeAllAngular.lean).
+
+## Uniform estimates on screened graphs
+
+[EdgeJointScreen.lean](SarnakK/EdgeJointScreen.lean) constructs a rich
+graph with the horizontal selection property. The same graph has edge
+and twist estimates for every modulus up to a prescribed power of the
+ambient scale. This uses the Hecke hypothesis, continuation outside the
+norm family and a conductor estimate. [CharBridgeContinuation.lean](SarnakK/CharBridgeContinuation.lean)
+records the exact external continuation input and its source.
+
+[WalkTerminal.lean](SarnakK/WalkTerminal.lean) proves that one length
+suffices for path counting and determinant bounds in all positive
+degrees. [RaisingBridgeNoHorizontalDrop.lean](SarnakK/RaisingBridgeNoHorizontalDrop.lean)
+reduces the regular case to windows without a small horizontal
+relation by constructing an integral model for the kernel.
+
+[TowerPlaneConclusion.lean](SarnakK/TowerPlaneConclusion.lean) gives
+the updated conditional implication. It separates pointwise detection,
+vector quotient models, scalar recurrence and the remaining window
+reduction. These hypotheses are still explicit. A proof of the complete
+window reduction and the realization and analytic inputs is still needed.
