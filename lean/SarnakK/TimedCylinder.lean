@@ -149,4 +149,44 @@ theorem prediction_cylinder (μ : Measure Y) [IsFiniteMeasure μ] (ε : ℝ) (h�
   exact ⟨J n, h₀ n, cylinderClip ∘ g, continuous_cylinderClip.measurable.comp hg.measurable,
     fun z => abs_cylinderClip (g z), hi, hn⟩
 
+
+/-- The same projection argument works for any countable increasing
+sequence of observations generating the exterior information. -/
+theorem prediction_from_observations (μ : Measure Y) [IsFiniteMeasure μ]
+    {T : ℕ → Type} [∀ n, MeasurableSpace (T n)]
+    (obs : ∀ n, Y → T n) (hm : ∀ n, Measurable (obs n))
+    (hn : Monotone (fun n => MeasurableSpace.comap (obs n) inferInstance))
+    (hg : omitting (timedBase K) timedSign 0 ≤ ⨆ n,
+      MeasurableSpace.comap (obs n) inferInstance)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ n, ∃ f : T n → ℝ, Measurable f ∧ (∀ t, |f t| ≤ 1) ∧
+       (∫ x, (f (obs n x) - prediction μ 0 x)^2 ∂μ) < ε := by
+  let ℱ : Filtration ℕ (inferInstance : MeasurableSpace Y) :=
+    ⟨fun n => MeasurableSpace.comap (obs n) inferInstance,hn,fun n => (hm n).comap_le⟩
+  have hF : StronglyMeasurable[omitting (timedBase K) timedSign 0] (prediction μ 0) :=
+    stronglyMeasurable_condExp
+  obtain ⟨n,_,he⟩ := filtration_square_fit μ ℱ (prediction μ 0)
+    integrable_condExp (hF.mono hg) (prediction_bound μ 0) ε hε
+  have hd : StronglyMeasurable[MeasurableSpace.comap (obs n) inferInstance]
+      (μ[prediction μ 0 | ℱ n]) := stronglyMeasurable_condExp
+  obtain ⟨g,hg',h⟩ := hd.exists_eq_measurable_comp
+  refine ⟨n,cylinderClip ∘ g,continuous_cylinderClip.measurable.comp hg'.measurable,
+    fun t => abs_cylinderClip _,?_⟩
+  rw [h] at he
+  simp only [Function.comp_apply]
+  have hsq (a b : ℝ) : (a - b)^2 = (b - a)^2 := by ring
+  simp_rw [hsq (cylinderClip _)]
+  exact he
+
+theorem exterior_lists :
+    ∃ J : ℕ → Finset K, (∀ n, 0 ∉ J n) ∧ (∀ n, (J n).Nonempty) ∧ Monotone J ∧
+      ∀ r : K, r ≠ 0 → ∃ n, r ∈ J n := by
+  obtain ⟨J,h₀,hJ,h⟩ := exterior_exhaustion (K := K)
+  refine ⟨fun n => insert 1 (J n),fun n => ?_,fun n => Finset.insert_nonempty _ _,
+    fun _ _ hnm => Finset.insert_subset_insert 1 (hJ hnm),?_⟩
+  · simp [h₀ n]
+  · intro r hr
+    obtain ⟨n,hn⟩ := h r hr
+    exact ⟨n,Finset.mem_insert_of_mem hn⟩
+
 end SarnakK.OrdinaryLaw

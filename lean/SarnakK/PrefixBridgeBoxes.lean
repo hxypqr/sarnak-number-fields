@@ -172,7 +172,8 @@ def PrefixBoxes.stage : PrefixStage L N where
   σ j := L.law (3*N*X.k j)
   G j := (F.group B j (L.samples (X.k j))).reindex (by
     ext u
-    simp only [tupleRecords,Finset.mem_filter,prefixTuple])
+    simp only [tupleRecords,Finset.mem_filter]
+    exact Iff.rfl)
   lower j := L.samples (X.k j)
   upper j := L.samples (3*N*X.k j)
   bounded _ := isBounded_closedBall
