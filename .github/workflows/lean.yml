@@ -1,12 +1,12 @@
 name: Lean proofs
 on:
   push:
-    branches: [lean-sarnak-k]
+    branches: [main, lean-sarnak-k]
     paths: ['**.lean', 'lean/audit.py', 'lean/lakefile.toml', 'lean/lake-manifest.json', 'lean/lean-toolchain', '.github/workflows/lean.yml']
 permissions:
   contents: read
 concurrency:
-  group: lean-sarnak-k
+  group: lean-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check:
