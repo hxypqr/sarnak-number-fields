@@ -1635,3 +1635,34 @@ there. The theorem has no additional arithmetic hypothesis.
 
 The full build and the declaration audit now run on pushes to
 `main` as well as `lean-sarnak-k` when Lean sources or build inputs change.
+
+## The matched-scale reduction
+
+The current entry point is [TowerConclusion.lean](SarnakK/TowerConclusion.lean).
+Its theorem `Hecke.both_of_range_rows` proves the implications for both
+numbered statements under explicit inputs. A proof for an arbitrary
+number field under just the manuscript's Hecke hypothesis remains open.
+
+* [TowerTerminal.lean](SarnakK/TowerTerminal.lean) proves the terminal
+  estimate at the double-logarithmic prime scale. The initial angular
+  radius, all losses of accuracy, and a common threshold for the
+  intermediate lifts are controlled as the number of steps varies.
+* [HeckeBridgeBounded.lean](SarnakK/HeckeBridgeBounded.lean) constructs
+  bounded mesh sequences. [TowerAssembly.lean](SarnakK/TowerAssembly.lean)
+  uses them to prove maximal decay for every fixed initial cut count.
+  [SignBridgeEndpoint.lean](SarnakK/SignBridgeEndpoint.lean) handles the
+  sign estimate for the same dictionary.
+* [TowerRanges.lean](SarnakK/TowerRanges.lean) specifies the remaining
+  directional estimate `RangeRows`. The side divided by the prime scale
+  is either polynomial in the prime index or at least the prime scale
+  times the seventh power of (index + 1). The second input,
+  [TowerSmoothMarkedDecay](SarnakK/RaisingBridgeSmoothRate.lean),
+  concerns sliding sums with a smoothed second prime weight. Both
+  estimates must be supplied for a common affine and phase stable
+  dictionary containing the inverse witnesses.
+* The external inputs remain explicit parameters. They include the
+  interval inverse theorem at cofinal orders, centred linear forms
+  counts, and the uniform ball estimate in
+  [RowSignMitsui.lean](SarnakK/RowSignMitsui.lean). The latter states
+  the open-ball specialization of W. Kai, arXiv:2209.11816, Theorem 1.2.1.
+  Its uniform error allows the prime ball to shrink during iteration.

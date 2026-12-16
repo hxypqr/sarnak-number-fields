@@ -28,7 +28,7 @@ open Hecke
 def BandApproximation (e : Coordinates K) (S : Set (𝓞 K → ℂ)) : Prop :=
   ∀ (U : BallSupply K) (k : ℕ), 2*dK ≤ k → ∀ t : ℝ, 0 < t →
   ∀ᶠ i : ℕ in atTop, ∀ h : ℕ, (∃ m : ℕ, h = 2^m) →
-    (i+1)^7 ≤ h → h ≤ 2^((i+1)^2) →
+    2^i*(i+1)^7 ≤ h → h ≤ 2^((i+1)^2) →
     CutApproximation e S k k (U.T (2^i)) (2^i*h) t
 
 structure PairScale (i h g : ℕ) : Prop where
@@ -36,6 +36,7 @@ structure PairScale (i h g : ℕ) : Prop where
   side : h = 2^i*g
   power : ∃ m : ℕ, h = 2^m
   cap : h ≤ 2^((i+1)^2)
+  long : 2^i*(i+1)^7 ≤ h
   words : ∃ j : ℕ, i ≤ j ∧ ((j:ℝ)+1)^7 ≤ ((2^i:ℕ):ℝ) ∧
     ((j:ℝ)+1)^7 ≤ h ∧ Real.log h ≤ 4*((j:ℝ)+1)
 

@@ -30,9 +30,21 @@ def BallSupply.MatchedData (A : BallSupply K) (e : Coordinates K) (W : ℕ → S
 
 variable {A : BallSupply K} {e : Coordinates K} {W : ℕ → Set (ℤ → ℂ)}
 
+/-- The initial mesh may represent any test family, including clipped waves. -/
+def BallSupply.CoveredData (A : BallSupply K) (e : Coordinates K)
+    (tests : ℕ → Set (𝓞 K → ℂ)) : Prop :=
+  ∀ r : ℕ, ∃ S : Set (𝓞 K → ℂ),
+    (∀ L : ℝ, 1 < L → ∀ᶠ Y : ℝ in atTop, ∀ {p N D m t H X h ℓ},
+      JumpSchedule K p N D m t H X h ℓ Y →
+      ∀ F : 𝓞 K → ℂ, (∀ x ∉ annulus K (2*L) X, F x = 0) →
+        LocalPieces e (tests r) H F → F ∈ meshStage e S p L Y h 0) ∧
+    (∀ f ∈ S, ∀ x, ‖f x‖ ≤ 1) ∧ A.MatchedTerminal e S ∧
+    ∀ L δ : ℝ, 1 < L → 0 < δ → ∃ q : MeshSequence A e S L δ, q.Bounded
+
 set_option maxHeartbeats 2300000 in
-theorem BallSupply.MatchedData.sparse (h : A.MatchedData e W) :
-    SparseSeparatedTests e (pulledTests e W) := by
+theorem BallSupply.CoveredData.sparse {tests : ℕ → Set (𝓞 K → ℂ)}
+    (h : A.CoveredData e tests) :
+    SparseSeparatedTests e tests := by
   intro r L hL H X hH hX hs ρ hρ
   obtain ⟨S,hS,hu,hm,hq⟩ := h r
   obtain ⟨C₀,hC₀,hstart⟩ := A.start_product e hL hρ hH hX hs
@@ -54,7 +66,7 @@ theorem BallSupply.MatchedData.sparse (h : A.MatchedData e W) :
   have hb : 1 ≤ B := hD.le.trans hB
   have ht' : Tendsto (fun j => B*t j) atTop atTop :=
     tendsto_atTop_mono (fun j => Nat.le_mul_of_pos_left _ hb) ht
-  obtain ⟨Y₀,hY₀⟩ := eventually_atTop.1 (mesh_start (e := e) hL hS)
+  obtain ⟨Y₀,hY₀⟩ := eventually_atTop.1 (hS L hL)
   filter_upwards [hpack,budget.matched K hD.le hH hX,
     subpower_height K ht' (gridIndex_subpower K hX D B) D U,
     hX.eventually (eventually_ge_atTop 0),ht.eventually (eventually_ge_atTop (max N₁ N₂)),
@@ -62,7 +74,7 @@ theorem BallSupply.MatchedData.sparse (h : A.MatchedData e W) :
     with j hj hfit hy hx hn hr
   intro Z hZ hsep w hw
   by_contra! hden
-  obtain ⟨F,_,hout,hlocal,hbig⟩ := hj Z hZ hsep hden.le (pulledTests e W r) w hw
+  obtain ⟨F,_,hout,hlocal,hbig⟩ := hj Z hZ hsep hden.le (tests r) w hw
   obtain ⟨m,h,ℓ,Y,s,scale,hbudget,_,_⟩ := hfit
   have hF := hY₀ Y (scale.large hD.le hr) s F hout hlocal
   have htu := Nat.mul_le_mul_right (t j) hB
@@ -76,6 +88,13 @@ theorem BallSupply.MatchedData.sparse (h : A.MatchedData e W) :
   obtain ⟨h₁,h₂,h₃,h₄⟩ := s.late
   exact (hterm m (t j) (hbudget m le_rfl) _ (s.dyadic m) h₁ h₂ h₃ h₄ Y scale
     (hy.1.trans hh) (hy.2.trans hh) V (meshStage_sub hL s.positive hV)).not_ge hpair
+
+theorem BallSupply.MatchedData.sparse (h : A.MatchedData e W) :
+    SparseSeparatedTests e (pulledTests e W) := by
+  apply BallSupply.CoveredData.sparse (A := A)
+  intro r
+  obtain ⟨S,hS,hu,hm,hq⟩ := h r
+  exact ⟨S,fun _ hL => mesh_start hL hS,hu,hm,hq⟩
 
 theorem both_of_matched_and_rows
     (hi : ∀ r : ℕ, 2 ≤ r → IntervalInverse W r)

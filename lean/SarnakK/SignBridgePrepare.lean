@@ -67,6 +67,6 @@ theorem prepare_step (model : CutModel e S) (apx : BandApproximation e S)
   · intro n h' hn' hh' heq p hp
     exact hu hh' hn' heq le_rfl le_rfl hc''' p (hn _ hp)
   exact hi j hij hj scale.power hj' hlog hY
-    (ha' h scale.power scale.lower scale.cap) up
+    (ha' h scale.power scale.long scale.cap) up
 
 end SarnakK.WeightedDescent.Harmonic

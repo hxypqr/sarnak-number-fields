@@ -25,9 +25,13 @@ open Hecke
 theorem pair_scale {D P i : ℕ} (r : DyadicPair D P i) : PairScale i (paddedSide P) r.small := by
   have h₁ : bandIndex P ≤ i := by have := r.start; omega
   have h₂ : Nat.log 2 P + 1 ≤ (bandIndex P+1)^2 := Nat.lt_succ_sqrt' _
-  exact ⟨r.pos,r.eq,⟨_,rfl⟩,Nat.pow_le_pow_right (by decide)
+  refine ⟨r.pos,r.eq,⟨_,rfl⟩,Nat.pow_le_pow_right (by decide)
     (h₂.trans (Nat.pow_le_pow_left (Nat.add_le_add_right h₁ 1) 2)),
-    r.j,r.le,r.power,r.fits,r.log⟩
+    ?_,r.j,r.le,r.power,r.fits,r.log⟩
+  rw [r.eq]
+  exact Nat.mul_le_mul_left _
+    ((Nat.pow_le_pow_left (Nat.add_le_add_right r.le 1) 7).trans
+      (by exact_mod_cast r.small_fits))
 
 theorem pair_unique {D P i : ℕ} (r t : DyadicPair D P i) : r.small = t.small :=
   Nat.eq_of_mul_eq_mul_left (by positivity : 0 < 2^i) (r.eq.symm.trans t.eq)
