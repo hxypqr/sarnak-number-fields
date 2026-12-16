@@ -13,6 +13,7 @@ The lower bound for its Haar mass and orthogonality count all such modes.
 
 @[expose] public section
 noncomputable section
+open scoped Classical
 namespace SarnakK.Hecke
 open NumberField MeasureTheory
 

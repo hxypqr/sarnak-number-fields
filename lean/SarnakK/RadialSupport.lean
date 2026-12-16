@@ -12,6 +12,7 @@ through both the unit sum and the Fourier integral for any measure.
 
 @[expose] public section
 noncomputable section
+open scoped Classical
 namespace SarnakK.Hecke
 open NumberField MeasureTheory
 

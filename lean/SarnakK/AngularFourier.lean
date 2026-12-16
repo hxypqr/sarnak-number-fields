@@ -15,6 +15,7 @@ Multiplication by the extension after inversion restores the unit twist.
 
 @[expose] public section
 noncomputable section
+open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 namespace SarnakK.Hecke

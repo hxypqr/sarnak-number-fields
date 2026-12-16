@@ -76,6 +76,7 @@ theorem coeff_difference (h : G) (F : C(G, ℂ)) (χ : G →ₜ* Circle) :
   simp_rw [he]
   rw [integral_const_mul, ht]
 
+omit [IsProbabilityMeasure μ] in
 theorem coeff_difference_iterate (h : G) (F : C(G, ℂ)) (χ : G →ₜ* Circle) (k : ℕ) :
     coeff μ ((difference h)^[k] F) χ = ((χ h : ℂ) - 1) ^ k * coeff μ F χ := by
   induction k with

@@ -12,6 +12,7 @@ so no extra factor from the unit orbit occurs.
 
 @[expose] public section
 noncomputable section
+open scoped Classical
 namespace SarnakK.Hecke
 open NumberField SarnakK.ColourMatrix SarnakK.Frequency
 
