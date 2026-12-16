@@ -24,7 +24,7 @@ local notation "D" => ((Fin (Module.finrank ℚ K) → ℝ) × ResidueTower K)
 def predictionData (μ : Measure Y) (x : Y) : D × (K → ℝ) :=
   (timedData K x, fun i => prediction μ i x)
 
-def predictionField (μ : Measure Y) : MeasurableSpace Y :=
+@[instance_reducible] def predictionField (μ : Measure Y) : MeasurableSpace Y :=
   MeasurableSpace.comap (predictionData μ) inferInstance
 
 theorem predictionField_le (μ : Measure Y) :
@@ -49,11 +49,11 @@ variable {μ : Measure (TimedOrbit K)}
 theorem FieldExterior.event (h : FieldExterior μ) (E : Finset K)
     {A : Set Y} (hA : MeasurableSet[predictionField μ] A) :
     ∃ B : Set Y, MeasurableSet[finiteExterior E] B ∧ ∀ᵐ x ∂μ, x ∈ A ↔ x ∈ B := by
-  letI : Countable K := Finsupp.Countable.of_moduleFinite (R := ℚ)
+  let _ : Countable K := Finsupp.Countable.of_moduleFinite (R := ℚ)
   obtain ⟨S,hS,rfl⟩ := hA
   let g (x : Y) : D × (K → ℝ) := (timedData K x, fun i => (h E i).mk (prediction μ i) x)
   have hm : Measurable[finiteExterior E] g := by
-    letI : MeasurableSpace (TimedOrbit K) := finiteExterior E
+    let _ : MeasurableSpace (TimedOrbit K) := finiteExterior E
     exact ((timedData_visible K).mono le_sup_left le_rfl).prodMk
       (measurable_pi_iff.mpr fun i => (h E i).stronglyMeasurable_mk.measurable)
   refine ⟨g ⁻¹' S,hm hS,?_⟩
@@ -95,7 +95,7 @@ theorem FieldExterior.conditional_moments (h : FieldExterior μ) (s : Finset K) 
       μ[(fun x => ∏ i ∈ s, timedSign i x) | predictionField μ] := by
   have hm : Measurable[predictionField μ] (fun x => ∏ i ∈ s, prediction μ i x) :=
     by
-      letI : MeasurableSpace (TimedOrbit K) := predictionField μ
+      let _ : MeasurableSpace (TimedOrbit K) := predictionField μ
       exact Finset.measurable_prod (f := prediction μ) s (fun i _ => predictionField_visible μ i)
   refine ae_eq_condExp_of_forall_setIntegral_eq (predictionField_le μ)
     (sign_product_integrable μ s)

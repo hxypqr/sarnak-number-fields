@@ -74,6 +74,7 @@ theorem sign_prod_integrable_of_bound (s : Finset K) (F : K → Y → ℝ)
   exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     (fun i hi => by rw [Real.norm_eq_abs]; exact hx i hi)
 
+omit [IsFiniteMeasure μ] in
 theorem FieldExterior.prod_outside (h : FieldExterior μ) (s : Finset K) (E : Finset K) :
     AEStronglyMeasurable[finiteExterior E] (fun x => ∏ i ∈ s, prediction μ i x) μ := by
   induction s using Finset.induction_on with

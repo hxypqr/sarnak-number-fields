@@ -42,7 +42,7 @@ theorem FieldExterior.conditional_affine (h : FieldExterior μ) (s : Finset K) (
   rw [affine_expand s a b (prediction μ),affine_expand s a b timedSign]
   let F (t : Finset K) := wordCoeff s a b t • (fun x : Y => ∏ i ∈ t, timedSign i x)
   have hi (t : Finset K) (_ : t ∈ s.powerset) : Integrable (F t) μ :=
-    (sign_product_integrable μ t).const_smul _
+    Integrable.smul (wordCoeff s a b t) (sign_product_integrable μ t)
   refine EventuallyEq.trans ?_ (condExp_finsetSum hi (predictionField μ)).symm
   have he (t : Finset K) : wordCoeff s a b t • (fun x => ∏ i ∈ t, prediction μ i x) =ᵐ[μ]
       μ[F t | predictionField μ] := by
@@ -62,7 +62,7 @@ theorem signCylinder_measurable (s : Finset K) (σ : K → ℝ) :
     MeasurableSet (signCylinder s σ) := by
   have he : signCylinder s σ = ⋂ i : ↥s, {x : Y | timedSign i.val x = σ i.val} := by
     ext x
-    simp only [signCylinder,Set.mem_setOf_eq,Set.mem_iInter]
+    simp only [signCylinder,Set.mem_ofPred_eq,Set.mem_iInter]
     exact ⟨fun h i => h i.val i.property,fun h i hi => h ⟨i,hi⟩⟩
   rw [he]
   exact MeasurableSet.iInter fun i => measurableSet_eq_fun (timedSign_measurable i.val) measurable_const
@@ -85,12 +85,12 @@ theorem FieldExterior.conditional_word (h : FieldExterior μ)
   by_cases hm : x ∈ signCylinder s σ
   · rw [Set.indicator_of_mem hm]
     refine Finset.prod_eq_one fun i hi => ?_
-    rw [binary_factor (hxx i) (hσ i hi),if_pos (hm i hi)]
+    rw [binary_factor (hxx i) (hσ i hi),ite_eq_left (hm i hi)]
   · rw [Set.indicator_of_notMem hm]
     change ¬ ∀ i ∈ s, timedSign i x = σ i at hm
     push Not at hm
     obtain ⟨i,hi,hne⟩ := hm
-    exact Finset.prod_eq_zero hi ((binary_factor (hxx i) (hσ i hi)).trans (if_neg hne))
+    exact Finset.prod_eq_zero hi ((binary_factor (hxx i) (hσ i hi)).trans (ite_eq_right hne))
 
 set_option maxHeartbeats 1200000 in
 /-- The two conclusions of the exterior lemma on a bounded Jordan window.

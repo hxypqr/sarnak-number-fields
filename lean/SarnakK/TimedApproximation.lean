@@ -73,7 +73,7 @@ theorem TimedSamples.finite_approx_by_exchange {e : Coordinates K} {Ω Ψ : Set 
       measureReal_nonneg measureReal_nonneg hε
   obtain ⟨J,hJ,f,hf,hf',_,hfit⟩ := prediction_cylinder ν (δ ^ 2) (sq_pos_of_pos hd)
   obtain ⟨D⟩ := hsupply J E N
-  letI := D.rows
+  let _ := D.rows
   let p (i : D.Row) := D.el i false
   let q (i : D.Row) := D.el i true
   let M := swapMass (fun i => Ideal.span {p i})

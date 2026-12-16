@@ -83,7 +83,7 @@ theorem moveWord_avoids (e : Coordinates K) (p q : 𝓞 K)
     {f : D × (↥J → ℝ) → ℝ} (hf : Measurable f) {E : Finset K}
     (hr : ∀ j ∈ J, (p : K) / q * j ∉ E) :
     Measurable[finiteExterior E] (moveWord e p q f) := by
-  letI : MeasurableSpace (TimedOrbit K) := finiteExterior E
+  let _ : MeasurableSpace (TimedOrbit K) := finiteExterior E
   have ha : Measurable[finiteExterior E] (timedData K) :=
     (timedData_visible K).mono le_sup_left le_rfl
   have hb : Measurable[finiteExterior E]

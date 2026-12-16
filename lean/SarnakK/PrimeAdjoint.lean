@@ -38,6 +38,7 @@ theorem finite_primePush {p : 𝓞 K} (hp : p ≠ 0) {A : Test}
     exact ⟨m, fun hz => hn (by rw [primePush_mul hp, show A m = 0 from hz, smul_zero,neg_zero]),rfl⟩
   · exact (hn (by rw [primePush,ite_eq_right h])).elim
 
+omit [NumberField K] in
 theorem finite_primePull {p : 𝓞 K} (hp : p ≠ 0) {A : Test}
     (ha : (Function.support A).Finite) : (Function.support (primePull p A)).Finite := by
   apply (ha.image (quotient p)).subset

@@ -66,7 +66,7 @@ theorem Record.exists_code (r : Record J V) (hJ : ∀ s ∈ J, s ≠ 0)
   refine ⟨c, le_trans (le_of_eq ?_) hcost⟩
   unfold loss
   refine Finset.sum_congr rfl fun i hi => ?_
-  rw [decode,if_pos hi,estimate_recorded J (r.D i) i θ (r.w i) (r.a i)
+  rw [decode,ite_eq_left hi,estimate_recorded J (r.D i) i θ (r.w i) (r.a i)
     (r.depends i hi) c f hc hf]
 
 variable [Fintype T]

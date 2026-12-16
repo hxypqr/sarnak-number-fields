@@ -19,9 +19,10 @@ variable {K : Type} [DecidableEq K] {V M : Finset K} {m : ℕ}
 
 abbrev MaskCode (V : Finset K) (m : ℕ) := Fin m → Option (↥V × Bool)
 
+omit [DecidableEq K] in
 theorem card_maskCode (V : Finset K) (m : ℕ) :
     Fintype.card (MaskCode V m) = (V.card * 2 + 1) ^ m := by
-  simp [MaskCode, Fintype.card_fun, Fintype.card_prod]
+  simp [MaskCode, Fintype.card_prod]
 
 def recorded (c : MaskCode V m) (x : K) (b : Bool) : Prop :=
   ∃ j : Fin m, ∃ v : ↥V, c j = some (v,b) ∧ v.val = x
@@ -56,10 +57,9 @@ theorem encode_mask (hV : M ⊆ V) (hm : M.card ≤ m) (f : K → Bool) :
       refine ⟨⟨k.val,k.isLt.trans_le hm⟩,⟨x,hV hx⟩,?_,rfl⟩
       change (if h : k.val < M.card then some (label (M.equivFin.symm ⟨k.val,h⟩))
         else none) = _
-      rw [dif_pos k.isLt]
+      rw [dite_eq_left k.isLt]
       change some (label (M.equivFin.symm (M.equivFin z))) = _
       rw [Equiv.symm_apply_apply]
-      rfl
   refine ⟨c,?_,?_⟩
   · ext x
     rw [recordedSites,Finset.mem_filter]
@@ -83,7 +83,8 @@ theorem estimate_recorded (J D : Finset K) (i : K) (θ w : ℝ)
   unfold estimate
   refine congrArg (· / w) (Finset.sum_congr rfl fun d hd => ?_)
   by_cases he : sites J i d ⊆ M
-  · rw [hl d hd _ f (fun x hx => hf x (he hx))]
+  · exact congrArg (fun z : ℝ => z * (keep (sites J i d) M / θ ^ J.card))
+      (hl d hd _ f (fun x hx => hf x (he hx)))
   · simp [keep,he]
 
 end SarnakK.Sampling

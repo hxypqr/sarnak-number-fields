@@ -60,6 +60,7 @@ theorem bottom_of_variance (P Q S : Finset (𝓞 K)) {M : ℝ} (hm : 0 ≤ M)
   have hl := pow_le_pow_left₀ (by positivity : 0 ≤ 2 * (M+1)) h 2
   nlinarith only [hl, hs, hm, sq_nonneg M]
 
+omit [NumberField K] in
 private theorem vanish_off_support (A : Test) (ha : (Function.support A).Finite) :
     ∀ n ∉ ha.toFinset, A n = 0 := by
   intro n hn
