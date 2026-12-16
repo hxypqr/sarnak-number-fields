@@ -45,6 +45,10 @@ theorem Flag.Arithmetic.down (h : U.Arithmetic) :
   have hk : k ≤ 2*k := by omega
   refine {
     pos := h.pos.trans_le hk
+    degree_pos := by
+      rintro (i|j)
+      · exact h.degree_pos (.inl i)
+      exact h.degree_pos (.inr j.castSucc)
     law := (h.law.project π U.indices_inj U.projected_coord U.projected_lift).mono le_rfl hk
     lattice := ?_
     reps := ?_

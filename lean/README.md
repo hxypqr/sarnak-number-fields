@@ -1715,3 +1715,34 @@ extracts a network after the horizontal exclusions.
 [EdgeParseval.lean](SarnakK/EdgeParseval.lean) proves the two-point
 Fourier identity used in the expansion estimate. These are intermediate
 steps. The full implication from the Hecke hypothesis remains open here.
+
+## Reduction through transport and nested prime balls
+
+[TowerTransportConclusion.lean](SarnakK/TowerTransportConclusion.lean)
+contains `Hecke.both_of_transport`. The proof uses the linear prime
+input to choose an outer ball and a smaller ball with a thin boundary.
+It then applies the following steps.
+
+* [MarkWaveArithmeticStart.lean](SarnakK/MarkWaveArithmeticStart.lean)
+  and [HeckeBridgeFlagProper.lean](SarnakK/HeckeBridgeFlagProper.lean)
+  reduce the product induction to detection of proper subgroups and
+  transport on their projections.
+* [RaisingBridgeRegularDrop.lean](SarnakK/RaisingBridgeRegularDrop.lean)
+  handles the contribution from windows with a bounded horizontal
+  relation and an available lower dimensional model.
+* [CharBridgeHigh.lean](SarnakK/CharBridgeHigh.lean) proves the high
+  frequency estimate when the large prime exponent is at least 32.
+  [CharBridgeConvexity.lean](SarnakK/CharBridgeConvexity.lean) supplies
+  the disk bounds from polynomial growth in the analytic conductor.
+
+The theorem still assumes the interval inverse and linear prime inputs,
+a bounded-order integral realization, subgroup detection, projected
+transport, the norm-power alternative, the conductor estimate and
+the regular-window reduction under the Hecke hypothesis. In particular,
+the graph comparison, simultaneous lifting and dimension drop must
+still be combined to prove the last requirement.
+
+[EdgePointwise.lean](SarnakK/EdgePointwise.lean) and
+[EdgeExpansion.lean](SarnakK/EdgeExpansion.lean) develop the spectral
+comparison for these graphs. The residue modulus can exceed the prime
+scale in [CharBridgeAllAngular.lean](SarnakK/CharBridgeAllAngular.lean).

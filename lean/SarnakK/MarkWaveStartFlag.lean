@@ -44,6 +44,7 @@ theorem Witness.product_weights {M : ∀ b ∈ U, Realization b.data}
 structure Order (R : Realizes Ψ) (s : ℕ) : Prop where
   size : ∀ p u (h : Ψ p u), NilSize (R p u h) s u ∧ p.degree ≤ s
   lip : ∀ p u, Ψ p u → 1 ≤ p.L
+  positive : ∀ p u, Ψ p u → 0 < p.degree
 
 namespace Order
 

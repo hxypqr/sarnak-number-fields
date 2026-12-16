@@ -50,6 +50,8 @@ structure SubgroupModel (U : Flag e S d k s) (b : ℕ) where
   triangular : Triangular V.space.coord
   graded_ι : ∀ i, ∃ p, PolySize s b p ∧ ∀ x,
     U.space.coord (ι x) i = p.eval₂ (algebraMap ℚ ℝ) (V.space.coord x)
+  projection_ι : ∀ i : V.I, ∃ p, PolySize s b p ∧ ∀ x,
+    (V.coord x).1 i = p.eval₂ (algebraMap ℚ ℝ) (U.coord (ι x)).1
 
 attribute [instance] SubgroupModel.group SubgroupModel.metric SubgroupModel.right_invariant
 

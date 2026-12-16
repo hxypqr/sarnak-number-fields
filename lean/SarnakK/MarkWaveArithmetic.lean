@@ -54,6 +54,7 @@ namespace Bundle
 
 structure Flag.Arithmetic (F : Flag e S d k s) : Prop where
   pos : 0 < k
+  degree_pos : ∀ i, 0 < F.space.degree i
   law : CoordinateLaws s k F.space.coord
   lattice : ∃ m ≤ k, 0 < m ∧ LatticeBound F.space.coord S.Γ m
   reps : ∀ x : G, ∃ a : G, ∃ z ∈ S.Γ, x = a*z ∧ ‖F.space.coord a‖ ≤ k

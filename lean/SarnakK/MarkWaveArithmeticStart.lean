@@ -45,6 +45,20 @@ theorem representatives (a : CompactGauge X k) (hk : 0 < k) (x : X.G) :
 
 end CompactGauge.Model
 
+theorem Witness.weight_positive {U : Finset Letter}
+    {M : ∀ b ∈ U, Realization b.data} (hp : ∀ b ∈ U, 0 < b.data.degree) (z : Witness e U) :
+    ∀ i, 0 < (asGroupPath M z).space.degree i := by
+  obtain ⟨t,a,ha,x,hx⟩ := z
+  cases t with
+  | none => exact fun i => Fin.elim0 i
+  | some i =>
+    exact fun j => (hp i.val i.property).trans_le ((M i.val i.property).degree_le j)
+
+theorem Witness.product_positive {U : Finset Letter} {m : ℕ} {M : ∀ b ∈ U, Realization b.data}
+    (hp : ∀ b ∈ U, 0 < b.data.degree) (z : Fin m → Witness e U) (hm : 0 < m) :
+    ∀ i, 0 < (productPath M z hm).space.degree i :=
+  fun i => (z i.1).weight_positive (M := M) hp i.2
+
 namespace Order
 
 variable {Ψ : Presentation → ℕ → Prop} {R : Realizes Ψ} {A : BallSupply K}
@@ -56,9 +70,13 @@ theorem initial (H : Order R s) (h : Sized R) (e : Coordinates K) :
   let F := H.flag h hb hU hw hu z hm hm'
   have hh := H.gauge_model h hb hU hw z hm
   change F.Arithmetic
-  exact ⟨hk,hh.law,⟨1,hk,by decide,hh.lattice⟩,
+  refine ⟨hk,?_,hh.law,⟨1,hk,by decide,hh.lattice⟩,
     CompactGauge.Model.representatives a hk,hh.diameter,hh.upper hk,
     hh.law.metric_lower F.card a.toGauge hh.lower⟩
+  rintro (i|j)
+  · exact Witness.product_positive (M := fun a ha => R a.data w (hU a ha))
+      (fun a ha => H.positive _ _ (hU a ha)) z hm i
+  exact (H.positive _ _ hb).trans_le ((R _ _ hb).degree_le j)
 
 theorem starts_of_proper (H : Order R s) (h : Sized R)
     (hp : Bundle.Tag.Proper (Bundle.RationalFlag e (s^2)) A) :
