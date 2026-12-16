@@ -22,7 +22,7 @@ local notation "Y" => TimedOrbit K
 local notation "V" => (Fin (Module.finrank ℚ K) → ℝ)
 variable {e : Coordinates K} {k : ℕ} (B : RowFrame e k) (n : ℕ)
     (Ω : Set (Fin (Module.finrank ℚ K) → ℝ)) (ν : Measure (TimedOrbit K))
-    (j : 𝓞 K) (c : ℝ) (chooseWord : Y → B.J n)
+    (j : 𝓞 K) (c : ℝ) (chooseWord : TimedOrbit K → B.J n)
 
 def pinnedRow (y : Y) : RowSample B n where
   pick z := chooseWord (pinnedPoint B n y z)

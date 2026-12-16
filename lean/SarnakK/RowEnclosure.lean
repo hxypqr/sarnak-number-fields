@@ -53,6 +53,7 @@ theorem primes_raw (A : BallSupply K) :
     exact h₁.trans ((le_add_of_nonneg_left (Nat.cast_nonneg c)).trans
       (le_mul_of_one_le_right (by positivity) h₂))
 
+set_option maxHeartbeats 1000000 in
 theorem observation_box (A : BallSupply K) (s : Finset (𝓞 K)) (j : 𝓞 K) :
     ∃ M : ℝ, 1 ≤ M ∧ ∀ n : ℕ, cube e n ⊆ centredBox e (M*n) ∧
       ∀ t ∈ s, ∀ p ∈ A.T n, ∀ x ∈ cube e n, x + (t-j)*p ∈ centredBox e (M*n) := by
@@ -65,8 +66,9 @@ theorem observation_box (A : BallSupply K) (s : Finset (𝓞 K)) (j : 𝓞 K) :
     exact (raw_centred e (by positivity) _).mpr
       ((cube_raw e hx).trans (le_mul_of_one_le_left (by positivity) hm))
   · intro t ht p hp x hx
-    have ht' : ‖timeMul e (t-j)‖ ≤ D := Finset.single_le_sum (fun _ _ => norm_nonneg _) ht
-    rw [raw_centred e (by positivity),map_add,← timeMul_raw]
+    have ht' : ‖timeMul e (t-j)‖ ≤ D :=
+      Finset.single_le_sum (f := fun t => ‖timeMul e (t-j)‖) (fun _ _ => norm_nonneg _) ht
+    rw [raw_centred e (r := (1+D*C)*n) (by positivity),map_add,← timeMul_raw]
     refine (norm_add_le _ _).trans ?_
     rw [add_mul,one_mul,mul_assoc]
     exact add_le_add (cube_raw e hx) (((timeMul e (t-j)).le_opNorm _).trans

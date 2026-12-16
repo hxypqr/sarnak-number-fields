@@ -21,10 +21,12 @@ variable {K : Type} [Field K] [NumberField K] {I : Type} [Fintype I]
 def labelWeight (i : I) (x : 𝓞 K) : ℝ :=
   if Quotient.out z + x ∈ p i then (Ideal.absNorm (p i) : ℝ) else 0
 
+omit [Fintype I] in
 theorem labelWeight_nonneg (i : I) (x : 𝓞 K) : 0 ≤ labelWeight p z i x := by
   unfold labelWeight
   split <;> positivity
 
+omit [Fintype I] in
 theorem labelWeight_add (i : I) {a : 𝓞 K} (ha : a ∈ p i) (x : 𝓞 K) :
     labelWeight p z i (x+a) = labelWeight p z i x := by
   have he : Quotient.out z + (x+a) ∈ p i ↔ Quotient.out z + x ∈ p i := by

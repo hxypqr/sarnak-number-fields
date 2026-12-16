@@ -40,12 +40,12 @@ theorem pinCost_transfer (hs : ∀ a, MeasurePreserving (timedShift e a) ν ν)
   exact ⟨pin_integrable e _ (rowIdeal_ne B n) hs g hg,
     pin_integral e _ (rowIdeal_ne B n) hs g hg⟩
 
-def wordLoss (E : Finset (𝓞 K)) (pick : Y → B.J n) (y : Y) : ℝ :=
+def wordLoss (E : Finset (𝓞 K)) (pick : TimedOrbit K → B.J n) (y : Y) : ℝ :=
   enlargedCost (principalRow (B.T n)) (rowResidue B n y) (cube e (B.P n)) E
     (fun x => let a := B.f n (pick y) x + clipped ν x y
               a^2 + |a|)
 
-theorem wordLoss_nonneg (E : Finset (𝓞 K)) (pick : Y → B.J n) (y : Y) :
+theorem wordLoss_nonneg (E : Finset (𝓞 K)) (pick : TimedOrbit K → B.J n) (y : Y) :
     0 ≤ wordLoss B n ν E pick y :=
   enlargedCost_nonneg _ _ _ _ fun _ => add_nonneg (sq_nonneg _) (abs_nonneg _)
 
@@ -54,7 +54,7 @@ def wordTest (φ : 𝓞 K → ℂ) (y : Y) : ℝ :=
     ((clipped ν x y : ℂ) * φ x)‖
 
 variable (Ω : Set (Fin (Module.finrank ℚ K) → ℝ)) (j : 𝓞 K) (c : ℝ)
-    (pick : Y → B.J n)
+    (pick : TimedOrbit K → B.J n)
 
 theorem pin_cost_fit (E : Finset (𝓞 K)) (s : Finset (𝓞 K))
     (hC : cube e (B.P n) ⊆ E)

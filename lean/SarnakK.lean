@@ -490,3 +490,7 @@ public import SarnakK.DisplacedFit
 public import SarnakK.OneWordFit
 public import SarnakK.RowEnclosure
 public import SarnakK.WordLoss
+public import SarnakK.ConditionalTest
+public import SarnakK.SignProjection
+public import SarnakK.WordProjection
+public import SarnakK.WordEstimates

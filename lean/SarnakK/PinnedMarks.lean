@@ -21,7 +21,7 @@ open scoped NumberField Classical
 variable {K : Type} [Field K] [NumberField K]
 local notation "Y" => TimedOrbit K
 variable {e : Coordinates K} {Ω : Set (Fin (Module.finrank ℚ K) → ℝ)}
-    {R : ℕ → ℝ} {l : Filter ℕ} [l.NeBot] {μ : Measure Y} [IsFiniteMeasure μ]
+    {R : ℕ → ℝ} {l : Filter ℕ} [l.NeBot] {μ : Measure (TimedOrbit K)} [IsFiniteMeasure μ]
 
 theorem TimedSamples.shifted_mark (h : TimedSamples e Ω R l μ)
     (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) (p : 𝓞 K) (hp : I ≤ Ideal.span {p}) :
@@ -48,7 +48,7 @@ abbrev rowIdeal : Ideal (𝓞 K) := ⨅ i, principalRow (B.T n) i
 theorem rowIdeal_ne : rowIdeal B n ≠ ⊥ := by
   let _ := B.qall n
   exact Ideal.absNorm_eq_zero_iff.not.mp
-    ((Ideal.absNorm_ne_zero_iff _).mpr (inferInstance : Finite (B.Period n)))
+    ((Ideal.absNorm_ne_zero_iff (rowIdeal B n)).mpr (inferInstance : Finite (B.Period n)))
 
 def pinnedPoint (y : Y) (z : B.Period n) : Y := pin e (rowIdeal B n) (rowIdeal_ne B n) y z
 

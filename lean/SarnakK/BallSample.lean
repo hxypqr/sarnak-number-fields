@@ -48,7 +48,7 @@ def sampleFactor : ℝ := (2 * L.B) ^ dK
 theorem sampleFactor_positive : 0 < sampleFactor L :=
   pow_pos (mul_pos (by norm_num) L.pos) _
 
-variable (pick : ∀ n, Y → D.J n) (s : Finset (𝓞 K)) (j : 𝓞 K)
+variable (pick : ∀ n, TimedOrbit K → D.J n) (s : Finset (𝓞 K)) (j : 𝓞 K)
 
 def ballSample (n : ℕ) (y : Y) : RowSample (D.frame e s.card) n :=
   pinnedRow (D.frame e s.card) n Ω (L.law (D.P n)) j

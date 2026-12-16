@@ -2032,3 +2032,17 @@ import SarnakK
 #print axioms SarnakK.OrdinaryLaw.wordLoss_nonneg
 #print axioms SarnakK.OrdinaryLaw.pin_cost_fit
 #print axioms SarnakK.OrdinaryLaw.pin_cost_test
+#print axioms SarnakK.OrdinaryLaw.project_sum
+#print axioms SarnakK.OrdinaryLaw.project_envelope
+#print axioms SarnakK.OrdinaryLaw.simultaneous_test
+#print axioms SarnakK.OrdinaryLaw.ideal_visible
+#print axioms SarnakK.OrdinaryLaw.sign_coefficient_integrable
+#print axioms SarnakK.OrdinaryLaw.FieldExterior.project_residue
+#print axioms SarnakK.OrdinaryLaw.coefficient_sum
+#print axioms SarnakK.OrdinaryLaw.wordTest_continuous
+#print axioms SarnakK.OrdinaryLaw.project_word
+#print axioms SarnakK.OrdinaryLaw.project_all_words
+#print axioms SarnakK.OrdinaryLaw.sample_stationary
+#print axioms SarnakK.OrdinaryLaw.WordEstimates.transfer
+#print axioms SarnakK.OrdinaryLaw.WordEstimates.pin_fit
+#print axioms SarnakK.OrdinaryLaw.WordEstimates.pin_test
