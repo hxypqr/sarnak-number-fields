@@ -1608,3 +1608,30 @@ conditional on additional mathematical inputs.
   weighted rows. The inverse theorem, prime element and linear forms
   inputs, as well as wave propagation and prefix recovery, remain
   hypotheses of this endpoint.
+
+## Prefix recovery on the ordinary law
+
+[PrefixConclusion](SarnakK/PrefixConclusion.lean) proves
+`SarnakK.Hecke.prefix_recovery (K) : PrefixRecovery K` for every number
+field. The ball supply appearing inside the definition is quantified
+there. The theorem has no additional arithmetic hypothesis.
+
+* [SeedInitialDictionary](SarnakK/SeedInitialDictionary.lean) fixes
+  the time window and approximant before choosing the prime family.
+  At all sufficiently large orders there is an actual initial dictionary
+  with simultaneous control of the cap, entropy rate and two losses.
+* [SeedSelection](SarnakK/SeedSelection.lean) chooses that dictionary
+  and a grid satisfying the hypotheses for the entire iteration.
+  [RowBridgeRun](SarnakK/RowBridgeRun.lean) constructs the run on actual
+  windows. [PrefixBridgeTail](SarnakK/PrefixBridgeTail.lean) applies
+  the two observation levels to obtain a common finite record.
+* [PrefixMain](SarnakK/PrefixMain.lean) removes the prefix hypothesis
+  from the reduction to both main statements. The remaining inputs
+  in `both_of_maximal_harmonic` are the interval inverse theorem at
+  cofinal orders, the prime element and linear forms estimates,
+  and two internal estimates under the Hecke hypothesis. These are
+  maximal decay for the pulled tests and the harmonic sign estimate.
+  The latter two estimates remain open in this formalization.
+
+The full build and the declaration audit now run on pushes to
+`main` as well as `lean-sarnak-k` when Lean sources or build inputs change.
